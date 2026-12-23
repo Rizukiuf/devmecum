@@ -1,0 +1,16 @@
+name: Contract testing
+slug: contract-testing
+type: concept
+domain: testing
+template: E
+website: https://docs.pact.io
+docs: https://martinfowler.com/bliki/ContractTest.html
+requires: [testing-pyramid, rest-api-design]
+alternatives: []
+tags: [api, microservices, pact]
+adoption: mapan # bawaan rubrik: didokumentasikan proyek Pact, tanpa angka survei; https://docs.pact.io/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memastikan dua layanan tetap cocok
+  - mengganti sebagian tes end-to-end
+  - mengubah API dengan lebih aman

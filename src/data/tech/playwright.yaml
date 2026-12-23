@@ -1,0 +1,22 @@
+name: Playwright
+slug: playwright
+type: framework
+domain: testing
+template: B
+license: Apache-2.0
+website: https://playwright.dev
+docs: https://playwright.dev/docs/intro
+latestVersion: "1.66.1" # dari npm @playwright/test per 24 Desember 2026
+versionSource: { kind: npm, name: "@playwright/test" }
+requires: [javascript, html, testing-pyramid]
+alternatives: [cypress, selenium]
+tags: [e2e, browser, otomasi]
+adoption: arus-utama # SO Survey 2026 (alat pengujian dan mutu kode): 24,9% responden, peringkat 4; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: naik # tanpa data survei dua tahun; unduhan npm @playwright/test x10,1 (Nov 2025 54.878.694 -> Nov 2026 553.316.059), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@playwright/test , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@playwright/test
+metrics:
+  github: { repo: microsoft/playwright }
+  downloads: { registry: npm, name: "@playwright/test" }
+useCases:
+  - tes end-to-end di Chromium, Firefox, dan WebKit
+  - mengotomasi tugas di browser
+  - tes tampilan dengan tangkapan layar

@@ -1,0 +1,16 @@
+name: Code coverage
+slug: code-coverage
+type: concept
+domain: testing
+template: E
+website: https://martinfowler.com/bliki/TestCoverage.html
+docs: https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage
+requires: [testing-pyramid]
+alternatives: []
+tags: [mutu-tes, cakupan, laporan]
+adoption: mapan # bawaan rubrik: dijelaskan Martin Fowler dan dokumentasi .NET, tanpa angka survei; https://martinfowler.com/bliki/TestCoverage.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menemukan kode yang belum diuji
+  - memantau cakupan tes dari waktu ke waktu
+  - meninjau tes di pull request

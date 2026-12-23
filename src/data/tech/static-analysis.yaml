@@ -1,0 +1,16 @@
+name: Analisis statis
+slug: static-analysis
+type: concept
+domain: testing
+template: E
+website: https://community.owasp.org/Source_Code_Analysis_Tools
+docs: https://www.nist.gov/itl/csd/secure-systems-and-applications/samate
+requires: [clean-code]
+alternatives: []
+tags: [linter, sast, mutu-kode]
+adoption: mapan # bawaan rubrik: alatnya didaftar OWASP dan dievaluasi program SAMATE NIST, tanpa angka survei; https://community.owasp.org/Source_Code_Analysis_Tools
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menemukan bug tanpa menjalankan program
+  - menjaga gaya kode tetap seragam
+  - mendeteksi celah keamanan lebih awal

@@ -1,0 +1,22 @@
+name: Vitest
+slug: vitest
+type: framework
+domain: testing
+template: B
+license: MIT
+website: https://vitest.dev
+docs: https://vitest.dev/guide/
+latestVersion: "5.1.2" # dari npm vitest per 24 Desember 2026
+versionSource: { kind: npm, name: vitest }
+requires: [javascript, nodejs, testing-pyramid]
+alternatives: [jest]
+tags: [javascript, unit-test, vite]
+adoption: arus-utama # SO Survey 2026: 19,4% responden, dan peringkat 1 unduhan npm di antara 7 alat tes JavaScript (vitest, @playwright/test, @testing-library/dom, jest, mocha, cypress, jasmine): vitest 784.320.095 unduhan npm Nov 2026; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/vitest
+trend: naik # tanpa data survei dua tahun; unduhan npm vitest x10,5 (Nov 2025 74.837.459 -> Nov 2026 784.320.095), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/vitest , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/vitest
+metrics:
+  github: { repo: vitest-dev/vitest }
+  downloads: { registry: npm, name: vitest }
+useCases:
+  - tes unit di proyek Vite
+  - tes TypeScript tanpa konfigurasi tambahan
+  - tes komponen di browser

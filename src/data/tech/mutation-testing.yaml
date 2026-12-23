@@ -1,0 +1,16 @@
+name: Mutation testing
+slug: mutation-testing
+type: concept
+domain: testing
+template: E
+website: https://stryker-mutator.io/docs/
+docs: https://pitest.org
+requires: [code-coverage]
+alternatives: []
+tags: [mutu-tes, stryker, pitest]
+adoption: mapan # bawaan rubrik: didokumentasikan proyek Stryker dan PIT, tanpa angka survei; https://stryker-mutator.io/docs/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengukur apakah tes benar-benar menangkap bug
+  - menemukan tes yang lemah
+  - melengkapi angka code coverage

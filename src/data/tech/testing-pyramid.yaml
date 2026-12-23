@@ -1,0 +1,16 @@
+name: Piramida testing
+slug: testing-pyramid
+type: concept
+domain: testing
+template: E
+website: https://martinfowler.com/bliki/TestPyramid.html
+docs: https://martinfowler.com/articles/practical-test-pyramid.html
+requires: [sdlc]
+alternatives: []
+tags: [unit-test, integration-test, e2e]
+adoption: mapan # bawaan rubrik: dijelaskan Martin Fowler, dengan rujukan ke pencetusnya, Mike Cohn, tanpa angka survei; https://martinfowler.com/bliki/TestPyramid.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menentukan jumlah tiap jenis tes
+  - menjaga rangkaian tes tetap cepat
+  - menghindari terlalu banyak tes end-to-end

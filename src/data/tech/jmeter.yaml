@@ -1,0 +1,21 @@
+name: Apache JMeter
+slug: jmeter
+type: tool
+domain: testing
+template: C
+license: Apache-2.0
+website: https://jmeter.apache.org
+docs: https://jmeter.apache.org/usermanual/index.html
+latestVersion: "5.6.3" # dari Maven Central org.apache.jmeter:ApacheJMeter per 24 Desember 2026
+versionSource: { kind: maven, name: "org.apache.jmeter:ApacheJMeter" }
+requires: [http]
+alternatives: [k6]
+tags: [load-testing, performa, java, apache]
+adoption: mapan # bawaan rubrik: rilis terbaru 5.6.3 (Januari 2024), tanpa angka survei yang menunjukkan penurunan; https://jmeter.apache.org/download_jmeter.cgi
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: apache/jmeter }
+useCases:
+  - menguji beban aplikasi web
+  - menyusun skenario lewat antarmuka grafis
+  - menguji database dan protokol selain HTTP
