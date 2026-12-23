@@ -26,6 +26,7 @@ export default defineConfig({
       customCss: [
         './src/styles/font.css',
         './src/styles/base.css',
+        './src/styles/peta.css',
         './src/styles/settings.css',
         './src/styles/themes/light.css',
         './src/styles/themes/dark.css',
@@ -35,6 +36,7 @@ export default defineConfig({
       components: {
         ThemeProvider: './src/overrides/ThemeProvider.astro',
         ThemeSelect: './src/overrides/ThemeSelect.astro',
+        Hero: './src/overrides/Hero.astro',
         PageTitle: './src/overrides/PageTitle.astro',
         EditLink: './src/overrides/EditLink.astro',
       },

@@ -10,8 +10,8 @@ import {
 import type { Domain, Tech } from '../../src/lib/schemas.ts';
 
 const domains: Domain[] = [
-  { id: 'bahasa', name: 'Bahasa', description: 'Bahasa pemrograman', order: 1, freshnessMonths: 6 },
-  { id: 'web', name: 'Web', description: 'Pengembangan web', order: 2, freshnessMonths: 3 },
+  { id: 'bahasa', name: 'Bahasa', description: 'Bahasa pemrograman', order: 1, line: 'core', freshnessMonths: 6 },
+  { id: 'web', name: 'Web', description: 'Pengembangan web', order: 2, line: 'web', freshnessMonths: 3 },
 ];
 const ids = domains.map((d) => d.id);
 

@@ -1,11 +1,13 @@
 # Delapan belas domain Devmecum (rancangan §5.2).
 # description: satu kalimat tentang cakupan domain, ditampilkan di halaman domain.
+# line: jalur domain di peta beranda, sekaligus warnanya.
 # freshnessMonths: batas kedaluwarsa verifikasi halaman. 3 bulan untuk bidang
 # yang bergerak cepat, 6 bulan untuk lainnya (rancangan §9).
 - id: fondasi
   name: Fondasi
   description: "Konsep dasar yang dipakai di semua bidang: cara kerja komputer, algoritma, struktur data, jaringan, dan terminal."
   order: 1
+  line: core
   freshnessMonths: 6
   translations:
     en:
@@ -15,6 +17,7 @@
   name: Bahasa pemrograman
   description: "Bahasa untuk menulis program, dari Python, JavaScript, dan Java sampai Rust, Go, dan SQL."
   order: 2
+  line: core
   freshnessMonths: 6
   translations:
     en:
@@ -24,6 +27,7 @@
   name: Web frontend
   description: "Membangun tampilan di browser: HTML, CSS, framework seperti React dan Vue, serta alat build dan performa web."
   order: 3
+  line: web
   freshnessMonths: 3
   translations:
     en:
@@ -33,6 +37,7 @@
   name: Web backend dan API
   description: "Sisi server aplikasi web: runtime, framework backend, desain API, autentikasi, caching, dan antrean pesan."
   order: 4
+  line: web
   freshnessMonths: 6
   translations:
     en:
@@ -42,6 +47,7 @@
   name: Mobile
   description: "Membuat aplikasi Android dan iOS, baik native maupun lintas platform, sampai terbit di toko aplikasi."
   order: 5
+  line: app
   freshnessMonths: 6
   translations:
     en:
@@ -51,6 +57,7 @@
   name: Desktop
   description: "Membuat aplikasi desktop untuk Windows, macOS, dan Linux dengan Electron, Tauri, Qt, .NET, dan sejenisnya."
   order: 6
+  line: app
   freshnessMonths: 6
   translations:
     en:
@@ -60,6 +67,7 @@
   name: Database
   description: "Dasar basis data, database relasional dan NoSQL, ORM, serta database vektor untuk pencarian dan AI."
   order: 7
+  line: app
   freshnessMonths: 6
   translations:
     en:
@@ -69,6 +77,7 @@
   name: Data dan analitik
   description: "Mengolah dan menganalisis data: pustaka Python untuk data, visualisasi, pipeline data, data warehouse, dan BI."
   order: 8
+  line: data
   freshnessMonths: 6
   translations:
     en:
@@ -78,6 +87,7 @@
   name: AI dan machine learning
   description: "Machine learning klasik sampai deep learning, computer vision, NLP, dan cara melatih serta menjalankan model."
   order: 9
+  line: data
   freshnessMonths: 6
   translations:
     en:
@@ -87,6 +97,7 @@
   name: Generative AI dan LLM
   description: "Cara kerja LLM dan membangun aplikasi di atasnya: prompt, RAG, agen AI, fine-tuning, dan evaluasi."
   order: 10
+  line: data
   freshnessMonths: 3
   translations:
     en:
@@ -96,6 +107,7 @@
   name: Cloud
   description: "Konsep cloud dan platform utamanya, seperti AWS, Google Cloud, Azure, dan Cloudflare, plus serverless dan biayanya."
   order: 11
+  line: infra
   freshnessMonths: 3
   translations:
     en:
@@ -105,6 +117,7 @@
   name: DevOps dan infrastruktur
   description: "Mengirim dan menjalankan perangkat lunak: Git, Linux, container, Kubernetes, CI/CD, infrastructure as code, dan monitoring."
   order: 12
+  line: infra
   freshnessMonths: 6
   translations:
     en:
@@ -114,6 +127,7 @@
   name: Keamanan
   description: "Melindungi aplikasi dan sistem secara defensif: OWASP Top 10, kriptografi, identitas dan akses, serta keamanan cloud."
   order: 13
+  line: infra
   freshnessMonths: 6
   translations:
     en:
@@ -123,6 +137,7 @@
   name: Arsitektur dan rekayasa perangkat lunak
   description: "Merancang dan mengelola perangkat lunak: siklus pengembangan, design patterns, microservices, system design, dan code review."
   order: 14
+  line: craft
   freshnessMonths: 6
   translations:
     en:
@@ -132,6 +147,7 @@
   name: Testing dan kualitas
   description: "Memastikan perangkat lunak berjalan benar lewat unit test, end-to-end test, load testing, dan analisis statis."
   order: 15
+  line: craft
   freshnessMonths: 6
   translations:
     en:
@@ -141,6 +157,7 @@
   name: Tools dan produktivitas
   description: "Alat kerja sehari-hari developer: editor dan IDE, terminal modern, package manager, serta asisten AI untuk coding."
   order: 16
+  line: craft
   freshnessMonths: 6
   translations:
     en:
@@ -150,6 +167,7 @@
   name: Game
   description: "Dasar membuat game: matematika dan fisika game, serta engine seperti Unity, Unreal Engine, dan Godot."
   order: 17
+  line: craft
   freshnessMonths: 6
   translations:
     en:
@@ -159,6 +177,7 @@
   name: "Embedded, IoT, dan bidang khusus"
   description: "Pemrograman perangkat keras dan bidang khusus: Arduino, ESP32, Raspberry Pi, IoT, smart contract, dan komputasi kuantum."
   order: 18
+  line: craft
   freshnessMonths: 6
   translations:
     en:

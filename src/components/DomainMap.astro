@@ -1,0 +1,53 @@
+---
+// Peta domain di beranda: Fondasi dan Bahasa sebagai pangkal, lalu satu baris per
+// jalur. Label berupa HTML biasa, jadi bisa membungkus dan panjangnya bebas di
+// bahasa apa pun. Di layar sempit cabang SVG hilang dan tiap jalur menjadi
+// daftar tegak (peta.css). Menambah domain cukup di src/data/domains.yaml.
+import { getAllDomains, getCatalog } from '../lib/data.ts';
+import { LINES } from '../lib/enums.ts';
+import { useI18n } from '../lib/i18n.ts';
+import { branchPath, MAP, trunkY } from '../lib/map.ts';
+
+const { locale, t, path } = useI18n(Astro);
+const totals = new Map<string, number>();
+for (const { domain } of await getCatalog(locale)) totals.set(domain, (totals.get(domain) ?? 0) + 1);
+
+const domains = await getAllDomains(locale);
+const lines = LINES.map((line) => ({ line, stops: domains.filter((domain) => domain.line === line) })).filter(
+  ({ stops }) => stops.length > 0,
+);
+const rows = lines.filter(({ line }) => line !== 'core');
+const height = MAP.dot + MAP.row * rows.length;
+// Ukuran dalam rem supaya peta ikut membesar bersama pilihan ukuran huruf.
+const rem = (units: number) => `${units / 16}rem`;
+const sizes = {
+  '--trunk': rem(MAP.trunk),
+  '--height': rem(height),
+  '--row': rem(MAP.row),
+  '--dot': rem(MAP.dot),
+  '--trunk-y': rem(trunkY(rows.length)),
+  '--bundle': rem(rows.length * MAP.gap),
+};
+---
+
+<nav class="dm-map not-content" aria-label={t('dm.map.label')} style={sizes}>
+  <svg class="dm-map-branches" viewBox={`0 0 ${MAP.trunk} ${height}`} aria-hidden="true">
+    {rows.map(({ line }, index) => <path d={branchPath(index, rows.length)} pathLength="1" data-line={line} />)}
+  </svg>
+  {
+    lines.map(({ line, stops }) => (
+      <ul class:list={['dm-map-line', { 'dm-map-core': line === 'core' }]} data-line={line} aria-label={t(`dm.line.${line}`)}>
+        {stops.map((stop) => {
+          const total = totals.get(stop.id) ?? 0;
+          return (
+            <li class:list={{ 'dm-map-open': total === 0 }}>
+              <a href={path(`/${stop.id}/`)}>{stop.name}</a>
+              {total > 0 && <small>{t('dm.map.count', { total })}</small>}
+            </li>
+          );
+        })}
+      </ul>
+    ))
+  }
+</nav>
+<p class="dm-map-legend">{t('dm.map.legend')}</p>

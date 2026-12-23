@@ -14,6 +14,8 @@ export const TECH_TYPES = [
 ] as const;
 export const ADOPTIONS = ['arus-utama', 'mapan', 'berkembang', 'khusus', 'warisan'] as const;
 export const TRENDS = ['naik', 'stabil', 'turun'] as const;
+/** Jalur di peta: kelompok domain yang berbagi warna (`--dm-line-*`). `core` adalah pangkal semua jalur. */
+export const LINES = ['core', 'web', 'app', 'data', 'infra', 'craft'] as const;
 /** Tingkat kematangan (src/lib/maturity.ts). */
 export const STAGES = [0, 1, 2, 3, 4, 5] as const;
 
@@ -21,4 +23,5 @@ export type Level = (typeof LEVELS)[number];
 export type TechType = (typeof TECH_TYPES)[number];
 export type Adoption = (typeof ADOPTIONS)[number];
 export type Trend = (typeof TRENDS)[number];
+export type Line = (typeof LINES)[number];
 export type Stage = (typeof STAGES)[number];

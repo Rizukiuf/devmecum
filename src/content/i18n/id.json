@@ -34,6 +34,16 @@
   "dm.trend.stabil": "Stabil",
   "dm.trend.turun": "Turun",
 
+  "dm.line.core": "Fondasi dan bahasa",
+  "dm.line.web": "Web",
+  "dm.line.app": "Aplikasi dan database",
+  "dm.line.data": "Data dan AI",
+  "dm.line.infra": "Infrastruktur",
+  "dm.line.craft": "Praktik dan bidang khusus",
+  "dm.map.label": "Peta domain",
+  "dm.map.count": "{{total}} teknologi",
+  "dm.map.legend": "Titik penuh sudah berisi teknologi. Titik kosong menyusul.",
+
   "dm.stage.0": "Terdaftar",
   "dm.stage.1": "Ringkasan",
   "dm.stage.2": "Dasar",
