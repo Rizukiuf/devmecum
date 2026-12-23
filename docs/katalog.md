@@ -257,7 +257,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `delta-lake` | Delta Lake | standard | E |  |
 | `power-bi` | Power BI | tool | C |  |
 | `tableau` | Tableau | tool | C |  |
-| `looker-studio` | Looker Studio | tool | C |  |
+| `data-studio` | Data Studio | tool | C | Dulu bernama Looker Studio |
 | `metabase` | Metabase | tool | C |  |
 | `scipy` | SciPy | library | B | Tambahan |
 | `apache-flink` | Apache Flink | framework | B | Tambahan |
