@@ -2,24 +2,12 @@
 // dan oleh validator di luar Astro (src/lib/validate.ts), supaya satu aturan
 // hanya punya satu implementasi.
 import { z } from 'astro/zod';
+import { ADOPTIONS, LEVELS, STATUSES, TECH_TYPES, TRENDS } from './enums.ts';
+import { DEFAULT_LOCALE, LOCALES } from './locales.ts';
 
 // Pesan galat bawaan Zod dalam bahasa Indonesia, untuk build maupun validator.
 z.config(z.locales.id());
 
-export const LEVELS = ['dasar', 'menengah', 'lanjut', 'profesional', 'umum'] as const;
-export const STATUSES = ['draf', 'terbit'] as const;
-export const TECH_TYPES = [
-  'language',
-  'framework',
-  'library',
-  'tool',
-  'platform',
-  'database',
-  'concept',
-  'standard',
-] as const;
-export const ADOPTIONS = ['arus-utama', 'mapan', 'berkembang', 'khusus', 'warisan'] as const;
-export const TRENDS = ['naik', 'stabil', 'turun'] as const;
 export const TEMPLATE_IDS = ['A', 'B', 'C', 'D', 'E'] as const;
 export const VERSION_SOURCE_KINDS = ['npm', 'pypi', 'crates', 'maven', 'github'] as const;
 export const DOWNLOAD_REGISTRIES = ['npm', 'pypi', 'crates'] as const;
@@ -62,6 +50,14 @@ function captureGroups(pattern: string): number | null {
     return null;
   }
 }
+
+/**
+ * Terjemahan per bahasa untuk teks yang dibaca pengunjung, mis.
+ * `translations: { en: { name: Security } }`. Kolom yang tidak ada memakai teks aslinya.
+ */
+const translations = <T extends z.ZodRawShape>(shape: T) =>
+  // partialRecord: z.record berkunci enum mewajibkan semua bahasa terisi.
+  z.partialRecord(z.enum(Object.keys(LOCALES).filter((code) => code !== DEFAULT_LOCALE)), z.strictObject(shape).partial()).optional();
 
 const versionSourceSchema = z
   .strictObject({
@@ -134,6 +130,7 @@ export const techSchema = z
       )
       .optional(),
     useCases: z.array(z.string().min(1)),
+    translations: translations({ name: z.string().min(1), useCases: z.array(z.string().min(1)) }),
   })
   .superRefine((tech, ctx) => {
     if (tech.versionSource !== undefined && tech.latestVersion === undefined) {
@@ -151,6 +148,7 @@ export const domainSchema = z.strictObject({
   description: z.string().min(1).max(200),
   order: z.number().int().min(1),
   freshnessMonths: z.union([z.literal(3), z.literal(6)]),
+  translations: translations({ name: z.string().min(1), description: z.string().min(1).max(200) }),
 });
 
 export const templateSchema = z.strictObject({
@@ -161,6 +159,7 @@ export const templateSchema = z.strictObject({
       number: z.number().int().min(1),
       title: z.string().min(1),
       level: z.enum(LEVELS),
+      translations: translations({ title: z.string().min(1) }),
     }),
   ),
 });
@@ -242,11 +241,8 @@ export const materiSchema = z
   .extend(pageExtension.shape)
   .superRefine(refinePage);
 
-export type Level = (typeof LEVELS)[number];
-export type TechType = (typeof TECH_TYPES)[number];
+export type { Adoption, Level, TechType, Trend } from './enums.ts';
 export type TemplateId = (typeof TEMPLATE_IDS)[number];
-export type Adoption = (typeof ADOPTIONS)[number];
-export type Trend = (typeof TRENDS)[number];
 export type DownloadRegistry = (typeof DOWNLOAD_REGISTRIES)[number];
 export type VersionSource = z.infer<typeof versionSourceSchema>;
 export type Tech = z.infer<typeof techSchema>;

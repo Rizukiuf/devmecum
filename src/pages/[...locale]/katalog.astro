@@ -1,0 +1,29 @@
+---
+// Katalog: semua teknologi dalam satu daftar, bisa difilter di browser lewat
+// `dm-catalog-filter`. Tanpa JavaScript semua kartu tampil. Route statis ini
+// didahulukan Astro atas `[domain]`.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { GetStaticPaths } from 'astro';
+import CatalogCard from '../../components/CatalogCard.astro';
+import CatalogFilter from '../../components/CatalogFilter.astro';
+import { getAllDomains, getCatalog } from '../../lib/data.ts';
+import { useI18n } from '../../lib/i18n.ts';
+import { localeParams } from '../../lib/locales.ts';
+
+export const getStaticPaths = (() =>
+  localeParams().map(({ param }) => ({ params: { locale: param } }))) satisfies GetStaticPaths;
+
+const { locale, t } = useI18n(Astro);
+const [entries, domains] = await Promise.all([getCatalog(locale), getAllDomains(locale)]);
+const description = t('dm.catalog.description');
+---
+
+<StarlightPage frontmatter={{ title: t('dm.nav.catalog'), description, tableOfContents: false }}>
+  <p>{description}</p>
+  <CatalogFilter entries={entries} domains={domains}>
+    <h2 class="dm-visually-hidden">{t('dm.catalog.list')}</h2>
+    <div class="dm-catalog-grid not-content">
+      {entries.map((entry) => <CatalogCard entry={entry} />)}
+    </div>
+  </CatalogFilter>
+</StarlightPage>

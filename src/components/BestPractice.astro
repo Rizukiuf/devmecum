@@ -2,6 +2,9 @@
 // Callout "Praktik terbaik". Catatan, Tips, dan Peringatan memakai sintaks
 // bawaan Starlight (:::note, :::tip, :::caution).
 import { Aside } from '@astrojs/starlight/components';
+import { useI18n } from '../lib/i18n.ts';
+
+const { t } = useI18n(Astro);
 ---
 
-<Aside type="tip" title="Praktik terbaik"><slot /></Aside>
+<Aside type="tip" title={t('dm.content.bestPractice')}><slot /></Aside>

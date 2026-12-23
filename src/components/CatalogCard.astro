@@ -11,7 +11,7 @@
 // kata yang berulang di ratusan kartu ("Situs resmi", "Dokumentasi", label tingkat)
 // hanya menjadi derau di hasil pencarian.
 import type { CatalogEntry } from '../lib/catalog.ts';
-import { TYPE_LABELS } from '../lib/labels.ts';
+import { useI18n } from '../lib/i18n.ts';
 import AdoptionBadge from './AdoptionBadge.astro';
 import Popularity from './Popularity.astro';
 import StageBadge from './StageBadge.astro';
@@ -21,7 +21,8 @@ interface Props {
   entry: CatalogEntry;
 }
 const { entry } = Astro.props;
-const meta = [TYPE_LABELS[entry.type], entry.domainName, entry.latestVersion].filter(Boolean).join(' · ');
+const { t } = useI18n(Astro);
+const meta = [t(`dm.type.${entry.type}`), entry.domainName, entry.latestVersion].filter(Boolean).join(' · ');
 ---
 
 <article
@@ -50,7 +51,7 @@ const meta = [TYPE_LABELS[entry.type], entry.domainName, entry.latestVersion].fi
     )
   }
   <p class="dm-catalog-links" data-pagefind-ignore>
-    <a href={entry.website}>Situs resmi<span class="dm-visually-hidden"> {entry.name}</span></a>
-    <a href={entry.docs}>Dokumentasi<span class="dm-visually-hidden"> {entry.name}</span></a>
+    <a href={entry.website}>{t('dm.tech.website')}<span class="dm-visually-hidden"> {entry.name}</span></a>
+    <a href={entry.docs}>{t('dm.tech.docs')}<span class="dm-visually-hidden"> {entry.name}</span></a>
   </p>
 </article>

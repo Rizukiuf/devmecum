@@ -3,14 +3,16 @@
 // Keduanya menuju GitHub, jadi hanya tampil bila repositorinya publik
 // (lihat `repo.public` di site.config.mjs).
 import site from '../../site.config.mjs';
+import { useI18n } from '../lib/i18n.ts';
 
 const { editUrl } = Astro.locals.starlightRoute;
 const { repo } = site;
+const { t } = useI18n(Astro);
 
 const pagePath = Astro.url.pathname;
 const params = new URLSearchParams({
-  title: `Kesalahan di ${pagePath}`,
-  body: `Halaman: ${site.url}${pagePath}\n\nApa yang salah:\n\nSumber yang benar (tautan):\n`,
+  title: t('dm.page.reportTitle', { path: pagePath }),
+  body: t('dm.page.reportBody', { url: `${site.url}${pagePath}` }),
 });
 const reportUrl = `https://github.com/${repo.owner}/${repo.name}/issues/new?${params}`;
 ---
@@ -18,8 +20,8 @@ const reportUrl = `https://github.com/${repo.owner}/${repo.name}/issues/new?${pa
 {
   repo.public && (
     <p class="dm-page-links print:hidden">
-      {editUrl && <a href={editUrl}>Sunting halaman</a>}
-      <a href={reportUrl}>Lapor kesalahan</a>
+      {editUrl && <a href={editUrl}>{t('dm.page.edit')}</a>}
+      <a href={reportUrl}>{t('dm.page.report')}</a>
     </p>
   )
 }

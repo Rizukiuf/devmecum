@@ -23,11 +23,9 @@ export function mergeMetrics(
   return { generated, tech };
 }
 
-const compact = new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 });
-
-/** `12345` → `12,3 rb`, `2500000` → `2,5 jt`. */
-export function formatCompact(value: number): string {
-  return compact.format(value);
+/** `12345` → `12,3 rb` (id) atau `12.3K` (en). */
+export function formatCompact(value: number, locale = 'id'): string {
+  return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(value);
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

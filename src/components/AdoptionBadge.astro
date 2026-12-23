@@ -1,13 +1,14 @@
 ---
 // Lencana tingkat adopsi teknologi (docs/rubrik-adopsi.md). Teksnya selalu ikut
 // tampil, jadi maknanya tidak bergantung pada warna.
-import { ADOPTION_LABELS } from '../lib/labels.ts';
-import type { Adoption } from '../lib/schemas.ts';
+import type { Adoption } from '../lib/enums.ts';
+import { useI18n } from '../lib/i18n.ts';
 
 interface Props {
   adoption: Adoption;
 }
 const { adoption } = Astro.props;
+const { t } = useI18n(Astro);
 ---
 
-<span class="dm-badge dm-badge-adoption" data-adoption={adoption}>{ADOPTION_LABELS[adoption]}</span>
+<span class="dm-badge dm-badge-adoption" data-adoption={adoption}>{t(`dm.adoption.${adoption}`)}</span>

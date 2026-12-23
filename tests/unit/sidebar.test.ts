@@ -38,7 +38,14 @@ const domains = [
   domain,
   { id: 'web-frontend', name: 'Web frontend' },
 ];
-const sb = buildTechSidebar({ techName: 'Python', template: tplA, pages, currentHref: current, domain });
+const text = {
+  home: 'Beranda',
+  catalog: 'Katalog',
+  domains: 'Domain',
+  overview: 'Ringkasan',
+  path: (path: string) => path,
+};
+const sb = buildTechSidebar({ techName: 'Python', template: tplA, pages, currentHref: current, domain, text });
 
 type Entry = (typeof sb)[number];
 const group = (entries: Entry[], label: string) => {
@@ -83,7 +90,7 @@ test('setiap entri punya bentuk yang diminta Starlight', () => {
 });
 
 test('halaman tanpa teknologi mendapat Beranda, Katalog, dan grup Domain', () => {
-  const site = siteSidebar('/', domains);
+  const site = siteSidebar('/', domains, text);
   expect(site.map((e) => e.label)).toEqual(['Beranda', 'Katalog', 'Domain']);
   expect(site[0]).toMatchObject({ type: 'link', href: '/', isCurrent: true });
   expect(site[1]).toMatchObject({ type: 'link', href: '/katalog/', isCurrent: false });
@@ -102,13 +109,13 @@ test('halaman tanpa teknologi mendapat Beranda, Katalog, dan grup Domain', () =>
 });
 
 test('Katalog menjadi aktif di /katalog/', () => {
-  const site = siteSidebar('/katalog/', domains);
+  const site = siteSidebar('/katalog/', domains, text);
   expect(site[0]).toMatchObject({ isCurrent: false });
   expect(site[1]).toMatchObject({ href: '/katalog/', isCurrent: true });
 });
 
 test('tautan domain menjadi aktif di halaman domainnya', () => {
-  const grup = group(siteSidebar('/bahasa/', domains), 'Domain');
+  const grup = group(siteSidebar('/bahasa/', domains, text), 'Domain');
   expect(grup.entries.map((e) => e.type === 'link' && e.isCurrent)).toEqual([false, true, false]);
 });
 
@@ -124,4 +131,12 @@ test('pagination tetap di dalam teknologi', () => {
 
 test('pagination untuk halaman yang tidak dikenal kosong', () => {
   expect(paginate(pages, '/lain/')).toEqual({ prev: undefined, next: undefined });
+});
+
+test('sidebar bahasa lain memakai teks dan alamat bahasanya', () => {
+  const en = { home: 'Home', catalog: 'Catalog', domains: 'Fields', overview: 'Overview', path: (path: string) => `/en${path}` };
+  const site = siteSidebar('/en/katalog/', [{ id: 'fondasi', name: 'Fundamentals' }], en);
+  expect(site[0]).toMatchObject({ label: 'Home', href: '/en/' });
+  expect(site[1]).toMatchObject({ label: 'Catalog', href: '/en/katalog/', isCurrent: true });
+  expect(group(site, 'Fields').entries[0]).toMatchObject({ label: 'Fundamentals', href: '/en/fondasi/' });
 });

@@ -28,18 +28,27 @@ const group = (label: string, entries: SidebarEntry[], collapsed: boolean): Side
 
 type DomainRef = { id: string; name: string };
 
-const topLinks = (currentHref: string): SidebarLink[] => [
-  link('Beranda', '/', currentHref),
-  link('Katalog', '/katalog/', currentHref),
+/** Teks dan alamat dalam bahasa halaman (lihat src/lib/i18n.ts). */
+export type SidebarText = {
+  home: string;
+  catalog: string;
+  domains: string;
+  overview: string;
+  path: (path: string) => string;
+};
+
+const topLinks = (currentHref: string, text: SidebarText): SidebarLink[] => [
+  link(text.home, text.path('/'), currentHref),
+  link(text.catalog, text.path('/katalog/'), currentHref),
 ];
 
 /** Sidebar untuk halaman yang bukan milik teknologi mana pun: beranda, katalog, dan semua domain. */
-export function siteSidebar(currentHref: string, domains: DomainRef[]): SidebarEntry[] {
+export function siteSidebar(currentHref: string, domains: DomainRef[], text: SidebarText): SidebarEntry[] {
   return [
-    ...topLinks(currentHref),
+    ...topLinks(currentHref, text),
     group(
-      'Domain',
-      domains.map((domain) => link(domain.name, `/${domain.id}/`, currentHref)),
+      text.domains,
+      domains.map((domain) => link(domain.name, text.path(`/${domain.id}/`), currentHref)),
       false,
     ),
   ];
@@ -55,8 +64,9 @@ export function buildTechSidebar(input: {
   pages: TechPage[];
   currentHref: string;
   domain: DomainRef;
+  text: SidebarText;
 }): SidebarEntry[] {
-  const { techName, template, pages, currentHref, domain } = input;
+  const { techName, template, pages, currentHref, domain, text } = input;
   const entries: SidebarEntry[] = [];
 
   for (const chapter of template.chapters) {
@@ -64,7 +74,7 @@ export function buildTechSidebar(input: {
     if (chapterPages.length === 0) continue;
 
     if (chapter.number === 1) {
-      entries.push(...chapterPages.map((page) => link('Ringkasan', page.href, currentHref)));
+      entries.push(...chapterPages.map((page) => link(text.overview, page.href, currentHref)));
       continue;
     }
     const links = chapterPages.map((page) => link(page.title, page.href, currentHref));
@@ -73,8 +83,8 @@ export function buildTechSidebar(input: {
   }
 
   return [
-    ...topLinks(currentHref),
-    link(domain.name, `/${domain.id}/`, currentHref),
+    ...topLinks(currentHref, text),
+    link(domain.name, text.path(`/${domain.id}/`), currentHref),
     group(techName, entries, false),
   ];
 }

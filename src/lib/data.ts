@@ -1,10 +1,14 @@
 // Pembaca data untuk kode Astro (komponen, halaman, route middleware).
 // Berkas ini memakai `astro:content`, jadi TIDAK bisa diimpor skrip Node;
 // skrip memakai src/lib/validate.ts.
+//
+// Fungsi yang mengembalikan teks atau tautan menerima `locale`. Halaman bahasa
+// bawaan adalah acuan struktur; terjemahan hanya mengganti judul dan alamatnya.
 import { getCollection, getEntry } from 'astro:content';
 import { buildIdIndex, pageSlug, type IdIndex } from './ids.ts';
 import { computeStage, type Stage } from './maturity.ts';
 import { buildCatalog, type CatalogEntry } from './catalog.ts';
+import { DEFAULT_LOCALE, localized, localizePath, splitLocale } from './locales.ts';
 import { readMetricsFile, type TechMetrics } from './metrics.ts';
 import { isFixtureTech, type Domain, type Tech, type Template } from './schemas.ts';
 
@@ -36,38 +40,48 @@ const loadTechs = () =>
   cached('tech', async () => (await getCollection('tech')).map((entry) => entry.data as Tech));
 
 /** Semua teknologi untuk daftar publik. Teknologi uji hanya ikut bila DEVMECUM_FIXTURES=1. */
-export async function getAllTech(): Promise<Tech[]> {
-  const techs = await loadTechs();
+export async function getAllTech(locale = DEFAULT_LOCALE): Promise<Tech[]> {
+  const techs = (await loadTechs()).map((tech) => localized(tech, locale));
   return fixturesEnabled() ? techs : techs.filter((tech) => !isFixtureTech(tech.slug));
 }
 
-export async function getTech(slug: string): Promise<Tech | undefined> {
-  return (await loadTechs()).find((tech) => tech.slug === slug);
+export async function getTech(slug: string, locale = DEFAULT_LOCALE): Promise<Tech | undefined> {
+  const tech = (await loadTechs()).find((item) => item.slug === slug);
+  return tech && localized(tech, locale);
 }
 
-export async function getDomain(id: string): Promise<Domain | undefined> {
-  return (await getEntry('domains', id))?.data as Domain | undefined;
+export async function getDomain(id: string, locale = DEFAULT_LOCALE): Promise<Domain | undefined> {
+  return (await getAllDomains(locale)).find((domain) => domain.id === id);
 }
 
 /** Semua domain, urut `order`. */
-export function getAllDomains(): Promise<Domain[]> {
-  return cached('domains', async () =>
-    (await getCollection('domains')).map((entry) => entry.data as Domain).sort((a, b) => a.order - b.order),
+export function getAllDomains(locale = DEFAULT_LOCALE): Promise<Domain[]> {
+  return cached(`domains:${locale}`, async () =>
+    (await getCollection('domains'))
+      .map((entry) => localized(entry.data as Domain, locale))
+      .sort((a, b) => a.order - b.order),
   );
 }
 
-export async function getTemplate(id: string): Promise<Template | undefined> {
-  return (await getEntry('templates', id))?.data as Template | undefined;
+export async function getTemplate(id: string, locale = DEFAULT_LOCALE): Promise<Template | undefined> {
+  const template = (await getEntry('templates', id))?.data as Template | undefined;
+  return template && { ...template, chapters: template.chapters.map((chapter) => localized(chapter, locale)) };
 }
 
-const loadPages = () =>
-  cached('pages', async () => {
+const loadPages = (locale: string) =>
+  cached(`pages:${locale}`, async () => {
     const techs = new Map((await loadTechs()).map((tech) => [tech.slug, tech]));
     // Di produksi halaman draf tidak ada di situs, jadi tidak boleh muncul di navigasi.
     const entries = await getCollection('docs', (entry) => !(import.meta.env.PROD && entry.data.draft));
     const pages = new Map<string, TechPage[]>();
+    const translatedTitles = new Map<string, string>();
+    for (const entry of entries) {
+      const { locale: own, rest } = splitLocale(entry.id);
+      if (own === locale) translatedTitles.set(rest, entry.data.title);
+    }
 
     for (const entry of entries) {
+      if (splitLocale(entry.id).locale !== DEFAULT_LOCALE) continue;
       const tech = entry.data.tech === undefined ? undefined : techs.get(entry.data.tech);
       if (tech === undefined || entry.data.chapter === undefined) continue;
 
@@ -77,8 +91,8 @@ const loadPages = () =>
       const list = pages.get(tech.slug) ?? [];
       list.push({
         id: entry.id,
-        href: `/${entry.id}/`,
-        title: entry.data.title,
+        href: localizePath(`/${entry.id}/`, locale),
+        title: translatedTitles.get(entry.id) ?? entry.data.title,
         chapter: entry.data.chapter,
         relPath,
         slug: pageSlug(relPath),
@@ -94,15 +108,15 @@ const loadPages = () =>
   });
 
 /** Halaman satu teknologi, urut bab lalu nama file. */
-export async function getTechPages(slug: string): Promise<TechPage[]> {
-  return (await loadPages()).get(slug) ?? [];
+export async function getTechPages(slug: string, locale = DEFAULT_LOCALE): Promise<TechPage[]> {
+  return (await loadPages(locale)).get(slug) ?? [];
 }
 
 /** Peta ID rujukan → URL (lihat src/lib/ids.ts). */
 export function getIdIndex(): Promise<IdIndex> {
   return cached('ids', async () => {
     const techs = await loadTechs();
-    const pages = [...(await loadPages()).entries()].flatMap(([tech, list]) =>
+    const pages = [...(await loadPages(DEFAULT_LOCALE)).entries()].flatMap(([tech, list]) =>
       list.map((page) => ({ tech, relPath: page.relPath })),
     );
     return buildIdIndex(techs, pages).index;
@@ -123,20 +137,20 @@ export async function getStage(slug: string): Promise<Stage> {
  * Tautan hanya diberikan bila teknologi itu sudah punya halaman Ringkasan yang
  * terbit; yang baru terdaftar tampil sebagai nama, yang tak dikenal sebagai ID.
  */
-export async function getTechRef(id: string): Promise<{ label: string; href?: string }> {
-  const tech = await getTech(id);
+export async function getTechRef(id: string, locale = DEFAULT_LOCALE): Promise<{ label: string; href?: string }> {
+  const tech = await getTech(id, locale);
   if (tech === undefined) return { label: id };
   const href = (await getStage(tech.slug)) >= 1 ? (await getIdIndex()).get(tech.slug) : undefined;
-  return href === undefined ? { label: tech.name } : { label: tech.name, href };
+  return href === undefined ? { label: tech.name } : { label: tech.name, href: localizePath(href, locale) };
 }
 
 /**
  * Entri katalog untuk halaman domain dan katalog. Tautan hanya untuk teknologi
  * yang sudah punya Ringkasan terbit (tingkat 1 ke atas); tingkat 0 tidak punya halaman.
  */
-export function getCatalog(): Promise<CatalogEntry[]> {
-  return cached('catalog', async () => {
-    const techs = await getAllTech();
+export function getCatalog(locale = DEFAULT_LOCALE): Promise<CatalogEntry[]> {
+  return cached(`catalog:${locale}`, async () => {
+    const techs = await getAllTech(locale);
     const stages = new Map<string, Stage>();
     const hrefs = new Map<string, string>();
     const index = await getIdIndex();
@@ -144,9 +158,9 @@ export function getCatalog(): Promise<CatalogEntry[]> {
       const stage = await getStage(tech.slug);
       stages.set(tech.slug, stage);
       const href = index.get(tech.slug);
-      if (stage >= 1 && href !== undefined) hrefs.set(tech.slug, href);
+      if (stage >= 1 && href !== undefined) hrefs.set(tech.slug, localizePath(href, locale));
     }
-    return buildCatalog({ techs, domains: await getAllDomains(), stages, hrefs });
+    return buildCatalog({ techs, domains: await getAllDomains(locale), stages, hrefs, locale });
   });
 }
 

@@ -4,7 +4,7 @@
 // teknologi yang sama, dan nilai filter pencarian ditambahkan ke <head>.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { getAllDomains, getDomain, getTech, getTechPages, getTemplate } from './lib/data.ts';
-import { LEVEL_LABELS, TYPE_LABELS } from './lib/labels.ts';
+import { useI18n } from './lib/i18n.ts';
 import { buildTechSidebar, paginate, siteSidebar } from './lib/sidebar.ts';
 import site from '../site.config.mjs';
 
@@ -13,28 +13,37 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const { tech: techSlug, level } = route.entry.data;
   const currentHref = context.url.pathname.endsWith('/') ? context.url.pathname : `${context.url.pathname}/`;
 
-  const tech = techSlug === undefined ? undefined : await getTech(techSlug);
-  const template = tech === undefined ? undefined : await getTemplate(tech.template);
-  const domain = tech === undefined ? undefined : await getDomain(tech.domain);
+  const { locale, t, path } = useI18n(context);
+  const text = {
+    home: t('dm.nav.home'),
+    catalog: t('dm.nav.catalog'),
+    domains: t('dm.nav.domains'),
+    overview: t('dm.stage.1'),
+    path,
+  };
+
+  const tech = techSlug === undefined ? undefined : await getTech(techSlug, locale);
+  const template = tech === undefined ? undefined : await getTemplate(tech.template, locale);
+  const domain = tech === undefined ? undefined : await getDomain(tech.domain, locale);
 
   if (tech === undefined || template === undefined || domain === undefined) {
-    route.sidebar = siteSidebar(currentHref, await getAllDomains());
+    route.sidebar = siteSidebar(currentHref, await getAllDomains(locale), text);
     route.pagination = { prev: undefined, next: undefined };
     return;
   }
 
-  const pages = await getTechPages(tech.slug);
-  route.sidebar = buildTechSidebar({ techName: tech.name, template, pages, currentHref, domain });
+  const pages = await getTechPages(tech.slug, locale);
+  route.sidebar = buildTechSidebar({ techName: tech.name, template, pages, currentHref, domain, text });
   route.pagination = paginate(pages, currentHref);
 
   // Filter Pagefind: bisa dipakai menyaring hasil pencarian per domain, level, dan jenis.
   const filters: Record<string, string | undefined> = {
     domain: domain.name,
-    level: level === undefined ? undefined : LEVEL_LABELS[level],
-    jenis: TYPE_LABELS[tech.type],
+    level: level === undefined ? undefined : t(`dm.level.${level}`),
+    jenis: t(`dm.type.${tech.type}`),
   };
-  // Satu gambar pratinjau per teknologi (src/pages/og/[tech].png.ts).
-  const image = `${site.url}/og/${tech.slug}.png`;
+  // Satu gambar pratinjau per teknologi (src/pages/[...locale]/og/[tech].png.ts).
+  const image = `${site.url}${path(`/og/${tech.slug}.png`)}`;
   route.head.push(
     { tag: 'meta', attrs: { property: 'og:image', content: image } },
     { tag: 'meta', attrs: { name: 'twitter:image', content: image } },

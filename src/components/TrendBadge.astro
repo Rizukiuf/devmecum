@@ -1,12 +1,13 @@
 ---
 // Lencana tren teknologi. Panah hanya hiasan (CSS, base.css); maknanya dibawa oleh teksnya.
-import { TREND_LABELS } from '../lib/labels.ts';
-import type { Trend } from '../lib/schemas.ts';
+import type { Trend } from '../lib/enums.ts';
+import { useI18n } from '../lib/i18n.ts';
 
 interface Props {
   trend: Trend;
 }
 const { trend } = Astro.props;
+const { t } = useI18n(Astro);
 ---
 
-<span class="dm-badge dm-badge-trend" data-trend={trend}>{TREND_LABELS[trend]}</span>
+<span class="dm-badge dm-badge-trend" data-trend={trend}>{t(`dm.trend.${trend}`)}</span>

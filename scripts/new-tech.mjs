@@ -9,7 +9,8 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { techSkeleton } from '../src/lib/new-tech.ts';
-import { SLUG_RE, TECH_TYPES, TEMPLATE_IDS } from '../src/lib/schemas.ts';
+import { TECH_TYPES } from '../src/lib/enums.ts';
+import { SLUG_RE, TEMPLATE_IDS } from '../src/lib/schemas.ts';
 
 const USAGE =
   'Pemakaian: pnpm new-tech <slug> --name "<Nama>" --domain <id> --type <jenis> [--template <A-E>]';

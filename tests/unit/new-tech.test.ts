@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { parse } from 'yaml';
 import { DEFAULT_TEMPLATE, techSkeleton } from '../../src/lib/new-tech.ts';
-import { TECH_TYPES, techSchema } from '../../src/lib/schemas.ts';
+import { TECH_TYPES } from '../../src/lib/enums.ts';
+import { techSchema } from '../../src/lib/schemas.ts';
 
 const input = { slug: 'rust', name: 'Rust', domain: 'bahasa', type: 'language' } as const;
 

@@ -35,14 +35,7 @@ export function isStale(lastVerified: Date, months: number, now: Date): boolean 
   return now.getTime() > addMonths(lastVerified, months).getTime();
 }
 
-const dateFormatter = new Intl.DateTimeFormat('id-ID', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
-/** `14 November 2026`, selalu dibaca sebagai UTC. */
-export function formatDate(date: Date): string {
-  return dateFormatter.format(date);
+/** `14 November 2026` dalam bahasa `locale`, selalu dibaca sebagai UTC. */
+export function formatDate(date: Date, locale = 'id'): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
 }

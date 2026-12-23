@@ -1,0 +1,46 @@
+---
+// Halaman domain: daftar teknologi satu domain, dikelompokkan per jenis. Dibangkitkan
+// dari koleksi `domains`; tanpa JavaScript.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { GetStaticPaths } from 'astro';
+import CatalogCard from '../../../components/CatalogCard.astro';
+import { getAllDomains, getCatalog } from '../../../lib/data.ts';
+import { TECH_TYPES } from '../../../lib/enums.ts';
+import { useI18n } from '../../../lib/i18n.ts';
+import { localeParams } from '../../../lib/locales.ts';
+
+export const getStaticPaths = (async () => {
+  const paths = localeParams().map(async ({ locale, param }) =>
+    (await getAllDomains(locale)).map((domain) => ({ params: { locale: param, domain: domain.id }, props: { domain } })),
+  );
+  return (await Promise.all(paths)).flat();
+}) satisfies GetStaticPaths;
+
+const { domain } = Astro.props;
+const { locale, t, path } = useI18n(Astro);
+const entries = (await getCatalog(locale)).filter((entry) => entry.domain === domain.id);
+const groups = TECH_TYPES.map((type) => ({
+  label: t(`dm.type.${type}`),
+  slug: `jenis-${type}`,
+  entries: entries.filter((entry) => entry.type === type),
+})).filter((group) => group.entries.length > 0);
+const headings = groups.map((group) => ({ depth: 2, slug: group.slug, text: group.label }));
+---
+
+<StarlightPage frontmatter={{ title: domain.name, description: domain.description }} headings={headings}>
+  <p>{domain.description}</p>
+  <p class="dm-domain-summary">
+    {t('dm.domain.count', { total: entries.length })} · <a href={path(`/katalog/?domain=${domain.id}`)}>{t('dm.domain.openCatalog')}</a>
+  </p>
+  {entries.length === 0 && <p>{t('dm.domain.empty')}</p>}
+  {
+    groups.map((group) => (
+      <section class="dm-domain-group">
+        <h2 id={group.slug}>{group.label}</h2>
+        <div class="dm-catalog-grid not-content">
+          {group.entries.map((entry) => <CatalogCard entry={entry} />)}
+        </div>
+      </section>
+    ))
+  }
+</StarlightPage>

@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import site from './site.config.mjs';
+import { activeLocales, localizePath, starlightLocales } from './src/lib/locales.ts';
 
 // Build dengan konten uji memakai cache sendiri. Astro menyimpan hasil olahan
 // frontmatter di cache; tanpa pemisahan ini, build produksi sesudah build uji
@@ -20,9 +21,7 @@ export default defineConfig({
     starlight({
       title: site.title,
       description: site.tagline,
-      locales: {
-        root: { label: 'Bahasa Indonesia', lang: 'id' },
-      },
+      locales: starlightLocales(),
       customCss: [
         './src/styles/base.css',
         './src/styles/settings.css',
@@ -40,11 +39,17 @@ export default defineConfig({
       routeMiddleware: './src/routeData.ts',
       // Gagalkan build bila ada tautan internal yang menunjuk halaman yang tidak ada.
       // Validator hanya mengenal halaman konten Starlight; halaman kustom di
-      // `src/pages` (katalog.astro) ia tolak sebagai "invalid link to custom page".
+      // `src/pages` ([...locale]/katalog.astro) ia tolak sebagai "invalid link to custom page".
       // Daftarkan di `exclude` hanya rute kustom yang ditautkan dari konten.
       // Pola dicocokkan persis dengan tautan seperti ditulis di konten: tulis `/katalog/`
       // lengkap dengan garis miring penutup, tanpa `#anchor`.
-      plugins: [starlightLinksValidator({ exclude: ['/katalog/'] })],
+      plugins: [
+        starlightLinksValidator({
+          exclude: activeLocales().map((locale) => localizePath('/katalog/', locale)),
+          // Halaman yang belum diterjemahkan memang memakai isi bahasa bawaan.
+          errorOnFallbackPages: false,
+        }),
+      ],
       // Tautan ke GitHub hanya aktif bila repositorinya publik.
       editLink: site.repo.public
         ? { baseUrl: `https://github.com/${site.repo.owner}/${site.repo.name}/edit/${site.repo.branch}/` }

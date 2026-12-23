@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseFrontmatter } from './frontmatter.ts';
+import { splitLocale } from './locales.ts';
 import { loadProject, validateProject, type Problem, type Project } from './validate.ts';
 
 const DRIVE_RE = /^[a-zA-Z]:\//;
@@ -66,9 +67,9 @@ export function resolveRepoPath(filePath: string, repoRoot: string): string | nu
   return toRepoRelative(`${root}/${file.replace(/^(\.\/)+/, '')}`, repoRoot);
 }
 
-/** Slug teknologi dari path halaman `<domain>/<tech>/…`; `undefined` bila bukan halaman teknologi. */
+/** Slug teknologi dari path halaman `[<bahasa>/]<domain>/<tech>/…`; `undefined` bila bukan halaman teknologi. */
 const techFolder = (docsPath: string): string | undefined => {
-  const segments = docsPath.split('/');
+  const segments = splitLocale(docsPath).rest.split('/');
   return segments.length >= 3 ? segments[1] : undefined;
 };
 

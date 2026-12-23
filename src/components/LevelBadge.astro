@@ -1,13 +1,14 @@
 ---
 // Lencana level halaman. Level `umum` (Ringkasan, Evaluasi, Referensi, …) tidak
 // diberi lencana.
-import { LEVEL_LABELS } from '../lib/labels.ts';
-import type { Level } from '../lib/schemas.ts';
+import type { Level } from '../lib/enums.ts';
+import { useI18n } from '../lib/i18n.ts';
 
 interface Props {
   level: Level;
 }
 const { level } = Astro.props;
+const { t } = useI18n(Astro);
 ---
 
-{level !== 'umum' && <span class="dm-badge dm-badge-level">{LEVEL_LABELS[level]}</span>}
+{level !== 'umum' && <span class="dm-badge dm-badge-level">{t(`dm.level.${level}`)}</span>}

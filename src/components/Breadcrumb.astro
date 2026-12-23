@@ -1,13 +1,16 @@
 ---
 // Remah roti: Beranda › domain › teknologi › bab. Setiap ruas yang punya
 // `href` menjadi tautan; ruas terakhir menandai halaman aktif.
+import { useI18n } from '../lib/i18n.ts';
+
 interface Props {
   items: { label: string; href?: string }[];
 }
 const { items } = Astro.props;
+const { t } = useI18n(Astro);
 ---
 
-<nav class="dm-breadcrumb" aria-label="Remah roti">
+<nav class="dm-breadcrumb" aria-label={t('dm.nav.breadcrumb')}>
   <ol>
     {
       items.map((item, index) => (

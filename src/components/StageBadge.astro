@@ -1,12 +1,14 @@
 ---
 // Lencana tingkat kematangan teknologi (rancangan §5.3). Nilainya dihitung dari
 // halaman yang terbit, tidak pernah ditulis tangan.
-import { STAGE_LABELS, type Stage } from '../lib/maturity.ts';
+import type { Stage } from '../lib/enums.ts';
+import { useI18n } from '../lib/i18n.ts';
 
 interface Props {
   stage: Stage;
 }
 const { stage } = Astro.props;
+const { t } = useI18n(Astro);
 ---
 
-<span class="dm-badge dm-badge-stage" data-stage={stage}>{STAGE_LABELS[stage]}</span>
+<span class="dm-badge dm-badge-stage" data-stage={stage}>{t(`dm.stage.${stage}`)}</span>

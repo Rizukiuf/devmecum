@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { htmlHasFixtureSlug, sitemapFixtureUrls } from '../src/lib/fixture-guard.ts';
+import { DEFAULT_LOCALE, LOCALES } from '../src/lib/locales.ts';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const failures = [];
@@ -14,6 +15,13 @@ if (!existsSync(dist)) {
 
 if (existsSync(`${dist}fondasi/uji-komponen/`)) {
   failures.push('dist/ memuat konten uji (fondasi/uji-komponen).');
+}
+
+// Bahasa yang belum tayang tidak boleh ikut terbit.
+for (const [code, { published }] of Object.entries(LOCALES)) {
+  if (code !== DEFAULT_LOCALE && !published && existsSync(`${dist}${code}/`)) {
+    failures.push(`dist/${code}/ memuat bahasa yang belum tayang (published: false di site.config.mjs).`);
+  }
 }
 
 const ogDir = `${dist}og/`;

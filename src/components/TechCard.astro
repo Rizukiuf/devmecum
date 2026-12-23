@@ -3,42 +3,43 @@
 // halaman yang sedang dibuka (src/data/tech/<slug>.yaml), tidak ditulis tangan.
 // Baris tanpa data tidak ditampilkan.
 import { getStage, getTech, getTechRef } from '../lib/data.ts';
-import { TYPE_LABELS } from '../lib/labels.ts';
+import { useI18n } from '../lib/i18n.ts';
 import AdoptionBadge from './AdoptionBadge.astro';
 import Popularity from './Popularity.astro';
 import StageBadge from './StageBadge.astro';
 import TrendBadge from './TrendBadge.astro';
 
+const { locale, t } = useI18n(Astro);
 const slug = Astro.locals.starlightRoute.entry.data.tech;
-const tech = slug === undefined ? undefined : await getTech(slug);
+const tech = slug === undefined ? undefined : await getTech(slug, locale);
 if (tech === undefined) {
   throw new Error('<TechCard /> hanya bisa dipakai di halaman yang punya `tech` di frontmatter.');
 }
 
 const stage = await getStage(tech.slug);
-const requires = await Promise.all(tech.requires.map(getTechRef));
-const alternatives = await Promise.all(tech.alternatives.map(getTechRef));
+const requires = await Promise.all(tech.requires.map((id) => getTechRef(id, locale)));
+const alternatives = await Promise.all(tech.alternatives.map((id) => getTechRef(id, locale)));
 const surveys = tech.surveys ?? [];
 const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
 ---
 
-<section class="dm-techcard" aria-label="Kartu data">
+<section class="dm-techcard" aria-label={t('dm.tech.card')}>
   <dl>
-    <div><dt>Jenis</dt><dd>{TYPE_LABELS[tech.type]}</dd></div>
-    {tech.creator && <div><dt>Pembuat</dt><dd>{tech.creator}</dd></div>}
-    {tech.firstRelease && <div><dt>Rilis pertama</dt><dd>{tech.firstRelease}</dd></div>}
-    {tech.license && <div><dt>Lisensi</dt><dd>{tech.license}</dd></div>}
-    <div><dt>Situs resmi</dt><dd><a href={tech.website}>{hostOf(tech.website)}</a></dd></div>
-    <div><dt>Dokumentasi</dt><dd><a href={tech.docs}>{hostOf(tech.docs)}</a></dd></div>
-    {tech.latestVersion && <div><dt>Versi terbaru</dt><dd>{tech.latestVersion}</dd></div>}
+    <div><dt>{t('dm.tech.type')}</dt><dd>{t(`dm.type.${tech.type}`)}</dd></div>
+    {tech.creator && <div><dt>{t('dm.tech.creator')}</dt><dd>{tech.creator}</dd></div>}
+    {tech.firstRelease && <div><dt>{t('dm.tech.firstRelease')}</dt><dd>{tech.firstRelease}</dd></div>}
+    {tech.license && <div><dt>{t('dm.tech.license')}</dt><dd>{tech.license}</dd></div>}
+    <div><dt>{t('dm.tech.website')}</dt><dd><a href={tech.website}>{hostOf(tech.website)}</a></dd></div>
+    <div><dt>{t('dm.tech.docs')}</dt><dd><a href={tech.docs}>{hostOf(tech.docs)}</a></dd></div>
+    {tech.latestVersion && <div><dt>{t('dm.tech.latestVersion')}</dt><dd>{tech.latestVersion}</dd></div>}
     <Popularity slug={tech.slug} />
-    <div><dt>Kematangan</dt><dd><StageBadge stage={stage} /></dd></div>
-    {tech.adoption && <div><dt>Adopsi</dt><dd><AdoptionBadge adoption={tech.adoption} /></dd></div>}
-    {tech.trend && <div><dt>Tren</dt><dd><TrendBadge trend={tech.trend} /></dd></div>}
+    <div><dt>{t('dm.tech.stage')}</dt><dd><StageBadge stage={stage} /></dd></div>
+    {tech.adoption && <div><dt>{t('dm.tech.adoption')}</dt><dd><AdoptionBadge adoption={tech.adoption} /></dd></div>}
+    {tech.trend && <div><dt>{t('dm.tech.trend')}</dt><dd><TrendBadge trend={tech.trend} /></dd></div>}
     {
       requires.length > 0 && (
         <div>
-          <dt>Prasyarat</dt>
+          <dt>{t('dm.tech.requires')}</dt>
           <dd>
             <ul>{requires.map((ref) => <li>{ref.href ? <a href={ref.href}>{ref.label}</a> : ref.label}</li>)}</ul>
           </dd>
@@ -48,7 +49,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
     {
       alternatives.length > 0 && (
         <div>
-          <dt>Alternatif</dt>
+          <dt>{t('dm.tech.alternatives')}</dt>
           <dd>
             <ul>{alternatives.map((ref) => <li>{ref.href ? <a href={ref.href}>{ref.label}</a> : ref.label}</li>)}</ul>
           </dd>
@@ -58,7 +59,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
     {
       surveys.length > 0 && (
         <div>
-          <dt>Survei</dt>
+          <dt>{t('dm.tech.surveys')}</dt>
           <dd>
             <ul>
               {surveys.map((survey) => (
@@ -77,7 +78,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, '');
     {
       tech.useCases.length > 0 && (
         <div>
-          <dt>Kegunaan</dt>
+          <dt>{t('dm.tech.useCases')}</dt>
           <dd>
             <ul>{tech.useCases.map((useCase) => <li>{useCase}</li>)}</ul>
           </dd>
