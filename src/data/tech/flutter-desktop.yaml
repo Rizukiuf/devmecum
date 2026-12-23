@@ -1,0 +1,21 @@
+name: Flutter Desktop
+slug: flutter-desktop
+type: framework
+domain: desktop
+template: B
+license: BSD-3-Clause
+website: https://flutter.dev/development/desktop
+docs: https://docs.flutter.dev/platform-integration/desktop
+latestVersion: "3.50.4" # dari GitHub flutter/flutter (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: flutter/flutter, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [flutter]
+alternatives: [electron, tauri, compose-multiplatform]
+tags: [lintas-platform, dart, windows, macos, linux]
+adoption: mapan # bawaan rubrik: dukungan Windows, macOS, dan Linux adalah bagian dari Flutter, tanpa angka survei tersendiri; https://docs.flutter.dev/platform-integration/desktop
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: flutter/flutter }
+useCases:
+  - membawa aplikasi Flutter ke desktop
+  - satu kode untuk mobile dan desktop
+  - alat internal lintas platform

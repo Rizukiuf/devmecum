@@ -1,0 +1,21 @@
+name: JavaFX
+slug: javafx
+type: framework
+domain: desktop
+template: B
+license: GPL-2.0-only WITH Classpath-exception-2.0
+website: https://openjfx.io
+docs: https://openjfx.io/openjfx-docs/
+latestVersion: "27.0.1.1" # dari Maven Central org.openjfx:javafx per 24 Desember 2026
+versionSource: { kind: maven, name: "org.openjfx:javafx" }
+requires: [java]
+alternatives: [compose-multiplatform, qt]
+tags: [java, fxml, lintas-platform]
+adoption: mapan # bawaan rubrik: rilis 27.0.1.1 pada November 2026, tanpa angka survei; https://gluonhq.com/products/javafx/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: openjdk/jfx }
+useCases:
+  - aplikasi desktop dengan Java
+  - alat internal dan visualisasi data
+  - belajar antarmuka grafis di Java

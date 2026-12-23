@@ -1,0 +1,21 @@
+name: Compose Multiplatform
+slug: compose-multiplatform
+type: framework
+domain: desktop
+template: B
+license: Apache-2.0
+website: https://kotlinlang.org/compose-multiplatform/
+docs: https://kotlinlang.org/docs/multiplatform/get-started.html
+latestVersion: "1.13.0" # dari GitHub JetBrains/compose-multiplatform (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: JetBrains/compose-multiplatform, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [kotlin, kotlin-multiplatform]
+alternatives: [flutter-desktop, javafx]
+tags: [kotlin, ui, deklaratif, lintas-platform, jetbrains]
+adoption: mapan # bawaan rubrik: rilis stabil terbaru 1.13.0, tanpa angka survei; https://github.com/JetBrains/compose-multiplatform/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: JetBrains/compose-multiplatform }
+useCases:
+  - aplikasi desktop dengan Kotlin
+  - berbagi antarmuka antara Android, iOS, dan desktop
+  - membawa kode Jetpack Compose ke luar Android

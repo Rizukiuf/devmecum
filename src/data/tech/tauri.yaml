@@ -1,0 +1,22 @@
+name: Tauri
+slug: tauri
+type: framework
+domain: desktop
+template: B
+license: Apache-2.0 OR MIT
+website: https://tauri.app
+docs: https://tauri.app/start/
+latestVersion: "2.13.1" # dari crates.io tauri per 24 Desember 2026
+versionSource: { kind: crates, name: tauri }
+requires: [rust, html, javascript]
+alternatives: [electron, flutter-desktop]
+tags: [rust, webview, lintas-platform, ringan]
+adoption: berkembang # rilis stabil pertama (1.0) Juni 2022, kurang dari 5 tahun lalu, dan unduhan naik (lihat trend); https://v2.tauri.app/blog/tauri-1-0/
+trend: naik # tidak ditanyakan di SO Survey 2025 dan 2026; unduhan npm @tauri-apps/api x19,2 (Nov 2025 1.088.694 -> Nov 2026 20.913.679), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@tauri-apps/api , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@tauri-apps/api
+metrics:
+  github: { repo: tauri-apps/tauri }
+  downloads: { registry: crates, name: tauri }
+useCases:
+  - aplikasi desktop berukuran kecil dengan antarmuka web
+  - aplikasi desktop dengan logika Rust
+  - satu kode untuk desktop dan mobile
