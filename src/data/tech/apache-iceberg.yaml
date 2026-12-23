@@ -1,0 +1,21 @@
+name: Apache Iceberg
+slug: apache-iceberg
+type: standard
+domain: data
+template: E
+license: Apache-2.0
+website: https://iceberg.apache.org
+docs: https://iceberg.apache.org/spec/
+latestVersion: "1.12.0" # dari GitHub apache/iceberg (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/iceberg, tagPattern: '^apache-iceberg-(\d+)\.(\d+)\.(\d+)$' }
+requires: [data-warehouse-lakehouse]
+alternatives: [delta-lake]
+tags: [format-tabel, data-lake, lakehouse, apache]
+adoption: mapan # bawaan rubrik: rilis terbaru 1.12.0, tanpa angka survei; https://iceberg.apache.org/releases/
+trend: naik # tanpa data survei dua tahun; unduhan PyPI pyiceberg x3,70 (Nov 2025 6.532.367 -> Nov 2026 24.152.490), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil (klien Python resmi); https://clickpy.clickhouse.com/dashboard/pyiceberg
+metrics:
+  github: { repo: apache/iceberg }
+useCases:
+  - tabel dengan transaksi di data lake
+  - satu tabel dipakai banyak mesin kueri
+  - melihat isi tabel pada waktu lampau

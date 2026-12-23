@@ -1,0 +1,22 @@
+name: JAX
+slug: jax
+type: framework
+domain: ai-ml
+template: B
+license: Apache-2.0
+website: https://docs.jax.dev/en/latest/
+docs: https://docs.jax.dev/en/latest/
+latestVersion: "0.12.2" # dari PyPI jax per 24 Desember 2026
+versionSource: { kind: pypi, name: jax }
+requires: [python, numpy]
+alternatives: [pytorch, tensorflow]
+tags: [python, array, autodiff, gpu, tpu, google]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 1,0% responden, peringkat 8 dari 8 pustaka machine learning yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 0,9% (2023) -> 1,0% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: jax-ml/jax }
+  downloads: { registry: pypi, name: jax }
+useCases:
+  - komputasi numerik di GPU dan TPU
+  - riset machine learning
+  - simulasi ilmiah

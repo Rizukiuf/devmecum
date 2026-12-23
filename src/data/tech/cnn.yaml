@@ -1,0 +1,16 @@
+name: Convolutional neural network (CNN)
+slug: cnn
+type: concept
+domain: ai-ml
+template: E
+website: https://www.deeplearningbook.org/contents/convnets.html
+docs: https://www.deeplearningbook.org/contents/convnets.html
+requires: [deep-learning-fundamentals]
+alternatives: [vision-transformer]
+tags: [jaringan-saraf, konvolusi, gambar]
+adoption: mapan # bawaan rubrik: satu bab tersendiri di buku Deep Learning (MIT Press), tanpa angka survei; https://www.deeplearningbook.org/contents/convnets.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - klasifikasi gambar
+  - deteksi objek
+  - model gambar di perangkat kecil

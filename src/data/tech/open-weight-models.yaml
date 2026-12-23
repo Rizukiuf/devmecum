@@ -1,0 +1,16 @@
+name: Model open-weight
+slug: open-weight-models
+type: concept
+domain: genai
+template: E
+website: https://opensource.org/ai/open-weights
+docs: https://opensource.org/ai/open-weights
+requires: [how-llms-work]
+alternatives: []
+tags: [llm, bobot-model, lisensi, lokal]
+adoption: mapan # bawaan rubrik: perbedaannya dengan AI sumber terbuka dijelaskan Open Source Initiative, tanpa angka survei; https://opensource.org/ai/open-weights
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjalankan LLM di server sendiri
+  - menjaga data tetap di dalam organisasi
+  - menyetel model sesuai kebutuhan

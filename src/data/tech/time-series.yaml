@@ -1,0 +1,16 @@
+name: Time series
+slug: time-series
+type: concept
+domain: ai-ml
+template: E
+website: https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm
+docs: https://otexts.com/fpp3/
+requires: [statistics-for-data]
+alternatives: []
+tags: [peramalan, musiman, tren]
+adoption: mapan # bawaan rubrik: dibahas dalam buku pegangan statistik NIST/SEMATECH, tanpa angka survei; https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - meramal penjualan dan permintaan
+  - mendeteksi anomali pada sensor
+  - menganalisis tren dan musim

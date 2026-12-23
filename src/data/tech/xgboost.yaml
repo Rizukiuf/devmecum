@@ -1,0 +1,22 @@
+name: XGBoost
+slug: xgboost
+type: library
+domain: ai-ml
+template: B
+license: Apache-2.0
+website: https://xgboost.ai
+docs: https://xgboost.readthedocs.io/en/stable/
+latestVersion: "3.5.0" # dari PyPI xgboost per 24 Desember 2026
+versionSource: { kind: pypi, name: xgboost }
+requires: [python, machine-learning-fundamentals]
+alternatives: [lightgbm, catboost, scikit-learn]
+tags: [gradient-boosting, data-tabel, python]
+adoption: mapan # bawaan rubrik: rilis terbaru 3.5.0, tanpa angka survei; https://pypi.org/project/xgboost/
+trend: turun # tanpa data survei dua tahun; unduhan PyPI xgboost x0,85 (Nov 2025 37.514.383 -> Nov 2026 31.810.075), turun lebih dari 15%; https://clickpy.clickhouse.com/dashboard/xgboost
+metrics:
+  github: { repo: dmlc/xgboost }
+  downloads: { registry: pypi, name: xgboost }
+useCases:
+  - prediksi pada data tabel
+  - kompetisi data
+  - skor risiko dan penipuan

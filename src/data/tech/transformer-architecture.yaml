@@ -1,0 +1,16 @@
+name: Arsitektur Transformer
+slug: transformer-architecture
+type: concept
+domain: ai-ml
+template: E
+website: https://arxiv.org/abs/1706.03762
+docs: https://arxiv.org/abs/1706.03762
+requires: [deep-learning-fundamentals]
+alternatives: []
+tags: [attention, jaringan-saraf, llm]
+adoption: mapan # bawaan rubrik: arsitektur dari makalah Attention Is All You Need, tanpa angka survei; https://arxiv.org/abs/1706.03762
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - dasar model bahasa besar
+  - penerjemahan dan pembuatan teks
+  - model gambar dan suara

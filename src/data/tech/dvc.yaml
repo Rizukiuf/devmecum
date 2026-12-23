@@ -1,0 +1,22 @@
+name: DVC
+slug: dvc
+type: tool
+domain: ai-ml
+template: C
+license: Apache-2.0
+website: https://dvc.org
+docs: https://doc.dvc.org/
+latestVersion: "3.67.1" # dari PyPI dvc per 24 Desember 2026
+versionSource: { kind: pypi, name: dvc }
+requires: [python, machine-learning-fundamentals]
+alternatives: []
+tags: [versi-data, mlops, git, pipeline]
+adoption: mapan # bawaan rubrik: rilis terbaru 3.67.1, tanpa angka survei; https://pypi.org/project/dvc/
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI dvc x1,38 (Nov 2025 1.294.690 -> Nov 2026 1.784.505), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/dvc
+metrics:
+  github: { repo: treeverse/dvc }
+  downloads: { registry: pypi, name: dvc }
+useCases:
+  - memberi versi pada data dan model
+  - eksperimen yang bisa diulang
+  - berbagi data besar dalam tim

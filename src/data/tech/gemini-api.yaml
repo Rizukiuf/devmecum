@@ -1,0 +1,16 @@
+name: Gemini API
+slug: gemini-api
+type: platform
+domain: genai
+template: C
+website: https://aistudio.google.com/docs
+docs: https://aistudio.google.com/docs
+requires: [how-llms-work, rest-api-design]
+alternatives: [claude-api, openai-api]
+tags: [llm, api, google, gemini]
+adoption: arus-utama # SO Survey 2026 (model dan penyedia LLM): Google AI 54,5% responden, peringkat 3; https://survey.stackoverflow.co/2026/technology/data/llm
+trend: stabil # label survei berubah dari model (2025) ke perusahaan (2026) sehingga tidak sebanding; unduhan Nov 2025 -> Nov 2026: npm @google/genai x17,5 (pembanding next x6,4), PyPI google-genai x0,80 (pembanding django x1,5), berlawanan arah; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@google/genai , https://clickpy.clickhouse.com/dashboard/google-genai
+useCases:
+  - menambah fitur AI ke aplikasi
+  - memahami gambar, video, dan suara
+  - aplikasi di ekosistem Google

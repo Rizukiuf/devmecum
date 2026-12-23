@@ -1,0 +1,22 @@
+name: Keras
+slug: keras
+type: framework
+domain: ai-ml
+template: B
+license: Apache-2.0
+website: https://keras.io
+docs: https://keras.io/guides/
+latestVersion: "3.16.0" # dari PyPI keras per 24 Desember 2026
+versionSource: { kind: pypi, name: keras }
+requires: [python, deep-learning-fundamentals]
+alternatives: [pytorch]
+tags: [python, deep-learning, api-tingkat-tinggi]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 4,3% responden, peringkat 6 dari 8 pustaka machine learning yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 4,2% (2023) -> 4,3% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: keras-team/keras }
+  downloads: { registry: pypi, name: keras }
+useCases:
+  - membangun jaringan saraf dengan kode singkat
+  - belajar deep learning
+  - satu kode untuk JAX, TensorFlow, dan PyTorch

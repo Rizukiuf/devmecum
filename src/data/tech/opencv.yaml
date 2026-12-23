@@ -1,0 +1,21 @@
+name: OpenCV
+slug: opencv
+type: library
+domain: ai-ml
+template: B
+license: Apache-2.0
+website: https://opencv.org
+docs: https://docs.opencv.org/
+latestVersion: "5.1.0" # dari GitHub opencv/opencv (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: opencv/opencv, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [python]
+alternatives: []
+tags: [gambar, video, cpp, python]
+adoption: arus-utama # SO Survey 2024: 8,6% responden, peringkat 4 dari 8 pustaka machine learning yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 8,1% (2023) -> 8,6% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: opencv/opencv }
+useCases:
+  - mengolah gambar dan video
+  - menyiapkan gambar untuk model
+  - deteksi gerak dan wajah

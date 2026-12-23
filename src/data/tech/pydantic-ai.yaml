@@ -1,0 +1,22 @@
+name: Pydantic AI
+slug: pydantic-ai
+type: framework
+domain: genai
+template: B
+license: MIT
+website: https://pydantic.dev/docs/ai/overview/
+docs: https://pydantic.dev/docs/ai/overview/
+latestVersion: "2.84.0" # dari PyPI pydantic-ai per 24 Desember 2026
+versionSource: { kind: pypi, name: pydantic-ai }
+requires: [python, pydantic, ai-agents]
+alternatives: [langchain, langgraph, openai-agents-sdk]
+tags: [python, agen, type-safe]
+adoption: berkembang # rilis stabil pertama (1.0.0) 5 September 2025, kurang dari 5 tahun lalu, dan unduhan naik (lihat trend); https://pypi.org/project/pydantic-ai/1.0.0/
+trend: naik # tanpa data survei dua tahun; unduhan PyPI pydantic-ai-slim x5,18 (Nov 2025 7.162.459 -> Nov 2026 37.129.803), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil (paket inti); https://clickpy.clickhouse.com/dashboard/pydantic-ai-slim
+metrics:
+  github: { repo: pydantic/pydantic-ai }
+  downloads: { registry: pypi, name: pydantic-ai }
+useCases:
+  - agen dengan keluaran yang tervalidasi
+  - aplikasi LLM di backend Python
+  - menguji agen dengan model tiruan

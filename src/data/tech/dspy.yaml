@@ -1,0 +1,22 @@
+name: DSPy
+slug: dspy
+type: framework
+domain: genai
+template: B
+license: MIT
+website: https://dspy.ai
+docs: https://dspy.ai
+latestVersion: "3.5.1" # dari PyPI dspy per 24 Desember 2026
+versionSource: { kind: pypi, name: dspy }
+requires: [python, prompt-engineering]
+alternatives: [langchain]
+tags: [python, llm, optimasi-prompt]
+adoption: berkembang # rilis stabil pertama di PyPI (2.0.1) 21 Agustus 2023, kurang dari 5 tahun lalu, dan unduhan naik (lihat trend); https://pypi.org/project/dspy-ai/#history
+trend: naik # tanpa data survei dua tahun; unduhan PyPI dspy x2,68 (Nov 2025 2.470.023 -> Nov 2026 6.621.380), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/dspy
+metrics:
+  github: { repo: stanfordnlp/dspy }
+  downloads: { registry: pypi, name: dspy }
+useCases:
+  - menyusun alur LLM sebagai kode
+  - mengoptimalkan prompt secara otomatis
+  - membandingkan strategi prompt

@@ -1,0 +1,16 @@
+name: NLP
+slug: nlp
+type: concept
+domain: ai-ml
+template: E
+website: https://csed.acm.org/artificial-intelligence/
+docs: https://web.stanford.edu/~jurafsky/slp3/
+requires: [machine-learning-fundamentals]
+alternatives: []
+tags: [bahasa, teks, linguistik]
+adoption: mapan # bawaan rubrik: bidang Artificial Intelligence di kurikulum CS2023 (ACM/IEEE), tanpa angka survei; https://csed.acm.org/artificial-intelligence/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - analisis sentimen
+  - penerjemahan dan ringkasan teks
+  - mengekstrak informasi dari dokumen

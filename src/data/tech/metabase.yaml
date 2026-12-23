@@ -1,0 +1,20 @@
+name: Metabase
+slug: metabase
+type: tool
+domain: data
+template: C
+website: https://www.metabase.com
+docs: https://www.metabase.com/docs/latest/
+latestVersion: "66.3" # dari GitHub metabase/metabase (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: metabase/metabase, tagPattern: '^v0\.(\d+)\.(\d+)$' }
+requires: [sql]
+alternatives: [power-bi, tableau]
+tags: [bi, dasbor, sumber-terbuka, sql]
+adoption: mapan # bawaan rubrik: rilis terbaru 66.3, tanpa angka survei; https://github.com/metabase/metabase/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: metabase/metabase }
+useCases:
+  - dasbor internal di atas database
+  - menjawab pertanyaan data tanpa menulis SQL
+  - menyematkan grafik di aplikasi

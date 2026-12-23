@@ -1,0 +1,22 @@
+name: Seaborn
+slug: seaborn
+type: library
+domain: data
+template: B
+license: BSD-3-Clause
+website: https://seaborn.pydata.org
+docs: https://seaborn.pydata.org/tutorial.html
+latestVersion: "0.13.2" # dari PyPI seaborn per 24 Desember 2026
+versionSource: { kind: pypi, name: seaborn }
+requires: [matplotlib, pandas]
+alternatives: [matplotlib, plotly]
+tags: [python, grafik, statistik, visualisasi]
+adoption: arus-utama # peringkat 4 unduhan PyPI Nov 2026 di antara pustaka visualisasi Python (matplotlib, plotly, altair, dash, bokeh): 30.850.253; https://clickpy.clickhouse.com/dashboard/seaborn
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI seaborn x0,94 (Nov 2025 32.929.708 -> Nov 2026 30.850.253), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/seaborn
+metrics:
+  github: { repo: mwaskom/seaborn }
+  downloads: { registry: pypi, name: seaborn }
+useCases:
+  - grafik statistik dengan kode singkat
+  - melihat sebaran dan hubungan data
+  - menjelajah data pandas

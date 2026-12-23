@@ -1,0 +1,22 @@
+name: CatBoost
+slug: catboost
+type: library
+domain: ai-ml
+template: B
+license: Apache-2.0
+website: https://catboost.ai
+docs: https://catboost.ai/docs/en/
+latestVersion: "1.2.10" # dari PyPI catboost per 24 Desember 2026
+versionSource: { kind: pypi, name: catboost }
+requires: [python, machine-learning-fundamentals]
+alternatives: [xgboost, lightgbm, scikit-learn]
+tags: [gradient-boosting, data-tabel, kategori, python]
+adoption: mapan # bawaan rubrik: rilis terbaru 1.2.10, tanpa angka survei; https://pypi.org/project/catboost/
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI catboost x1,56 (Nov 2025 4.893.628 -> Nov 2026 7.638.755), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/catboost
+metrics:
+  github: { repo: catboost/catboost }
+  downloads: { registry: pypi, name: catboost }
+useCases:
+  - data tabel dengan banyak kolom kategori
+  - prediksi tanpa banyak penyetelan
+  - pemeringkatan dan rekomendasi

@@ -1,0 +1,16 @@
+name: Databricks
+slug: databricks
+type: platform
+domain: data
+template: C
+website: https://www.databricks.com
+docs: https://docs.databricks.com/aws/en/
+requires: [sql, apache-spark]
+alternatives: [snowflake, bigquery]
+tags: [lakehouse, spark, cloud, machine-learning]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (database): 4,2% responden, peringkat 20, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 3,4% (2025) -> 4,2% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+useCases:
+  - mengolah data besar dengan Spark terkelola
+  - menggabungkan data warehouse dan data lake
+  - melatih dan menjalankan model ML

@@ -1,0 +1,16 @@
+name: Evaluasi LLM
+slug: llm-evaluation
+type: concept
+domain: genai
+template: E
+website: https://crfm.stanford.edu/helm/
+docs: https://arxiv.org/abs/2211.09110
+requires: [how-llms-work]
+alternatives: []
+tags: [llm, benchmark, kualitas]
+adoption: mapan # bawaan rubrik: punya kerangka acuan terbuka seperti HELM dari Stanford, tanpa angka survei; https://crfm.stanford.edu/helm/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membandingkan model untuk satu tugas
+  - menguji perubahan prompt
+  - menjaga kualitas setelah rilis

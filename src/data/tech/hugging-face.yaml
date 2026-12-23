@@ -1,0 +1,18 @@
+name: Hugging Face
+slug: hugging-face
+type: platform
+domain: ai-ml
+template: C
+website: https://huggingface.co
+docs: https://huggingface.co/docs/
+requires: [python, transformer-architecture]
+alternatives: []
+tags: [model, dataset, transformers, hub]
+adoption: arus-utama # pustaka Transformers: SO Survey 2024 4,5% responden, peringkat 5 dari 8 pustaka machine learning yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 2,8% (2023) -> 4,5% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: huggingface/transformers }
+useCases:
+  - mencari dan mengunduh model siap pakai
+  - menyetel model dengan pustaka Transformers
+  - berbagi model dan dataset

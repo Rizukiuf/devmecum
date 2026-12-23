@@ -1,0 +1,21 @@
+name: Agent2Agent Protocol (A2A)
+slug: a2a
+type: standard
+domain: genai
+template: E
+license: Apache-2.0
+website: https://a2a-protocol.org/latest/
+docs: https://a2a-protocol.org/latest/specification/
+latestVersion: "1.0.1" # dari GitHub a2aproject/A2A (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: a2aproject/A2A, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [ai-agents, json]
+alternatives: []
+tags: [protokol, agen, interoperabilitas]
+adoption: berkembang # spesifikasi 1.0 terbit 12 Maret 2026, kurang dari 5 tahun lalu, dan unduhan naik (lihat trend); https://github.com/a2aproject/A2A/releases
+trend: naik # tanpa data survei dua tahun; unduhan npm @a2a-js/sdk x26,7 (Nov 2025 1.090.388 -> Nov 2026 29.125.017), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@a2a-js/sdk , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@a2a-js/sdk
+metrics:
+  github: { repo: a2aproject/A2A }
+useCases:
+  - agen dari pembuat berbeda saling bekerja sama
+  - menyerahkan tugas ke agen lain
+  - mengumumkan kemampuan sebuah agen

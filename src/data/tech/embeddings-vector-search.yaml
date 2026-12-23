@@ -1,0 +1,16 @@
+name: Embeddings dan vector search
+slug: embeddings-vector-search
+type: concept
+domain: genai
+template: E
+website: https://arxiv.org/abs/1908.10084
+docs: https://faiss.ai
+requires: [how-llms-work]
+alternatives: []
+tags: [vektor, pencarian-semantik, kemiripan]
+adoption: mapan # bawaan rubrik: dasarnya antara lain makalah Sentence-BERT, tanpa angka survei; https://arxiv.org/abs/1908.10084
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mencari teks berdasarkan makna
+  - menemukan item yang mirip
+  - bahan pencarian untuk RAG

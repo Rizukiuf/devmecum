@@ -1,0 +1,16 @@
+name: Tableau
+slug: tableau
+type: tool
+domain: data
+template: C
+website: https://www.tableau.com
+docs: https://help.tableau.com/current/pro/desktop/en-us/default.htm
+requires: []
+alternatives: [power-bi, metabase]
+tags: [bi, dasbor, visualisasi]
+adoption: mapan # bawaan rubrik: masih didokumentasikan untuk Desktop, Server, dan Cloud, tanpa angka survei; https://help.tableau.com/current/pro/desktop/en-us/default.htm
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - menjelajah data secara visual
+  - dasbor interaktif
+  - laporan untuk pengambil keputusan

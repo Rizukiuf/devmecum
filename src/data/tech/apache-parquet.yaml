@@ -1,0 +1,21 @@
+name: Apache Parquet
+slug: apache-parquet
+type: standard
+domain: data
+template: E
+license: Apache-2.0
+website: https://parquet.apache.org
+docs: https://parquet.apache.org/docs/
+latestVersion: "2.14.0" # dari GitHub apache/parquet-format (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/parquet-format, tagPattern: '^apache-parquet-format-(\d+)\.(\d+)\.(\d+)$' }
+requires: []
+alternatives: []
+tags: [format-berkas, kolom, kompresi, apache]
+adoption: mapan # bawaan rubrik: format berkas kolom yang dipelihara Apache, tanpa angka survei; https://parquet.apache.org/docs/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+metrics:
+  github: { repo: apache/parquet-format }
+useCases:
+  - menyimpan data analitik dengan hemat ruang
+  - bertukar data antara Spark, pandas, dan DuckDB
+  - berkas data lake

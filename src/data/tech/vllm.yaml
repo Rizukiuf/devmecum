@@ -1,0 +1,22 @@
+name: vLLM
+slug: vllm
+type: framework
+domain: genai
+template: B
+license: Apache-2.0
+website: https://vllm.ai
+docs: https://docs.vllm.ai/en/stable/
+latestVersion: "0.35.0" # dari PyPI vllm per 24 Desember 2026
+versionSource: { kind: pypi, name: vllm }
+requires: [python, open-weight-models, model-serving]
+alternatives: [ollama, llama-cpp]
+tags: [python, llm, inferensi, gpu]
+adoption: mapan # bawaan rubrik: rilis terbaru 0.35.0, tanpa angka survei; https://pypi.org/project/vllm/
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI vllm x0,90 (Nov 2025 3.536.050 -> Nov 2026 3.192.495), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/vllm
+metrics:
+  github: { repo: vllm-project/vllm }
+  downloads: { registry: pypi, name: vllm }
+useCases:
+  - menyajikan LLM ke banyak pengguna
+  - API model sendiri yang cocok dengan klien OpenAI
+  - menghemat GPU saat inferensi

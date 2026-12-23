@@ -1,0 +1,21 @@
+name: Claude Agent SDK
+slug: claude-agent-sdk
+type: library
+domain: genai
+template: B
+website: https://github.com/anthropics/claude-agent-sdk-python
+docs: https://code.claude.com/docs/en/agent-sdk/overview
+latestVersion: "0.2.204" # dari PyPI claude-agent-sdk per 24 Desember 2026
+versionSource: { kind: pypi, name: claude-agent-sdk }
+requires: [claude-api, ai-agents]
+alternatives: [openai-agents-sdk, langgraph]
+tags: [python, typescript, agen, anthropic]
+adoption: berkembang # rilis pertama 28 September 2025, belum 1.0, dan unduhan naik (lihat trend); https://pypi.org/project/claude-agent-sdk/#history
+trend: naik # tanpa data survei dua tahun; unduhan PyPI claude-agent-sdk x48,23 (Nov 2025 831.241 -> Nov 2026 40.090.372), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/claude-agent-sdk
+metrics:
+  github: { repo: anthropics/claude-agent-sdk-python }
+  downloads: { registry: pypi, name: claude-agent-sdk }
+useCases:
+  - agen yang membaca berkas dan menjalankan perintah
+  - otomatisasi tugas pemrograman
+  - agen khusus dengan alat sendiri

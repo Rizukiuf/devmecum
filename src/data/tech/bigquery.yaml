@@ -1,0 +1,16 @@
+name: BigQuery
+slug: bigquery
+type: platform
+domain: data
+template: C
+website: https://cloud.google.com/bigquery
+docs: https://docs.cloud.google.com/bigquery/docs/introduction
+requires: [sql]
+alternatives: [snowflake, databricks, clickhouse]
+tags: [data-warehouse, google, serverless, sql]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (database): 6,7% responden, peringkat 12, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 6,5% (2025) -> 6,7% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+useCases:
+  - analisis data besar dengan SQL
+  - gudang data tanpa mengelola server
+  - laporan dan dasbor bisnis

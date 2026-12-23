@@ -1,0 +1,22 @@
+name: SciPy
+slug: scipy
+type: library
+domain: data
+template: B
+license: BSD-3-Clause
+website: https://scipy.org
+docs: https://docs.scipy.org/doc/scipy/
+latestVersion: "1.18.1" # dari PyPI scipy per 24 Desember 2026
+versionSource: { kind: pypi, name: scipy }
+requires: [python, numpy]
+alternatives: []
+tags: [python, ilmiah, statistik, optimasi]
+adoption: arus-utama # peringkat 3 unduhan PyPI Nov 2026 di antara pustaka data dan komputasi Python (numpy, pandas, pyarrow, scikit-learn, polars, statsmodels): 427.814.466; https://clickpy.clickhouse.com/dashboard/scipy
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI scipy x1,52 (Nov 2025 280.925.226 -> Nov 2026 427.814.466), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/scipy
+metrics:
+  github: { repo: scipy/scipy }
+  downloads: { registry: pypi, name: scipy }
+useCases:
+  - optimasi dan integrasi numerik
+  - uji statistik
+  - pengolahan sinyal

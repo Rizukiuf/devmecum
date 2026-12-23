@@ -1,0 +1,16 @@
+name: Statistika untuk data
+slug: statistics-for-data
+type: concept
+domain: data
+template: E
+website: https://www.itl.nist.gov/div898/handbook/
+docs: https://www.itl.nist.gov/div898/handbook/
+requires: []
+alternatives: []
+tags: [statistik, probabilitas, uji-hipotesis]
+adoption: mapan # bawaan rubrik: dirangkum dalam buku pegangan statistik NIST/SEMATECH, tanpa angka survei; https://www.itl.nist.gov/div898/handbook/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - meringkas dan memahami data
+  - menguji apakah perbedaan memang nyata
+  - merancang eksperimen

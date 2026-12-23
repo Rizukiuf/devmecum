@@ -1,0 +1,16 @@
+name: Matematika untuk ML
+slug: math-for-ml
+type: concept
+domain: ai-ml
+template: E
+website: https://csed.acm.org/mathematical-and-statistical-foundations/
+docs: https://mml-book.github.io/
+requires: []
+alternatives: []
+tags: [aljabar-linear, kalkulus, probabilitas]
+adoption: mapan # bawaan rubrik: bidang Mathematical and Statistical Foundations di kurikulum CS2023 (ACM/IEEE), tanpa angka survei; https://csed.acm.org/mathematical-and-statistical-foundations/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami cara model belajar
+  - membaca makalah machine learning
+  - memilih dan memperbaiki algoritma

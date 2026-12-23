@@ -1,0 +1,21 @@
+name: dbt
+slug: dbt
+type: tool
+domain: data
+template: C
+license: Apache-2.0
+website: https://www.getdbt.com
+docs: https://docs.getdbt.com/docs/introduction
+latestVersion: "2.0.15" # dari GitHub dbt-labs/dbt (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: dbt-labs/dbt, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [sql]
+alternatives: []
+tags: [sql, transformasi, elt, data-warehouse]
+adoption: mapan # bawaan rubrik: rilis terbaru 2.0.15, tanpa angka survei; https://docs.getdbt.com/docs/dbt-versions
+trend: stabil # bawaan rubrik: unduhan PyPI dbt-core tidak dipakai karena hanya mencakup versi 1, sedangkan versi 2 ditulis ulang dan didistribusikan terpisah
+metrics:
+  github: { repo: dbt-labs/dbt }
+useCases:
+  - mengubah data mentah menjadi tabel siap pakai dengan SQL
+  - menguji dan mendokumentasikan data
+  - menyimpan logika transformasi di Git

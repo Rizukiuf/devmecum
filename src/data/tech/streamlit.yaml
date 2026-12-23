@@ -1,0 +1,22 @@
+name: Streamlit
+slug: streamlit
+type: framework
+domain: data
+template: B
+license: Apache-2.0
+website: https://streamlit.io
+docs: https://docs.streamlit.io/
+latestVersion: "1.69.0" # dari PyPI streamlit per 24 Desember 2026
+versionSource: { kind: pypi, name: streamlit }
+requires: [python]
+alternatives: []
+tags: [python, dasbor, aplikasi-data, ui]
+adoption: arus-utama # peringkat 1 unduhan PyPI Nov 2026 di antara kerangka aplikasi data Python (dash, gradio, nicegui, panel, shiny, voila): 22.336.395; https://clickpy.clickhouse.com/dashboard/streamlit
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI streamlit x0,97 (Nov 2025 23.125.658 -> Nov 2026 22.336.395), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/streamlit
+metrics:
+  github: { repo: streamlit/streamlit }
+  downloads: { registry: pypi, name: streamlit }
+useCases:
+  - aplikasi data dari skrip Python
+  - demo model machine learning
+  - dasbor internal

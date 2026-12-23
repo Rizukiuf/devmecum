@@ -1,0 +1,16 @@
+name: Structured output LLM
+slug: structured-output-llm
+type: concept
+domain: genai
+template: E
+website: https://developers.openai.com/api/docs/guides/structured-outputs
+docs: https://json-schema.org
+requires: [json, how-llms-work]
+alternatives: []
+tags: [llm, json-schema, validasi]
+adoption: mapan # bawaan rubrik: didukung resmi di API penyedia model, tanpa angka survei; https://developers.openai.com/api/docs/guides/structured-outputs
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengubah teks menjadi data JSON
+  - mengisi formulir dari dokumen
+  - menghubungkan LLM ke kode aplikasi

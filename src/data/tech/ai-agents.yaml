@@ -1,0 +1,16 @@
+name: Agen AI dan tool use
+slug: ai-agents
+type: concept
+domain: genai
+template: E
+website: https://www.anthropic.com/research/building-effective-agents
+docs: https://arxiv.org/abs/2210.03629
+requires: [how-llms-work, prompt-engineering]
+alternatives: []
+tags: [llm, tool-use, otomatisasi]
+adoption: mapan # bawaan rubrik: dijelaskan dalam panduan teknik Anthropic, tanpa angka survei; https://www.anthropic.com/research/building-effective-agents
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - asisten yang menjalankan tugas bertahap
+  - agen penulis kode
+  - otomatisasi yang memanggil API

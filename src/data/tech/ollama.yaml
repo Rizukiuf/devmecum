@@ -1,0 +1,21 @@
+name: Ollama
+slug: ollama
+type: tool
+domain: genai
+template: C
+license: MIT
+website: https://ollama.com
+docs: https://docs.ollama.com/
+latestVersion: "0.40.25" # dari GitHub ollama/ollama (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: ollama/ollama, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [open-weight-models]
+alternatives: [llama-cpp, vllm]
+tags: [llm, lokal, cli]
+adoption: arus-utama # SO Survey 2025: 51,1% responden (orkestrasi agen AI), tidak tercantum di 2026; https://survey.stackoverflow.co/2025/ai
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI ollama x1,78 (Nov 2025 7.014.049 -> Nov 2026 12.519.347), di antara ambang turun 15% dan 25% di atas pembanding django x1,5 (klien Python); https://clickpy.clickhouse.com/dashboard/ollama
+metrics:
+  github: { repo: ollama/ollama }
+useCases:
+  - menjalankan LLM di laptop
+  - mencoba model open-weight
+  - aplikasi AI tanpa mengirim data ke luar

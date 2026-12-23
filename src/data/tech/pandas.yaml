@@ -1,0 +1,22 @@
+name: pandas
+slug: pandas
+type: library
+domain: data
+template: B
+license: BSD-3-Clause
+website: https://pandas.pydata.org
+docs: https://pandas.pydata.org/docs/
+latestVersion: "3.1.2" # dari PyPI pandas per 24 Desember 2026
+versionSource: { kind: pypi, name: pandas }
+requires: [python, numpy]
+alternatives: [polars]
+tags: [python, dataframe, analisis]
+adoption: arus-utama # SO Survey 2024: 20,7% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 19,0% (2023) -> 20,7% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: pandas-dev/pandas }
+  downloads: { registry: pypi, name: pandas }
+useCases:
+  - membersihkan dan mengolah data tabel
+  - membaca CSV, Excel, dan SQL
+  - analisis data di notebook
