@@ -91,6 +91,7 @@
   "dm.domain.empty": "No technologies are listed in this field yet.",
 
   "dm.stamp.verified": "Covers version {{version}} · Verified {{date}}",
+  "dm.stamp.verifiedOnly": "Verified {{date}}",
   "dm.stamp.stale": "Needs review",
   "dm.stamp.untested": "Not tested automatically",
 

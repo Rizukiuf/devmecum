@@ -417,3 +417,17 @@ test('terjemahan data teknologi: bahasa dan kolom harus dikenal', async () => {
   await expectOneError(withEn('xx: { useCases: [automation] }'), file, 'translations');
   await expectOneError(withEn('en: { license: MIT }'), file, 'license');
 });
+
+test('techVersion wajib hanya bila teknologinya punya latestVersion', async () => {
+  const { techVersion: _versi, ...tanpaVersi } = ringkasan;
+  const halaman = { [PY + 'index.mdx']: page(tanpaVersi) };
+  await expectOneError(halaman, PY + 'index.mdx', 'techVersion');
+  const yaml = pythonYaml.replace(/^(latestVersion|versionSource):.*\n/gm, '');
+  expect(await problems({ ...halaman, 'src/data/tech/python.yaml': yaml })).toEqual([]);
+});
+
+test('Ringkasan: tautan eksternal di isi harus ada di sources', async () => {
+  const isi = (url: string) => ({ [PY + 'index.mdx']: page(ringkasan, `Lihat [ini](${url}).\n`) });
+  expect(await problems(isi('https://www.python.org/about/#sejarah'))).toEqual([]);
+  await expectOneError(isi('https://pypi.org/'), PY + 'index.mdx', 'https://pypi.org/');
+});
