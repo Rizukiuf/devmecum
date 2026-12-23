@@ -31,21 +31,21 @@
     ]
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.1",
-    "astro": "7.4.12",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
     "mermaid-isomorphic": "3.1.0",
     "satteri": "0.10.5",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "yaml": "2.9.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@axe-core/playwright": "4.14.0",
-    "@lhci/cli": "0.16.1",
-    "@playwright/test": "1.65.1",
-    "starlight-links-validator": "0.27.0",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "starlight-links-validator": "0.27.2",
     "typescript": "6.0.3",
-    "vitest": "5.1.0",
-    "wrangler": "4.162.0"
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }
