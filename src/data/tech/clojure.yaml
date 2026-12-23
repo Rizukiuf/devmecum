@@ -6,7 +6,7 @@ template: A
 license: EPL-1.0 # sumber: https://raw.githubusercontent.com/clojure/clojure/master/readme.txt ("Eclipse Public License 1.0")
 website: https://clojure.org
 docs: https://clojure.org/reference/documentation
-latestVersion: "1.12.6" # dari GitHub clojure/clojure (tag) per 17 November 2026
+latestVersion: "1.12.8" # dari GitHub clojure/clojure (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: clojure/clojure, tagPattern: '^clojure-(\d+)\.(\d+)\.(\d+)$' }
 requires: []
 alternatives: [scala, fsharp, haskell]

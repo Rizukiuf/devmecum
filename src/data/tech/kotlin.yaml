@@ -6,7 +6,7 @@ template: A
 license: Apache-2.0 # sumber: https://raw.githubusercontent.com/JetBrains/kotlin/master/license/LICENSE.txt
 website: https://kotlinlang.org
 docs: https://kotlinlang.org/docs/home.html
-latestVersion: "2.4.21" # dari GitHub JetBrains/kotlin (tag) per 16 November 2026
+latestVersion: "2.5.0" # dari GitHub JetBrains/kotlin (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: JetBrains/kotlin, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: []
 alternatives: [java, swift, dart]

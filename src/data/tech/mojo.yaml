@@ -6,7 +6,7 @@ template: A
 license: Apache-2.0 WITH LLVM-exception # sumber: https://raw.githubusercontent.com/modular/modular/main/LICENSE ("Mojo and its contributions are licensed under the Apache License v2.0 with LLVM Exceptions"; bagian MAX berlisensi terpisah)
 website: https://mojolang.org/
 docs: https://mojolang.org/docs/
-latestVersion: "1.2.0" # dari GitHub modular/modular (tag) per 17 November 2026
+latestVersion: "1.3.0" # dari GitHub modular/modular (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: modular/modular, tagPattern: '^mojo/v(\d)\.(\d+)\.(\d+)$' } # repo modular/modular berisi Mojo dan MAX; hanya tag mojo/v1.x.y dst. (satu digit mayor) yang dipakai: tag beta (mojo/v1.0.0b1) dan tag lama bergaya kalender (mojo/v24.5.0) tidak cocok
 requires: []
 alternatives: [python, rust, zig]

@@ -6,7 +6,7 @@ template: A
 license: MIT OR Apache-2.0 # sumber: https://www.rust-lang.org/policies/licenses
 website: https://rust-lang.org
 docs: https://doc.rust-lang.org/stable/
-latestVersion: "1.100.0" # dari GitHub rust-lang/rust (tag) per 16 November 2026
+latestVersion: "1.100.1" # dari GitHub rust-lang/rust (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: rust-lang/rust, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
 requires: []
 alternatives: [cpp, go, c]

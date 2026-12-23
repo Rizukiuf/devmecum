@@ -7,7 +7,7 @@ creator: Jeffrey Snover # sumber: https://learn.microsoft.com/en-us/powershell/s
 license: MIT # sumber: https://github.com/PowerShell/PowerShell (README menyatakan berlisensi MIT)
 website: https://learn.microsoft.com/en-us/powershell/
 docs: https://learn.microsoft.com/en-us/powershell/scripting/overview
-latestVersion: "7.7.0" # dari GitHub PowerShell/PowerShell (tag) per 17 November 2026
+latestVersion: "7.7.1" # dari GitHub PowerShell/PowerShell (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: PowerShell/PowerShell, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: [terminal-dan-shell]
 alternatives: [bash, python]

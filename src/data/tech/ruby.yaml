@@ -8,7 +8,7 @@ firstRelease: 1995 # sumber: https://www.ruby-lang.org/en/about/ ("Since its pub
 license: Ruby OR BSD-2-Clause # sumber: https://www.ruby-lang.org/en/about/license.txt (lisensi ganda: 2-clause BSDL atau syarat Ruby)
 website: https://www.ruby-lang.org
 docs: https://docs.ruby-lang.org/en/
-latestVersion: "4.0.9" # dari GitHub ruby/ruby (tag) per 17 November 2026
+latestVersion: "4.0.10" # dari GitHub ruby/ruby (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: ruby/ruby, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: []
 alternatives: [python, php, elixir]

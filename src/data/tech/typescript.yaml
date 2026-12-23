@@ -7,7 +7,7 @@ firstRelease: 2012 # sumber: https://devblogs.microsoft.com/typescript/ten-years
 license: Apache-2.0
 website: https://www.typescriptlang.org
 docs: https://www.typescriptlang.org/docs/
-latestVersion: "7.0.2" # dari npm typescript per 16 November 2026
+latestVersion: "7.1.2" # dari npm typescript per 23 Desember 2026
 versionSource: { kind: npm, name: typescript }
 requires: []
 alternatives: [javascript, dart]

@@ -6,7 +6,7 @@ template: A
 license: MIT # sumber: https://julialang.org/ ("made available under the MIT license")
 website: https://julialang.org
 docs: https://docs.julialang.org/en/v1/
-latestVersion: "1.13.4" # dari GitHub JuliaLang/julia (tag) per 17 November 2026
+latestVersion: "1.13.5" # dari GitHub JuliaLang/julia (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: JuliaLang/julia, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: []
 alternatives: [python, r]
