@@ -8,6 +8,7 @@ import CatalogCard from '../../components/CatalogCard.astro';
 import CatalogFilter from '../../components/CatalogFilter.astro';
 import { getAllDomains, getCatalog } from '../../lib/data.ts';
 import { useI18n } from '../../lib/i18n.ts';
+import { WIDE_LAYOUT_HEAD } from '../../lib/layout.ts';
 import { localeParams } from '../../lib/locales.ts';
 
 export const getStaticPaths = (() =>
@@ -18,7 +19,7 @@ const [entries, domains] = await Promise.all([getCatalog(locale), getAllDomains(
 const description = t('dm.catalog.description');
 ---
 
-<StarlightPage frontmatter={{ title: t('dm.nav.catalog'), description, tableOfContents: false }}>
+<StarlightPage frontmatter={{ title: t('dm.nav.catalog'), description, tableOfContents: false, head: WIDE_LAYOUT_HEAD }}>
   <p>{description}</p>
   <CatalogFilter entries={entries} domains={domains}>
     <h2 class="dm-visually-hidden">{t('dm.catalog.list')}</h2>

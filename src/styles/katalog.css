@@ -1,8 +1,10 @@
-/* Halaman domain dan katalog. Warna jalur (--line) dipasang di peta.css. */
-:root[data-lebar]:has(.dm-catalog-grid) {
+/* Halaman domain dan katalog. Warna jalur (--line) dipasang di peta.css.
+   Penandanya ada di <head> (WIDE_LAYOUT_HEAD), bukan kisi kartunya: kisi baru
+   datang belakangan, sehingga isi akan melebar di tengah pemuatan. */
+:root[data-lebar]:has(meta[name='dm-layout'][content='wide']) {
   --sl-content-width: 72rem;
 }
-:root:has(.dm-catalog-grid) .sl-markdown-content > p {
+:root:has(meta[name='dm-layout'][content='wide']) .sl-markdown-content > p {
   max-width: 43rem;
 }
 .dm-domain-summary {
