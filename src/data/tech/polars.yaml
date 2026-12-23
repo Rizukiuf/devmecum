@@ -1,0 +1,22 @@
+name: Polars
+slug: polars
+type: library
+domain: data
+template: B
+license: MIT
+website: https://polars.io
+docs: https://docs.polars.io/
+latestVersion: "2.2.0" # dari PyPI polars per 24 Desember 2026
+versionSource: { kind: pypi, name: polars }
+requires: [python]
+alternatives: [pandas, duckdb, apache-spark]
+tags: [python, rust, dataframe, analisis]
+adoption: berkembang # rilis stabil pertama (1.0.0) 1 Juli 2024, kurang dari 5 tahun lalu, dan unduhan naik (lihat trend); https://pypi.org/project/polars/1.0.0/
+trend: naik # tanpa data survei dua tahun; unduhan PyPI polars x2,33 (Nov 2025 31.515.813 -> Nov 2026 73.289.850), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/polars
+metrics:
+  github: { repo: pola-rs/polars }
+  downloads: { registry: pypi, name: polars }
+useCases:
+  - mengolah data tabel berukuran besar dengan cepat
+  - data yang tidak muat di memori
+  - pengganti pandas untuk pekerjaan berat

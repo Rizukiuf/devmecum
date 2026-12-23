@@ -1,0 +1,22 @@
+name: NumPy
+slug: numpy
+type: library
+domain: data
+template: B
+license: BSD-3-Clause
+website: https://numpy.org
+docs: https://numpy.org/doc/stable/
+latestVersion: "2.5.5" # dari PyPI numpy per 24 Desember 2026
+versionSource: { kind: pypi, name: numpy }
+requires: [python]
+alternatives: []
+tags: [python, array, numerik, komputasi]
+adoption: arus-utama # SO Survey 2024: 21,2% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 20,2% (2023) -> 21,2% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: numpy/numpy }
+  downloads: { registry: pypi, name: numpy }
+useCases:
+  - operasi matematika pada array besar
+  - dasar pustaka data dan machine learning Python
+  - aljabar linear dan statistik

@@ -1,0 +1,21 @@
+name: Matplotlib
+slug: matplotlib
+type: library
+domain: data
+template: B
+website: https://matplotlib.org
+docs: https://matplotlib.org/stable/
+latestVersion: "3.11.2" # dari PyPI matplotlib per 24 Desember 2026
+versionSource: { kind: pypi, name: matplotlib }
+requires: [python, numpy]
+alternatives: [seaborn, plotly]
+tags: [python, grafik, visualisasi]
+adoption: arus-utama # peringkat 1 unduhan PyPI Nov 2026 di antara pustaka visualisasi Python (plotly, altair, seaborn, dash, bokeh): 205.245.838; https://clickpy.clickhouse.com/dashboard/matplotlib
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI matplotlib x1,68 (Nov 2025 121.861.492 -> Nov 2026 205.245.838), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/matplotlib
+metrics:
+  github: { repo: matplotlib/matplotlib }
+  downloads: { registry: pypi, name: matplotlib }
+useCases:
+  - membuat grafik dari data
+  - gambar untuk laporan dan jurnal
+  - menjelajah data di notebook

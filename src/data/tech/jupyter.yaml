@@ -1,0 +1,22 @@
+name: Jupyter
+slug: jupyter
+type: tool
+domain: data
+template: C
+license: BSD-3-Clause
+website: https://jupyter.org
+docs: https://docs.jupyter.org/en/latest/
+latestVersion: "4.7.0" # dari PyPI jupyterlab per 24 Desember 2026
+versionSource: { kind: pypi, name: jupyterlab }
+requires: [python]
+alternatives: []
+tags: [notebook, python, interaktif]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (lingkungan pengembangan): 11,4% responden, peringkat 12, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/dev-ide
+trend: turun # SO 14,1% (2025) -> 11,4% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/dev-ide
+metrics:
+  github: { repo: jupyterlab/jupyterlab }
+  downloads: { registry: pypi, name: jupyterlab }
+useCases:
+  - menulis kode, hasil, dan catatan dalam satu dokumen
+  - menjelajah data dan bereksperimen
+  - bahan ajar interaktif

@@ -1,0 +1,21 @@
+name: Apache Flink
+slug: apache-flink
+type: framework
+domain: data
+template: B
+license: Apache-2.0
+website: https://flink.apache.org
+docs: https://nightlies.apache.org/flink/flink-docs-stable/
+latestVersion: "2.4.0" # dari GitHub apache/flink (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/flink, tagPattern: '^release-(\d+)\.(\d+)\.(\d+)$' }
+requires: [java]
+alternatives: [apache-spark]
+tags: [streaming, realtime, terdistribusi, apache]
+adoption: mapan # bawaan rubrik: rilis terbaru 2.4.0, tanpa angka survei; https://flink.apache.org/downloads/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: apache/flink }
+useCases:
+  - mengolah aliran data saat itu juga
+  - deteksi penipuan waktu nyata
+  - agregasi event terus-menerus

@@ -1,0 +1,16 @@
+name: ETL dan ELT
+slug: etl-and-elt
+type: concept
+domain: data
+template: E
+website: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+docs: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+requires: [sql]
+alternatives: []
+tags: [pipeline, integrasi-data, transformasi]
+adoption: mapan # bawaan rubrik: pola pemindahan data yang dirangkum Azure Architecture Center, tanpa angka survei; https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memindahkan data ke gudang data
+  - membersihkan data sebelum dianalisis
+  - memilih urutan transformasi

@@ -1,0 +1,21 @@
+name: Delta Lake
+slug: delta-lake
+type: standard
+domain: data
+template: E
+license: Apache-2.0
+website: https://delta.io
+docs: https://docs.delta.io/
+latestVersion: "4.5.0" # dari GitHub delta-io/delta (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: delta-io/delta, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [data-warehouse-lakehouse]
+alternatives: [apache-iceberg]
+tags: [format-tabel, data-lake, lakehouse, spark]
+adoption: mapan # bawaan rubrik: rilis terbaru 4.5.0, tanpa angka survei; https://github.com/delta-io/delta/releases/tag/v4.5.0
+trend: turun # tanpa data survei dua tahun; unduhan PyPI delta-spark x0,81 (Nov 2025 30.034.471 -> Nov 2026 24.330.076), turun lebih dari 15%; https://clickpy.clickhouse.com/dashboard/delta-spark
+metrics:
+  github: { repo: delta-io/delta }
+useCases:
+  - tabel dengan transaksi di data lake
+  - lakehouse di Databricks dan Spark
+  - melihat isi tabel pada waktu lampau

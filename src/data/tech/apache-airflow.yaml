@@ -1,0 +1,22 @@
+name: Apache Airflow
+slug: apache-airflow
+type: tool
+domain: data
+template: C
+license: Apache-2.0
+website: https://airflow.apache.org
+docs: https://airflow.apache.org/docs/apache-airflow/stable/
+latestVersion: "3.4.1" # dari PyPI apache-airflow per 24 Desember 2026
+versionSource: { kind: pypi, name: apache-airflow }
+requires: [python]
+alternatives: []
+tags: [orkestrasi, pipeline, python, apache]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon MWAA dan Managed Service for Apache Airflow; https://docs.cloud.google.com/composer/docs/composer-3/composer-overview
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI apache-airflow-core x0,86 (Nov 2025 3.086.507 -> Nov 2026 2.643.275), di antara ambang turun 15% dan 25% di atas pembanding django x1,5 (paket inti; paket apache-airflow dipecah sejak versi 3); https://clickpy.clickhouse.com/dashboard/apache-airflow-core
+metrics:
+  github: { repo: apache/airflow }
+  downloads: { registry: pypi, name: apache-airflow }
+useCases:
+  - menjadwalkan pipeline data
+  - menjalankan tugas yang saling bergantung
+  - memantau dan mengulang tugas yang gagal

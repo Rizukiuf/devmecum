@@ -1,0 +1,16 @@
+name: Snowflake
+slug: snowflake
+type: platform
+domain: data
+template: C
+website: https://www.snowflake.com/en/
+docs: https://docs.snowflake.com/en/
+requires: [sql]
+alternatives: [bigquery, databricks]
+tags: [data-warehouse, cloud, sql]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (database): 4,5% responden, peringkat 18, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 4,1% (2025) -> 4,5% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+useCases:
+  - gudang data perusahaan di cloud
+  - berbagi data antarorganisasi
+  - analisis data dengan SQL

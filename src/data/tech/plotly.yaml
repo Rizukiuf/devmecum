@@ -1,0 +1,22 @@
+name: Plotly
+slug: plotly
+type: library
+domain: data
+template: B
+license: MIT
+website: https://plotly.com/graphing-libraries/
+docs: https://plotly.com/python/
+latestVersion: "7.2.0" # dari PyPI plotly per 24 Desember 2026
+versionSource: { kind: pypi, name: plotly }
+requires: [python]
+alternatives: [matplotlib, seaborn]
+tags: [python, javascript, grafik, interaktif]
+adoption: arus-utama # peringkat 2 unduhan PyPI Nov 2026 di antara pustaka visualisasi Python (matplotlib, altair, seaborn, dash, bokeh): 61.471.133; https://clickpy.clickhouse.com/dashboard/plotly
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI plotly x1,59 (Nov 2025 38.652.109 -> Nov 2026 61.471.133), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/plotly
+metrics:
+  github: { repo: plotly/plotly.py }
+  downloads: { registry: pypi, name: plotly }
+useCases:
+  - grafik interaktif di web
+  - dasbor data dengan Dash
+  - grafik 3D dan peta

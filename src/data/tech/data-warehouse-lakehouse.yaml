@@ -1,0 +1,16 @@
+name: Data warehouse dan lakehouse
+slug: data-warehouse-lakehouse
+type: concept
+domain: data
+template: E
+website: https://learn.microsoft.com/en-us/azure/architecture/databases/
+docs: https://docs.databricks.com/aws/en/lakehouse/
+requires: [sql, database-fundamentals]
+alternatives: []
+tags: [data-warehouse, data-lake, arsitektur]
+adoption: mapan # bawaan rubrik: dijelaskan dalam dokumentasi Databricks, salah satu pengusung istilah lakehouse, tanpa angka survei; https://docs.databricks.com/aws/en/lakehouse/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memusatkan data untuk analisis
+  - memilih antara data warehouse, data lake, dan lakehouse
+  - memisahkan analisis dari database aplikasi

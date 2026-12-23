@@ -1,0 +1,22 @@
+name: Apache Spark
+slug: apache-spark
+type: framework
+domain: data
+template: B
+license: Apache-2.0
+website: https://spark.apache.org
+docs: https://spark.apache.org/docs/latest/
+latestVersion: "4.3.0" # dari PyPI pyspark per 24 Desember 2026
+versionSource: { kind: pypi, name: pyspark }
+requires: [python, sql]
+alternatives: [apache-flink, polars]
+tags: [big-data, terdistribusi, sql, apache]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon EMR dan Managed Service for Apache Spark; https://docs.cloud.google.com/managed-spark/docs/concepts/clusters-overview
+trend: stabil # SO 4,1% (2023) -> 4,4% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: apache/spark }
+  downloads: { registry: pypi, name: pyspark }
+useCases:
+  - mengolah data besar di banyak server
+  - pipeline ETL berskala besar
+  - machine learning pada data besar

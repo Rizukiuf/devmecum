@@ -1,0 +1,21 @@
+name: Apache Hadoop
+slug: hadoop
+type: platform
+domain: data
+template: C
+license: Apache-2.0
+website: https://hadoop.apache.org
+docs: https://hadoop.apache.org/docs/stable/
+latestVersion: "3.5.0" # dari GitHub apache/hadoop (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/hadoop, tagPattern: '^rel/release-(\d+)\.(\d+)\.(\d+)$' }
+requires: [java]
+alternatives: [apache-spark]
+tags: [big-data, hdfs, mapreduce, apache]
+adoption: mapan # bawaan rubrik: masih dirilis (3.5.0 pada 2 April 2026); SO Survey 2024: 2,3% responden; https://hadoop.apache.org/release/3.5.0.html
+trend: stabil # SO 2,3% (2023) -> 2,3% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: apache/hadoop }
+useCases:
+  - memelihara klaster data yang sudah ada
+  - penyimpanan terdistribusi HDFS
+  - pemrosesan batch berskala besar

@@ -1,0 +1,16 @@
+name: Power BI
+slug: power-bi
+type: tool
+domain: data
+template: C
+website: https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi
+docs: https://learn.microsoft.com/en-us/power-bi/
+requires: []
+alternatives: [tableau, metabase]
+tags: [bi, dasbor, microsoft, laporan]
+adoption: mapan # bawaan rubrik: platform analitik bisnis Microsoft yang masih dikembangkan, tanpa angka survei; https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - dasbor dan laporan bisnis
+  - menggabungkan data dari Excel dan database
+  - berbagi laporan di perusahaan

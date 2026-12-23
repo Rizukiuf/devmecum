@@ -1,0 +1,21 @@
+name: Apache Kafka
+slug: apache-kafka
+type: platform
+domain: data
+template: C
+license: Apache-2.0
+website: https://kafka.apache.org
+docs: https://kafka.apache.org/documentation/
+latestVersion: "4.4.0" # dari GitHub apache/kafka (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/kafka, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [message-queue]
+alternatives: []
+tags: [streaming, event, terdistribusi, apache]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon MSK dan Managed Service for Apache Kafka; https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview
+trend: stabil # SO 8,9% (2023) -> 9,4% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: apache/kafka }
+useCases:
+  - aliran event antarlayanan
+  - mengumpulkan log dan metrik
+  - memindahkan perubahan data antarsistem
