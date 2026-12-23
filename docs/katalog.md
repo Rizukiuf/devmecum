@@ -4,7 +4,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 
 ## Aturan
 
-- **Sumber:** benih di Lampiran A rancangan (`docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md`), kecuali baris "Lintas topik: karier" yang menjadi bagian lintas topik M3. Entri bercatatan "Tambahan" berasal dari pelengkapan sesuai §14: masih dipakai industri atau penting untuk belajar, dan punya dokumentasi resmi. Entri konsep (`concept`) cukup bila ada rujukan otoritatif, misalnya badan standar, spesifikasi, atau panduan yang diakui. Pemilik boleh mencoret entri "Tambahan" saat meninjau; dari 441 entri, sekitar 319 berasal dari benih dan 122 adalah tambahan.
+- **Sumber:** benih di Lampiran A rancangan (`docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md`), kecuali baris "Lintas topik: karier" yang menjadi bagian lintas topik M3. Entri bercatatan "Tambahan" berasal dari pelengkapan sesuai §14: masih dipakai industri atau penting untuk belajar, dan punya dokumentasi resmi. Entri konsep (`concept`) cukup bila ada rujukan otoritatif, misalnya badan standar, spesifikasi, atau panduan yang diakui. Pemilik boleh mencoret entri "Tambahan" saat meninjau; dari 440 entri, sekitar 318 berasal dari benih dan 122 adalah tambahan. Benih "Assembly" sengaja tidak didaftarkan: ia bukan satu bahasa atau standar, jadi tidak punya rujukan otoritatif tunggal. Topiknya dicakup `cara-kerja-komputer`.
 - **Dipisah** bila tiap bagian punya dokumentasi dan rilis sendiri (misalnya Svelte dan SvelteKit). **Disatukan** bila konsep selalu dibahas bersama (misalnya TDD dan BDD).
 - **Slug** huruf kecil dan tanda hubung, unik di seluruh katalog, tidak berawalan `uji-`.
 - **`type`** salah satu dari `language`, `framework`, `library`, `tool`, `platform`, `database`, `concept`, `standard`.
@@ -66,7 +66,6 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `haskell` | Haskell | language | A |  |
 | `lua` | Lua | language | A |  |
 | `zig` | Zig | language | A |  |
-| `assembly` | Assembly | language | A | Konsep arsitektur CPU dibahas di fondasi |
 | `webassembly` | WebAssembly | standard | A | Pengecualian: templat A karena punya format teks dan instruksi sendiri |
 | `perl` | Perl | language | A | Tambahan |
 | `fortran` | Fortran | language | A | Tambahan; komputasi ilmiah |
@@ -548,7 +547,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | Domain | Jumlah |
 |---|---|
 | Fondasi (fondasi) | 21 |
-| Bahasa pemrograman (bahasa) | 35 |
+| Bahasa pemrograman (bahasa) | 34 |
 | Web frontend (web-frontend) | 35 |
 | Web backend dan API (web-backend) | 36 |
 | Mobile (mobile) | 15 |
@@ -565,4 +564,4 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | Tools dan produktivitas (tools) | 27 |
 | Game (game) | 9 |
 | Embedded, IoT, dan bidang khusus (embedded) | 16 |
-| **Total** | **441** |
+| **Total** | **440** |

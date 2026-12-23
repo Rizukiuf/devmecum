@@ -320,6 +320,8 @@ devmecum/
 │   ├── run-code-samples.mjs      # jalankan blok kode bertanda dan bandingkan output
 │   ├── check-freshness.mjs       # halaman yang lama tidak diverifikasi
 │   ├── check-versions.mjs        # bandingkan versi dengan registry
+│   ├── check-links.mjs           # periksa tautan eksternal
+│   ├── rolling-issue.mjs         # perbarui satu issue bergulir dari laporan pemantau
 │   ├── update-metrics.mjs        # bintang GitHub dan unduhan paket
 │   └── count-files.mjs           # anggaran file
 ├── tests/                        # Vitest dan Playwright
@@ -328,7 +330,7 @@ devmecum/
 │   ├── superpowers/plans/        # rencana pelaksanaan per tahap
 │   ├── panduan-menulis.md        # standar penulisan
 │   └── rubrik-adopsi.md
-└── .github/workflows/            # ci.yml, deploy.yml, versions.yml, metrics.yml
+└── .github/workflows/            # ci.yml, deploy.yml, pemantau.yml
 ```
 
 ## 9. Menjaga materi tetap mutakhir
@@ -392,8 +394,9 @@ Setiap tahap proyek (bagian 12) melewati siklus ini dan mendapat dokumen rencana
 
 | Perangkat | Fungsi | Catatan |
 |---|---|---|
-| Plugin Superpowers | Alur kerja di 11.2 | `/plugin install superpowers@claude-plugins-official` |
-| Context7 (MCP) | Dokumentasi library terkini saat menulis kode dan materi | Pakai API key gratis milik sendiri; kuota tanpa key cepat habis |
+| Plugin Superpowers | Alur kerja di 11.2 | Scope proyek, di `.claude/settings.json`. Tidak dipakai untuk pekerjaan konten |
+| Plugin Modern Web Guidance | Panduan API web terkini saat mengubah tampilan | Scope proyek, di `.claude/settings.json` |
+| Context7 (konektor claude.ai) | Dokumentasi library terkini saat menulis kode dan materi | Dipasang di akun claude.ai, bukan di `.mcp.json`; nama alatnya `mcp__claude_ai_Context7__*` |
 | Playwright (MCP) atau panel pratinjau desktop | Memeriksa tampilan situs secara visual | Pilih salah satu |
 | `gh` CLI | Issue, pull request, status CI | Lebih hemat konteks daripada server MCP GitHub |
 

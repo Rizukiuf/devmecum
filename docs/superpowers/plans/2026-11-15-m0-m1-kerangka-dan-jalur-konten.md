@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Status:** selesai 16 November 2026 (PR #1 sampai #9). Dokumen ini tinggal sebagai arsip; kotak centangnya tidak diperbarui.
+
 **Goal:** Menyiapkan lingkungan kerja (M0), lalu menayangkan situs Devmecum dengan kerangka aplikasi lengkap dan satu topik (Python) yang ditulis sampai tingkat Ringkasan lewat jalur produksi konten (M1).
 
 **Architecture:** Situs statis Astro + Starlight. Semua aturan (skema, ID, tingkat kematangan, kemutakhiran, sidebar, validasi) ditulis sebagai fungsi murni di `src/lib/*.ts` yang dipakai bersama oleh build Astro dan skrip Node, sehingga satu aturan hanya punya satu implementasi. Tampilan diubah lewat route middleware dan empat override komponen Starlight; konten hanya berupa YAML + MDX. CI di GitHub Actions membangun, menguji, lalu mengunggah hasil build ke Cloudflare Workers Static Assets.
