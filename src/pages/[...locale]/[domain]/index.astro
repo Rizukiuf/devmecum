@@ -7,6 +7,7 @@ import CatalogCard from '../../../components/CatalogCard.astro';
 import { getAllDomains, getCatalog } from '../../../lib/data.ts';
 import { TECH_TYPES } from '../../../lib/enums.ts';
 import { useI18n } from '../../../lib/i18n.ts';
+import { WIDE_LAYOUT_HEAD } from '../../../lib/layout.ts';
 import { localeParams } from '../../../lib/locales.ts';
 
 export const getStaticPaths = (async () => {
@@ -27,7 +28,14 @@ const groups = TECH_TYPES.map((type) => ({
 const headings = groups.map((group) => ({ depth: 2, slug: group.slug, text: group.label }));
 ---
 
-<StarlightPage frontmatter={{ title: domain.name, description: domain.description }} headings={headings}>
+<StarlightPage
+  frontmatter={{
+    title: domain.name,
+    description: domain.description,
+    head: entries.length > 0 ? WIDE_LAYOUT_HEAD : [],
+  }}
+  headings={headings}
+>
   <p>{domain.description}</p>
   <p class="dm-domain-summary">
     {t('dm.domain.count', { total: entries.length })} · <a href={path(`/catalog/?domain=${domain.id}`)}>{t('dm.domain.openCatalog')}</a>

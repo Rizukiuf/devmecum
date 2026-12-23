@@ -264,6 +264,28 @@ test('formulir tampil sebelum skrip filter jalan: kisi kartu tidak bergeser (CLS
   expect(shift).toBe(0);
 });
 
+for (const url of [URL, '/languages/']) {
+  test(`lebar isi ${url} sudah tetap sebelum kisi kartu selesai diunduh`, async ({ page }) => {
+    // Di koneksi lambat browser menggambar halaman dari HTML yang baru datang sebagian.
+    // Aturan lebar yang menunggu kisi kartu akan melebarkan isi di tengah pemuatan.
+    const width = () => page.locator('main .sl-container').first().evaluate((el) => el.getBoundingClientRect().width);
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto(url);
+    const full = await width();
+
+    await page.route(`**${url}`, async (route) => {
+      const response = await route.fetch();
+      const html = await response.text();
+      const cut = html.indexOf('<div class="dm-catalog-grid');
+      expect(cut).toBeGreaterThan(0);
+      await route.fulfill({ response, body: html.slice(0, cut) });
+    });
+    await page.goto(url);
+    await expect(page.locator('.dm-catalog-grid')).toHaveCount(0);
+    expect(await width()).toBe(full);
+  });
+}
+
 test('lencana, tautan, dan popularitas kartu tidak diindeks Pagefind (derau berulang)', async ({ page }) => {
   await page.goto(URL);
   const total = await page.locator(CARD).count();
