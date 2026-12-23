@@ -1,0 +1,16 @@
+name: SwiftUI
+slug: swiftui
+type: framework
+domain: mobile
+template: B
+website: https://developer.apple.com/documentation/swiftui
+docs: https://developer.apple.com/tutorials/swiftui
+requires: [ios, swift]
+alternatives: [uikit, jetpack-compose, flutter]
+tags: [apple, ui, deklaratif, swift]
+adoption: arus-utama # SO Survey 2024: 4,3% responden, peringkat 5 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 3,9% (2023) -> 4,3% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+useCases:
+  - antarmuka aplikasi iPhone dan iPad
+  - satu gaya kode UI untuk semua perangkat Apple
+  - widget dan aplikasi Apple Watch

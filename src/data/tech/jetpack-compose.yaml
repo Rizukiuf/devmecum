@@ -1,0 +1,17 @@
+name: Jetpack Compose
+slug: jetpack-compose
+type: framework
+domain: mobile
+template: B
+license: Apache-2.0
+website: https://developer.android.com/compose
+docs: https://developer.android.com/develop/ui/compose/documentation
+requires: [android, kotlin]
+alternatives: [flutter, swiftui]
+tags: [android, ui, deklaratif, kotlin, google]
+adoption: mapan # bawaan rubrik: perangkat UI yang disarankan Android, rilis 1.13.1 pada 16 Desember 2026, tanpa angka survei; https://developer.android.com/jetpack/androidx/releases/compose
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - antarmuka aplikasi Android baru
+  - mengganti layar lama berbasis View bertahap
+  - antarmuka yang menyesuaikan ukuran layar

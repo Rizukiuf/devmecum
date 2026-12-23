@@ -1,0 +1,16 @@
+name: Publikasi ke Play Store dan App Store
+slug: mobile-app-publishing
+type: concept
+domain: mobile
+template: E
+website: https://support.google.com/googleplay/android-developer/answer/9859152?hl=en
+docs: https://developer.apple.com/app-store/submitting/
+requires: [android, ios]
+alternatives: []
+tags: [play-store, app-store, rilis, distribusi]
+adoption: mapan # bawaan rubrik: langkah wajib untuk menerbitkan aplikasi di Google Play dan App Store, tanpa angka survei; https://developer.apple.com/app-store/submitting/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menerbitkan aplikasi ke Play Store dan App Store
+  - menyiapkan penandatanganan dan data toko
+  - melewati peninjauan aplikasi
