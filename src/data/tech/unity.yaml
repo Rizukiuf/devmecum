@@ -1,0 +1,16 @@
+name: Unity
+slug: unity
+type: framework
+domain: game
+template: B
+website: https://unity.com
+docs: https://docs.unity.com/en-us/engine/current/manual
+requires: [csharp, game-math-and-physics]
+alternatives: [unreal-engine, godot]
+tags: [game-engine, csharp, 3d]
+adoption: khusus # mesin khusus pembuatan game; SO Survey 2024: 5,9% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 6,9% (2023) -> 5,9% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+useCases:
+  - game mobile 2D dan 3D
+  - game lintas platform
+  - aplikasi AR, VR, dan simulasi

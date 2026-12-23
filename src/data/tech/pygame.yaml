@@ -1,0 +1,21 @@
+name: Pygame
+slug: pygame
+type: library
+domain: game
+template: B
+website: https://www.pygame.org
+docs: https://www.pygame.org/docs/
+latestVersion: "2.6.1" # dari PyPI pygame per 24 Desember 2026
+versionSource: { kind: pypi, name: pygame }
+requires: [python]
+alternatives: []
+tags: [python, game, 2d]
+adoption: khusus # pustaka khusus game 2D di Python, rilis terbaru 2.6.1 (September 2024), tanpa angka survei; https://www.pygame.org/docs/
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI pygame x1,03 (Nov 2025 2.559.898 -> Nov 2026 2.636.795), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/pygame
+metrics:
+  github: { repo: pygame/pygame }
+  downloads: { registry: pypi, name: pygame }
+useCases:
+  - game 2D sederhana
+  - belajar Python lewat game
+  - simulasi dan visualisasi kecil

@@ -1,0 +1,21 @@
+name: Godot
+slug: godot
+type: framework
+domain: game
+template: B
+license: MIT
+website: https://godotengine.org
+docs: https://docs.godotengine.org/en/stable/
+latestVersion: "4.8" # dari GitHub godotengine/godot (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: godotengine/godot, tagPattern: '^(\d+)\.(\d+)(?:\.(\d+))?-stable$' }
+requires: [gdscript, game-math-and-physics]
+alternatives: [unity, unreal-engine]
+tags: [game-engine, open-source, 2d]
+adoption: khusus # mesin khusus pembuatan game; SO Survey 2024: 4,4% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 3,1% (2023) -> 4,4% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: godotengine/godot }
+useCases:
+  - game 2D dan 3D ringan
+  - belajar membuat game tanpa biaya lisensi
+  - prototipe game
