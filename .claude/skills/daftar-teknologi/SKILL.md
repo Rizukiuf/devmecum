@@ -9,7 +9,7 @@ Argumen: `$ARGUMENTS` = id domain (mis. `languages`, `web-frontend`) atau satu/l
 
 Bahannya:
 
-- `docs/katalog.md`: daftar yang disetujui, satu tabel per domain. Id domain ada di tanda kurung judul tabel (`## Bahasa pemrograman (bahasa)`). Kolom baris: `slug | Nama | type | Templat | Catatan`. Domain berasal dari tabelnya, bukan dari kolom. Kolom Catatan memuat pengecualian dan petunjuk.
+- `docs/katalog.md`: daftar yang disetujui, satu tabel per domain. Id domain ada di tanda kurung judul tabel (`## Bahasa pemrograman (languages)`). Kolom baris: `slug | Nama | type | Templat | Catatan`. Domain berasal dari tabelnya, bukan dari kolom. Kolom Catatan memuat pengecualian dan petunjuk.
 - `docs/rubrik-adopsi.md`: aturan nilai `adoption` dan `trend`.
 - `docs/panduan-menulis.md` §5: aturan sumber.
 - Skema: `techSchema` di `src/lib/schemas.ts`. Urutan kolom mengikuti kerangka `pnpm new-tech`. Untuk entri nyata yang sudah lengkap, lihat `src/data/tech/python.yaml`.
