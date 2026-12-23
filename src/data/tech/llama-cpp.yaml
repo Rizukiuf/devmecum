@@ -6,7 +6,7 @@ template: B
 license: MIT
 website: https://github.com/ggml-org/llama.cpp
 docs: https://github.com/ggml-org/llama.cpp#readme
-latestVersion: "13667" # dari GitHub ggml-org/llama.cpp (tag) per 24 Desember 2026
+latestVersion: "13675" # dari GitHub ggml-org/llama.cpp (tag) per 24 Desember 2026
 versionSource: { kind: github, repo: ggml-org/llama.cpp, tagPattern: '^b(\d+)$' }
 requires: [open-weight-models, model-quantization]
 alternatives: [ollama, vllm]

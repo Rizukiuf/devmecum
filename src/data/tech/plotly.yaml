@@ -6,7 +6,7 @@ template: B
 license: MIT
 website: https://plotly.com/graphing-libraries/
 docs: https://plotly.com/python/
-latestVersion: "7.2.0" # dari PyPI plotly per 24 Desember 2026
+latestVersion: "7.3.0" # dari PyPI plotly per 24 Desember 2026
 versionSource: { kind: pypi, name: plotly }
 requires: [python]
 alternatives: [matplotlib, seaborn]
