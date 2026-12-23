@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { parse } from 'yaml';
-import { computeStage, STAGE_LABELS, type OutlineChapter } from '../../src/lib/maturity.ts';
+import { computeStage, type OutlineChapter } from '../../src/lib/maturity.ts';
+import { STAGES } from '../../src/lib/enums.ts';
+import dictionary from '../../src/content/i18n/id.json';
 import { templateSchema, type Template } from '../../src/lib/schemas.ts';
 
 const templatesFile = fileURLToPath(new URL('../../src/data/templates.yaml', import.meta.url));
@@ -29,7 +31,7 @@ const withOutline = (input: Input, extra: OutlineChapter): Input => ({
 });
 
 test('label tingkat sesuai rancangan', () => {
-  expect(STAGE_LABELS).toEqual(['Terdaftar', 'Ringkasan', 'Dasar', 'Menengah', 'Lanjut', 'Profesional']);
+  expect(STAGES.map((stage) => dictionary[`dm.stage.${stage}`])).toEqual(['Terdaftar', 'Ringkasan', 'Dasar', 'Menengah', 'Lanjut', 'Profesional']);
 });
 
 test('belum ada halaman terbit → 0', () => {

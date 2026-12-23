@@ -5,111 +5,111 @@
 - id: A
   name: Bahasa pemrograman
   chapters:
-    - { number: 1, title: Ringkasan, level: umum }
-    - { number: 2, title: Pengenalan, level: dasar }
-    - { number: 3, title: Lingkungan kerja, level: dasar }
-    - { number: 4, title: Sintaks dasar, level: dasar }
-    - { number: 5, title: Alur kontrol, level: dasar }
-    - { number: 6, title: Struktur data bawaan, level: dasar }
-    - { number: 7, title: Fungsi, level: menengah }
-    - { number: 8, title: Modul dan paket, level: menengah }
-    - { number: 9, title: Berorientasi objek dan sistem tipe lanjut, level: menengah }
-    - { number: 10, title: Gaya fungsional, level: menengah }
-    - { number: 11, title: Error handling dan debugging, level: menengah }
-    - { number: 12, title: "File, I/O, dan serialisasi", level: menengah }
-    - { number: 13, title: Pustaka standar, level: menengah }
-    - { number: 14, title: Testing, level: menengah }
-    - { number: 15, title: Tooling dan kualitas kode, level: menengah }
-    - { number: 16, title: Konkurensi dan paralelisme, level: lanjut }
-    - { number: 17, title: Memori dan performa, level: lanjut }
-    - { number: 18, title: Metaprogramming dan internals, level: lanjut }
-    - { number: 19, title: Pola desain dan idiom, level: lanjut }
-    - { number: 20, title: Keamanan, level: lanjut }
-    - { number: 21, title: Ekosistem dan framework, level: lanjut }
-    - { number: 22, title: Di dunia profesional, level: profesional }
-    - { number: 23, title: Bekerja dengan AI, level: umum }
-    - { number: 24, title: Evaluasi, level: umum }
-    - { number: 25, title: Latihan dan proyek, level: umum }
-    - { number: 26, title: Referensi, level: umum }
+    - { number: 1, title: Ringkasan, level: umum, translations: { en: { title: "Overview" } } }
+    - { number: 2, title: Pengenalan, level: dasar, translations: { en: { title: "Introduction" } } }
+    - { number: 3, title: Lingkungan kerja, level: dasar, translations: { en: { title: "Development environment" } } }
+    - { number: 4, title: Sintaks dasar, level: dasar, translations: { en: { title: "Basic syntax" } } }
+    - { number: 5, title: Alur kontrol, level: dasar, translations: { en: { title: "Control flow" } } }
+    - { number: 6, title: Struktur data bawaan, level: dasar, translations: { en: { title: "Built-in data structures" } } }
+    - { number: 7, title: Fungsi, level: menengah, translations: { en: { title: "Functions" } } }
+    - { number: 8, title: Modul dan paket, level: menengah, translations: { en: { title: "Modules and packages" } } }
+    - { number: 9, title: Berorientasi objek dan sistem tipe lanjut, level: menengah, translations: { en: { title: "Object orientation and advanced types" } } }
+    - { number: 10, title: Gaya fungsional, level: menengah, translations: { en: { title: "Functional style" } } }
+    - { number: 11, title: Error handling dan debugging, level: menengah, translations: { en: { title: "Error handling and debugging" } } }
+    - { number: 12, title: "File, I/O, dan serialisasi", level: menengah, translations: { en: { title: "Files, I/O, and serialization" } } }
+    - { number: 13, title: Pustaka standar, level: menengah, translations: { en: { title: "Standard library" } } }
+    - { number: 14, title: Testing, level: menengah, translations: { en: { title: "Testing" } } }
+    - { number: 15, title: Tooling dan kualitas kode, level: menengah, translations: { en: { title: "Tooling and code quality" } } }
+    - { number: 16, title: Konkurensi dan paralelisme, level: lanjut, translations: { en: { title: "Concurrency and parallelism" } } }
+    - { number: 17, title: Memori dan performa, level: lanjut, translations: { en: { title: "Memory and performance" } } }
+    - { number: 18, title: Metaprogramming dan internals, level: lanjut, translations: { en: { title: "Metaprogramming and internals" } } }
+    - { number: 19, title: Pola desain dan idiom, level: lanjut, translations: { en: { title: "Design patterns and idioms" } } }
+    - { number: 20, title: Keamanan, level: lanjut, translations: { en: { title: "Security" } } }
+    - { number: 21, title: Ekosistem dan framework, level: lanjut, translations: { en: { title: "Ecosystem and frameworks" } } }
+    - { number: 22, title: Di dunia profesional, level: profesional, translations: { en: { title: "In professional work" } } }
+    - { number: 23, title: Bekerja dengan AI, level: umum, translations: { en: { title: "Working with AI" } } }
+    - { number: 24, title: Evaluasi, level: umum, translations: { en: { title: "Assessment" } } }
+    - { number: 25, title: Latihan dan proyek, level: umum, translations: { en: { title: "Exercises and projects" } } }
+    - { number: 26, title: Referensi, level: umum, translations: { en: { title: "References" } } }
 
 - id: B
   name: Framework dan library
   chapters:
-    - { number: 1, title: Ringkasan, level: umum }
-    - { number: 2, title: Pengenalan, level: dasar }
-    - { number: 3, title: Instalasi dan struktur proyek, level: dasar }
-    - { number: 4, title: Konsep inti, level: dasar }
-    - { number: 5, title: Routing dan navigasi, level: dasar }
-    - { number: 6, title: Data, level: menengah }
-    - { number: 7, title: "Form, validasi, dan input", level: menengah }
-    - { number: 8, title: Tampilan dan styling, level: menengah }
-    - { number: 9, title: Autentikasi dan otorisasi, level: menengah }
-    - { number: 10, title: API dan integrasi layanan, level: menengah }
-    - { number: 11, title: Testing, level: menengah }
-    - { number: 12, title: Performa dan optimisasi, level: lanjut }
-    - { number: 13, title: Keamanan, level: lanjut }
-    - { number: 14, title: Build dan deployment, level: lanjut }
-    - { number: 15, title: Ekosistem dan plugin, level: lanjut }
-    - { number: 16, title: Topik lanjut dan internals, level: lanjut }
-    - { number: 17, title: Di dunia profesional, level: profesional }
-    - { number: 18, title: Bekerja dengan AI, level: umum }
-    - { number: 19, title: Evaluasi, level: umum }
-    - { number: 20, title: Proyek latihan, level: umum }
-    - { number: 21, title: Referensi dan cheat sheet, level: umum }
+    - { number: 1, title: Ringkasan, level: umum, translations: { en: { title: "Overview" } } }
+    - { number: 2, title: Pengenalan, level: dasar, translations: { en: { title: "Introduction" } } }
+    - { number: 3, title: Instalasi dan struktur proyek, level: dasar, translations: { en: { title: "Installation and project structure" } } }
+    - { number: 4, title: Konsep inti, level: dasar, translations: { en: { title: "Core concepts" } } }
+    - { number: 5, title: Routing dan navigasi, level: dasar, translations: { en: { title: "Routing and navigation" } } }
+    - { number: 6, title: Data, level: menengah, translations: { en: { title: "Data" } } }
+    - { number: 7, title: "Form, validasi, dan input", level: menengah, translations: { en: { title: "Forms, validation, and input" } } }
+    - { number: 8, title: Tampilan dan styling, level: menengah, translations: { en: { title: "Views and styling" } } }
+    - { number: 9, title: Autentikasi dan otorisasi, level: menengah, translations: { en: { title: "Authentication and authorization" } } }
+    - { number: 10, title: API dan integrasi layanan, level: menengah, translations: { en: { title: "APIs and service integration" } } }
+    - { number: 11, title: Testing, level: menengah, translations: { en: { title: "Testing" } } }
+    - { number: 12, title: Performa dan optimisasi, level: lanjut, translations: { en: { title: "Performance and optimization" } } }
+    - { number: 13, title: Keamanan, level: lanjut, translations: { en: { title: "Security" } } }
+    - { number: 14, title: Build dan deployment, level: lanjut, translations: { en: { title: "Build and deployment" } } }
+    - { number: 15, title: Ekosistem dan plugin, level: lanjut, translations: { en: { title: "Ecosystem and plugins" } } }
+    - { number: 16, title: Topik lanjut dan internals, level: lanjut, translations: { en: { title: "Advanced topics and internals" } } }
+    - { number: 17, title: Di dunia profesional, level: profesional, translations: { en: { title: "In professional work" } } }
+    - { number: 18, title: Bekerja dengan AI, level: umum, translations: { en: { title: "Working with AI" } } }
+    - { number: 19, title: Evaluasi, level: umum, translations: { en: { title: "Assessment" } } }
+    - { number: 20, title: Proyek latihan, level: umum, translations: { en: { title: "Practice projects" } } }
+    - { number: 21, title: Referensi dan cheat sheet, level: umum, translations: { en: { title: "References and cheat sheet" } } }
 
 - id: C
   name: Tools dan platform
   chapters:
-    - { number: 1, title: Ringkasan, level: umum }
-    - { number: 2, title: Konsep dan arsitektur, level: dasar }
-    - { number: 3, title: Instalasi dan konfigurasi awal, level: dasar }
-    - { number: 4, title: Perintah dan antarmuka inti, level: dasar }
-    - { number: 5, title: Alur kerja harian, level: dasar }
-    - { number: 6, title: Konfigurasi lanjut, level: menengah }
-    - { number: 7, title: "Jaringan, penyimpanan, dan integrasi", level: menengah }
-    - { number: 8, title: Keamanan dan manajemen akses, level: lanjut }
-    - { number: 9, title: Observability dan troubleshooting, level: lanjut }
-    - { number: 10, title: Otomasi dan CI/CD, level: lanjut }
-    - { number: 11, title: Produksi dan skala, level: profesional }
-    - { number: 12, title: Bekerja dengan AI, level: umum }
-    - { number: 13, title: Alternatif dan perbandingan, level: umum }
-    - { number: 14, title: Evaluasi, level: umum }
-    - { number: 15, title: Lab praktik, level: umum }
-    - { number: 16, title: Sertifikasi dan referensi, level: umum }
+    - { number: 1, title: Ringkasan, level: umum, translations: { en: { title: "Overview" } } }
+    - { number: 2, title: Konsep dan arsitektur, level: dasar, translations: { en: { title: "Concepts and architecture" } } }
+    - { number: 3, title: Instalasi dan konfigurasi awal, level: dasar, translations: { en: { title: "Installation and initial setup" } } }
+    - { number: 4, title: Perintah dan antarmuka inti, level: dasar, translations: { en: { title: "Core commands and interface" } } }
+    - { number: 5, title: Alur kerja harian, level: dasar, translations: { en: { title: "Daily workflow" } } }
+    - { number: 6, title: Konfigurasi lanjut, level: menengah, translations: { en: { title: "Advanced configuration" } } }
+    - { number: 7, title: "Jaringan, penyimpanan, dan integrasi", level: menengah, translations: { en: { title: "Networking, storage, and integration" } } }
+    - { number: 8, title: Keamanan dan manajemen akses, level: lanjut, translations: { en: { title: "Security and access management" } } }
+    - { number: 9, title: Observability dan troubleshooting, level: lanjut, translations: { en: { title: "Observability and troubleshooting" } } }
+    - { number: 10, title: Otomasi dan CI/CD, level: lanjut, translations: { en: { title: "Automation and CI/CD" } } }
+    - { number: 11, title: Produksi dan skala, level: profesional, translations: { en: { title: "Production and scale" } } }
+    - { number: 12, title: Bekerja dengan AI, level: umum, translations: { en: { title: "Working with AI" } } }
+    - { number: 13, title: Alternatif dan perbandingan, level: umum, translations: { en: { title: "Alternatives and comparison" } } }
+    - { number: 14, title: Evaluasi, level: umum, translations: { en: { title: "Assessment" } } }
+    - { number: 15, title: Lab praktik, level: umum, translations: { en: { title: "Hands-on labs" } } }
+    - { number: 16, title: Sertifikasi dan referensi, level: umum, translations: { en: { title: "Certifications and references" } } }
 
 - id: D
   name: Database
   chapters:
-    - { number: 1, title: Ringkasan, level: umum }
-    - { number: 2, title: Model data dan arsitektur, level: dasar }
-    - { number: 3, title: Instalasi dan tools klien, level: dasar }
-    - { number: 4, title: Bahasa kueri dasar, level: dasar }
-    - { number: 5, title: Desain skema dan pemodelan data, level: menengah }
-    - { number: 6, title: Kueri lanjut, level: menengah }
-    - { number: 7, title: Indeks dan optimisasi kueri, level: menengah }
-    - { number: 8, title: Transaksi dan konsistensi, level: lanjut }
-    - { number: 9, title: "Replikasi, sharding, ketersediaan tinggi", level: lanjut }
-    - { number: 10, title: "Backup, restore, dan migrasi", level: lanjut }
-    - { number: 11, title: Keamanan, level: lanjut }
-    - { number: 12, title: Integrasi dengan aplikasi, level: lanjut }
-    - { number: 13, title: Operasional di produksi dan cloud, level: profesional }
-    - { number: 14, title: Bekerja dengan AI, level: umum }
-    - { number: 15, title: Evaluasi dan perbandingan, level: umum }
-    - { number: 16, title: Latihan, level: umum }
+    - { number: 1, title: Ringkasan, level: umum, translations: { en: { title: "Overview" } } }
+    - { number: 2, title: Model data dan arsitektur, level: dasar, translations: { en: { title: "Data model and architecture" } } }
+    - { number: 3, title: Instalasi dan tools klien, level: dasar, translations: { en: { title: "Installation and client tools" } } }
+    - { number: 4, title: Bahasa kueri dasar, level: dasar, translations: { en: { title: "Basic query language" } } }
+    - { number: 5, title: Desain skema dan pemodelan data, level: menengah, translations: { en: { title: "Schema design and data modeling" } } }
+    - { number: 6, title: Kueri lanjut, level: menengah, translations: { en: { title: "Advanced queries" } } }
+    - { number: 7, title: Indeks dan optimisasi kueri, level: menengah, translations: { en: { title: "Indexes and query optimization" } } }
+    - { number: 8, title: Transaksi dan konsistensi, level: lanjut, translations: { en: { title: "Transactions and consistency" } } }
+    - { number: 9, title: "Replikasi, sharding, ketersediaan tinggi", level: lanjut, translations: { en: { title: "Replication, sharding, high availability" } } }
+    - { number: 10, title: "Backup, restore, dan migrasi", level: lanjut, translations: { en: { title: "Backup, restore, and migration" } } }
+    - { number: 11, title: Keamanan, level: lanjut, translations: { en: { title: "Security" } } }
+    - { number: 12, title: Integrasi dengan aplikasi, level: lanjut, translations: { en: { title: "Application integration" } } }
+    - { number: 13, title: Operasional di produksi dan cloud, level: profesional, translations: { en: { title: "Running in production and the cloud" } } }
+    - { number: 14, title: Bekerja dengan AI, level: umum, translations: { en: { title: "Working with AI" } } }
+    - { number: 15, title: Evaluasi dan perbandingan, level: umum, translations: { en: { title: "Assessment and comparison" } } }
+    - { number: 16, title: Latihan, level: umum, translations: { en: { title: "Exercises" } } }
 
 - id: E
   name: Konsep dan disiplin
   chapters:
-    - { number: 1, title: Ringkasan dan peta konsep, level: umum }
-    - { number: 2, title: Prasyarat, level: dasar }
-    - { number: 3, title: Konsep inti dan teori, level: dasar }
-    - { number: 4, title: Algoritma dan teknik utama, level: menengah }
-    - { number: 5, title: Implementasi langkah demi langkah, level: menengah }
-    - { number: 6, title: Evaluasi dan metrik, level: menengah }
-    - { number: 7, title: Studi kasus, level: lanjut }
-    - { number: 8, title: Praktik produksi, level: profesional }
-    - { number: 9, title: "Etika, risiko, dan keterbatasan", level: umum }
-    - { number: 10, title: Perkembangan terkini, level: umum }
-    - { number: 11, title: Bekerja dengan AI, level: umum }
-    - { number: 12, title: Latihan dan proyek, level: umum }
-    - { number: 13, title: Referensi, level: umum }
+    - { number: 1, title: Ringkasan dan peta konsep, level: umum, translations: { en: { title: "Overview and concept map" } } }
+    - { number: 2, title: Prasyarat, level: dasar, translations: { en: { title: "Prerequisites" } } }
+    - { number: 3, title: Konsep inti dan teori, level: dasar, translations: { en: { title: "Core concepts and theory" } } }
+    - { number: 4, title: Algoritma dan teknik utama, level: menengah, translations: { en: { title: "Main algorithms and techniques" } } }
+    - { number: 5, title: Implementasi langkah demi langkah, level: menengah, translations: { en: { title: "Step-by-step implementation" } } }
+    - { number: 6, title: Evaluasi dan metrik, level: menengah, translations: { en: { title: "Evaluation and metrics" } } }
+    - { number: 7, title: Studi kasus, level: lanjut, translations: { en: { title: "Case studies" } } }
+    - { number: 8, title: Praktik produksi, level: profesional, translations: { en: { title: "Production practices" } } }
+    - { number: 9, title: "Etika, risiko, dan keterbatasan", level: umum, translations: { en: { title: "Ethics, risks, and limitations" } } }
+    - { number: 10, title: Perkembangan terkini, level: umum, translations: { en: { title: "Recent developments" } } }
+    - { number: 11, title: Bekerja dengan AI, level: umum, translations: { en: { title: "Working with AI" } } }
+    - { number: 12, title: Latihan dan proyek, level: umum, translations: { en: { title: "Exercises and projects" } } }
+    - { number: 13, title: Referensi, level: umum, translations: { en: { title: "References" } } }

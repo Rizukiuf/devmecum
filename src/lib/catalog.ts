@@ -1,9 +1,7 @@
 // Logika katalog teknologi, dipakai halaman Astro dan elemen kustom di browser.
-// Murni: tanpa API Node dan tanpa `astro:content`. Nilai enum diambil dari kunci
-// label supaya berkas ini tidak menarik zod ke bundel browser.
-import { ADOPTION_LABELS, TREND_LABELS, TYPE_LABELS } from './labels.ts';
-import type { Stage } from './maturity.ts';
-import type { Adoption, Domain, Tech, TechType, Trend } from './schemas.ts';
+// Murni: tanpa API Node, tanpa `astro:content`, dan tanpa zod (ikut bundel browser).
+import { ADOPTIONS, STAGES, TECH_TYPES, TRENDS, type Adoption, type Stage, type TechType, type Trend } from './enums.ts';
+import type { Domain, Tech } from './schemas.ts';
 
 export type CatalogEntry = {
   slug: string;
@@ -32,16 +30,13 @@ export type CatalogFilters = {
   q?: string;
 };
 
-const TYPES = Object.keys(TYPE_LABELS) as TechType[];
-const ADOPTIONS = Object.keys(ADOPTION_LABELS) as Adoption[];
-const TRENDS = Object.keys(TREND_LABELS) as Trend[];
-const STAGES: readonly Stage[] = [0, 1, 2, 3, 4, 5];
-
 export function buildCatalog(input: {
   techs: Tech[];
   domains: Domain[];
   stages: Map<string, Stage>;
   hrefs: Map<string, string>;
+  /** Bahasa pengurutan nama; bawaan Indonesia. */
+  locale?: string;
 }): CatalogEntry[] {
   const domains = new Map(input.domains.map((domain) => [domain.id, domain]));
   const entries: CatalogEntry[] = [];
@@ -66,7 +61,7 @@ export function buildCatalog(input: {
       ...(href !== undefined && { href }),
     });
   }
-  return entries.sort((a, b) => a.domainOrder - b.domainOrder || a.name.localeCompare(b.name, 'id'));
+  return entries.sort((a, b) => a.domainOrder - b.domainOrder || a.name.localeCompare(b.name, input.locale ?? 'id'));
 }
 
 function pickEnum<T extends string>(raw: string | null, allowed: readonly T[]): T | undefined {
@@ -82,7 +77,7 @@ export function parseFilters(search: string, domainIds: readonly string[]): Cata
 
   const domain = pickEnum(params.get('domain'), domainIds);
   if (domain !== undefined) filters.domain = domain;
-  const jenis = pickEnum(params.get('jenis'), TYPES);
+  const jenis = pickEnum(params.get('jenis'), TECH_TYPES);
   if (jenis !== undefined) filters.jenis = jenis;
   const tingkat = params.get('tingkat');
   if (tingkat !== null) {

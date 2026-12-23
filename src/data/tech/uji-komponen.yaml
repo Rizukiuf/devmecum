@@ -25,3 +25,8 @@ surveys:
     year: 2026
     value: 42% pengguna
     url: https://example.com/survei
+translations:
+  en:
+    name: Component Test
+    useCases:
+      - testing how components look

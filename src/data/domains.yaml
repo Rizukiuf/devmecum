@@ -7,88 +7,160 @@
   description: "Konsep dasar yang dipakai di semua bidang: cara kerja komputer, algoritma, struktur data, jaringan, dan terminal."
   order: 1
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Fundamentals"
+      description: "Core concepts used in every field: how computers work, algorithms, data structures, networking, and the terminal."
 - id: bahasa
   name: Bahasa pemrograman
   description: "Bahasa untuk menulis program, dari Python, JavaScript, dan Java sampai Rust, Go, dan SQL."
   order: 2
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Programming languages"
+      description: "Languages for writing programs, from Python, JavaScript, and Java to Rust, Go, and SQL."
 - id: web-frontend
   name: Web frontend
   description: "Membangun tampilan di browser: HTML, CSS, framework seperti React dan Vue, serta alat build dan performa web."
   order: 3
   freshnessMonths: 3
+  translations:
+    en:
+      name: "Web frontend"
+      description: "Building what runs in the browser: HTML, CSS, frameworks such as React and Vue, build tools, and web performance."
 - id: web-backend
   name: Web backend dan API
   description: "Sisi server aplikasi web: runtime, framework backend, desain API, autentikasi, caching, dan antrean pesan."
   order: 4
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Web backend and APIs"
+      description: "The server side of web apps: runtimes, backend frameworks, API design, authentication, caching, and message queues."
 - id: mobile
   name: Mobile
   description: "Membuat aplikasi Android dan iOS, baik native maupun lintas platform, sampai terbit di toko aplikasi."
   order: 5
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Mobile"
+      description: "Building Android and iOS apps, native or cross-platform, all the way to the app stores."
 - id: desktop
   name: Desktop
   description: "Membuat aplikasi desktop untuk Windows, macOS, dan Linux dengan Electron, Tauri, Qt, .NET, dan sejenisnya."
   order: 6
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Desktop"
+      description: "Building desktop apps for Windows, macOS, and Linux with Electron, Tauri, Qt, .NET, and similar tools."
 - id: database
   name: Database
   description: "Dasar basis data, database relasional dan NoSQL, ORM, serta database vektor untuk pencarian dan AI."
   order: 7
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Databases"
+      description: "Database basics, relational and NoSQL databases, ORMs, and vector databases for search and AI."
 - id: data
   name: Data dan analitik
   description: "Mengolah dan menganalisis data: pustaka Python untuk data, visualisasi, pipeline data, data warehouse, dan BI."
   order: 8
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Data and analytics"
+      description: "Processing and analyzing data: Python data libraries, visualization, data pipelines, data warehouses, and BI."
 - id: ai-ml
   name: AI dan machine learning
   description: "Machine learning klasik sampai deep learning, computer vision, NLP, dan cara melatih serta menjalankan model."
   order: 9
   freshnessMonths: 6
+  translations:
+    en:
+      name: "AI and machine learning"
+      description: "Classic machine learning to deep learning, computer vision, NLP, and how to train and run models."
 - id: genai
   name: Generative AI dan LLM
   description: "Cara kerja LLM dan membangun aplikasi di atasnya: prompt, RAG, agen AI, fine-tuning, dan evaluasi."
   order: 10
   freshnessMonths: 3
+  translations:
+    en:
+      name: "Generative AI and LLMs"
+      description: "How LLMs work and how to build on them: prompts, RAG, AI agents, fine-tuning, and evaluation."
 - id: cloud
   name: Cloud
   description: "Konsep cloud dan platform utamanya, seperti AWS, Google Cloud, Azure, dan Cloudflare, plus serverless dan biayanya."
   order: 11
   freshnessMonths: 3
+  translations:
+    en:
+      name: "Cloud"
+      description: "Cloud concepts and the main platforms, such as AWS, Google Cloud, Azure, and Cloudflare, plus serverless and costs."
 - id: devops
   name: DevOps dan infrastruktur
   description: "Mengirim dan menjalankan perangkat lunak: Git, Linux, container, Kubernetes, CI/CD, infrastructure as code, dan monitoring."
   order: 12
   freshnessMonths: 6
+  translations:
+    en:
+      name: "DevOps and infrastructure"
+      description: "Shipping and running software: Git, Linux, containers, Kubernetes, CI/CD, infrastructure as code, and monitoring."
 - id: keamanan
   name: Keamanan
   description: "Melindungi aplikasi dan sistem secara defensif: OWASP Top 10, kriptografi, identitas dan akses, serta keamanan cloud."
   order: 13
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Security"
+      description: "Protecting apps and systems defensively: OWASP Top 10, cryptography, identity and access, and cloud security."
 - id: arsitektur
   name: Arsitektur dan rekayasa perangkat lunak
   description: "Merancang dan mengelola perangkat lunak: siklus pengembangan, design patterns, microservices, system design, dan code review."
   order: 14
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Architecture and software engineering"
+      description: "Designing and managing software: development life cycles, design patterns, microservices, system design, and code review."
 - id: testing
   name: Testing dan kualitas
   description: "Memastikan perangkat lunak berjalan benar lewat unit test, end-to-end test, load testing, dan analisis statis."
   order: 15
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Testing and quality"
+      description: "Making sure software works through unit tests, end-to-end tests, load testing, and static analysis."
 - id: tools
   name: Tools dan produktivitas
   description: "Alat kerja sehari-hari developer: editor dan IDE, terminal modern, package manager, serta asisten AI untuk coding."
   order: 16
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Tools and productivity"
+      description: "Everyday developer tools: editors and IDEs, modern terminals, package managers, and AI coding assistants."
 - id: game
   name: Game
   description: "Dasar membuat game: matematika dan fisika game, serta engine seperti Unity, Unreal Engine, dan Godot."
   order: 17
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Games"
+      description: "Game development basics: game math and physics, and engines such as Unity, Unreal Engine, and Godot."
 - id: embedded
   name: "Embedded, IoT, dan bidang khusus"
   description: "Pemrograman perangkat keras dan bidang khusus: Arduino, ESP32, Raspberry Pi, IoT, smart contract, dan komputasi kuantum."
   order: 18
   freshnessMonths: 6
+  translations:
+    en:
+      name: "Embedded, IoT, and special fields"
+      description: "Hardware programming and special fields: Arduino, ESP32, Raspberry Pi, IoT, smart contracts, and quantum computing."

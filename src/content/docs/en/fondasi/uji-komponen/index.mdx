@@ -1,0 +1,43 @@
+---
+title: Component Test
+description: A test page in English. Not real content.
+tech: uji-komponen
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.0"
+lastVerified: 2026-11-01
+factChecked: 2026-11-01
+sources:
+  - https://example.com/docs
+  - https://example.com/rilis
+codeTested: true
+tags: [uji]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+This page is not real content. Automated tests use it to check pages in a second language.
+
+## Fact sheet
+
+<TechCard />
+
+## Strengths and weaknesses
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- First strength
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- First weakness
+
+</Fragment>
+</ProsCons>
+
+<VersionNote version="1.1">A note tied to a version.</VersionNote>

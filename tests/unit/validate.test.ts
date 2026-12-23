@@ -398,3 +398,23 @@ test('halaman yang dilewati tidak diperiksa', async () => {
   const root = await makeProject({ [PY + '27-bonus/ekstra.mdx']: page({ ...bab4, chapter: 27 }) });
   expect(validateProject(await loadProject(root, { pages: () => false }), NOW)).toEqual([]);
 });
+
+const EN_PY = 'src/content/docs/en/bahasa/python/';
+
+test('halaman terjemahan mengikuti aturan yang sama dan tidak dianggap slug kembar', async () => {
+  expect(await problems({ [EN_PY + 'index.mdx']: page({ ...ringkasan, description: 'Python overview.' }) })).toEqual([]);
+  await expectOneError({ [EN_PY + 'index.mdx']: page({ ...ringkasan, chapter: 2 }) }, EN_PY + 'index.mdx', 'Ringkasan');
+});
+
+test('terjemahan tanpa halaman asli ditolak', async () => {
+  const file = EN_PY + '04-sintaks-dasar/variabel.mdx';
+  await expectOneError({ [file]: page(bab4) }, file, 'Terjemahan tanpa halaman asli');
+});
+
+test('terjemahan data teknologi: bahasa dan kolom harus dikenal', async () => {
+  const file = 'src/data/tech/python.yaml';
+  const withEn = (body: string) => ({ [file]: `${pythonYaml}translations: { ${body} }\n` });
+  expect(await problems(withEn('en: { useCases: [automation] }'))).toEqual([]);
+  await expectOneError(withEn('xx: { useCases: [automation] }'), file, 'translations');
+  await expectOneError(withEn('en: { license: MIT }'), file, 'license');
+});

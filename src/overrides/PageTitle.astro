@@ -5,18 +5,20 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import FreshnessStamp from '../components/FreshnessStamp.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import { getDomain, getTech, getTemplate } from '../lib/data.ts';
+import { useI18n } from '../lib/i18n.ts';
 
+const { locale, t, path } = useI18n(Astro);
 const { title, tech: techSlug, chapter, level } = Astro.locals.starlightRoute.entry.data;
-const tech = techSlug === undefined ? undefined : await getTech(techSlug);
-const domain = tech === undefined ? undefined : await getDomain(tech.domain);
-const template = tech === undefined ? undefined : await getTemplate(tech.template);
+const tech = techSlug === undefined ? undefined : await getTech(techSlug, locale);
+const domain = tech === undefined ? undefined : await getDomain(tech.domain, locale);
+const template = tech === undefined ? undefined : await getTemplate(tech.template, locale);
 
 const crumbs: { label: string; href?: string }[] = [];
 if (tech !== undefined) {
-  const techHref = `/${tech.domain}/${tech.slug}/`;
+  const techHref = path(`/${tech.domain}/${tech.slug}/`);
   const chapterTitle = chapter === 1 ? undefined : template?.chapters.find((item) => item.number === chapter)?.title;
-  crumbs.push({ label: 'Beranda', href: '/' });
-  if (domain !== undefined) crumbs.push({ label: domain.name, href: `/${domain.id}/` });
+  crumbs.push({ label: t('dm.nav.home'), href: path('/') });
+  if (domain !== undefined) crumbs.push({ label: domain.name, href: path(`/${domain.id}/`) });
   crumbs.push(chapterTitle === undefined ? { label: tech.name } : { label: tech.name, href: techHref });
   if (chapterTitle !== undefined) crumbs.push({ label: chapterTitle });
 }

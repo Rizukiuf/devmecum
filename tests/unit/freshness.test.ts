@@ -29,6 +29,7 @@ test('tepat di batas belum usang, sehari sesudahnya usang', () => {
 test('tanggal tampil sama dengan frontmatter di zona waktu mana pun', () => {
   expect(formatDate(d('2026-11-14'))).toBe('14 November 2026');
   expect(formatDate(d('2026-01-01'))).toBe('1 Januari 2026');
+  expect(formatDate(d('2026-01-01'), 'en')).toBe('January 1, 2026');
 });
 
 test('today membaca DEVMECUM_TODAY', () => {

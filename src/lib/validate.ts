@@ -7,6 +7,7 @@ import { mapLimit } from './concurrency.ts';
 import { formatDate } from './freshness.ts';
 import { findCycle } from './graph.ts';
 import { parseFrontmatter } from './frontmatter.ts';
+import { DEFAULT_LOCALE, splitLocale } from './locales.ts';
 import { buildIdIndex, pageSlug, parseId, type IdIndex } from './ids.ts';
 import {
   domainSchema,
@@ -177,19 +178,23 @@ export function validateProject(project: Project, now: Date): Problem[] {
 
   // --- Halaman (V5–V9, V11, V12) ---
   const known: KnownPage[] = [];
+  /** Halaman terjemahan (`<bahasa>/…`): aturannya sama, tetapi tidak membentuk ID baru. */
+  const translated: KnownPage[] = [];
   // Halaman yang tidak dibaca: tech diturunkan dari path (`<domain>/<tech>/…`)
   // hanya untuk indeks ID, tanpa pemeriksaan apa pun.
   const unread: { tech: string; relPath: string }[] = [];
 
   for (const page of project.pages) {
+    const { locale, rest: docsPath } = splitLocale(page.docsPath);
     if (page.skipped) {
-      const [domain, techSlug, ...rest] = page.docsPath.split('/');
+      if (locale !== DEFAULT_LOCALE) continue;
+      const [domain, techSlug, ...rest] = docsPath.split('/');
       if (rest.length > 0 && techs.get(techSlug!)?.domain === domain) {
         unread.push({ tech: techSlug!, relPath: rest.join('/') });
       }
       continue;
     }
-    const domainIndex = /^([^/]+)[/]index[.]mdx?$/.exec(page.docsPath);
+    const domainIndex = /^([^/]+)[/]index[.]mdx?$/.exec(docsPath);
     if (domainIndex !== null && domainIds.has(domainIndex[1]!)) {
       error(page.file, 'Halaman domain dibangkitkan otomatis dari src/data/domains.yaml');
       continue;
@@ -209,7 +214,7 @@ export function validateProject(project: Project, now: Date): Problem[] {
       continue;
     }
     const meta = result.data;
-    const segments = page.docsPath.split('/');
+    const segments = docsPath.split('/');
     const insideDomain = domainIds.has(segments[0]!) && segments.length >= 3;
 
     if (meta.tech === undefined) {
@@ -223,8 +228,9 @@ export function validateProject(project: Project, now: Date): Problem[] {
       continue;
     }
     const folder = `${tech.domain}/${tech.slug}/`;
-    if (!page.docsPath.startsWith(folder)) {
-      error(page.file, `Halaman teknologi "${tech.slug}" harus berada di ${DOCS_DIR}/${folder}`);
+    if (!docsPath.startsWith(folder)) {
+      const base = locale === DEFAULT_LOCALE ? DOCS_DIR : `${DOCS_DIR}/${locale}`;
+      error(page.file, `Halaman teknologi "${tech.slug}" harus berada di ${base}/${folder}`);
       continue;
     }
 
@@ -235,9 +241,9 @@ export function validateProject(project: Project, now: Date): Problem[] {
       }
     }
 
-    const relPath = page.docsPath.slice(folder.length);
+    const relPath = docsPath.slice(folder.length);
     const slug = pageSlug(relPath);
-    known.push({ file: page.file, tech: tech.slug, relPath, slug, meta });
+    (locale === DEFAULT_LOCALE ? known : translated).push({ file: page.file, tech: tech.slug, relPath, slug, meta });
 
     const isIndex = /^index\.mdx?$/.test(relPath);
     if (isIndex) {
@@ -286,6 +292,14 @@ export function validateProject(project: Project, now: Date): Problem[] {
     const first = firstBySlug.get(id);
     if (first === undefined) firstBySlug.set(id, page);
     else error(page.file, `Slug halaman "${page.slug}" sudah dipakai ${first.file}; ID ${id} harus unik`);
+  }
+
+  // Terjemahan selalu punya halaman asli: struktur situs mengikuti bahasa bawaan.
+  const withoutExt = (path: string) => path.replace(/\.mdx?$/, '');
+  const originals = new Set(project.pages.map((page) => withoutExt(page.docsPath)));
+  for (const { file } of translated) {
+    const { rest } = splitLocale(file.slice(DOCS_DIR.length + 1));
+    if (!originals.has(withoutExt(rest))) error(file, `Terjemahan tanpa halaman asli: ${DOCS_DIR}/${rest} belum ada`);
   }
 
   // --- Rujukan ID (V3, V4, V10) ---
@@ -352,7 +366,7 @@ export function validateProject(project: Project, now: Date): Problem[] {
     }
   }
 
-  for (const page of known) {
+  for (const page of [...known, ...translated]) {
     for (const id of page.meta.prerequisites) {
       const problem = checkId(id, index);
       if (problem) {

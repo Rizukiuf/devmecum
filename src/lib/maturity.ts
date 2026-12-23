@@ -1,11 +1,10 @@
 // Tingkat kematangan topik (rancangan §5.3). Dihitung dari halaman yang sudah
 // terbit, tidak pernah diisi tangan, supaya lencana tidak bisa mengklaim lebih
 // dari yang ada.
-import type { Level, Template } from './schemas.ts';
+import type { Level, Stage } from './enums.ts';
+import type { Template } from './schemas.ts';
 
-export type Stage = 0 | 1 | 2 | 3 | 4 | 5;
-
-export const STAGE_LABELS = ['Terdaftar', 'Ringkasan', 'Dasar', 'Menengah', 'Lanjut', 'Profesional'] as const;
+export type { Stage } from './enums.ts';
 
 /** Satu bab di `outline.yaml`: daftar slug halamannya, atau tanda tidak berlaku. */
 export type OutlineChapter =

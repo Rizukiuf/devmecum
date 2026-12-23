@@ -25,6 +25,7 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 
 - Pekerjaan konten (`src/content/`, `src/data/tech/`) tidak boleh mengubah kode aplikasi (`src/lib/`, `src/components/`, `src/overrides/`, `src/pages/`, `scripts/`, berkas konfigurasi) dalam PR yang sama, dan sebaliknya.
 - `src/data/domains.yaml` dan `src/data/templates.yaml` adalah data struktur yang dikunci tes unit; keduanya diubah lewat PR aplikasi bersama tesnya.
+- `src/content/i18n/` (teks antarmuka) termasuk aplikasi, bukan konten.
 - `pnpm-lock.yaml` dan `src/data/metrics/` hanya diubah oleh alat, tidak diedit tangan.
 - Menambah teknologi tidak boleh menuntut perubahan kode: cukup satu file YAML dan satu folder MDX.
 
@@ -35,6 +36,7 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 - File di `src/lib/` harus bisa diimpor langsung oleh Node: hanya sintaks TypeScript yang bisa dihapus, impor relatif berakhiran `.ts`.
 - Zod diimpor dari `astro/zod`.
 - Jalankan Claude Code dari root repo. Hook memakai `${CLAUDE_PROJECT_DIR}`, yang mengikuti folder tempat sesi dimulai; dari subfolder, hook tidak menemukan skripnya dan perlindungan file tidak berjalan.
+- Teks yang dibaca pengunjung, tautan internal, tanggal, dan angka di komponen lewat `useI18n` (`src/lib/i18n.ts`), tidak ditulis langsung. Lihat `docs/menambah-bahasa.md`.
 - Rujukan antarhalaman memakai ID (`python`, `python/variabel-tipe-data`), bukan path atau URL.
 
 ## Perkakas Claude Code

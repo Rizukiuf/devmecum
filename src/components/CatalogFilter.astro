@@ -8,41 +8,42 @@
 // terdorong ke bawah (CLS) pada halaman besar. Situs ini tidak memasang CSP
 // (tidak ada header/meta CSP), dan Starlight sendiri memakai skrip inline.
 import type { CatalogEntry } from '../lib/catalog.ts';
-import { ADOPTION_LABELS, TREND_LABELS, TYPE_LABELS } from '../lib/labels.ts';
-import { STAGE_LABELS } from '../lib/maturity.ts';
-import type { Domain, TechType } from '../lib/schemas.ts';
+import { ADOPTIONS, STAGES, TECH_TYPES, TRENDS } from '../lib/enums.ts';
+import { useI18n } from '../lib/i18n.ts';
+import type { Domain } from '../lib/schemas.ts';
 
 interface Props {
   entries: CatalogEntry[];
   domains: Domain[];
 }
 const { entries, domains } = Astro.props;
+const { t } = useI18n(Astro);
 
 const presentTypes = new Set(entries.map((entry) => entry.type));
 const selects = [
-  { name: 'domain', label: 'Domain', options: domains.map((domain) => [domain.id, domain.name]) },
+  { name: 'domain', label: t('dm.catalog.domain'), options: domains.map((domain) => [domain.id, domain.name]) },
   {
     name: 'jenis',
-    label: 'Jenis',
-    options: (Object.keys(TYPE_LABELS) as TechType[])
-      .filter((type) => presentTypes.has(type))
-      .map((type) => [type, TYPE_LABELS[type]]),
+    label: t('dm.tech.type'),
+    options: TECH_TYPES.filter((type) => presentTypes.has(type)).map((type) => [type, t(`dm.type.${type}`)]),
   },
-  { name: 'tingkat', label: 'Kematangan', options: STAGE_LABELS.map((label, stage) => [String(stage), label]) },
-  { name: 'adopsi', label: 'Adopsi', options: Object.entries(ADOPTION_LABELS) },
-  { name: 'tren', label: 'Tren', options: Object.entries(TREND_LABELS) },
+  { name: 'tingkat', label: t('dm.tech.stage'), options: STAGES.map((stage) => [String(stage), t(`dm.stage.${stage}`)]) },
+  { name: 'adopsi', label: t('dm.tech.adoption'), options: ADOPTIONS.map((value) => [value, t(`dm.adoption.${value}`)]) },
+  { name: 'tren', label: t('dm.tech.trend'), options: TRENDS.map((value) => [value, t(`dm.trend.${value}`)]) },
 ];
 const total = entries.length;
+// Kalimat penghitung untuk skrip di browser, dengan tempat angka yang masih terbuka.
+const countTemplate = t('dm.catalog.count', { shown: '{shown}', total: '{total}' });
 ---
 
 <dm-catalog-filter class="dm-catalog-filter">
-  <form class="not-content" role="search" aria-label="Filter katalog" hidden>
+  <form class="not-content" role="search" aria-label={t('dm.catalog.filter')} hidden>
     {
       selects.map((select) => (
         <div class="dm-catalog-field">
           <label for={`dm-filter-${select.name}`}>{select.label}</label>
           <select id={`dm-filter-${select.name}`} name={select.name}>
-            <option value="">Semua</option>
+            <option value="">{t('dm.catalog.all')}</option>
             {select.options.map(([value, label]) => (
               <option value={value}>{label}</option>
             ))}
@@ -51,25 +52,24 @@ const total = entries.length;
       ))
     }
     <div class="dm-catalog-field dm-catalog-field-search">
-      <label for="dm-filter-q">Cari nama</label>
+      <label for="dm-filter-q">{t('dm.catalog.search')}</label>
       <input id="dm-filter-q" name="q" type="search" autocomplete="off" />
     </div>
     <div class="dm-catalog-actions">
-      <p class="dm-catalog-count" aria-live="polite">Menampilkan {total} dari {total} teknologi</p>
-      <button type="button" class="dm-catalog-reset">Atur ulang</button>
+      <p class="dm-catalog-count" aria-live="polite" data-template={countTemplate}>{t('dm.catalog.count', { shown: total, total })}</p>
+      <button type="button" class="dm-catalog-reset">{t('dm.catalog.reset')}</button>
     </div>
   </form>
   <script is:inline>
     document.currentScript.previousElementSibling.hidden = false;
   </script>
-  <p class="dm-catalog-empty" hidden>Tidak ada teknologi yang cocok dengan filter ini.</p>
+  <p class="dm-catalog-empty" hidden>{t('dm.catalog.empty')}</p>
   <slot />
 </dm-catalog-filter>
 
 <script>
   import { filtersToSearch, matchesFilters, parseFilters, type FilterableEntry } from '../lib/catalog.ts';
-  import type { Stage } from '../lib/maturity.ts';
-  import type { Adoption, TechType, Trend } from '../lib/schemas.ts';
+  import type { Adoption, Stage, TechType, Trend } from '../lib/enums.ts';
 
   type Control = HTMLSelectElement | HTMLInputElement;
 
@@ -126,7 +126,9 @@ const total = entries.length;
           card.hidden = !match;
           if (match) shown += 1;
         }
-        const text = `Menampilkan ${shown} dari ${cards.length} teknologi`;
+        const text = (count.dataset.template ?? '')
+          .replace('{shown}', String(shown))
+          .replace('{total}', String(cards.length));
         if (count.textContent !== text) count.textContent = text;
         empty.hidden = shown !== 0;
 

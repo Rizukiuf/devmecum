@@ -1,78 +1,33 @@
 ---
 // Tombol "Tampilan" dan dialog pengaturannya. Logikanya ada di custom element
 // `dm-display-settings` (TypeScript biasa, tanpa framework UI).
-const fields = [
-  {
-    key: 'tema',
-    label: 'Tema',
-    options: [
-      ['auto', 'Ikuti sistem'],
-      ['light', 'Terang'],
-      ['dark', 'Gelap'],
-      ['sepia', 'Sepia'],
-      ['contrast', 'Kontras tinggi'],
-    ],
-  },
-  {
-    key: 'aksen',
-    label: 'Warna aksen',
-    options: [
-      ['biru', 'Biru'],
-      ['hijau', 'Hijau'],
-      ['ungu', 'Ungu'],
-      ['jingga', 'Jingga'],
-    ],
-  },
-  {
-    key: 'huruf',
-    label: 'Ukuran huruf',
-    options: [
-      ['kecil', 'Kecil'],
-      ['normal', 'Normal'],
-      ['besar', 'Besar'],
-      ['sangat-besar', 'Sangat besar'],
-    ],
-  },
-  {
-    key: 'lebar',
-    label: 'Lebar konten',
-    options: [
-      ['sempit', 'Sempit'],
-      ['normal', 'Normal'],
-      ['lebar', 'Lebar'],
-    ],
-  },
-  {
-    key: 'fontKode',
-    label: 'Font kode',
-    options: [
-      ['bawaan', 'Bawaan'],
-      ['klasik', 'Klasik'],
-      ['lokal', 'Font terpasang'],
-    ],
-  },
-] as const;
+import { useI18n } from '../lib/i18n.ts';
+import { PREF_OPTIONS, type Prefs } from '../lib/prefs.ts';
+
+const { t } = useI18n(Astro);
+const fields = Object.entries(PREF_OPTIONS) as [keyof Prefs, readonly string[]][];
+const optionText = (key: string, value: string) => t(`dm.display.${key}.${value}` as Parameters<typeof t>[0]);
 ---
 
 <dm-display-settings>
-  <button type="button" class="dm-ds-open" aria-haspopup="dialog">Tampilan</button>
-  <dialog class="dm-ds-dialog" aria-label="Pengaturan tampilan">
+  <button type="button" class="dm-ds-open" aria-haspopup="dialog">{t('dm.display.open')}</button>
+  <dialog class="dm-ds-dialog" aria-label={t('dm.display.dialog')}>
     <form method="dialog">
-      <p class="dm-ds-title">Tampilan</p>
+      <p class="dm-ds-title">{t('dm.display.open')}</p>
       {
-        fields.map((field) => (
+        fields.map(([key, values]) => (
           <label class="dm-ds-field">
-            <span>{field.label}</span>
-            <select data-pref={field.key}>
-              {field.options.map(([value, label]) => (
-                <option value={value}>{label}</option>
+            <span>{t(`dm.display.${key}`)}</span>
+            <select data-pref={key}>
+              {values.map((value) => (
+                <option value={value}>{optionText(key, value)}</option>
               ))}
             </select>
           </label>
         ))
       }
-      <p class="dm-ds-note">Tersimpan di browser ini saja.</p>
-      <button type="submit" class="dm-ds-close">Tutup</button>
+      <p class="dm-ds-note">{t('dm.display.note')}</p>
+      <button type="submit" class="dm-ds-close">{t('dm.display.close')}</button>
     </form>
   </dialog>
 </dm-display-settings>
