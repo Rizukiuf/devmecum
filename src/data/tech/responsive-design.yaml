@@ -1,0 +1,16 @@
+name: Desain responsif
+slug: responsive-design
+type: concept
+domain: web-frontend
+template: E
+website: https://www.w3.org/TR/mediaqueries-4/
+docs: https://alistapart.com/article/responsive-web-design/
+requires: [css]
+alternatives: []
+tags: [responsif, tata-letak, media-queries]
+adoption: mapan # bawaan rubrik: Media Queries Level 4 dikembangkan W3C, tanpa angka survei; https://www.w3.org/TR/mediaqueries-4/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - satu situs untuk ponsel, tablet, dan desktop
+  - tata letak yang mengikuti ukuran layar
+  - gambar yang sesuai dengan perangkat

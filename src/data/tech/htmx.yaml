@@ -1,0 +1,22 @@
+name: htmx
+slug: htmx
+type: library
+domain: web-frontend
+template: B
+license: 0BSD
+website: https://htmx.org
+docs: https://htmx.org/docs/
+latestVersion: "2.0.11" # dari npm htmx.org per 24 Desember 2026
+versionSource: { kind: npm, name: htmx.org }
+requires: [html, http]
+alternatives: [react, vue]
+tags: [hypermedia, html, ajax]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 5,4% responden, peringkat 24, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: naik # SO 3,3% (2024) -> 5,4% (2026); https://survey.stackoverflow.co/2024/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: bigskysoftware/htmx }
+  downloads: { registry: npm, name: htmx.org }
+useCases:
+  - interaksi halaman tanpa menulis banyak JavaScript
+  - aplikasi web yang HTML-nya dibuat server
+  - memperbarui sebagian halaman

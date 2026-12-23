@@ -1,0 +1,16 @@
+name: Aksesibilitas web
+slug: web-accessibility
+type: standard
+domain: web-frontend
+template: E
+website: https://www.w3.org/WAI/standards-guidelines/wcag/
+docs: https://www.w3.org/TR/WCAG22/
+requires: [html]
+alternatives: []
+tags: [aksesibilitas, wcag, wai-aria, inklusif]
+adoption: mapan # bawaan rubrik: WCAG 2.2 berstatus W3C Recommendation, tanpa angka survei; https://www.w3.org/TR/WCAG22/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - situs yang bisa dipakai pengguna disabilitas
+  - memenuhi standar WCAG
+  - audit antarmuka dengan pembaca layar dan papan ketik

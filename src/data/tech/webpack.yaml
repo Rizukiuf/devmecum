@@ -1,0 +1,22 @@
+name: webpack
+slug: webpack
+type: tool
+domain: web-frontend
+template: C
+license: MIT
+website: https://webpack.js.org
+docs: https://webpack.js.org/concepts/
+latestVersion: "5.114.2" # dari npm webpack per 24 Desember 2026
+versionSource: { kind: npm, name: webpack }
+requires: [javascript]
+alternatives: [vite]
+tags: [bundler, build-tool, javascript]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (alat cloud, build, dan paket): 14,7% responden, peringkat 22, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: turun # SO 18,4% (2025) -> 14,7% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: webpack/webpack }
+  downloads: { registry: npm, name: webpack }
+useCases:
+  - membundel aplikasi JavaScript
+  - proyek lama dengan konfigurasi build khusus
+  - berbagi modul antaraplikasi lewat Module Federation

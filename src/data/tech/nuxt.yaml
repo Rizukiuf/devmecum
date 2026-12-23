@@ -1,0 +1,22 @@
+name: Nuxt
+slug: nuxt
+type: framework
+domain: web-frontend
+template: B
+license: MIT
+website: https://nuxt.com
+docs: https://nuxt.com/docs/4.x/getting-started/introduction
+latestVersion: "4.7.1" # dari npm nuxt per 24 Desember 2026
+versionSource: { kind: npm, name: nuxt }
+requires: [vue]
+alternatives: [nextjs, sveltekit, astro]
+tags: [vue, full-stack, ssr]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 4,4% responden, peringkat 25, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 4,0% (2025) -> 4,4% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: nuxt/nuxt }
+  downloads: { registry: npm, name: nuxt }
+useCases:
+  - aplikasi Vue dengan rendering di server
+  - situs statis berbasis Vue
+  - aplikasi full-stack dengan Vue

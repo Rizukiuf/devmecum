@@ -1,0 +1,22 @@
+name: MUI (Material UI)
+slug: mui
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://mui.com/material-ui/
+docs: https://mui.com/material-ui/getting-started/
+latestVersion: "9.6.0" # dari npm @mui/material per 24 Desember 2026
+versionSource: { kind: npm, name: "@mui/material" }
+requires: [react]
+alternatives: [shadcn-ui, bootstrap]
+tags: [komponen-ui, react, material-design]
+adoption: arus-utama # peringkat 1 unduhan npm Nov 2026 di antara pustaka komponen UI (bootstrap, antd, @mantine/core, @chakra-ui/react, react-bootstrap): 59.807.614; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mui/material
+trend: stabil # tanpa data survei dua tahun; unduhan npm x2,4 (Nov 2025 25.201.139 -> Nov 2026 59.807.614), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@mui/material , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mui/material
+metrics:
+  github: { repo: mui/material-ui }
+  downloads: { registry: npm, name: "@mui/material" }
+useCases:
+  - aplikasi React bergaya Material Design
+  - dasbor dan aplikasi internal
+  - komponen siap pakai dengan tema

@@ -1,0 +1,16 @@
+name: HTML
+slug: html
+type: standard
+domain: web-frontend
+template: B
+website: https://html.spec.whatwg.org/multipage/
+docs: https://developer.mozilla.org/en-US/docs/Web/HTML
+requires: []
+alternatives: []
+tags: [markup, web, semantik, whatwg]
+adoption: arus-utama # SO Survey 2026 (bahasa, HTML/CSS digabung): 58,2% responden, peringkat 3; https://survey.stackoverflow.co/2026/technology/data/languages
+trend: turun # SO HTML/CSS 61,9% (2025) -> 58,2% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/languages
+useCases:
+  - menyusun struktur halaman web
+  - formulir dan konten multimedia
+  - markup semantik yang mudah diakses

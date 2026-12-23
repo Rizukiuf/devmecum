@@ -1,0 +1,23 @@
+name: Vue
+slug: vue
+type: framework
+domain: web-frontend
+template: B
+creator: Evan You # sumber: https://vuejs.org/about/faq
+license: MIT
+website: https://vuejs.org
+docs: https://vuejs.org/guide/introduction.html
+latestVersion: "3.5.48" # dari npm vue per 24 Desember 2026
+versionSource: { kind: npm, name: vue }
+requires: [javascript, web-api-dom]
+alternatives: [react, angular, svelte, solidjs]
+tags: [ui, komponen, reaktif, frontend]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 17,2% responden, peringkat 7, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 17,6% (2025) -> 17,2% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: vuejs/core }
+  downloads: { registry: npm, name: vue }
+useCases:
+  - antarmuka web interaktif berbasis komponen
+  - menambah interaksi ke halaman yang sudah ada
+  - aplikasi satu halaman

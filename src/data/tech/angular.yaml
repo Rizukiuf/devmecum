@@ -1,0 +1,22 @@
+name: Angular
+slug: angular
+type: framework
+domain: web-frontend
+template: B
+license: MIT
+website: https://angular.dev
+docs: https://angular.dev/overview
+latestVersion: "22.3.4" # dari npm @angular/core per 24 Desember 2026
+versionSource: { kind: npm, name: "@angular/core" }
+requires: [typescript, web-api-dom]
+alternatives: [react, vue, svelte]
+tags: [ui, typescript, enterprise, frontend]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 16,0% responden, peringkat 8, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: turun # SO 18,2% (2025) -> 16,0% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: angular/angular }
+  downloads: { registry: npm, name: "@angular/core" }
+useCases:
+  - aplikasi web berskala besar
+  - aplikasi internal perusahaan
+  - aplikasi satu halaman dengan struktur baku

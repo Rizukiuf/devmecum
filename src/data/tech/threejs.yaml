@@ -1,0 +1,22 @@
+name: Three.js
+slug: threejs
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://threejs.org
+docs: https://threejs.org/docs/
+latestVersion: "0.188.0" # dari npm three per 24 Desember 2026
+versionSource: { kind: npm, name: three }
+requires: [javascript, web-api-dom]
+alternatives: []
+tags: [3d, webgl, grafis]
+adoption: khusus # pilihan utama di ceruk grafis 3D web (157.407.677 unduhan npm Nov 2026), jarang di luar itu; tidak muncul di survei umum; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/three
+trend: naik # tanpa data survei dua tahun; unduhan npm x12,8 (Nov 2025 12.305.825 -> Nov 2026 157.407.677), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/three , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/three
+metrics:
+  github: { repo: mrdoob/three.js }
+  downloads: { registry: npm, name: three }
+useCases:
+  - grafis 3D interaktif di browser
+  - penampil produk 3D
+  - permainan dan visualisasi di web

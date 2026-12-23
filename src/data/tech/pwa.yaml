@@ -1,0 +1,16 @@
+name: Progressive Web App (PWA)
+slug: pwa
+type: standard
+domain: web-frontend
+template: E
+website: https://www.w3.org/TR/appmanifest/
+docs: https://web.dev/learn/pwa
+requires: [web-api-dom]
+alternatives: []
+tags: [pwa, service-worker, offline, manifest]
+adoption: mapan # bawaan rubrik: Web App Manifest dan Service Workers masih dikembangkan W3C, tanpa angka survei; https://www.w3.org/TR/service-workers/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - situs yang bisa dipasang seperti aplikasi
+  - aplikasi web yang tetap jalan saat luring
+  - notifikasi push dari web

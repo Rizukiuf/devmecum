@@ -1,0 +1,22 @@
+name: shadcn/ui
+slug: shadcn-ui
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://ui.shadcn.com
+docs: https://ui.shadcn.com/docs
+latestVersion: "4.24.1" # dari npm shadcn per 24 Desember 2026
+versionSource: { kind: npm, name: shadcn }
+requires: [react, tailwind-css]
+alternatives: [mui, bootstrap]
+tags: [komponen-ui, react, tailwind]
+adoption: berkembang # stabil pertama 2024 (npm shadcn 1.0.0, 9 Juli 2024) dan tumbuh; SO Survey 2025: 8,7% responden; https://survey.stackoverflow.co/2025/technology
+trend: naik # tanpa data survei dua tahun; unduhan npm x39,4 (Nov 2025 1.951.879 -> Nov 2026 76.836.729), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/shadcn , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/shadcn
+metrics:
+  github: { repo: shadcn-ui/ui }
+  downloads: { registry: npm, name: shadcn }
+useCases:
+  - komponen React yang kodenya disalin ke proyek
+  - membangun sistem desain sendiri
+  - antarmuka dasbor dan formulir
