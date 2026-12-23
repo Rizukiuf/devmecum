@@ -33,11 +33,13 @@ Satu bukti dari kolom "Terpenuhi bila" sudah cukup. Sumber angka (survei, statis
 
 | Tren | Terpenuhi bila |
 |---|---|
-| `naik` | Dua titik data berjarak ≥ 1 tahun: survei naik ≥ 2 poin persentase, atau (tanpa data survei) unduhan registri naik ≥ 25% |
+| `naik` | Dua titik data berjarak ≥ 1 tahun: survei naik ≥ 2 poin persentase, atau (tanpa data survei) unduhan registri naik ≥ 25% di atas paket pembanding |
 | `turun` | Survei turun ≥ 2 poin, (tanpa data survei) unduhan turun ≥ 15%, atau berstatus `warisan` |
 | `stabil` | Bawaan: perubahan di antara keduanya, atau belum ada dua titik data |
 
 **Bila bukti berbeda arah, survei yang dipakai.** Survei yang dimaksud adalah Stack Overflow Developer Survey dua tahun berurutan; unduhan registri (npm, PyPI, crates) dua titik data berjarak ≥ 1 tahun. Jika keduanya menunjuk arah tren berbeda, nilai `trend` mengikuti survei dan unduhan dicatat di komentar bukti sebagai konteks. Unduhan registri jadi dasar tren hanya bila teknologi itu tidak punya data survei. Alasannya, unduhan mentah bisa membengkak karena CI, mirror, dan dependensi transitif.
+
+**Kenaikan unduhan selalu dibandingkan dengan paket pembanding**, yaitu paket besar di registri yang sama yang surveinya stabil pada periode itu. Tanpa pembanding, hampir semua paket terlihat naik: dari November 2025 ke November 2026 unduhan npm `next` naik ×6,4, padahal surveinya tetap (20,8% lalu 20,6%). Untuk periode itu, tren `naik` berarti kenaikan di atas ×8,0 (6,4 × 1,25). Penurunan ≥ 15% dihitung langsung, tanpa pembanding.
 
 Konsep dan disiplin (templat E) dinilai dari seberapa luas dipraktikkan atau diajarkan. Tanpa bukti kuantitatif, nilainya `mapan` dan `stabil`, dengan alasan tertulis.
 
