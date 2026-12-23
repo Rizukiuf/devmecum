@@ -1,0 +1,16 @@
+name: Google Cloud
+slug: google-cloud
+type: platform
+domain: cloud
+template: C
+website: https://cloud.google.com
+docs: https://docs.cloud.google.com/docs
+requires: [cloud-concepts]
+alternatives: [aws, azure]
+tags: [cloud, google, infrastruktur]
+adoption: arus-utama # SO Survey 2026: 24,5% responden, peringkat 4 di antara platform cloud yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 24,6% (2025) -> 24,5% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - analisis data besar dengan BigQuery
+  - menjalankan kontainer dan Kubernetes
+  - aplikasi AI dan machine learning

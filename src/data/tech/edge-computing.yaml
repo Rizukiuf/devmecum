@@ -1,0 +1,16 @@
+name: Edge computing
+slug: edge-computing
+type: concept
+domain: cloud
+template: E
+website: https://glossary.cncf.io/edge-computing/
+docs: https://csrc.nist.gov/pubs/sp/500/325/final
+requires: [cloud-concepts, computer-networks]
+alternatives: []
+tags: [edge, latensi, terdistribusi]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/edge-computing/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memproses data dekat dengan pengguna
+  - mengurangi waktu tunggu jaringan
+  - mengolah data perangkat IoT di lokasi

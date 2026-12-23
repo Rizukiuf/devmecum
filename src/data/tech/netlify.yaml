@@ -1,0 +1,16 @@
+name: Netlify
+slug: netlify
+type: platform
+domain: cloud
+template: C
+website: https://www.netlify.com
+docs: https://docs.netlify.com/
+requires: [git]
+alternatives: [vercel, cloudflare]
+tags: [hosting, frontend, serverless, deploy]
+adoption: mapan # bawaan rubrik: SO Survey 2026: 5,6% responden, peringkat 10 di antara platform cloud yang ditanyakan, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 5,9% (2025) -> 5,6% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - menayangkan situs statis dari Git
+  - pratinjau otomatis untuk tiap perubahan
+  - formulir dan fungsi kecil tanpa server

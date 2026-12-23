@@ -1,0 +1,16 @@
+name: Konsep cloud
+slug: cloud-concepts
+type: concept
+domain: cloud
+template: E
+website: https://csrc.nist.gov/pubs/sp/800/145/final
+docs: https://csrc.nist.gov/pubs/sp/800/145/final
+requires: [computer-networks, operating-systems]
+alternatives: []
+tags: [iaas, paas, saas]
+adoption: mapan # bawaan rubrik: definisi cloud dan model layanannya dibakukan NIST SP 800-145, tanpa angka survei; https://csrc.nist.gov/pubs/sp/800/145/final
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membedakan IaaS, PaaS, dan SaaS
+  - memilih antara server sendiri dan cloud
+  - memahami tanggung jawab penyedia dan pengguna

@@ -1,0 +1,16 @@
+name: FinOps
+slug: finops
+type: concept
+domain: cloud
+template: E
+website: https://www.finops.org/introduction/what-is-finops/
+docs: https://www.finops.org/framework/
+requires: [cloud-concepts]
+alternatives: []
+tags: [biaya, cloud, anggaran]
+adoption: mapan # bawaan rubrik: kerangka kerjanya dipelihara FinOps Foundation, tanpa angka survei; https://www.finops.org/framework/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami dan mengendalikan tagihan cloud
+  - membagi biaya cloud per tim
+  - menemukan sumber daya yang tidak terpakai

@@ -1,0 +1,16 @@
+name: Cloudflare
+slug: cloudflare
+type: platform
+domain: cloud
+template: C
+website: https://www.cloudflare.com
+docs: https://developers.cloudflare.com/
+requires: [dns, http, cdn]
+alternatives: [aws, vercel, netlify]
+tags: [cdn, dns, edge, keamanan]
+adoption: arus-utama # SO Survey 2026: 24,6% responden, peringkat 3 di antara platform cloud yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: naik # SO 20,1% (2025) -> 24,6% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - mempercepat situs lewat CDN
+  - mengelola DNS domain
+  - melindungi situs dari serangan DDoS

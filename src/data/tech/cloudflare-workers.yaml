@@ -1,0 +1,18 @@
+name: Cloudflare Workers
+slug: cloudflare-workers
+type: platform
+domain: cloud
+template: C
+website: https://www.cloudflare.com/products/workers/
+docs: https://developers.cloudflare.com/workers/
+requires: [javascript, serverless, cloudflare]
+alternatives: [aws-lambda, vercel]
+tags: [serverless, edge, javascript]
+adoption: arus-utama # peringkat 1 paket fungsi serverless, di atas @types/aws-lambda, @vercel/functions, dan firebase-functions: wrangler 197.253.078 unduhan npm Nov 2026; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/wrangler
+trend: naik # tanpa data survei dua tahun; unduhan npm wrangler x22,5 (Nov 2025 8.780.282 -> Nov 2026 197.253.078), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/wrangler , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/wrangler
+metrics:
+  github: { repo: cloudflare/workerd }
+useCases:
+  - menjalankan kode dekat dengan pengguna
+  - API ringan dan pengalihan alamat
+  - menayangkan situs statis dan full-stack

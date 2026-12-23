@@ -1,0 +1,16 @@
+name: Vercel
+slug: vercel
+type: platform
+domain: cloud
+template: C
+website: https://vercel.com
+docs: https://vercel.com/docs
+requires: [git]
+alternatives: [netlify, cloudflare]
+tags: [hosting, frontend, serverless, deploy]
+adoption: mapan # bawaan rubrik: SO Survey 2026: 10,7% responden, peringkat 6 di antara platform cloud yang ditanyakan, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 10,6% (2025) -> 10,7% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - menayangkan aplikasi Next.js
+  - pratinjau otomatis untuk tiap pull request
+  - hosting frontend tanpa mengelola server
