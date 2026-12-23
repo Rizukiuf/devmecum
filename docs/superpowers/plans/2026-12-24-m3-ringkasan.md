@@ -1,0 +1,129 @@
+# Devmecum M3 — Ringkasan dan arah belajar
+
+> **Status:** usulan 24 Desember 2026, menunggu persetujuan pemilik.
+
+**Tujuan:** setiap topik punya halaman Ringkasan, dan pembaca tahu harus mulai dari mana.
+
+**Rancangan:** `docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md` §5.5, §6, §7 (baris M3), §9, §12.
+
+M3 punya dua jalur yang bisa berjalan bersamaan: **konten** (439 halaman Ringkasan) dan **aplikasi** (roadmap, glosarium, `llms.txt`).
+
+## Titik awal
+
+- 440 teknologi terdaftar; hanya Python yang punya Ringkasan.
+- Jalur `tulis-ringkasan` → `verifikasi-halaman` baru teruji pada satu topik. Python butuh sekitar 9 menit dan tiga putaran pemeriksaan pada percobaan pertama, lalu 7,5 menit dan dua putaran pada penulisan ulang.
+- Jalur itu belum pernah dipakai untuk templat B, C, D, dan E. Templat E (konsep) adalah yang terbanyak: 149 topik.
+
+## Keputusan yang perlu disetujui
+
+| # | Usulan | Alasan |
+|---|---|---|
+| K1 | Topik dikerjakan per gelombang (tabel di bawah), bukan per domain | Topik yang menjadi prasyarat banyak topik lain berguna paling awal, dan roadmap langsung punya isi |
+| K2 | Berhenti sejenak sesudah gelombang 2, lalu pilih: lanjut ke gelombang 3–4, atau mulai M4 (pendalaman Python) dulu | Saat itu 161 topik terpenting sudah selesai. Sisanya topik yang lebih jarang dicari |
+| K3 | Pemilik meninjau keempat halaman percobaan. Sesudah itu cukup contoh acak, sekitar satu dari sepuluh | Rancangan §10. Pemeriksa fakta tetap berjalan untuk setiap halaman |
+| K4 | Batas "perlu ditinjau" untuk Ringkasan menjadi dua kali batas domainnya: 12 bulan, dan 6 bulan untuk domain yang cepat berubah. Bab mendalam tetap 6 dan 3 bulan | Dengan batas sekarang, 440 halaman berarti sekitar 87 pemeriksaan ulang per bulan; dengan usulan ini sekitar 43. Nomor versi di kartu data sudah dipantau terpisah |
+| K5 | "Mulai dari sini" dan daftar roadmap menjadi satu halaman, `/roadmaps/` | Keduanya menjawab pertanyaan yang sama: "saya ingin jadi apa?" |
+| K6 | Istilah glosarium ditandai penulis dengan `<Term id="…">`, bukan ditautkan otomatis | Penautan otomatis mudah salah sasaran, misalnya "Go" atau "port" |
+| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` (Sonnet) untuk tiap topik | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
+
+## Jalur konten
+
+| Gelombang | Isi | Topik |
+|---|---|---|
+| 0 Percobaan | Satu topik per templat yang belum teruji: `react` (B), `git` (C), `sqlite` (D), `http` (E) | 4 |
+| 1 Akar | Topik yang menjadi prasyarat minimal lima topik lain, beserta prasyaratnya | 39 |
+| 2 Arus utama | Semua topik beradopsi `arus-utama` yang tersisa, beserta prasyaratnya | 117 |
+| 3 Konsep | Sisa templat E | 114 |
+| 4 Sisanya | Bahasa, framework, tool, dan database lain | 165 |
+
+Bila rata-rata Python berlaku untuk semua, gelombang 0–2 butuh sekitar 20–24 jam kerja agen. Angka itu baru perkiraan dari satu topik; gelombang 0 menggantinya dengan hasil ukur.
+
+### Task 1: Gelombang percobaan
+
+Cabang `konten/ringkasan-0-percobaan`.
+
+- [ ] Kerjakan `git`, `sqlite`, `http`, lalu `react` lewat `/tulis-ringkasan` dan `/verifikasi-halaman`.
+- [ ] Catat per topik: waktu, jumlah putaran, klaim yang gagal beserta sebabnya, dan status `codeTested`.
+- [ ] 👤 Pemilik meninjau akurasi dan gaya bahasa keempat halaman.
+
+**Selesai bila** keempatnya terbit dan disetujui.
+
+### Task 2: Perbaiki jalur dari hasil percobaan
+
+Cabang `m3/perbaikan-jalur`. Ubah skill, agent, panduan, atau templat berdasarkan temuan Task 1. Yang sudah pasti perlu dijawab:
+
+- [ ] Bagian "Contoh minimal" dan "Popularitas dan status" untuk topik konsep, yang sering tidak punya kode maupun angka.
+- [ ] Contoh untuk layanan cloud yang butuh akun.
+- [ ] Apakah putaran kedua dan ketiga boleh memeriksa hanya klaim yang berubah.
+- [ ] Cara menjalankan banyak topik: beberapa topik dalam satu sesi, atau satu topik per sesi `claude -p`. Pilih dari waktu dan kuota yang terukur.
+
+### Task 3: Gelombang 1 — akar
+
+Satu PR per kelompok, sesuai urutan prasyarat:
+
+| PR | Topik |
+|---|---|
+| 1a Fondasi | `how-computers-work`, `programming-paradigms`, `oop`, `operating-systems`, `computer-networks`, `tcp-ip`, `terminal-and-shell`, `json`, `linux`, `package-manager` |
+| 1b Web dan bahasa | `html`, `css`, `javascript`, `web-api-dom`, `typescript`, `nodejs`, `rest-api-design`, `java`, `csharp`, `dotnet` |
+| 1c Data dan AI | `sql`, `database-fundamentals`, `numpy`, `math-for-ml`, `machine-learning-fundamentals`, `deep-learning-fundamentals`, `transformer-architecture`, `how-llms-work`, `prompt-engineering`, `ai-agents` |
+| 1d Rekayasa | `sdlc`, `testing-pyramid`, `information-security-fundamentals`, `cloud-concepts`, `docker`, `kubernetes`, `ci-cd`, `infrastructure-as-code`, `observability` |
+
+Untuk setiap PR:
+
+- [ ] Semua halaman `terbit` dengan `HASIL: LOLOS`; yang tersangkut sesudah tiga putaran tetap `draf` dan dilaporkan.
+- [ ] `pnpm validate`, `pnpm links`, dan `pnpm build` bersih.
+- [ ] Istilah penting dikumpulkan untuk glosarium (Task 6).
+
+### Task 4: Gelombang 2 — arus utama
+
+Sekitar sepuluh topik per PR, dikelompokkan per domain; prasyarat selalu masuk lebih dulu. Syarat tiap PR sama dengan Task 3.
+
+Sesudahnya: laporkan waktu dan kuota nyata, lalu pemilik memutuskan K2.
+
+### Task 5: Gelombang 3 dan 4
+
+Dikerjakan per domain dengan cara yang sama, bila K2 memilih lanjut.
+
+## Jalur aplikasi
+
+Setiap task satu PR beserta tesnya. Semua teks lewat `useI18n`, alamat berbahasa Inggris, dan Lighthouse tetap ≥ 95.
+
+### Task 6: Glosarium
+
+- [ ] `src/data/glossary.yaml`: `id`, istilah, penjelasan satu–dua kalimat, teknologi terkait, `translations`.
+- [ ] Halaman `/glossary/` dan komponen `<Term id>` yang menautkan ke sana.
+- [ ] `pnpm validate` menolak `id` yang tidak dikenal atau ganda.
+- [ ] Isi awal dari gelombang 0 dan 1, lewat PR konten.
+
+### Task 7: Roadmap dan "Mulai dari sini"
+
+- [ ] `src/data/roadmaps/<peran>.yaml`: tahap berurutan; tiap butir merujuk ID teknologi dan bertanda wajib, opsional, atau pilih salah satu.
+- [ ] `/roadmaps/` untuk memilih tujuan, `/roadmaps/<peran>/` untuk jalurnya, memakai gaya "Peta jalur".
+- [ ] Topik tanpa Ringkasan tampil dengan tautan ke dokumentasi resminya, jadi roadmap berguna sejak awal.
+- [ ] `pnpm validate` menolak ID yang tidak terdaftar dan urutan yang melanggar `requires`.
+- [ ] Isi lewat PR konten. Lima peran pertama: pemula, frontend, backend, data analyst, AI/LLM engineer. Sebelas peran lain di rancangan §6 menyusul sesudah gelombang 2.
+- [ ] Beranda menautkan `/roadmaps/` sebagai pintu masuk utama.
+
+### Task 8: Prasyarat dua arah dan batas tinjauan
+
+- [ ] Halaman Ringkasan menampilkan "Lanjut ke", dihitung dari kebalikan `requires`.
+- [ ] Batas "perlu ditinjau" sesuai K4, dengan rancangan §9 diperbarui.
+
+### Task 9: Ramah AI
+
+- [ ] `/llms.txt` dibangkitkan dari halaman terbit.
+- [ ] Tombol "Salin sebagai Markdown" di halaman baca.
+
+## Urutan
+
+1. Task 1, lalu Task 2.
+2. Task 3 bersamaan dengan Task 6, 7, dan 8.
+3. Task 4 bersamaan dengan Task 9, lalu keputusan K2.
+
+## Selesai bila
+
+- Gelombang 0–2 terbit, dan keputusan K2 sudah diambil untuk sisanya.
+- Lima roadmap, glosarium, dan `llms.txt` tayang.
+- `pnpm validate` 0 galat, Lighthouse ≥ 95, dan jumlah file di bawah 15.000.
+
+**Di luar M3:** bab mendalam (M4), halaman perbandingan (M5), serta materi karier. Materi karier belum punya tempat di struktur sekarang, jadi dirancang tersendiri.
