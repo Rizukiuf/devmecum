@@ -1,0 +1,21 @@
+name: Hibernate
+slug: hibernate
+type: library
+domain: database
+template: B
+license: Apache-2.0
+website: https://hibernate.org/orm/
+docs: https://docs.hibernate.org/stable/orm/userguide/html_single/
+latestVersion: "7.4.18" # dari Maven Central org.hibernate.orm:hibernate-core per 24 Desember 2026
+versionSource: { kind: maven, name: "org.hibernate.orm:hibernate-core" }
+requires: [java, sql]
+alternatives: []
+tags: [orm, java, jpa, jakarta]
+adoption: mapan # bawaan rubrik: rilis stabil 7.4.18.Final pada 7 Desember 2026, tanpa angka survei; https://hibernate.org/orm/releases/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: hibernate/hibernate-orm }
+useCases:
+  - akses database di aplikasi Java
+  - lapisan data Spring Boot
+  - memetakan objek ke tabel

@@ -1,0 +1,21 @@
+name: pgvector
+slug: pgvector
+type: database
+domain: database
+template: D
+license: PostgreSQL
+website: https://github.com/pgvector/pgvector
+docs: https://github.com/pgvector/pgvector#readme
+latestVersion: "1.0.0" # dari GitHub pgvector/pgvector (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: pgvector/pgvector, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [postgresql]
+alternatives: [qdrant, pinecone, weaviate, chroma, milvus]
+tags: [vektor, postgresql, embedding, ai]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: ekstensi ini tersedia di Amazon RDS, Cloud SQL, dan Azure Database for PostgreSQL; https://docs.cloud.google.com/sql/docs/postgres/extensions
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: pgvector/pgvector }
+useCases:
+  - pencarian kemiripan di PostgreSQL
+  - RAG tanpa database tambahan
+  - rekomendasi berdasarkan embedding

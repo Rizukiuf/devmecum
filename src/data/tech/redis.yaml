@@ -1,0 +1,20 @@
+name: Redis
+slug: redis
+type: database
+domain: database
+template: D
+website: https://redis.io
+docs: https://redis.io/docs/latest/
+latestVersion: "8.12.2" # dari GitHub redis/redis (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: redis/redis, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals]
+alternatives: [valkey, memcached]
+tags: [key-value, cache, in-memory]
+adoption: arus-utama # SO Survey 2026 (database): 28,3% responden, peringkat 4; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 28,0% (2025) -> 28,3% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: redis/redis }
+useCases:
+  - cache untuk mempercepat aplikasi
+  - sesi pengguna dan pembatas laju
+  - antrean dan papan peringkat

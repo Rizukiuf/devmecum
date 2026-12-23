@@ -1,0 +1,16 @@
+name: Pinecone
+slug: pinecone
+type: database
+domain: database
+template: D
+website: https://www.pinecone.io
+docs: https://docs.pinecone.io/guides/get-started/overview
+requires: [database-fundamentals]
+alternatives: [qdrant, weaviate, chroma, milvus, pgvector]
+tags: [vektor, embedding, ai, terkelola]
+adoption: khusus # database khusus vektor: peringkat 4 database vektor, tetapi hanya peringkat 46 dari semua database di DB-Engines (Desember 2026); https://db-engines.com/en/ranking/vector+dbms
+trend: stabil # tanpa data survei dua tahun; unduhan npm @pinecone-database/pinecone x3,3 (Nov 2025 1.377.584 -> Nov 2026 4.603.201), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@pinecone-database/pinecone , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@pinecone-database/pinecone
+useCases:
+  - pencarian semantik tanpa mengelola server
+  - RAG untuk aplikasi AI
+  - rekomendasi produk

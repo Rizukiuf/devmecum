@@ -1,0 +1,21 @@
+name: Valkey
+slug: valkey
+type: database
+domain: database
+template: D
+license: BSD-3-Clause
+website: https://valkey.io
+docs: https://valkey.io/topics/
+latestVersion: "9.2.2" # dari GitHub valkey-io/valkey (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: valkey-io/valkey, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals]
+alternatives: [redis, memcached]
+tags: [key-value, cache, in-memory, sumber-terbuka]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon ElastiCache dan Memorystore for Valkey; https://docs.cloud.google.com/memorystore/docs/valkey/product-overview
+trend: naik # SO 2,4% (2025) -> 5,0% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: valkey-io/valkey }
+useCases:
+  - cache untuk mempercepat aplikasi
+  - pengganti Redis berlisensi BSD
+  - sesi pengguna dan antrean

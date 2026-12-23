@@ -1,0 +1,20 @@
+name: SQLite
+slug: sqlite
+type: database
+domain: database
+template: D
+website: https://sqlite.org
+docs: https://sqlite.org/docs.html
+latestVersion: "3.55.0" # dari GitHub sqlite/sqlite (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: sqlite/sqlite, tagPattern: '^version-(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals, sql]
+alternatives: [duckdb, postgresql]
+tags: [relasional, sql, embedded, satu-berkas]
+adoption: arus-utama # SO Survey 2026 (database): 42,1% responden, peringkat 2; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: naik # SO 37,5% (2025) -> 42,1% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: sqlite/sqlite }
+useCases:
+  - penyimpanan lokal aplikasi mobile dan desktop
+  - database untuk belajar dan prototipe
+  - aplikasi kecil tanpa server database

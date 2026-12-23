@@ -1,0 +1,19 @@
+name: Supabase
+slug: supabase
+type: platform
+domain: database
+template: D
+license: Apache-2.0
+website: https://supabase.com
+docs: https://supabase.com/docs
+requires: [postgresql]
+alternatives: [firebase]
+tags: [baas, postgresql, autentikasi, sumber-terbuka]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (database): 7,7% responden, peringkat 11, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 6,0% (2025) -> 7,7% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: supabase/supabase }
+useCases:
+  - backend siap pakai untuk aplikasi web dan mobile
+  - autentikasi dan penyimpanan berkas
+  - prototipe dengan PostgreSQL

@@ -1,0 +1,22 @@
+name: Chroma
+slug: chroma
+type: database
+domain: database
+template: D
+license: Apache-2.0
+website: https://www.trychroma.com
+docs: https://docs.trychroma.com/docs/overview/introduction
+latestVersion: "1.5.9" # dari PyPI chromadb per 24 Desember 2026
+versionSource: { kind: pypi, name: chromadb }
+requires: [database-fundamentals]
+alternatives: [qdrant, pinecone, weaviate, milvus, pgvector]
+tags: [vektor, embedding, ai, python]
+adoption: khusus # database khusus vektor: peringkat 12 database vektor, tetapi hanya peringkat 90 dari semua database di DB-Engines (Desember 2026); https://db-engines.com/en/ranking/vector+dbms
+trend: stabil # tanpa data survei dua tahun; unduhan npm chromadb x4,3 (Nov 2025 288.691 -> Nov 2026 1.228.244), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/chromadb , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/chromadb
+metrics:
+  github: { repo: chroma-core/chroma }
+  downloads: { registry: pypi, name: chromadb }
+useCases:
+  - prototipe RAG di laptop
+  - pencarian semantik dari Python
+  - memori untuk agen AI

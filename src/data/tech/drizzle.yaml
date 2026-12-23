@@ -1,0 +1,22 @@
+name: Drizzle ORM
+slug: drizzle
+type: library
+domain: database
+template: B
+license: Apache-2.0
+website: https://orm.drizzle.team
+docs: https://orm.drizzle.team/docs/overview
+latestVersion: "0.45.4" # dari npm drizzle-orm per 24 Desember 2026
+versionSource: { kind: npm, name: drizzle-orm }
+requires: [typescript, sql]
+alternatives: [prisma]
+tags: [orm, typescript, query-builder, ringan]
+adoption: arus-utama # peringkat 1 unduhan npm Nov 2026 di antara pustaka akses database (prisma, drizzle-orm, mongoose, typeorm, knex, sequelize, @mikro-orm/core): 206.005.220; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/drizzle-orm
+trend: naik # tanpa data survei dua tahun; unduhan npm drizzle-orm x19,6 (Nov 2025 10.532.658 -> Nov 2026 206.005.220), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/drizzle-orm , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/drizzle-orm
+metrics:
+  github: { repo: drizzle-team/drizzle-orm }
+  downloads: { registry: npm, name: drizzle-orm }
+useCases:
+  - akses database bertipe yang dekat dengan SQL
+  - aplikasi serverless dan edge
+  - migrasi skema database

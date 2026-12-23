@@ -1,0 +1,21 @@
+name: Elasticsearch
+slug: elasticsearch
+type: database
+domain: database
+template: D
+license: AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0
+website: https://www.elastic.co/elasticsearch
+docs: https://www.elastic.co/docs/reference/elasticsearch
+latestVersion: "9.6.0" # dari GitHub elastic/elasticsearch (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: elastic/elasticsearch, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals, json]
+alternatives: [opensearch]
+tags: [pencarian, teks-penuh, log, lucene]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (database): 14,8% responden, peringkat 8, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 16,7% (2025) -> 14,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: elastic/elasticsearch }
+useCases:
+  - pencarian teks di situs dan aplikasi
+  - analisis log dan pemantauan
+  - pencarian vektor untuk AI

@@ -1,0 +1,21 @@
+name: Entity Framework Core
+slug: ef-core
+type: library
+domain: database
+template: B
+license: MIT
+website: https://learn.microsoft.com/en-us/ef/core/
+docs: https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app
+latestVersion: "11.0.1" # dari GitHub dotnet/efcore (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: dotnet/efcore, tagPattern: '^v(\d+)\.(\d+)\.(\d{1,2})$' }
+requires: [csharp, dotnet, sql]
+alternatives: []
+tags: [orm, dotnet, linq, microsoft]
+adoption: arus-utama # peringkat 1 total unduhan NuGet di antara pustaka akses database .NET (Dapper, EntityFramework, NHibernate, linq2db, ServiceStack.OrmLite, SqlSugarCore): 2.919.260.577; https://azuresearch-usnc.nuget.org/query?q=packageid:Microsoft.EntityFrameworkCore&take=1
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: dotnet/efcore }
+useCases:
+  - akses database di aplikasi .NET
+  - menulis kueri dengan LINQ
+  - migrasi skema database

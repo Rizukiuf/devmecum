@@ -1,0 +1,21 @@
+name: DuckDB
+slug: duckdb
+type: database
+domain: database
+template: D
+license: MIT
+website: https://duckdb.org
+docs: https://duckdb.org/docs/2.0/
+latestVersion: "2.0.1" # dari GitHub duckdb/duckdb (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: duckdb/duckdb, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [sql]
+alternatives: [sqlite, clickhouse]
+tags: [analitik, olap, embedded, kolom]
+adoption: berkembang # rilis stabil pertama (1.0.0) 3 Juni 2024, kurang dari 5 tahun lalu, dan survei naik (lihat trend); https://duckdb.org/2024/06/03/announcing-duckdb-100
+trend: naik # SO 3,3% (2025) -> 5,7% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: duckdb/duckdb }
+useCases:
+  - menganalisis berkas CSV dan Parquet dengan SQL
+  - analisis data di laptop tanpa server
+  - pengolahan data di dalam skrip Python

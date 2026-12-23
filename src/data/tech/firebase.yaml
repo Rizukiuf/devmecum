@@ -1,0 +1,16 @@
+name: Firebase
+slug: firebase
+type: platform
+domain: database
+template: D
+website: https://firebase.google.com
+docs: https://firebase.google.com/docs
+requires: [database-fundamentals, json]
+alternatives: [supabase]
+tags: [baas, google, autentikasi, notifikasi]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (platform cloud): 11,1% responden, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: turun # SO 13,1% (2025) -> 11,1% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - backend siap pakai untuk aplikasi mobile
+  - autentikasi dan notifikasi
+  - hosting dan analitik aplikasi

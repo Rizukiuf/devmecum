@@ -1,0 +1,21 @@
+name: Eloquent
+slug: eloquent
+type: library
+domain: database
+template: B
+license: MIT
+website: https://laravel.com/docs/eloquent
+docs: https://laravel.com/docs/eloquent
+latestVersion: "13.49.0" # dari GitHub laravel/framework (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: laravel/framework, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [laravel, sql]
+alternatives: []
+tags: [orm, php, laravel, active-record]
+adoption: arus-utama # bagian dari laravel/framework, peringkat 1 total unduhan Packagist di antara pustaka ORM PHP (doctrine/orm, propel/propel, redbean, think-orm, cycle/orm, cakephp/orm): 666.273.034; https://packagist.org/packages/laravel/framework/stats.json
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: laravel/framework }
+useCases:
+  - akses database di aplikasi Laravel
+  - relasi antartabel lewat model PHP
+  - CRUD aplikasi web

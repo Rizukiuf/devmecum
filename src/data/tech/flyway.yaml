@@ -1,0 +1,21 @@
+name: Flyway
+slug: flyway
+type: tool
+domain: database
+template: C
+license: Apache-2.0
+website: https://www.red-gate.com/products/flyway/
+docs: https://documentation.red-gate.com/flyway
+latestVersion: "13.15.0" # dari Maven Central org.flywaydb:flyway-core per 24 Desember 2026
+versionSource: { kind: maven, name: "org.flywaydb:flyway-core" }
+requires: [database-fundamentals, sql]
+alternatives: []
+tags: [migrasi, skema, java, ci-cd]
+adoption: mapan # bawaan rubrik: rilis terbaru 13.15.0, tanpa angka survei; https://github.com/flyway/flyway/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: flyway/flyway }
+useCases:
+  - mencatat perubahan skema sebagai berkas SQL
+  - menerapkan migrasi saat deploy
+  - menyamakan skema antarlingkungan

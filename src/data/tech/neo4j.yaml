@@ -1,0 +1,21 @@
+name: Neo4j
+slug: neo4j
+type: database
+domain: database
+template: D
+license: GPL-3.0-only
+website: https://neo4j.com
+docs: https://neo4j.com/docs/
+latestVersion: "2026.11.0" # dari GitHub neo4j/neo4j (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: neo4j/neo4j, tagPattern: '^(\d{4})\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals]
+alternatives: []
+tags: [graf, cypher, relasi]
+adoption: khusus # peringkat 1 database graf di DB-Engines (Desember 2026), tetapi hanya 2,8% responden SO Survey 2026; https://db-engines.com/en/ranking/graph+dbms
+trend: stabil # SO 2,6% (2025) -> 2,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: neo4j/neo4j }
+useCases:
+  - data yang saling terhubung seperti jejaring sosial
+  - deteksi penipuan
+  - graf pengetahuan dan rekomendasi
