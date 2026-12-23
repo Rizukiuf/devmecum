@@ -12,7 +12,7 @@ requires: [html, javascript]
 alternatives: [cordova, react-native]
 tags: [web, native, hybrid, plugin]
 adoption: mapan # bawaan rubrik: SO Survey 2024: 1,8% responden, peringkat 12 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
-trend: naik # tidak ditanyakan di SO Survey 2025 dan 2026; unduhan npm @capacitor/core x9,2 (Nov 2025 3.695.676 -> Nov 2026 34.015.825), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@capacitor/core , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@capacitor/core
+trend: stabil # SO 1,7% (2023) -> 1,8% (2024), < 2 poin, dua survei terakhir yang menanyakannya; unduhan npm x9,2 dalam setahun hanya konteks; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
 metrics:
   github: { repo: ionic-team/capacitor }
   downloads: { registry: npm, name: "@capacitor/core" }

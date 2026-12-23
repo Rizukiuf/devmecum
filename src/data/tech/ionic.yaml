@@ -12,7 +12,7 @@ requires: [html, css, javascript]
 alternatives: [react-native, flutter]
 tags: [komponen-ui, web, hybrid, lintas-platform]
 adoption: mapan # bawaan rubrik: SO Survey 2024: 2,5% responden, peringkat 9 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
-trend: stabil # tidak ditanyakan di SO Survey 2025 dan 2026; unduhan npm @ionic/core x2,3 (Nov 2025 1.138.790 -> Nov 2026 2.590.892), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@ionic/core , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@ionic/core
+trend: stabil # SO 2,9% (2023) -> 2,5% (2024), < 2 poin, dua survei terakhir yang menanyakannya; unduhan npm x2,3 dalam setahun hanya konteks; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
 metrics:
   github: { repo: ionic-team/ionic-framework }
   downloads: { registry: npm, name: "@ionic/core" }
