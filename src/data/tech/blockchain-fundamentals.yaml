@@ -1,0 +1,16 @@
+name: Dasar blockchain
+slug: blockchain-fundamentals
+type: concept
+domain: embedded
+template: E
+website: https://csrc.nist.gov/pubs/ir/8202/final
+docs: https://csrc.nist.gov/pubs/ir/8202/final
+requires: [applied-cryptography, distributed-systems]
+alternatives: []
+tags: [konsensus, hash, buku-besar]
+adoption: khusus # dirangkum NIST dalam IR 8202, dipakai terutama untuk aset digital; https://csrc.nist.gov/pubs/ir/8202/final
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami cara kerja aset kripto
+  - menilai apakah blockchain memang dibutuhkan
+  - memahami konsensus tanpa pihak pusat

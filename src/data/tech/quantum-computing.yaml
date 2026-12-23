@@ -1,0 +1,16 @@
+name: Dasar komputasi kuantum
+slug: quantum-computing
+type: concept
+domain: embedded
+template: E
+website: https://www.nist.gov/quantum-information-science
+docs: https://quantum.cloud.ibm.com/learning
+requires: [math-for-ml]
+alternatives: []
+tags: [qubit, kuantum, fisika]
+adoption: khusus # masih bidang riset, dijelaskan NIST; https://www.nist.gov/quantum-information-science
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami qubit dan gerbang kuantum
+  - mengenal dampaknya pada kriptografi
+  - menjajaki algoritma kuantum

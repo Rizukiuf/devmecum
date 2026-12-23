@@ -1,0 +1,21 @@
+name: MicroPython
+slug: micropython
+type: platform
+domain: embedded
+template: C
+license: MIT
+website: https://micropython.org
+docs: https://docs.micropython.org/en/latest/
+latestVersion: "1.29.0" # dari GitHub micropython/micropython (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: micropython/micropython, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [python]
+alternatives: []
+tags: [mikrokontroler, python, embedded]
+adoption: khusus # Python untuk mikrokontroler; SO Survey 2026: 2,7% responden, peringkat 31; https://survey.stackoverflow.co/2026/technology/data/languages
+trend: stabil # SO 2,3% (2025) -> 2,7% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/languages
+metrics:
+  github: { repo: micropython/micropython }
+useCases:
+  - memprogram mikrokontroler dengan Python
+  - mencoba sensor langsung dari REPL
+  - belajar embedded tanpa C

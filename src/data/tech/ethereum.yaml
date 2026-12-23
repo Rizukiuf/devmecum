@@ -1,0 +1,16 @@
+name: Ethereum
+slug: ethereum
+type: platform
+domain: embedded
+template: C
+website: https://ethereum.org
+docs: https://ethereum.org/developers/docs/
+requires: [blockchain-fundamentals]
+alternatives: []
+tags: [blockchain, smart-contract, evm]
+adoption: khusus # platform smart contract, dipakai terutama untuk aset digital, tanpa angka survei; https://ethereum.org/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - menjalankan smart contract
+  - membuat aplikasi terdesentralisasi
+  - menerbitkan token

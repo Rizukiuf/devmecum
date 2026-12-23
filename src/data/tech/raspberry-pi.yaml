@@ -1,0 +1,16 @@
+name: Raspberry Pi
+slug: raspberry-pi
+type: platform
+domain: embedded
+template: C
+website: https://www.raspberrypi.com
+docs: https://www.raspberrypi.com/documentation/
+requires: [linux]
+alternatives: [arduino, esp32]
+tags: [komputer-mini, linux, elektronika]
+adoption: arus-utama # SO Survey 2024 (teknologi embedded): 38,6% responden, peringkat 1, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # bawaan rubrik: baru satu titik data survei (2024)
+useCases:
+  - server kecil di rumah
+  - proyek elektronika yang butuh Linux
+  - belajar Linux dan pemrograman

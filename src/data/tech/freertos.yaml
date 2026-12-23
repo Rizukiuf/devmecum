@@ -1,0 +1,21 @@
+name: FreeRTOS
+slug: freertos
+type: platform
+domain: embedded
+template: C
+license: MIT
+website: https://www.freertos.org
+docs: https://www.freertos.org/Documentation/00-Overview
+latestVersion: "11.3.3" # dari GitHub FreeRTOS/FreeRTOS-Kernel (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: FreeRTOS/FreeRTOS-Kernel, tagPattern: '^V(\d+)\.(\d+)\.(\d+)$' }
+requires: [c]
+alternatives: []
+tags: [rtos, mikrokontroler, embedded]
+adoption: khusus # sistem operasi real-time untuk mikrokontroler, tanpa angka survei; https://www.freertos.org/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: FreeRTOS/FreeRTOS-Kernel }
+useCases:
+  - menjalankan banyak tugas di mikrokontroler
+  - sistem yang harus merespons tepat waktu
+  - firmware perangkat IoT

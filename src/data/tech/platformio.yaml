@@ -1,0 +1,22 @@
+name: PlatformIO
+slug: platformio
+type: tool
+domain: embedded
+template: C
+license: Apache-2.0
+website: https://platformio.org
+docs: https://docs.piolabs.com
+latestVersion: "6.2.0" # dari PyPI platformio per 24 Desember 2026
+versionSource: { kind: pypi, name: platformio }
+requires: [arduino]
+alternatives: []
+tags: [embedded, build, ide]
+adoption: khusus # alat pengembangan embedded; SO Survey 2024 (teknologi embedded): 4,8% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: naik # tanpa data survei dua tahun; unduhan PyPI platformio x2,51 (Nov 2025 675.270 -> Nov 2026 1.695.199), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/platformio
+metrics:
+  github: { repo: platformio/platformio-core }
+  downloads: { registry: pypi, name: platformio }
+useCases:
+  - mengembangkan firmware di VS Code
+  - mengelola pustaka embedded
+  - membangun firmware untuk banyak papan
