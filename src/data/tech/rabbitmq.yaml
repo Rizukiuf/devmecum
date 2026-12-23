@@ -1,0 +1,21 @@
+name: RabbitMQ
+slug: rabbitmq
+type: tool
+domain: architecture
+template: C
+license: MPL-2.0
+website: https://www.rabbitmq.com
+docs: https://www.rabbitmq.com/docs
+latestVersion: "4.4.2" # dari GitHub rabbitmq/rabbitmq-server (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: rabbitmq/rabbitmq-server, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [message-queue]
+alternatives: [apache-kafka]
+tags: [message-broker, amqp, antrean]
+adoption: mapan # bawaan rubrik: SO Survey 2024 (kerangka dan pustaka lain): 10,9% responden, peringkat 6, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 10,3% (2023) -> 10,9% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: rabbitmq/rabbitmq-server }
+useCases:
+  - antrean tugas di latar belakang
+  - mengirim pesan antarlayanan
+  - menahan lonjakan pekerjaan

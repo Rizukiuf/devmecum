@@ -1,0 +1,16 @@
+name: UML
+slug: uml
+type: standard
+domain: architecture
+template: E
+website: https://www.omg.org/spec/UML/
+docs: https://www.omg.org/spec/UML/
+requires: [oop]
+alternatives: []
+tags: [diagram, pemodelan, omg]
+adoption: mapan # bawaan rubrik: standar pemodelan dari Object Management Group, tanpa angka survei; https://www.omg.org/spec/UML/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menggambar class diagram dan sequence diagram
+  - mendokumentasikan rancangan sistem
+  - mendiskusikan alur sebelum menulis kode

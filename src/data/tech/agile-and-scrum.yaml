@@ -1,0 +1,16 @@
+name: Agile dan Scrum
+slug: agile-and-scrum
+type: concept
+domain: architecture
+template: E
+website: https://agilemanifesto.org
+docs: https://scrumguides.org/scrum-guide.html
+requires: [sdlc]
+alternatives: [kanban]
+tags: [scrum, sprint, tim]
+adoption: mapan # bawaan rubrik: dirumuskan Agile Manifesto dan Scrum Guide, tanpa angka survei; https://scrumguides.org/scrum-guide.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membagi pekerjaan ke dalam sprint
+  - menerima perubahan kebutuhan di tengah proyek
+  - mengevaluasi cara kerja tim secara berkala

@@ -1,0 +1,16 @@
+name: Sistem terdistribusi
+slug: distributed-systems
+type: concept
+domain: architecture
+template: E
+website: https://csed.acm.org/parallel-and-distributed-computing/
+docs: https://glossary.cncf.io/distributed-systems/
+requires: [computer-networks, concurrency-and-parallelism]
+alternatives: []
+tags: [konsensus, replikasi, konsistensi]
+adoption: mapan # bawaan rubrik: menjadi bidang tersendiri di kurikulum CS2023, tanpa angka survei; https://csed.acm.org/parallel-and-distributed-computing/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami kegagalan jaringan dan server
+  - menjaga data tetap konsisten di banyak server
+  - memilih database terdistribusi

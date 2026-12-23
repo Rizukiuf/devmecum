@@ -1,0 +1,16 @@
+name: Desain API
+slug: api-design
+type: concept
+domain: architecture
+template: E
+website: https://google.aip.dev/
+docs: https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+requires: [http, json]
+alternatives: []
+tags: [api, kontrak, versi]
+adoption: mapan # bawaan rubrik: panduannya diterbitkan Google sebagai API Improvement Proposals, tanpa angka survei; https://google.aip.dev/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membuat kontrak API yang konsisten
+  - mengubah API tanpa merusak klien lama
+  - merancang pesan galat yang jelas

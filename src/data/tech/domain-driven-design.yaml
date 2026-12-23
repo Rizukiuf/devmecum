@@ -1,0 +1,16 @@
+name: Domain-Driven Design
+slug: domain-driven-design
+type: concept
+domain: architecture
+template: E
+website: https://www.domainlanguage.com/ddd/
+docs: https://www.domainlanguage.com/ddd/reference/
+requires: [oop]
+alternatives: []
+tags: [domain, bounded-context, pemodelan]
+adoption: mapan # bawaan rubrik: dirumuskan Eric Evans dalam DDD Reference, tanpa angka survei; https://www.domainlanguage.com/ddd/reference/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memodelkan bisnis yang rumit
+  - menyamakan istilah antara pengembang dan ahli bisnis
+  - menentukan batas antarlayanan

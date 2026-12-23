@@ -1,0 +1,16 @@
+name: Design patterns
+slug: design-patterns
+type: concept
+domain: architecture
+template: E
+website: https://hillside.net/patterns/
+docs: https://learn.microsoft.com/en-us/azure/architecture/patterns/
+requires: [oop]
+alternatives: []
+tags: [gof, desain, oop]
+adoption: mapan # bawaan rubrik: didokumentasikan Hillside Group, tanpa angka survei; https://hillside.net/patterns/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memakai solusi yang sudah teruji
+  - menyamakan istilah rancangan dalam tim
+  - membuat kode lebih mudah diubah

@@ -1,0 +1,16 @@
+name: Monolith dan microservices
+slug: monoliths-and-microservices
+type: concept
+domain: architecture
+template: E
+website: https://glossary.cncf.io/microservices-architecture/
+docs: https://glossary.cncf.io/monolithic-apps/
+requires: [http]
+alternatives: []
+tags: [arsitektur, layanan, deploy]
+adoption: mapan # bawaan rubrik: keduanya tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/microservices-architecture/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memilih struktur aplikasi yang sesuai ukuran tim
+  - memecah aplikasi besar secara bertahap
+  - memahami biaya mengelola banyak layanan

@@ -1,0 +1,16 @@
+name: System design
+slug: system-design
+type: concept
+domain: architecture
+template: E
+website: https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html
+docs: https://learn.microsoft.com/en-us/azure/architecture/guide/
+requires: [database-fundamentals, caching, computer-networks]
+alternatives: []
+tags: [skalabilitas, keandalan, arsitektur]
+adoption: mapan # bawaan rubrik: prinsipnya dirangkum AWS Well-Architected Framework, tanpa angka survei; https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - merancang sistem untuk banyak pengguna
+  - menimbang biaya, kecepatan, dan keandalan
+  - persiapan wawancara teknis

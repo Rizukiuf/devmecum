@@ -1,0 +1,16 @@
+name: Semantic Versioning
+slug: semantic-versioning
+type: standard
+domain: architecture
+template: E
+website: https://semver.org
+docs: https://semver.org
+requires: []
+alternatives: []
+tags: [versi, rilis, dependensi]
+adoption: mapan # bawaan rubrik: dibakukan dalam spesifikasi SemVer 2.0.0, tanpa angka survei; https://semver.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memberi nomor versi yang bermakna
+  - mengetahui pembaruan yang bisa merusak kode
+  - mengatur rentang versi dependensi

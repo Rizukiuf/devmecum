@@ -1,0 +1,16 @@
+name: Refactoring
+slug: refactoring
+type: concept
+domain: architecture
+template: E
+website: https://refactoring.com
+docs: https://refactoring.com/catalog/
+requires: [clean-code]
+alternatives: []
+tags: [mutu-kode, pemeliharaan, fowler]
+adoption: mapan # bawaan rubrik: katalognya dipelihara Martin Fowler, tanpa angka survei; https://refactoring.com/catalog/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - merapikan kode tanpa mengubah perilakunya
+  - memudahkan penambahan fitur baru
+  - mengurangi utang teknis

@@ -1,0 +1,16 @@
+name: Pola arsitektur UI (MVC, MVVM)
+slug: ui-architecture-patterns
+type: concept
+domain: architecture
+template: E
+website: https://martinfowler.com/eaaDev/uiArchs.html
+docs: https://learn.microsoft.com/en-us/dotnet/architecture/maui/mvvm
+requires: [oop]
+alternatives: []
+tags: [mvc, mvvm, antarmuka]
+adoption: mapan # bawaan rubrik: pola MVC dan turunannya dijelaskan Martin Fowler, tanpa angka survei; https://martinfowler.com/eaaDev/uiArchs.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memisahkan tampilan dari logika
+  - menguji logika tampilan tanpa layar
+  - memahami struktur framework UI

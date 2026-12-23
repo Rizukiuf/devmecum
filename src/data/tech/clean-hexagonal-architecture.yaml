@@ -1,0 +1,16 @@
+name: Clean dan hexagonal architecture
+slug: clean-hexagonal-architecture
+type: concept
+domain: architecture
+template: E
+website: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+docs: https://alistair.cockburn.us/hexagonal-architecture
+requires: [solid, design-patterns]
+alternatives: []
+tags: [lapisan, ports-and-adapters, dependensi]
+adoption: mapan # bawaan rubrik: dirumuskan Robert C. Martin dan Alistair Cockburn, tanpa angka survei; https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memisahkan aturan bisnis dari framework
+  - mengganti database tanpa mengubah logika inti
+  - menguji logika bisnis tanpa infrastruktur

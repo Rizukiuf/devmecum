@@ -1,0 +1,16 @@
+name: CQRS dan event sourcing
+slug: cqrs-event-sourcing
+type: concept
+domain: architecture
+template: E
+website: https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs
+docs: https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing
+requires: [domain-driven-design, event-driven-architecture]
+alternatives: []
+tags: [cqrs, event-sourcing, data]
+adoption: mapan # bawaan rubrik: didokumentasikan Azure Architecture Center, tanpa angka survei; https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memisahkan jalur baca dan tulis
+  - menyimpan seluruh riwayat perubahan data
+  - membangun ulang keadaan data dari kejadian

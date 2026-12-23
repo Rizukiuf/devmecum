@@ -1,0 +1,16 @@
+name: Dokumentasi teknis
+slug: technical-documentation
+type: concept
+domain: architecture
+template: E
+website: https://developers.google.com/tech-writing
+docs: https://developers.google.com/style
+requires: [markdown]
+alternatives: []
+tags: [menulis, dokumentasi, readme]
+adoption: mapan # bawaan rubrik: kursus dan panduan gayanya diterbitkan Google, tanpa angka survei; https://developers.google.com/tech-writing
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menulis README yang jelas
+  - mendokumentasikan API
+  - membantu anggota tim baru
