@@ -491,7 +491,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `figma-basics` | Figma dasar | tool | C |  |
 | `claude-code` | Claude Code | tool | C |  |
 | `github-copilot` | GitHub Copilot | tool | C |  |
-| `cursor` | Cursor | tool | C |  |
+| `grok-build` | Grok Build | tool | C | Dulu bernama Cursor |
 | `codex` | Codex | tool | C |  |
 | `working-with-ai-assistants` | Bekerja efektif dengan asisten AI | concept | E |  |
 | `npm` | npm | tool | C | Tambahan |
