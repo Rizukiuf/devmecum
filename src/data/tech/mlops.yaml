@@ -5,7 +5,7 @@ domain: ai-ml
 template: E
 website: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
 docs: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
-requires: [machine-learning-fundamentals]
+requires: [machine-learning-fundamentals, ci-cd]
 alternatives: []
 tags: [otomatisasi, pipeline, pemantauan]
 adoption: mapan # bawaan rubrik: dirangkum Google Cloud Architecture Center, tanpa angka survei; https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
