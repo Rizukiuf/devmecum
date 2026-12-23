@@ -1,0 +1,16 @@
+name: Bekerja efektif dengan asisten AI
+slug: working-with-ai-assistants
+type: concept
+domain: tools
+template: E
+website: https://docs.github.com/en/copilot/get-started/best-practices
+docs: https://code.claude.com/docs/en/best-practices
+requires: [prompt-engineering, code-review]
+alternatives: []
+tags: [ai, produktivitas, konteks]
+adoption: mapan # bawaan rubrik: praktiknya dirangkum dokumentasi GitHub Copilot dan Claude Code, tanpa angka survei; https://docs.github.com/en/copilot/get-started/best-practices
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memberi konteks dan batasan yang jelas
+  - memeriksa hasil AI sebelum dipakai
+  - memilih tugas yang cocok untuk AI

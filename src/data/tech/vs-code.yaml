@@ -1,0 +1,20 @@
+name: Visual Studio Code
+slug: vs-code
+type: tool
+domain: tools
+template: C
+website: https://code.visualstudio.com
+docs: https://code.visualstudio.com/docs
+latestVersion: "1.151.1" # dari GitHub microsoft/vscode (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: microsoft/vscode, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: []
+alternatives: [jetbrains-ide, neovim]
+tags: [editor, microsoft, ekstensi]
+adoption: arus-utama # SO Survey 2026 (lingkungan pengembangan): 70,9% responden, peringkat 1; https://survey.stackoverflow.co/2026/technology/data/dev-ide
+trend: turun # SO 75,9% (2025) -> 70,9% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/dev-ide
+metrics:
+  github: { repo: microsoft/vscode }
+useCases:
+  - menulis kode dalam banyak bahasa
+  - debugging langsung di editor
+  - mengedit kode di server atau kontainer

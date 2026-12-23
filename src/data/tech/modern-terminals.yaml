@@ -1,0 +1,16 @@
+name: Terminal modern
+slug: modern-terminals
+type: tool
+domain: tools
+template: C
+website: https://learn.microsoft.com/en-us/windows/terminal/
+docs: https://wezterm.org
+requires: [terminal-and-shell]
+alternatives: []
+tags: [terminal, windows-terminal, wezterm]
+adoption: mapan # bawaan rubrik: Windows Terminal dan WezTerm masih dikembangkan, tanpa angka survei; https://learn.microsoft.com/en-us/windows/terminal/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - membuka banyak shell dalam tab dan panel
+  - mengatur warna dan font terminal
+  - bekerja di beberapa server sekaligus

@@ -1,0 +1,16 @@
+name: Postman
+slug: postman
+type: tool
+domain: tools
+template: C
+website: https://www.postman.com
+docs: https://learning.postman.com/docs/getting-started/overview/
+requires: [http]
+alternatives: [bruno]
+tags: [api, klien, pengujian]
+adoption: arus-utama # SO Survey 2026 (alat pengujian dan mutu kode, label Postman / Newman): 32,6% responden, peringkat 2; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: stabil # bawaan rubrik: baru satu titik data survei (2026)
+useCases:
+  - mencoba API tanpa menulis kode
+  - menyimpan dan berbagi kumpulan permintaan
+  - menguji API secara otomatis

@@ -1,0 +1,22 @@
+name: Codex
+slug: codex
+type: tool
+domain: tools
+template: C
+license: Apache-2.0
+website: https://openai.com/codex/
+docs: https://learn.chatgpt.com/docs/codex/cli
+latestVersion: "0.180.0" # dari npm @openai/codex per 24 Desember 2026
+versionSource: { kind: npm, name: "@openai/codex" }
+requires: [terminal-and-shell, git]
+alternatives: [claude-code, github-copilot]
+tags: [ai, agen-coding, openai, terminal]
+adoption: arus-utama # SO Survey 2026 (agen dan asisten coding AI): 29,5% responden, peringkat 3; https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+trend: naik # pertanyaan survei 2025 (hanya pengguna agen, 8.323 responden) dan 2026 (12.255 responden) tidak sebanding; unduhan npm @openai/codex x78,0 (Nov 2025 1.453.966 -> Nov 2026 113.473.732), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@openai/codex , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@openai/codex
+metrics:
+  github: { repo: openai/codex }
+  downloads: { registry: npm, name: "@openai/codex" }
+useCases:
+  - mengerjakan tugas kode dari terminal
+  - menjalankan tugas di cloud
+  - meninjau perubahan kode

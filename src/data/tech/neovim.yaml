@@ -1,0 +1,21 @@
+name: Neovim
+slug: neovim
+type: tool
+domain: tools
+template: C
+license: Apache-2.0 AND Vim
+website: https://neovim.io
+docs: https://neovim.io/doc/
+latestVersion: "0.13.0" # dari GitHub neovim/neovim (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: neovim/neovim, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [terminal-and-shell]
+alternatives: [vim, vs-code]
+tags: [editor, terminal, lua]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (lingkungan pengembangan): 14,7% responden, peringkat 7, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/dev-ide
+trend: stabil # SO 14,0% (2025) -> 14,7% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/dev-ide
+metrics:
+  github: { repo: neovim/neovim }
+useCases:
+  - menulis kode sepenuhnya di terminal
+  - editor yang bisa diatur dengan Lua
+  - memakai language server di terminal

@@ -1,0 +1,22 @@
+name: npm
+slug: npm
+type: tool
+domain: tools
+template: C
+license: Artistic-2.0
+website: https://www.npmjs.com
+docs: https://docs.npmjs.com
+latestVersion: "12.2.3" # dari npm npm per 24 Desember 2026
+versionSource: { kind: npm, name: npm }
+requires: [nodejs, package-manager]
+alternatives: [pnpm]
+tags: [javascript, nodejs, registri]
+adoption: arus-utama # SO Survey 2026 (manajer paket dan alat build): 54,6% responden, peringkat 1; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: turun # SO 56,8% (2025) -> 54,6% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: npm/cli }
+  downloads: { registry: npm, name: npm }
+useCases:
+  - memasang pustaka JavaScript
+  - menjalankan skrip proyek
+  - menerbitkan paket ke registri npm

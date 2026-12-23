@@ -1,0 +1,21 @@
+name: Gradle
+slug: gradle
+type: tool
+domain: tools
+template: C
+license: Apache-2.0
+website: https://gradle.org
+docs: https://docs.gradle.org/current/userguide/userguide.html
+latestVersion: "9.9.4" # dari GitHub gradle/gradle (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: gradle/gradle, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [java, package-manager]
+alternatives: [maven]
+tags: [java, kotlin, android, build]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (manajer paket dan alat build): 14,8% responden, peringkat 14, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 14,4% (2025) -> 14,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: gradle/gradle }
+useCases:
+  - membangun aplikasi Android
+  - membangun proyek Java dan Kotlin
+  - mempercepat build dengan cache

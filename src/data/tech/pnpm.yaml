@@ -1,0 +1,22 @@
+name: pnpm
+slug: pnpm
+type: tool
+domain: tools
+template: C
+license: MIT
+website: https://pnpm.io
+docs: https://pnpm.io/installation
+latestVersion: "12.30.1" # dari npm pnpm per 24 Desember 2026
+versionSource: { kind: npm, name: pnpm }
+requires: [nodejs, package-manager]
+alternatives: [npm]
+tags: [javascript, nodejs, monorepo]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (manajer paket dan alat build): 19,0% responden, peringkat 7, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: naik # SO 13,4% (2025) -> 19,0% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: pnpm/pnpm }
+  downloads: { registry: npm, name: pnpm }
+useCases:
+  - memasang dependensi dengan hemat ruang
+  - mengelola monorepo
+  - mempercepat pemasangan di CI
