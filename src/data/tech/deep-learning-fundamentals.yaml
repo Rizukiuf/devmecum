@@ -1,0 +1,16 @@
+name: Dasar deep learning
+slug: deep-learning-fundamentals
+type: concept
+domain: ai-ml
+template: E
+website: https://www.deeplearningbook.org
+docs: https://www.deeplearningbook.org
+requires: [machine-learning-fundamentals]
+alternatives: []
+tags: [jaringan-saraf, backpropagation, pelatihan]
+adoption: mapan # bawaan rubrik: dirangkum dalam buku Deep Learning (MIT Press), tanpa angka survei; https://www.deeplearningbook.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami jaringan saraf
+  - pengenalan gambar, suara, dan teks
+  - dasar untuk mempelajari LLM

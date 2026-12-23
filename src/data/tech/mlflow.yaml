@@ -1,0 +1,22 @@
+name: MLflow
+slug: mlflow
+type: tool
+domain: ai-ml
+template: C
+license: Apache-2.0
+website: https://mlflow.org
+docs: https://mlflow.org/docs/latest/
+latestVersion: "3.19.0" # dari PyPI mlflow per 24 Desember 2026
+versionSource: { kind: pypi, name: mlflow }
+requires: [python, machine-learning-fundamentals]
+alternatives: []
+tags: [mlops, eksperimen, model, pelacakan]
+adoption: arus-utama # SO Survey 2026 (pemantauan dan evaluasi AI): 15,2% responden, peringkat 3 bersama Langfuse; https://survey.stackoverflow.co/2026/ai/data/ai-obs
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI mlflow x0,93 (Nov 2025 25.735.293 -> Nov 2026 23.858.856), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/mlflow
+metrics:
+  github: { repo: mlflow/mlflow }
+  downloads: { registry: pypi, name: mlflow }
+useCases:
+  - mencatat eksperimen model
+  - menyimpan dan memberi versi model
+  - memantau aplikasi LLM

@@ -1,0 +1,16 @@
+name: Vision Transformer (ViT)
+slug: vision-transformer
+type: concept
+domain: ai-ml
+template: E
+website: https://arxiv.org/abs/2010.11929
+docs: https://arxiv.org/abs/2010.11929
+requires: [transformer-architecture, computer-vision]
+alternatives: [cnn]
+tags: [transformer, gambar, attention]
+adoption: mapan # bawaan rubrik: arsitektur dari makalah An Image is Worth 16x16 Words, tanpa angka survei; https://arxiv.org/abs/2010.11929
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - klasifikasi gambar pada data besar
+  - bagian penglihatan model multimodal
+  - ekstraksi fitur gambar

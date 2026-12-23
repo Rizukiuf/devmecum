@@ -1,0 +1,16 @@
+name: Evaluasi model ML
+slug: ml-model-evaluation
+type: concept
+domain: ai-ml
+template: E
+website: https://scikit-learn.org/stable/modules/model_evaluation.html
+docs: https://scikit-learn.org/stable/modules/cross_validation.html
+requires: [machine-learning-fundamentals]
+alternatives: []
+tags: [metrik, validasi, overfitting]
+adoption: mapan # bawaan rubrik: dibahas dalam panduan resmi scikit-learn, tanpa angka survei; https://scikit-learn.org/stable/modules/model_evaluation.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengukur seberapa baik model bekerja
+  - mendeteksi overfitting
+  - membandingkan beberapa model

@@ -1,0 +1,22 @@
+name: LightGBM
+slug: lightgbm
+type: library
+domain: ai-ml
+template: B
+license: MIT
+website: https://lightgbm.readthedocs.io/en/stable/
+docs: https://lightgbm.readthedocs.io/en/stable/
+latestVersion: "4.7.0" # dari PyPI lightgbm per 24 Desember 2026
+versionSource: { kind: pypi, name: lightgbm }
+requires: [python, machine-learning-fundamentals]
+alternatives: [xgboost, catboost, scikit-learn]
+tags: [gradient-boosting, data-tabel, python, microsoft]
+adoption: mapan # bawaan rubrik: rilis terbaru 4.7.0, tanpa angka survei; https://pypi.org/project/lightgbm/
+trend: naik # tanpa data survei dua tahun; unduhan PyPI lightgbm x2,16 (Nov 2025 11.186.259 -> Nov 2026 24.169.448), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/lightgbm
+metrics:
+  github: { repo: lightgbm-org/LightGBM }
+  downloads: { registry: pypi, name: lightgbm }
+useCases:
+  - prediksi pada data tabel berukuran besar
+  - pemeringkatan hasil pencarian
+  - pelatihan cepat dengan memori kecil

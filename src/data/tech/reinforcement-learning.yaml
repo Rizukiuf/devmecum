@@ -1,0 +1,16 @@
+name: Reinforcement learning
+slug: reinforcement-learning
+type: concept
+domain: ai-ml
+template: E
+website: https://gymnasium.farama.org/
+docs: https://gymnasium.farama.org/introduction/basic_usage/
+requires: [machine-learning-fundamentals]
+alternatives: []
+tags: [agen, hadiah, simulasi]
+adoption: mapan # bawaan rubrik: dirangkum dalam buku Sutton dan Barto, tanpa angka survei; http://incompleteideas.net/book/the-book-2nd.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - agen yang belajar bermain gim
+  - kendali robot
+  - menyelaraskan LLM dengan umpan balik manusia

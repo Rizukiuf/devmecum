@@ -1,0 +1,22 @@
+name: spaCy
+slug: spacy
+type: library
+domain: ai-ml
+template: B
+license: MIT
+website: https://spacy.io
+docs: https://spacy.io/usage
+latestVersion: "3.8.21" # dari PyPI spacy per 24 Desember 2026
+versionSource: { kind: pypi, name: spacy }
+requires: [python, nlp]
+alternatives: [hugging-face]
+tags: [python, nlp, teks, pipeline]
+adoption: mapan # bawaan rubrik: rilis terbaru 3.8.21, tanpa angka survei; https://pypi.org/project/spacy/
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI spacy x1,29 (Nov 2025 19.376.227 -> Nov 2026 25.063.838), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/spacy
+metrics:
+  github: { repo: explosion/spaCy }
+  downloads: { registry: pypi, name: spacy }
+useCases:
+  - mengenali nama orang dan tempat dalam teks
+  - mengolah dokumen dalam jumlah besar
+  - memecah dan menandai kalimat

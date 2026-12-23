@@ -1,0 +1,22 @@
+name: YOLO
+slug: yolo
+type: framework
+domain: ai-ml
+template: B
+license: AGPL-3.0-only
+website: https://www.ultralytics.com
+docs: https://docs.ultralytics.com/
+latestVersion: "8.4.254" # dari PyPI ultralytics per 24 Desember 2026
+versionSource: { kind: pypi, name: ultralytics }
+requires: [python, computer-vision]
+alternatives: []
+tags: [deteksi-objek, realtime, gambar, python]
+adoption: mapan # bawaan rubrik: rilis terbaru 8.4.254, tanpa angka survei; https://pypi.org/project/ultralytics/
+trend: turun # tanpa data survei dua tahun; unduhan PyPI ultralytics x0,59 (Nov 2025 8.899.945 -> Nov 2026 5.282.659), turun lebih dari 15%; https://clickpy.clickhouse.com/dashboard/ultralytics
+metrics:
+  github: { repo: ultralytics/ultralytics }
+  downloads: { registry: pypi, name: ultralytics }
+useCases:
+  - deteksi objek waktu nyata
+  - menghitung kendaraan atau orang dari kamera
+  - pemeriksaan produk

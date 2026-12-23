@@ -1,0 +1,22 @@
+name: scikit-learn
+slug: scikit-learn
+type: library
+domain: ai-ml
+template: B
+license: BSD-3-Clause
+website: https://scikit-learn.org
+docs: https://scikit-learn.org/stable/user_guide.html
+latestVersion: "1.10.0" # dari PyPI scikit-learn per 24 Desember 2026
+versionSource: { kind: pypi, name: scikit-learn }
+requires: [python, numpy, machine-learning-fundamentals]
+alternatives: [xgboost, lightgbm]
+tags: [python, klasifikasi, regresi, klaster]
+adoption: arus-utama # SO Survey 2024: 10,6% responden, peringkat 1 dari 8 pustaka machine learning yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 9,4% (2023) -> 10,6% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: scikit-learn/scikit-learn }
+  downloads: { registry: pypi, name: scikit-learn }
+useCases:
+  - klasifikasi dan regresi data tabel
+  - menyiapkan data dan mengevaluasi model
+  - belajar machine learning

@@ -1,0 +1,22 @@
+name: ONNX
+slug: onnx
+type: standard
+domain: ai-ml
+template: E
+license: Apache-2.0
+website: https://onnx.ai
+docs: https://onnx.ai/onnx/intro/
+latestVersion: "1.24.0" # dari PyPI onnx per 24 Desember 2026
+versionSource: { kind: pypi, name: onnx }
+requires: [deep-learning-fundamentals]
+alternatives: []
+tags: [format-model, interoperabilitas, inferensi]
+adoption: mapan # bawaan rubrik: rilis terbaru 1.24.0, tanpa angka survei; https://pypi.org/project/onnx/
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI onnx x1,15 (Nov 2025 15.267.117 -> Nov 2026 17.611.394), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/onnx
+metrics:
+  github: { repo: onnx/onnx }
+  downloads: { registry: pypi, name: onnx }
+useCases:
+  - memindahkan model antarkerangka
+  - menjalankan model PyTorch di luar Python
+  - inferensi cepat di berbagai perangkat

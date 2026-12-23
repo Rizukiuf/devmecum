@@ -1,0 +1,16 @@
+name: Computer vision
+slug: computer-vision
+type: concept
+domain: ai-ml
+template: E
+website: https://csed.acm.org/artificial-intelligence/
+docs: https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf
+requires: [deep-learning-fundamentals]
+alternatives: []
+tags: [gambar, deteksi, segmentasi]
+adoption: mapan # bawaan rubrik: bidang Artificial Intelligence di kurikulum CS2023 (ACM/IEEE), tanpa angka survei; https://csed.acm.org/artificial-intelligence/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengenali objek di gambar
+  - membaca teks dari foto
+  - pemeriksaan kualitas di pabrik

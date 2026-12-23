@@ -1,0 +1,16 @@
+name: Kuantisasi model
+slug: model-quantization
+type: concept
+domain: ai-ml
+template: E
+website: https://arxiv.org/abs/1712.05877
+docs: https://huggingface.co/docs/transformers/main/en/quantization/concept_guide
+requires: [deep-learning-fundamentals]
+alternatives: []
+tags: [presisi, optimasi, inferensi]
+adoption: mapan # bawaan rubrik: dibahas dalam dokumentasi resmi Hugging Face Transformers, tanpa angka survei; https://huggingface.co/docs/transformers/main/en/quantization/concept_guide
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjalankan model besar di GPU kecil
+  - mempercepat inferensi
+  - model di ponsel dan perangkat kecil

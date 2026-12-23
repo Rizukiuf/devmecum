@@ -1,0 +1,16 @@
+name: Model serving
+slug: model-serving
+type: concept
+domain: ai-ml
+template: E
+website: https://kserve.github.io/website/docs/intro
+docs: https://docs.ray.io/en/latest/serve/index.html
+requires: [machine-learning-fundamentals]
+alternatives: []
+tags: [inferensi, api, produksi]
+adoption: mapan # bawaan rubrik: dikerjakan proyek seperti KServe (CNCF incubating), tanpa angka survei; https://kserve.github.io/website/docs/intro
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menyediakan model lewat API
+  - menyesuaikan kapasitas dengan lalu lintas
+  - menggabungkan permintaan supaya hemat GPU

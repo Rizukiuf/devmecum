@@ -1,0 +1,16 @@
+name: Feature engineering
+slug: feature-engineering
+type: concept
+domain: ai-ml
+template: E
+website: https://scikit-learn.org/stable/modules/preprocessing.html
+docs: https://scikit-learn.org/stable/modules/feature_extraction.html
+requires: [machine-learning-fundamentals]
+alternatives: []
+tags: [fitur, praproses, data]
+adoption: mapan # bawaan rubrik: dibahas dalam panduan resmi scikit-learn, tanpa angka survei; https://scikit-learn.org/stable/modules/preprocessing.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengubah data mentah menjadi masukan model
+  - menangani data kosong dan kategori
+  - meningkatkan akurasi model
