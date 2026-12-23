@@ -1,0 +1,16 @@
+name: Zero trust
+slug: zero-trust
+type: concept
+domain: security
+template: E
+website: https://csrc.nist.gov/pubs/sp/800/207/final
+docs: https://www.cisa.gov/zero-trust-maturity-model
+requires: [identity-access-management, network-security]
+alternatives: []
+tags: [arsitektur-keamanan, akses, nist]
+adoption: mapan # bawaan rubrik: arsitekturnya didefinisikan NIST SP 800-207, tanpa angka survei; https://csrc.nist.gov/pubs/sp/800/207/final
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memeriksa setiap akses, termasuk dari jaringan internal
+  - mengganti ketergantungan pada VPN
+  - membatasi dampak akun yang dibobol

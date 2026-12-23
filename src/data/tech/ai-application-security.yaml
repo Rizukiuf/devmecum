@@ -1,0 +1,16 @@
+name: Keamanan aplikasi AI
+slug: ai-application-security
+type: concept
+domain: security
+template: E
+website: https://genai.owasp.org
+docs: https://www.nist.gov/itl/ai-risk-management-framework
+requires: [llm-security, owasp-top-10]
+alternatives: []
+tags: [ai, owasp, risiko]
+adoption: mapan # bawaan rubrik: dicakup proyek OWASP GenAI Security, tanpa angka survei; https://genai.owasp.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menilai risiko fitur berbasis AI
+  - membatasi alat yang boleh dipakai agen
+  - melindungi data yang dikirim ke model

@@ -1,0 +1,16 @@
+name: OWASP Top 10
+slug: owasp-top-10
+type: standard
+domain: security
+template: E
+website: https://owasp.org/projects/top-ten
+docs: https://top10.owasp.org/2025/
+requires: [http, information-security-fundamentals]
+alternatives: []
+tags: [owasp, web, kerentanan]
+adoption: mapan # bawaan rubrik: daftar resmi OWASP, edisi terbaru 2025, tanpa angka survei; https://top10.owasp.org/2025/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengenali risiko keamanan web yang paling umum
+  - daftar periksa saat meninjau kode
+  - bahan pelatihan keamanan untuk pengembang

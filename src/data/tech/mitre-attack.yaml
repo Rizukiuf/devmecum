@@ -1,0 +1,20 @@
+name: MITRE ATT&CK
+slug: mitre-attack
+type: standard
+domain: security
+template: E
+website: https://attack.mitre.org
+docs: https://attack.mitre.org/resources/
+latestVersion: "20.2" # dari GitHub mitre-attack/attack-stix-data (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: mitre-attack/attack-stix-data, tagPattern: '^v(\d+)\.(\d+)$' }
+requires: [information-security-fundamentals]
+alternatives: []
+tags: [taktik-serangan, deteksi, mitre]
+adoption: mapan # bawaan rubrik: basis pengetahuan MITRE, versi 20.2 terbit Oktober 2026, tanpa angka survei; https://attack.mitre.org/resources/versions/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+metrics:
+  github: { repo: mitre-attack/attack-stix-data }
+useCases:
+  - memahami cara penyerang bekerja
+  - menilai cakupan deteksi serangan
+  - menyamakan istilah dalam laporan insiden

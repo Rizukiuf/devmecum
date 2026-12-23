@@ -1,0 +1,16 @@
+name: Secure coding
+slug: secure-coding
+type: concept
+domain: security
+template: E
+website: https://owasp.org/projects/secure-coding-practices-quick-reference-guide
+docs: https://cheatsheetseries.owasp.org/
+requires: [owasp-top-10]
+alternatives: []
+tags: [owasp, validasi-input, kode]
+adoption: mapan # bawaan rubrik: panduannya dipelihara OWASP, tanpa angka survei; https://owasp.org/projects/secure-coding-practices-quick-reference-guide
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memeriksa masukan pengguna
+  - mencegah injeksi dan XSS
+  - meninjau kode dari sisi keamanan

@@ -1,0 +1,16 @@
+name: Keamanan supply chain
+slug: supply-chain-security
+type: concept
+domain: security
+template: E
+website: https://csrc.nist.gov/projects/cyber-supply-chain-risk-management
+docs: https://slsa.dev/spec/v1.2/
+requires: [ci-cd, information-security-fundamentals]
+alternatives: []
+tags: [dependensi, sbom, slsa]
+adoption: mapan # bawaan rubrik: tingkat keamanannya dibakukan spesifikasi SLSA, tanpa angka survei; https://slsa.dev/spec/v1.2/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memeriksa dependensi pihak ketiga
+  - membuktikan asal hasil build
+  - menyusun daftar komponen perangkat lunak (SBOM)

@@ -1,0 +1,16 @@
+name: Kriptografi terapan
+slug: applied-cryptography
+type: concept
+domain: security
+template: E
+website: https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines
+docs: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+requires: [information-security-fundamentals, discrete-mathematics]
+alternatives: []
+tags: [enkripsi, hash, tanda-tangan-digital]
+adoption: mapan # bawaan rubrik: standarnya dipelihara NIST, tanpa angka survei; https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menyimpan kata sandi dengan aman
+  - mengenkripsi data sensitif
+  - memastikan data tidak diubah

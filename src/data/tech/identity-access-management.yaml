@@ -1,0 +1,16 @@
+name: Identitas dan akses (IAM)
+slug: identity-access-management
+type: concept
+domain: security
+template: E
+website: https://www.nist.gov/identity-and-access-management
+docs: https://pages.nist.gov/800-63-4/
+requires: [information-security-fundamentals]
+alternatives: []
+tags: [iam, autentikasi, otorisasi]
+adoption: mapan # bawaan rubrik: pedomannya diterbitkan NIST dalam SP 800-63-4, tanpa angka survei; https://pages.nist.gov/800-63-4/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengatur siapa boleh mengakses apa
+  - login tunggal untuk banyak aplikasi
+  - menerapkan autentikasi multifaktor

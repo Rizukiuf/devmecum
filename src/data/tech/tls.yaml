@@ -1,0 +1,16 @@
+name: TLS
+slug: tls
+type: standard
+domain: security
+template: E
+website: https://www.rfc-editor.org/info/rfc9846/
+docs: https://www.rfc-editor.org/rfc/rfc9846.html
+requires: [applied-cryptography, tcp-ip]
+alternatives: []
+tags: [https, enkripsi, sertifikat]
+adoption: mapan # bawaan rubrik: TLS 1.3 dibakukan IETF; RFC 9846 (Juli 2026) menggantikan RFC 8446, tanpa angka survei; https://www.rfc-editor.org/info/rfc9846/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengamankan situs dengan HTTPS
+  - mengenkripsi koneksi database dan API
+  - memastikan identitas server

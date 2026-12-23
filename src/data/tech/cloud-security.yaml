@@ -1,0 +1,16 @@
+name: Keamanan cloud
+slug: cloud-security
+type: concept
+domain: security
+template: E
+website: https://cloudsecurityalliance.org/research/guidance
+docs: https://csrc.nist.gov/pubs/sp/800/144/final
+requires: [cloud-concepts, identity-access-management]
+alternatives: []
+tags: [cloud, konfigurasi, tanggung-jawab-bersama]
+adoption: mapan # bawaan rubrik: panduannya diterbitkan Cloud Security Alliance, tanpa angka survei; https://cloudsecurityalliance.org/research/guidance
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mencegah penyimpanan cloud terbuka untuk umum
+  - membatasi izin akun cloud
+  - memantau konfigurasi yang berisiko
