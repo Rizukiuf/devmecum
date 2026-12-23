@@ -1,0 +1,22 @@
+name: Expo
+slug: expo
+type: framework
+domain: mobile
+template: B
+license: MIT
+website: https://expo.dev
+docs: https://docs.expo.dev/
+latestVersion: "58.1.5" # dari npm expo per 24 Desember 2026
+versionSource: { kind: npm, name: expo }
+requires: [react-native]
+alternatives: [flutter, ionic]
+tags: [react-native, lintas-platform, build]
+adoption: arus-utama # peringkat 2 unduhan npm Nov 2026 di antara enam kerangka mobile (react-native, expo, @capacitor/core, @ionic/core, cordova, @nativescript/core): 72.260.070; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/expo
+trend: stabil # tanpa data survei dua tahun; unduhan npm expo x6,9 (Nov 2025 10.460.934 -> Nov 2026 72.260.070), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/expo , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/expo
+metrics:
+  github: { repo: expo/expo }
+  downloads: { registry: npm, name: expo }
+useCases:
+  - memulai aplikasi React Native tanpa menyiapkan proyek native
+  - membangun dan mengirim aplikasi ke toko
+  - memperbarui aplikasi tanpa rilis ulang di toko

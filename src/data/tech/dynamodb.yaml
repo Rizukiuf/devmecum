@@ -1,0 +1,16 @@
+name: Amazon DynamoDB
+slug: dynamodb
+type: database
+domain: database
+template: D
+website: https://aws.amazon.com/dynamodb/
+docs: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+requires: [database-fundamentals, json]
+alternatives: [mongodb, cassandra, firestore]
+tags: [key-value, nosql, aws, serverless]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (database): 9,3% responden, peringkat 10, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 9,8% (2025) -> 9,3% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+useCases:
+  - aplikasi serverless di AWS
+  - data dengan pola akses yang sudah pasti
+  - lalu lintas besar tanpa mengelola server

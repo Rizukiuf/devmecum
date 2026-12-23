@@ -1,0 +1,21 @@
+name: WPF
+slug: wpf
+type: framework
+domain: desktop
+template: B
+license: MIT
+website: https://learn.microsoft.com/en-us/dotnet/desktop/wpf/
+docs: https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/
+latestVersion: "11.0.1" # dari GitHub dotnet/wpf (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: dotnet/wpf, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [csharp, dotnet]
+alternatives: [winui, avalonia, winforms]
+tags: [windows, xaml, dotnet, microsoft]
+adoption: mapan # bawaan rubrik: rilis 11.0.1 bersama .NET 11, tanpa angka survei; https://github.com/dotnet/wpf/tags
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: dotnet/wpf }
+useCases:
+  - aplikasi bisnis Windows
+  - antarmuka Windows dengan XAML dan data binding
+  - memelihara aplikasi desktop perusahaan

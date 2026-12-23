@@ -1,0 +1,22 @@
+name: Apache Cordova
+slug: cordova
+type: framework
+domain: mobile
+template: B
+license: Apache-2.0
+website: https://cordova.apache.org
+docs: https://cordova.apache.org/docs/en/latest/
+latestVersion: "13.0.0" # dari npm cordova per 24 Desember 2026
+versionSource: { kind: npm, name: cordova }
+requires: [html, css, javascript]
+alternatives: [capacitor, ionic]
+tags: [web, hybrid, plugin, apache]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 2,2% responden, peringkat 11 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 2,4% (2023) -> 2,2% (2024), < 2 poin, dua survei terakhir yang menanyakannya; unduhan npm x2,0 dalam setahun hanya konteks; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: apache/cordova-cli }
+  downloads: { registry: npm, name: cordova }
+useCases:
+  - memelihara aplikasi hybrid yang sudah ada
+  - membungkus aplikasi web menjadi aplikasi mobile
+  - memakai fitur perangkat lewat plugin

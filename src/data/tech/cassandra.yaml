@@ -1,0 +1,21 @@
+name: Apache Cassandra
+slug: cassandra
+type: database
+domain: database
+template: D
+license: Apache-2.0
+website: https://cassandra.apache.org/_/index.html
+docs: https://cassandra.apache.org/doc/latest/
+latestVersion: "5.0.9" # dari GitHub apache/cassandra (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/cassandra, tagPattern: '^cassandra-(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals]
+alternatives: [dynamodb, clickhouse]
+tags: [wide-column, nosql, terdistribusi, apache]
+adoption: khusus # peringkat 1 wide column store di DB-Engines (Desember 2026), tetapi hanya 2,5% responden SO Survey 2026; https://db-engines.com/en/ranking/wide+column+store
+trend: stabil # SO 2,9% (2025) -> 2,5% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: apache/cassandra }
+useCases:
+  - data berjumlah sangat besar di banyak server
+  - penulisan data terus-menerus seperti sensor
+  - layanan yang harus tetap hidup saat server mati

@@ -1,0 +1,16 @@
+name: iOS
+slug: ios
+type: platform
+domain: mobile
+template: C
+website: https://developer.apple.com/ios/
+docs: https://developer.apple.com/documentation/
+requires: [swift]
+alternatives: [android]
+tags: [sistem-operasi, mobile, apple, sdk]
+adoption: arus-utama # sistem operasi ponsel kedua terbanyak dipakai di dunia: 27,92% (StatCounter, November 2026); https://gs.statcounter.com/os-market-share/mobile/worldwide
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - aplikasi iPhone
+  - aplikasi yang terhubung dengan layanan Apple
+  - aplikasi yang memakai kamera, sensor, dan widget

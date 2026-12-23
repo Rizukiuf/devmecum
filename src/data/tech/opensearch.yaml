@@ -1,0 +1,21 @@
+name: OpenSearch
+slug: opensearch
+type: database
+domain: database
+template: D
+license: Apache-2.0
+website: https://opensearch.org
+docs: https://docs.opensearch.org/latest/
+latestVersion: "3.10.1" # dari GitHub opensearch-project/OpenSearch (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: opensearch-project/OpenSearch, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals, json]
+alternatives: [elasticsearch]
+tags: [pencarian, teks-penuh, log, sumber-terbuka]
+adoption: mapan # bawaan rubrik: peringkat 28 di DB-Engines (Desember 2026), tidak ditanyakan di SO Survey; https://db-engines.com/en/ranking
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: opensearch-project/OpenSearch }
+useCases:
+  - pencarian teks di situs dan aplikasi
+  - analisis log dan pemantauan
+  - pencarian di AWS tanpa mengelola server

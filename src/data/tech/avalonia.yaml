@@ -1,0 +1,21 @@
+name: Avalonia
+slug: avalonia
+type: framework
+domain: desktop
+template: B
+license: MIT
+website: https://avaloniaui.net
+docs: https://docs.avaloniaui.net/docs/welcome
+latestVersion: "12.2.2" # dari GitHub AvaloniaUI/Avalonia (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: AvaloniaUI/Avalonia, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [csharp, dotnet]
+alternatives: [wpf, dotnet-maui]
+tags: [xaml, lintas-platform, dotnet]
+adoption: mapan # bawaan rubrik: rilis terbaru 12.2.2, tanpa angka survei; https://api.nuget.org/v3-flatcontainer/avalonia/index.json
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: AvaloniaUI/Avalonia }
+useCases:
+  - aplikasi .NET untuk Windows, macOS, dan Linux
+  - memindahkan aplikasi WPF ke platform lain
+  - antarmuka desktop dengan XAML

@@ -1,0 +1,21 @@
+name: MongoDB
+slug: mongodb
+type: database
+domain: database
+template: D
+license: SSPL-1.0
+website: https://www.mongodb.com
+docs: https://www.mongodb.com/docs/manual/
+latestVersion: "9.0.9" # dari GitHub mongodb/mongo (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: mongodb/mongo, tagPattern: '^r(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals, json]
+alternatives: [postgresql, firestore, dynamodb]
+tags: [dokumen, nosql, bson]
+adoption: arus-utama # peringkat 5 dari semua database di DB-Engines (Desember 2026); SO Survey 2026: 19,0% responden, peringkat 7; https://db-engines.com/en/ranking
+trend: turun # SO 24,0% (2025) -> 19,0% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: mongodb/mongo }
+useCases:
+  - data dokumen dengan struktur yang berubah
+  - katalog produk dan konten
+  - aplikasi JavaScript full-stack

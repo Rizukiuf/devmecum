@@ -1,0 +1,21 @@
+name: Flutter
+slug: flutter
+type: framework
+domain: mobile
+template: B
+license: BSD-3-Clause
+website: https://flutter.dev
+docs: https://docs.flutter.dev/
+latestVersion: "3.50.4" # dari GitHub flutter/flutter (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: flutter/flutter, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [dart]
+alternatives: [react-native, kotlin-multiplatform, dotnet-maui]
+tags: [lintas-platform, dart, ui, google]
+adoption: arus-utama # SO Survey 2024: 9,4% responden, peringkat 1 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 9,1% (2023) -> 9,4% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: flutter/flutter }
+useCases:
+  - aplikasi Android dan iOS dari satu basis kode
+  - antarmuka dengan tampilan yang sama di semua perangkat
+  - prototipe aplikasi mobile

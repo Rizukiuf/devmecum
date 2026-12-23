@@ -1,0 +1,21 @@
+name: ClickHouse
+slug: clickhouse
+type: database
+domain: database
+template: D
+license: Apache-2.0
+website: https://clickhouse.com
+docs: https://clickhouse.com/docs
+latestVersion: "26.12.5.12" # dari GitHub ClickHouse/ClickHouse (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: ClickHouse/ClickHouse, tagPattern: '^v(\d+)\.(\d+)\.(\d+)\.(\d+)-stable$' }
+requires: [database-fundamentals, sql]
+alternatives: [duckdb, cassandra]
+tags: [analitik, olap, kolom, realtime]
+adoption: khusus # database kolom khusus analitik (OLAP); 3,6% responden SO Survey 2026; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: stabil # SO 2,4% (2025) -> 3,6% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: ClickHouse/ClickHouse }
+useCases:
+  - analitik waktu nyata pada data besar
+  - penyimpanan log dan metrik
+  - dasbor dengan kueri cepat

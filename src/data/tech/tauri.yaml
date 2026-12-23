@@ -1,0 +1,22 @@
+name: Tauri
+slug: tauri
+type: framework
+domain: desktop
+template: B
+license: Apache-2.0 OR MIT
+website: https://tauri.app
+docs: https://tauri.app/start/
+latestVersion: "2.13.1" # dari crates.io tauri per 24 Desember 2026
+versionSource: { kind: crates, name: tauri }
+requires: [rust, html, javascript]
+alternatives: [electron, flutter-desktop]
+tags: [rust, webview, lintas-platform, ringan]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 2,4% responden, peringkat 10 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 2,2% (2023) -> 2,4% (2024), < 2 poin, dua survei terakhir yang menanyakannya; unduhan npm x19,2 dalam setahun hanya konteks; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: tauri-apps/tauri }
+  downloads: { registry: crates, name: tauri }
+useCases:
+  - aplikasi desktop berukuran kecil dengan antarmuka web
+  - aplikasi desktop dengan logika Rust
+  - satu kode untuk desktop dan mobile

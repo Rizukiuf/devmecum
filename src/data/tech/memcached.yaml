@@ -1,0 +1,21 @@
+name: Memcached
+slug: memcached
+type: database
+domain: database
+template: D
+license: BSD-3-Clause
+website: https://memcached.org
+docs: https://docs.memcached.org/
+latestVersion: "1.6.47" # dari GitHub memcached/memcached (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: memcached/memcached, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals]
+alternatives: [redis, valkey]
+tags: [cache, key-value, in-memory]
+adoption: mapan # bawaan rubrik: rilis 1.6.47 pada 12 Desember 2026; layanan terkelola tinggal Amazon ElastiCache karena Google menutup Memorystore for Memcached pada 31 Januari 2029; https://docs.cloud.google.com/memorystore/docs/memcached/memcached-overview
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: memcached/memcached }
+useCases:
+  - cache sederhana untuk aplikasi web
+  - mengurangi beban database
+  - menyimpan hasil kueri sementara

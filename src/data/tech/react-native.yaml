@@ -1,0 +1,22 @@
+name: React Native
+slug: react-native
+type: framework
+domain: mobile
+template: B
+license: MIT
+website: https://reactnative.dev
+docs: https://reactnative.dev/docs/getting-started
+latestVersion: "0.89.1" # dari npm react-native per 24 Desember 2026
+versionSource: { kind: npm, name: react-native }
+requires: [react, javascript]
+alternatives: [flutter, ionic, kotlin-multiplatform]
+tags: [lintas-platform, react, javascript, ui]
+adoption: arus-utama # SO Survey 2024: 8,4% responden, peringkat 2 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 8,4% (2023) -> 8,4% (2024), < 2 poin, dua survei terakhir yang menanyakannya; unduhan npm x4,9 dalam setahun hanya konteks; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: facebook/react-native }
+  downloads: { registry: npm, name: react-native }
+useCases:
+  - aplikasi Android dan iOS dengan React
+  - berbagi kode dan keahlian dengan tim web
+  - menambah layar baru di aplikasi native yang sudah ada

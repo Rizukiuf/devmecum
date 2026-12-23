@@ -1,0 +1,21 @@
+name: fastlane
+slug: fastlane
+type: tool
+domain: mobile
+template: C
+license: MIT
+website: https://fastlane.tools
+docs: https://docs.fastlane.tools/
+latestVersion: "2.243.0" # dari GitHub fastlane/fastlane (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: fastlane/fastlane, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [mobile-app-publishing]
+alternatives: []
+tags: [otomatisasi, rilis, ci-cd, android, ios]
+adoption: mapan # bawaan rubrik: rilis terbaru 2.243.0, tanpa angka survei; https://github.com/fastlane/fastlane/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: fastlane/fastlane }
+useCases:
+  - mengirim build ke toko secara otomatis
+  - mengelola sertifikat dan penandatanganan
+  - membuat tangkapan layar untuk toko

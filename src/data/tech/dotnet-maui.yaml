@@ -1,0 +1,21 @@
+name: .NET MAUI
+slug: dotnet-maui
+type: framework
+domain: desktop
+template: B
+license: MIT
+website: https://dotnet.microsoft.com/en-us/apps/maui
+docs: https://learn.microsoft.com/en-us/dotnet/maui/
+latestVersion: "11.0.20" # dari GitHub dotnet/maui (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: dotnet/maui, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [csharp, dotnet]
+alternatives: [flutter, avalonia, react-native]
+tags: [csharp, lintas-platform, xaml, microsoft]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 3,1% responden, peringkat 6 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 2,3% (2023) -> 3,1% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: dotnet/maui }
+useCases:
+  - aplikasi mobile dan desktop dengan C#
+  - memindahkan aplikasi Xamarin
+  - aplikasi internal perusahaan

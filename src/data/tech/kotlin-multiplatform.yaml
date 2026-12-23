@@ -1,0 +1,19 @@
+name: Kotlin Multiplatform
+slug: kotlin-multiplatform
+type: framework
+domain: mobile
+template: B
+license: Apache-2.0
+website: https://kotlinlang.org/multiplatform/
+docs: https://kotlinlang.org/docs/multiplatform/get-started.html
+latestVersion: "2.5.0" # dari GitHub JetBrains/kotlin (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: JetBrains/kotlin, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [kotlin]
+alternatives: [flutter, react-native]
+tags: [kotlin, lintas-platform, berbagi-kode, jetbrains]
+adoption: mapan # bawaan rubrik: target Android dan iOS berstatus Stable, tanpa angka survei; https://kotlinlang.org/docs/multiplatform/supported-platforms.html
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - berbagi logika bisnis antara Android dan iOS
+  - menambah kode bersama ke aplikasi native yang sudah ada
+  - pustaka Kotlin untuk banyak platform

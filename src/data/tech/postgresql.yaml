@@ -1,0 +1,21 @@
+name: PostgreSQL
+slug: postgresql
+type: database
+domain: database
+template: D
+license: PostgreSQL
+website: https://www.postgresql.org
+docs: https://www.postgresql.org/docs/
+latestVersion: "19.0" # dari GitHub postgres/postgres (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: postgres/postgres, tagPattern: '^REL_(\d+)_(\d+)$' }
+requires: [database-fundamentals, sql]
+alternatives: [mysql, mariadb, sql-server, oracle-database]
+tags: [relasional, sql, sumber-terbuka]
+adoption: arus-utama # SO Survey 2026 (database): 57,9% responden, peringkat 1; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: naik # SO 55,6% (2025) -> 57,9% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: postgres/postgres }
+useCases:
+  - database utama aplikasi web
+  - data relasional dengan transaksi
+  - data JSON dan geospasial

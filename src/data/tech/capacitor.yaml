@@ -1,0 +1,22 @@
+name: Capacitor
+slug: capacitor
+type: framework
+domain: mobile
+template: B
+license: MIT
+website: https://capacitorjs.com
+docs: https://capacitorjs.com/docs
+latestVersion: "9.2.1" # dari npm @capacitor/core per 24 Desember 2026
+versionSource: { kind: npm, name: "@capacitor/core" }
+requires: [html, javascript]
+alternatives: [cordova, react-native]
+tags: [web, native, hybrid, plugin]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 1,8% responden, peringkat 12 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 1,7% (2023) -> 1,8% (2024), < 2 poin, dua survei terakhir yang menanyakannya; unduhan npm x9,2 dalam setahun hanya konteks; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: ionic-team/capacitor }
+  downloads: { registry: npm, name: "@capacitor/core" }
+useCases:
+  - membungkus aplikasi web menjadi aplikasi Android dan iOS
+  - memakai kamera dan fitur perangkat dari JavaScript
+  - pindah dari Cordova

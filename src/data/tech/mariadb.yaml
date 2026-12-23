@@ -1,0 +1,21 @@
+name: MariaDB
+slug: mariadb
+type: database
+domain: database
+template: D
+license: GPL-2.0-only
+website: https://mariadb.org
+docs: https://mariadb.com/docs/server
+latestVersion: "13.1.2" # dari GitHub MariaDB/server (rilis) per 24 Desember 2026
+versionSource: { kind: github, repo: MariaDB/server }
+requires: [database-fundamentals, sql]
+alternatives: [mysql, postgresql]
+tags: [relasional, sql, sumber-terbuka]
+adoption: arus-utama # SO Survey 2026 (database): 20,3% responden, peringkat 6; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: turun # SO 22,5% (2025) -> 20,3% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: MariaDB/server }
+useCases:
+  - pengganti MySQL yang sumber terbuka
+  - database aplikasi web
+  - situs WordPress dan aplikasi PHP

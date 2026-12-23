@@ -1,0 +1,21 @@
+name: GTK
+slug: gtk
+type: library
+domain: desktop
+template: B
+license: LGPL-2.1-or-later
+website: https://www.gtk.org
+docs: https://www.gtk.org/docs/
+latestVersion: "4.24.2" # dari GitHub GNOME/gtk (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: GNOME/gtk, tagPattern: '^(4)\.(\d*[02468])\.(\d+)$' }
+requires: [c]
+alternatives: [qt]
+tags: [c, linux, gnome, widget]
+adoption: mapan # bawaan rubrik: SO Survey 2024: 2,6% responden, peringkat 8 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 2,5% (2023) -> 2,6% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: GNOME/gtk }
+useCases:
+  - aplikasi desktop Linux dan GNOME
+  - antarmuka grafis dengan C, Python, atau Rust
+  - alat desktop sumber terbuka

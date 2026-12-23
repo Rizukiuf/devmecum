@@ -1,0 +1,16 @@
+name: UIKit
+slug: uikit
+type: framework
+domain: mobile
+template: B
+website: https://developer.apple.com/documentation/uikit
+docs: https://developer.apple.com/documentation/uikit
+requires: [ios, swift]
+alternatives: [swiftui]
+tags: [apple, ui, imperatif, ios]
+adoption: mapan # bawaan rubrik: masih didokumentasikan Apple untuk iOS, iPadOS, dan tvOS, tanpa angka survei; https://developer.apple.com/documentation/uikit
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - memelihara aplikasi iOS yang sudah ada
+  - antarmuka yang butuh kendali rinci
+  - komponen yang belum tersedia di SwiftUI

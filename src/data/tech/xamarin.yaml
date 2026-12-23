@@ -1,0 +1,15 @@
+name: Xamarin
+slug: xamarin
+type: framework
+domain: mobile
+template: B
+website: https://dotnet.microsoft.com/en-us/apps/xamarin
+docs: https://learn.microsoft.com/en-us/previous-versions/xamarin/
+requires: [csharp, dotnet]
+alternatives: [dotnet-maui, flutter]
+tags: [csharp, dotnet, lintas-platform, microsoft]
+adoption: warisan # dukungan Microsoft berakhir 1 Mei 2024, penerusnya .NET MAUI; https://dotnet.microsoft.com/en-us/platform/support/policy/xamarin
+trend: turun # berstatus warisan
+useCases:
+  - memelihara aplikasi Xamarin lama
+  - menyiapkan migrasi ke .NET MAUI

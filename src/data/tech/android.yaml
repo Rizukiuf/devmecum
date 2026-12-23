@@ -1,0 +1,16 @@
+name: Android
+slug: android
+type: platform
+domain: mobile
+template: C
+website: https://www.android.com
+docs: https://developer.android.com/get-started/overview
+requires: [kotlin]
+alternatives: [ios]
+tags: [sistem-operasi, mobile, google, sdk]
+adoption: arus-utama # sistem operasi ponsel terbanyak dipakai di dunia: 72,06% (StatCounter, November 2026); https://gs.statcounter.com/os-market-share/mobile/worldwide
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - aplikasi ponsel dan tablet Android
+  - aplikasi jam tangan, TV, dan mobil
+  - aplikasi yang butuh akses perangkat keras

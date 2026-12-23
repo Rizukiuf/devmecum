@@ -1,0 +1,16 @@
+name: SQL Server
+slug: sql-server
+type: database
+domain: database
+template: D
+website: https://www.microsoft.com/en-us/sql-server
+docs: https://learn.microsoft.com/en-us/sql/sql-server/
+requires: [database-fundamentals, sql]
+alternatives: [postgresql, oracle-database, mysql]
+tags: [relasional, t-sql, microsoft, enterprise]
+adoption: arus-utama # SO Survey 2026 (database): 27,1% responden, peringkat 5; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: turun # SO 30,1% (2025) -> 27,1% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+useCases:
+  - aplikasi bisnis di ekosistem Microsoft
+  - pelaporan dan gudang data perusahaan
+  - aplikasi .NET

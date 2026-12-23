@@ -1,0 +1,21 @@
+name: MySQL
+slug: mysql
+type: database
+domain: database
+template: D
+license: GPL-2.0-only
+website: https://www.mysql.com
+docs: https://dev.mysql.com/doc/
+latestVersion: "26.10.0" # dari GitHub mysql/mysql-server (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: mysql/mysql-server, tagPattern: '^mysql-(\d+)\.(\d+)\.(\d+)$' }
+requires: [database-fundamentals, sql]
+alternatives: [mariadb, postgresql]
+tags: [relasional, sql, oracle]
+adoption: arus-utama # SO Survey 2026 (database): 35,1% responden, peringkat 3; https://survey.stackoverflow.co/2026/technology/data/databases
+trend: turun # SO 40,5% (2025) -> 35,1% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
+metrics:
+  github: { repo: mysql/mysql-server }
+useCases:
+  - database aplikasi web
+  - situs WordPress dan aplikasi PHP
+  - data relasional dengan transaksi

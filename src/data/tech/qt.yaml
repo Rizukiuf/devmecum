@@ -1,0 +1,20 @@
+name: Qt
+slug: qt
+type: framework
+domain: desktop
+template: B
+website: https://www.qt.io/development/qt-framework
+docs: https://doc.qt.io/qt-6/
+latestVersion: "6.12.1" # dari GitHub qt/qtbase (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: qt/qtbase, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [cpp]
+alternatives: [gtk, electron]
+tags: [cpp, qml, lintas-platform, embedded]
+adoption: arus-utama # SO Survey 2024: 7,3% responden, peringkat 3 dari 12 kerangka aplikasi mobile dan desktop yang ditanyakan (tidak ditanyakan lagi di 2025 dan 2026); https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 6,5% (2023) -> 7,3% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+metrics:
+  github: { repo: qt/qtbase }
+useCases:
+  - aplikasi desktop berkinerja tinggi
+  - antarmuka perangkat embedded dan otomotif
+  - perangkat lunak teknik dan ilmiah
