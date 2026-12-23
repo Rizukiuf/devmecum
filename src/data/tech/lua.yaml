@@ -1,7 +1,7 @@
 name: Lua
 slug: lua
 type: language
-domain: bahasa
+domain: languages
 template: A
 firstRelease: 1994 # sumber: https://www.lua.org/history.html (Lua 1.0 tidak pernah dirilis publik; "We released a new version of Lua ... in July 1994, with the name Lua 1.1")
 license: MIT # sumber: https://www.lua.org/about.html ("the well-known MIT license")

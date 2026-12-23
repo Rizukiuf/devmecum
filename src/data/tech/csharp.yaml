@@ -1,7 +1,7 @@
 name: C#
 slug: csharp
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://dotnet.microsoft.com/en-us/languages/csharp
 docs: https://learn.microsoft.com/en-us/dotnet/csharp/

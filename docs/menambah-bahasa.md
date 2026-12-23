@@ -7,7 +7,7 @@ Menambah bahasa tidak menuntut perubahan kode. Contoh di bawah memakai `ja`.
 3. Tambahkan `translations.ja` di `src/data/domains.yaml` (`name`, `description`) dan pada setiap bab di `src/data/templates.yaml` (`title`).
 4. Jalankan `pnpm test`. Tes melaporkan kunci, domain, atau bab yang belum diterjemahkan.
 5. Terjemahkan isinya:
-   - halaman: salin ke `src/content/docs/ja/` dengan path yang sama, mis. `ja/bahasa/python/index.mdx`;
+   - halaman: salin ke `src/content/docs/ja/` dengan path yang sama, mis. `ja/languages/python/index.mdx`;
    - data teknologi: `translations: { ja: { useCases: [...] } }` di berkas YAML-nya, dan `name` bila namanya memang berbeda.
 6. Ubah menjadi `published: true` bila isinya sudah layak tayang.
 

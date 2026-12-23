@@ -1,7 +1,7 @@
 name: Clojure
 slug: clojure
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: EPL-1.0 # sumber: https://raw.githubusercontent.com/clojure/clojure/master/readme.txt ("Eclipse Public License 1.0")
 website: https://clojure.org

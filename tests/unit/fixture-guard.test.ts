@@ -5,20 +5,20 @@ const sitemap = (...paths: string[]) =>
   `<?xml version="1.0"?><urlset>${paths.map((path) => `<url><loc>https://devmecum.example${path}</loc></url>`).join('')}</urlset>`;
 
 test('sitemapFixtureUrls: teknologi uji (segmen kedua) terdeteksi', () => {
-  const xml = sitemap('/', '/fondasi/', '/fondasi/uji-komponen/', '/fondasi/uji-komponen/02-prasyarat/halaman-usang/');
+  const xml = sitemap('/', '/foundations/', '/foundations/uji-komponen/', '/foundations/uji-komponen/02-prasyarat/halaman-usang/');
   expect(sitemapFixtureUrls(xml)).toEqual([
-    'https://devmecum.example/fondasi/uji-komponen/',
-    'https://devmecum.example/fondasi/uji-komponen/02-prasyarat/halaman-usang/',
+    'https://devmecum.example/foundations/uji-komponen/',
+    'https://devmecum.example/foundations/uji-komponen/02-prasyarat/halaman-usang/',
   ]);
 });
 
 test('sitemapFixtureUrls: slug halaman nyata berawalan uji- (segmen ketiga) tidak dianggap fixture', () => {
-  const xml = sitemap('/testing/jest/uji-unit/', '/testing/jest/uji-unit-testing/', '/bahasa/python/uji-coba/');
+  const xml = sitemap('/testing/jest/uji-unit/', '/testing/jest/uji-unit-testing/', '/languages/python/uji-coba/');
   expect(sitemapFixtureUrls(xml)).toEqual([]);
 });
 
 test('sitemapFixtureUrls: domain atau teknologi yang hanya memuat uji- di tengah nama lolos', () => {
-  const xml = sitemap('/testing/', '/testing/pengujian/', '/testing/contoh-uji-x/', '/uji/', '/katalog/');
+  const xml = sitemap('/testing/', '/testing/pengujian/', '/testing/contoh-uji-x/', '/uji/', '/catalog/');
   expect(sitemapFixtureUrls(xml)).toEqual([]);
 });
 

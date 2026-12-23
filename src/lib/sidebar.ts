@@ -39,7 +39,7 @@ export type SidebarText = {
 
 const topLinks = (currentHref: string, text: SidebarText): SidebarLink[] => [
   link(text.home, text.path('/'), currentHref),
-  link(text.catalog, text.path('/katalog/'), currentHref),
+  link(text.catalog, text.path('/catalog/'), currentHref),
 ];
 
 /** Sidebar untuk halaman yang bukan milik teknologi mana pun: beranda, katalog, dan semua domain. */

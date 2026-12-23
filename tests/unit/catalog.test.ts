@@ -10,7 +10,7 @@ import {
 import type { Domain, Tech } from '../../src/lib/schemas.ts';
 
 const domains: Domain[] = [
-  { id: 'bahasa', name: 'Bahasa', description: 'Bahasa pemrograman', order: 1, line: 'core', freshnessMonths: 6 },
+  { id: 'languages', name: 'Bahasa', description: 'Bahasa pemrograman', order: 1, line: 'core', freshnessMonths: 6 },
   { id: 'web', name: 'Web', description: 'Pengembangan web', order: 2, line: 'web', freshnessMonths: 3 },
 ];
 const ids = domains.map((d) => d.id);
@@ -31,9 +31,9 @@ function tech(over: Partial<Tech> & Pick<Tech, 'slug' | 'name' | 'domain'>): Tec
 
 const techs: Tech[] = [
   tech({ slug: 'react', name: 'React', domain: 'web', type: 'library', tags: ['ui'] }),
-  tech({ slug: 'rust', name: 'Rust', domain: 'bahasa', adoption: 'berkembang', trend: 'naik' }),
-  tech({ slug: 'python', name: 'Python', domain: 'bahasa', tags: ['scripting'], latestVersion: '3.13' }),
-  tech({ slug: 'ada', name: 'Ada', domain: 'bahasa' }),
+  tech({ slug: 'rust', name: 'Rust', domain: 'languages', adoption: 'berkembang', trend: 'naik' }),
+  tech({ slug: 'python', name: 'Python', domain: 'languages', tags: ['scripting'], latestVersion: '3.13' }),
+  tech({ slug: 'ada', name: 'Ada', domain: 'languages' }),
 ];
 
 function build() {
@@ -86,7 +86,7 @@ test('parseFilters membaca semua kunci dan memangkas q', () => {
 });
 
 test('filtersToSearch berurutan tetap dan kosong tanpa filter', () => {
-  expect(filtersToSearch({ tren: 'naik', domain: 'bahasa' })).toBe('?domain=bahasa&tren=naik');
+  expect(filtersToSearch({ tren: 'naik', domain: 'languages' })).toBe('?domain=languages&tren=naik');
   expect(filtersToSearch({})).toBe('');
 });
 
@@ -108,7 +108,7 @@ test('q mencocokkan nama, slug, dan tag tanpa peka huruf', () => {
   expect(matchesFilters(python, { q: 'PYT' })).toBe(true);
   expect(matchesFilters(python, { q: 'SCRIPT' })).toBe(true);
   expect(matchesFilters(python, { q: 'zzz' })).toBe(false);
-  expect(matchesFilters(python, { domain: 'bahasa', jenis: 'language', tingkat: 2 })).toBe(true);
+  expect(matchesFilters(python, { domain: 'languages', jenis: 'language', tingkat: 2 })).toBe(true);
   expect(matchesFilters(python, { tingkat: 3 })).toBe(false);
 });
 

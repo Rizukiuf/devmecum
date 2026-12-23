@@ -1,7 +1,7 @@
 name: Elixir
 slug: elixir
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: Apache-2.0 # sumber: https://raw.githubusercontent.com/elixir-lang/elixir/main/LICENSE
 website: https://elixir-lang.org

@@ -37,6 +37,7 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 - Zod diimpor dari `astro/zod`.
 - Jalankan Claude Code dari root repo. Hook memakai `${CLAUDE_PROJECT_DIR}`, yang mengikuti folder tempat sesi dimulai; dari subfolder, hook tidak menemukan skripnya dan perlindungan file tidak berjalan.
 - Teks yang dibaca pengunjung, tautan internal, tanggal, dan angka di komponen lewat `useI18n` (`src/lib/i18n.ts`), tidak ditulis langsung. Lihat `docs/menambah-bahasa.md`.
+- ID domain dan slug teknologi berbahasa Inggris karena menjadi alamat di semua bahasa; nama yang tampil diterjemahkan. Alamat yang sudah tayang tidak dihapus tanpa pengalihan di `public/_redirects`.
 - Rujukan antarhalaman memakai ID (`python`, `python/variabel-tipe-data`), bukan path atau URL.
 
 ## Perkakas Claude Code

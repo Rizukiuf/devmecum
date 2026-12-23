@@ -162,7 +162,7 @@ Peringatan tentang hal yang bisa salah.
 
 Rujukan selalu **ID**, bukan path atau URL: `python` (Ringkasan), `python/variabel-tipe-data` (halaman). Berlaku di `prerequisites`, `requires`, dan `alternatives`. ID diterjemahkan menjadi URL di satu tempat (`src/lib/ids.ts`), sehingga struktur folder bisa berubah tanpa memutus rujukan.
 
-Tautan di dalam teks memakai path situs (`/bahasa/python/`); penjaga tautan saat build menolak yang mati.
+Tautan di dalam teks memakai path situs (`/languages/python/`); penjaga tautan saat build menolak yang mati.
 
 ## 10. Keamanan
 

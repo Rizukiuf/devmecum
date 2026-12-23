@@ -1,7 +1,7 @@
 name: Prinsip SOLID
 slug: solid
 type: concept
-domain: fondasi
+domain: foundations
 template: E
 website: https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html
 docs: https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html

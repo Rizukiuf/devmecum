@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const URL = '/fondasi/uji-komponen/';
+const URL = '/foundations/uji-komponen/';
 const KEY = 'devmecum:tampilan';
 const html = (page: Page) => page.locator('html');
 

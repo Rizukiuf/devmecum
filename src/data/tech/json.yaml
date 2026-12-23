@@ -1,7 +1,7 @@
 name: JSON
 slug: json
 type: standard
-domain: fondasi
+domain: foundations
 template: E
 website: https://www.rfc-editor.org/info/rfc8259
 docs: https://www.rfc-editor.org/rfc/rfc8259.html

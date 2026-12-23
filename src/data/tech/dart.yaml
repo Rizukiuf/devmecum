@@ -1,7 +1,7 @@
 name: Dart
 slug: dart
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: BSD-3-Clause # sumber: https://raw.githubusercontent.com/dart-lang/sdk/main/LICENSE
 website: https://dart.dev

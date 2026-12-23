@@ -1,7 +1,7 @@
 name: Python
 slug: python
 type: language
-domain: bahasa
+domain: languages
 template: A
 creator: Guido van Rossum # sumber: https://docs.python.org/3/license.html
 firstRelease: 1991 # sumber: https://docs.python.org/3/faq/general.html ("In February 1991, after just over a year of development, I decided to post to USENET.")

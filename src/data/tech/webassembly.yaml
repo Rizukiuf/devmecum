@@ -1,7 +1,7 @@
 name: WebAssembly
 slug: webassembly
 type: standard
-domain: bahasa
+domain: languages
 template: A
 website: https://www.w3.org/groups/wg/wasm/ # W3C WebAssembly Working Group; spesifikasi inti dikembangkan juga di W3C WebAssembly Community Group (https://webassembly.org)
 docs: https://webassembly.github.io/spec/core/ # sumber: https://webassembly.org/ (tautan spesifikasi webassembly.github.io/spec/core/...); tanpa pemantau versi: rilis spesifikasi bukan versi produk dan tidak didukung alat

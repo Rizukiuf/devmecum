@@ -12,7 +12,7 @@ const domains = parse(
 
 test('setiap jalur berisi, dan pangkal hanya dua stasiun', () => {
   for (const line of LINES) expect(domains.filter((domain) => domain.line === line).length, line).toBeGreaterThan(0);
-  expect(domains.filter((domain) => domain.line === 'core').map((domain) => domain.id)).toEqual(['fondasi', 'bahasa']);
+  expect(domains.filter((domain) => domain.line === 'core').map((domain) => domain.id)).toEqual(['foundations', 'languages']);
 });
 
 test.each([3, 4, 5, 6])('%i baris: jalur berangkat dari pangkal dan tiba di tengah barisnya', (rows) => {

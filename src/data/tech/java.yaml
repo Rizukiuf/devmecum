@@ -1,7 +1,7 @@
 name: Java
 slug: java
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: GPL-2.0-only WITH Classpath-exception-2.0 # OpenJDK; sumber: https://raw.githubusercontent.com/openjdk/jdk/master/LICENSE
 website: https://dev.java

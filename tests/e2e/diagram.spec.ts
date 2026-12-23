@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const URL = '/fondasi/uji-komponen/03-konsep-inti-dan-teori/halaman-diagram/';
+const URL = '/foundations/uji-komponen/03-konsep-inti-dan-teori/halaman-diagram/';
 
 test('diagram dirender saat build sebagai SVG berlabel', async ({ page }) => {
   await page.route('**/*.js', (route) => route.abort());

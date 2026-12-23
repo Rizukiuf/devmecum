@@ -545,12 +545,12 @@ Setiap baris = satu PR `konten/katalog-<n>-<kelompok>`, dikerjakan dengan `/daft
 
 | n | Kelompok | Domain |
 |---|---|---|
-| 1 | fondasi-bahasa | `fondasi`, `bahasa` (lanjutan Task 19) |
+| 1 | fondasi-bahasa | `foundations`, `languages` (lanjutan Task 19) |
 | 2 | web | `web-frontend`, `web-backend` |
 | 3 | aplikasi-data | `mobile`, `desktop`, `database` |
 | 4 | data-ai | `data`, `ai-ml`, `genai` |
-| 5 | infrastruktur | `cloud`, `devops`, `keamanan` |
-| 6 | praktik | `arsitektur`, `testing`, `tools`, `game`, `embedded` |
+| 5 | infrastruktur | `cloud`, `devops`, `security` |
+| 6 | praktik | `architecture`, `testing`, `tools`, `game`, `embedded` |
 
 - [ ] **Step 1 per kelompok: daftarkan** semua entri kelompok itu di `docs/katalog.md`.
 - [ ] **Step 2 per kelompok: periksa.** `pnpm validate` → 0 galat; `pnpm versions <slug kelompok>` → tidak ada `gagal`; `pnpm links <berkas kelompok>` → tidak ada `mati`.

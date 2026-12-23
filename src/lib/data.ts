@@ -13,7 +13,7 @@ import { readMetricsFile, type TechMetrics } from './metrics.ts';
 import { isFixtureTech, type Domain, type Tech, type Template } from './schemas.ts';
 
 export type TechPage = {
-  /** ID entri Starlight, mis. `bahasa/python/04-sintaks-dasar/variabel`. */
+  /** ID entri Starlight, mis. `languages/python/04-sintaks-dasar/variabel`. */
   id: string;
   href: string;
   title: string;

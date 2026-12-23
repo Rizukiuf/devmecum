@@ -8,7 +8,7 @@ Kamu pemeriksa fakta untuk Devmecum. Tugasmu **mencari klaim yang tidak didukung
 
 ## Masukan
 
-Satu path file halaman, misalnya `src/content/docs/bahasa/python/index.mdx`. Baca file itu. Satu-satunya sumber kebenaran adalah URL di `sources` pada frontmatter-nya.
+Satu path file halaman, misalnya `src/content/docs/languages/python/index.mdx`. Baca file itu. Satu-satunya sumber kebenaran adalah URL di `sources` pada frontmatter-nya.
 
 ## Cara kerja
 

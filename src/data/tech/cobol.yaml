@@ -1,7 +1,7 @@
 name: COBOL
 slug: cobol
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://www.iso.org/standard/74527.html # ISO/IEC 1989:2023 (COBOL), edisi ketiga, 2023-01 (menurut hasil pencarian iso.org); halaman membalas 403 untuk bot; tanpa pemantau versi: rujukan berupa standar ISO, bukan repo atau registri rilis
 docs: https://www.iso.org/standard/74527.html

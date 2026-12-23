@@ -1,7 +1,7 @@
 name: F#
 slug: fsharp
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: MIT # sumber: https://raw.githubusercontent.com/dotnet/fsharp/main/License.txt
 website: https://fsharp.org

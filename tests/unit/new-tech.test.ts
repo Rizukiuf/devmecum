@@ -9,7 +9,7 @@ import { DEFAULT_TEMPLATE, techSkeleton } from '../../src/lib/new-tech.ts';
 import { TECH_TYPES } from '../../src/lib/enums.ts';
 import { techSchema } from '../../src/lib/schemas.ts';
 
-const input = { slug: 'rust', name: 'Rust', domain: 'bahasa', type: 'language' } as const;
+const input = { slug: 'rust', name: 'Rust', domain: 'languages', type: 'language' } as const;
 
 describe('templat bawaan mengikuti jenis', () => {
   test.each([
@@ -54,7 +54,7 @@ describe('techSkeleton', () => {
 
   test('kolom yang diketahui terisi dari masukan', () => {
     expect(parse(techSkeleton(input))).toMatchObject({
-      name: 'Rust', slug: 'rust', type: 'language', domain: 'bahasa', template: 'A',
+      name: 'Rust', slug: 'rust', type: 'language', domain: 'languages', template: 'A',
     });
   });
 
@@ -102,26 +102,26 @@ describe('CLI new-tech', () => {
   afterAll(() => rmSync(project, { recursive: true, force: true }));
 
   test('membuat berkas kerangka', () => {
-    const result = run('rust', '--name', 'Rust', '--domain', 'bahasa', '--type', 'language');
+    const result = run('rust', '--name', 'Rust', '--domain', 'languages', '--type', 'language');
     expect(result.code).toBe(0);
     expect(readFileSync(target('rust'), 'utf8')).toBe(techSkeleton(input));
   });
 
   test('--template menimpa templat bawaan', () => {
-    expect(run('zig', '--name', 'Zig', '--domain', 'bahasa', '--type', 'language', '--template', 'C').code).toBe(0);
+    expect(run('zig', '--name', 'Zig', '--domain', 'languages', '--type', 'language', '--template', 'C').code).toBe(0);
     expect(parse(readFileSync(target('zig'), 'utf8')).template).toBe('C');
   });
 
   test('menolak berkas yang sudah ada dan membiarkannya utuh', () => {
     writeFileSync(target('ada'), 'isi lama\n');
-    const result = run('ada', '--name', 'Ada', '--domain', 'bahasa', '--type', 'language');
+    const result = run('ada', '--name', 'Ada', '--domain', 'languages', '--type', 'language');
     expect(result.code).toBe(1);
     expect(result.stderr).toMatch(/sudah ada/);
     expect(readFileSync(target('ada'), 'utf8')).toBe('isi lama\n');
   });
 
   test.each(['Rust', 'a_b', 'x-', '../x', 'a b'])('menolak slug tak sah %j', (slug) => {
-    const result = run(slug, '--name', 'X', '--domain', 'bahasa', '--type', 'language');
+    const result = run(slug, '--name', 'X', '--domain', 'languages', '--type', 'language');
     expect(result.code).toBe(1);
     expect(result.stderr).toMatch(/slug/i);
   });
@@ -134,10 +134,10 @@ describe('CLI new-tech', () => {
   });
 
   test('menolak jenis, templat, dan kolom wajib yang tak sah', () => {
-    expect(run('t1', '--name', 'T', '--domain', 'bahasa', '--type', 'aneh').code).toBe(1);
-    expect(run('t2', '--name', 'T', '--domain', 'bahasa', '--type', 'tool', '--template', 'Z').code).toBe(1);
-    expect(run('t3', '--domain', 'bahasa', '--type', 'tool').code).toBe(1);
-    expect(run('--name', 'T', '--domain', 'bahasa', '--type', 'tool').code).toBe(1);
+    expect(run('t1', '--name', 'T', '--domain', 'languages', '--type', 'aneh').code).toBe(1);
+    expect(run('t2', '--name', 'T', '--domain', 'languages', '--type', 'tool', '--template', 'Z').code).toBe(1);
+    expect(run('t3', '--domain', 'languages', '--type', 'tool').code).toBe(1);
+    expect(run('--name', 'T', '--domain', 'languages', '--type', 'tool').code).toBe(1);
     for (const slug of ['t1', 't2', 't3']) expect(existsSync(target(slug))).toBe(false);
   });
 });

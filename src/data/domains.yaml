@@ -3,7 +3,7 @@
 # line: jalur domain di peta beranda, sekaligus warnanya.
 # freshnessMonths: batas kedaluwarsa verifikasi halaman. 3 bulan untuk bidang
 # yang bergerak cepat, 6 bulan untuk lainnya (rancangan §9).
-- id: fondasi
+- id: foundations
   name: Fondasi
   description: "Konsep dasar yang dipakai di semua bidang: cara kerja komputer, algoritma, struktur data, jaringan, dan terminal."
   order: 1
@@ -13,7 +13,7 @@
     en:
       name: "Fundamentals"
       description: "Core concepts used in every field: how computers work, algorithms, data structures, networking, and the terminal."
-- id: bahasa
+- id: languages
   name: Bahasa pemrograman
   description: "Bahasa untuk menulis program, dari Python, JavaScript, dan Java sampai Rust, Go, dan SQL."
   order: 2
@@ -123,7 +123,7 @@
     en:
       name: "DevOps and infrastructure"
       description: "Shipping and running software: Git, Linux, containers, Kubernetes, CI/CD, infrastructure as code, and monitoring."
-- id: keamanan
+- id: security
   name: Keamanan
   description: "Melindungi aplikasi dan sistem secara defensif: OWASP Top 10, kriptografi, identitas dan akses, serta keamanan cloud."
   order: 13
@@ -133,7 +133,7 @@
     en:
       name: "Security"
       description: "Protecting apps and systems defensively: OWASP Top 10, cryptography, identity and access, and cloud security."
-- id: arsitektur
+- id: architecture
   name: Arsitektur dan rekayasa perangkat lunak
   description: "Merancang dan mengelola perangkat lunak: siklus pengembangan, design patterns, microservices, system design, dan code review."
   order: 14

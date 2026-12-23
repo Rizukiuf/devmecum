@@ -1,7 +1,7 @@
 name: Kotlin
 slug: kotlin
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: Apache-2.0 # sumber: https://raw.githubusercontent.com/JetBrains/kotlin/master/license/LICENSE.txt
 website: https://kotlinlang.org

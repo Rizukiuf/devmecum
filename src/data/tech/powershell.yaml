@@ -1,7 +1,7 @@
 name: PowerShell
 slug: powershell
 type: language
-domain: bahasa
+domain: languages
 template: A
 creator: Jeffrey Snover # sumber: https://learn.microsoft.com/en-us/powershell/scripting/overview ("Jeffrey Snover, the inventor of PowerShell")
 license: MIT # sumber: https://github.com/PowerShell/PowerShell (README menyatakan berlisensi MIT)
@@ -9,7 +9,7 @@ website: https://learn.microsoft.com/en-us/powershell/
 docs: https://learn.microsoft.com/en-us/powershell/scripting/overview
 latestVersion: "7.7.1" # dari GitHub PowerShell/PowerShell (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: PowerShell/PowerShell, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
-requires: [terminal-dan-shell]
+requires: [terminal-and-shell]
 alternatives: [bash, python]
 tags: [shell, scripting, windows, otomasi]
 adoption: arus-utama # SO Survey 2026: 24,6% responden, peringkat 9 (>= 20%); https://survey.stackoverflow.co/2026/technology/data/languages

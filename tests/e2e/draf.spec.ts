@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const TECH = '/fondasi/uji-komponen/';
+const TECH = '/foundations/uji-komponen/';
 
 test('halaman terbit ada di build', async ({ page }) => {
   expect((await page.goto(TECH))?.status()).toBe(200);

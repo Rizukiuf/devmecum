@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 
 const domains = parse(readFileSync('src/data/domains.yaml', 'utf8')) as { id: string; name: string }[];
 
-const TECH = '/fondasi/uji-komponen/';
+const TECH = '/foundations/uji-komponen/';
 const USANG = TECH + '02-prasyarat/halaman-usang/';
 const DIAGRAM = TECH + '03-konsep-inti-dan-teori/halaman-diagram/';
 
@@ -13,8 +13,8 @@ test('sidebar hanya memuat teknologi yang dibuka', async ({ page }) => {
   const sidebar = page.locator('nav[aria-label="Utama"]').first();
   const hrefs = await sidebar.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
 
-  expect(hrefs).toEqual(['/', '/katalog/', '/fondasi/', TECH, USANG, DIAGRAM]);
-  expect(await page.content()).not.toContain('/bahasa/python/');
+  expect(hrefs).toEqual(['/', '/catalog/', '/foundations/', TECH, USANG, DIAGRAM]);
+  expect(await page.content()).not.toContain('/languages/python/');
 });
 
 test('sidebar memberi label bab dan menandai halaman aktif', async ({ page }) => {
@@ -47,22 +47,22 @@ test('beranda tidak membocorkan daftar halaman teknologi', async ({ page }) => {
 });
 
 test('sidebar katalog memuat semua domain', async ({ page }) => {
-  await page.goto('/katalog/');
+  await page.goto('/catalog/');
   const sidebar = page.locator('nav[aria-label="Utama"]').first();
   const hrefs = await sidebar.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-  expect(hrefs).toEqual(['/', '/katalog/', ...domains.map((d) => `/${d.id}/`)]);
+  expect(hrefs).toEqual(['/', '/catalog/', ...domains.map((d) => `/${d.id}/`)]);
   expect(domains).toHaveLength(18);
-  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', '/katalog/');
+  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', '/catalog/');
 });
 
 test('sidebar halaman domain menandai domainnya', async ({ page }) => {
-  await page.goto('/fondasi/');
+  await page.goto('/foundations/');
   const sidebar = page.locator('nav[aria-label="Utama"]').first();
-  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', '/fondasi/');
+  await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', '/foundations/');
 });
 
 test('remah roti menautkan domain', async ({ page }) => {
   await page.goto(USANG);
   const crumbs = page.getByRole('navigation', { name: 'Remah roti' });
-  await expect(crumbs.getByRole('link', { name: 'Fondasi' })).toHaveAttribute('href', '/fondasi/');
+  await expect(crumbs.getByRole('link', { name: 'Fondasi' })).toHaveAttribute('href', '/foundations/');
 });

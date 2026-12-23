@@ -1,7 +1,7 @@
 name: JavaScript
 slug: javascript
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://ecma-international.org/publications-and-standards/standards/ecma-262/
 docs: https://tc39.es/ecma262/
