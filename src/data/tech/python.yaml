@@ -8,7 +8,7 @@ firstRelease: 1991 # sumber: https://docs.python.org/3/faq/general.html ("In Feb
 license: PSF-2.0
 website: https://www.python.org
 docs: https://docs.python.org/3/
-latestVersion: "3.15.2" # dari GitHub python/cpython (tag) per 16 November 2026
+latestVersion: "3.15.3" # dari GitHub python/cpython (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: python/cpython, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: []
 alternatives: [javascript, ruby, go]

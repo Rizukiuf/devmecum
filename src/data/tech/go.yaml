@@ -8,7 +8,7 @@ firstRelease: 2009 # sumber: https://go.dev/doc/faq#history
 license: BSD-3-Clause
 website: https://go.dev
 docs: https://go.dev/doc/
-latestVersion: "1.27.4" # dari GitHub golang/go (tag) per 16 November 2026
+latestVersion: "1.27.5" # dari GitHub golang/go (tag) per 23 Desember 2026
 versionSource: { kind: github, repo: golang/go, tagPattern: '^go(\d+)\.(\d+)(?:\.(\d+))?$' }
 requires: []
 alternatives: [rust, java]
