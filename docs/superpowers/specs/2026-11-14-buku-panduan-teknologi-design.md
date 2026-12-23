@@ -196,7 +196,7 @@ chapter: 7
 level: menengah            # dasar | menengah | lanjut | profesional | umum
 status: terbit             # draf | terbit
 prerequisites: [python/variabel-tipe-data]
-techVersion: "3.x"
+techVersion: "3.x"         # wajib bila data teknologinya punya latestVersion
 lastVerified: 2026-11-14   # terakhir dicocokkan dengan versi terkini
 factChecked: 2026-11-14    # tanggal lolos pemeriksaan fakta; wajib untuk status terbit
 sources: [https://docs.python.org/3/tutorial/controlflow.html]
