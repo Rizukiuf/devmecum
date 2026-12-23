@@ -6,7 +6,7 @@ template: B
 license: Apache-2.0
 website: https://ai-sdk.dev
 docs: https://ai-sdk.dev/docs/introduction
-latestVersion: "7.1.19" # dari npm ai per 24 Desember 2026
+latestVersion: "7.1.20" # dari npm ai per 24 Desember 2026
 versionSource: { kind: npm, name: ai }
 requires: [typescript, ai-agents]
 alternatives: [langchain]

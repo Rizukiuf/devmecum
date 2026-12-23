@@ -4,8 +4,8 @@ type: library
 domain: database
 template: B
 license: MIT
-website: https://laravel.com/docs/eloquent
-docs: https://laravel.com/docs/eloquent
+website: https://laravel.com/php/docs/eloquent
+docs: https://laravel.com/php/docs/eloquent
 latestVersion: "13.49.0" # dari GitHub laravel/framework (tag) per 24 Desember 2026
 versionSource: { kind: github, repo: laravel/framework, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: [laravel, sql]
