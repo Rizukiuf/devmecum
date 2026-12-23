@@ -1,0 +1,21 @@
+name: Nginx
+slug: nginx
+type: tool
+domain: devops
+template: C
+license: BSD-2-Clause
+website: https://nginx.org
+docs: https://nginx.org/en/docs/
+latestVersion: "1.30.9" # dari GitHub nginx/nginx (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: nginx/nginx, tagPattern: '^release-(\d+)\.(\d*[02468])\.(\d+)$' }
+requires: [linux, http]
+alternatives: [caddy]
+tags: [web-server, reverse-proxy, load-balancer]
+adoption: arus-utama # W3Techs 23 Desember 2026: 29,2% situs, peringkat 2 server web; https://w3techs.com/technologies/overview/web_server
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: nginx/nginx }
+useCases:
+  - menyajikan berkas statis
+  - meneruskan permintaan ke aplikasi
+  - membagi beban ke beberapa server

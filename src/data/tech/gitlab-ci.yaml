@@ -1,0 +1,16 @@
+name: GitLab CI/CD
+slug: gitlab-ci
+type: platform
+domain: devops
+template: C
+website: https://about.gitlab.com/topics/ci-cd/
+docs: https://docs.gitlab.com/ci/
+requires: [git, ci-cd]
+alternatives: [github-actions, jenkins]
+tags: [ci-cd, otomasi, gitlab, yaml]
+adoption: arus-utama # survei CI/CD JetBrains 2025 menempatkan GitLab bersama Jenkins dan GitHub Actions sebagai andalan perusahaan; https://blog.jetbrains.com/teamcity/2025/10/the-state-of-cicd/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - menjalankan tes dan build otomatis
+  - menayangkan aplikasi dari GitLab
+  - pipeline di server milik sendiri

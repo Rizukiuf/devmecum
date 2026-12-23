@@ -1,0 +1,18 @@
+name: Administrasi Linux
+slug: linux
+type: platform
+domain: devops
+template: C
+website: https://www.kernel.org
+docs: https://docs.kernel.org/admin-guide/index.html
+requires: [terminal-and-shell, operating-systems]
+alternatives: []
+tags: [sistem-operasi, server, open-source]
+adoption: arus-utama # SO Survey 2025: Ubuntu saja dipakai 27,7% responden untuk bekerja; https://survey.stackoverflow.co/2025/technology
+trend: stabil # SO, Ubuntu untuk bekerja: 27,7% (2024) -> 27,7% (2025), < 2 poin; https://survey.stackoverflow.co/2024/technology , https://survey.stackoverflow.co/2025/technology
+metrics:
+  github: { repo: torvalds/linux }
+useCases:
+  - mengelola server
+  - mengatur pengguna, izin, dan layanan
+  - lingkungan pengembangan dan kontainer

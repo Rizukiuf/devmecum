@@ -1,0 +1,16 @@
+name: GitHub
+slug: github
+type: platform
+domain: devops
+template: C
+website: https://github.com/about
+docs: https://docs.github.com/en
+requires: [git]
+alternatives: []
+tags: [hosting-kode, pull-request, kolaborasi]
+adoption: arus-utama # SO Survey 2025 (kolaborasi kode): 81,1% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2025/technology
+trend: stabil # bawaan rubrik: baru satu titik data survei (2025)
+useCases:
+  - menyimpan dan membagikan repositori Git
+  - meninjau kode lewat pull request
+  - berkontribusi ke proyek open source

@@ -1,0 +1,21 @@
+name: Docker
+slug: docker
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://www.docker.com
+docs: https://docs.docker.com/
+latestVersion: "29.10.2" # dari GitHub docker/cli (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: docker/cli, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [linux]
+alternatives: [podman]
+tags: [kontainer, image, deploy]
+adoption: arus-utama # SO Survey 2026: 59,1% responden, peringkat 1 di antara alat kontainer dan infrastruktur yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: turun # SO 71,1% (2025) -> 59,1% (2026), padahal label 2026 lebih luas (Docker / Docker Compose); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: moby/moby }
+useCases:
+  - mengemas aplikasi beserta dependensinya
+  - menyamakan lingkungan pengembangan dan produksi
+  - menjalankan database lokal dengan cepat

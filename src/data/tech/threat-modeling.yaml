@@ -1,0 +1,16 @@
+name: Threat modeling
+slug: threat-modeling
+type: concept
+domain: security
+template: E
+website: https://www.threatmodelingmanifesto.org
+docs: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+requires: [information-security-fundamentals]
+alternatives: []
+tags: [ancaman, desain, owasp]
+adoption: mapan # bawaan rubrik: prinsipnya dirumuskan Threat Modeling Manifesto, tanpa angka survei; https://www.threatmodelingmanifesto.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mencari ancaman sejak tahap rancangan
+  - menentukan bagian yang paling perlu dilindungi
+  - mendiskusikan risiko bersama tim

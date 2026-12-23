@@ -1,0 +1,16 @@
+name: Content Delivery Network (CDN)
+slug: cdn
+type: concept
+domain: cloud
+template: E
+website: https://developer.mozilla.org/en-US/docs/Glossary/CDN
+docs: https://developer.mozilla.org/en-US/docs/Glossary/CDN
+requires: [dns, http]
+alternatives: []
+tags: [cache, edge, performa]
+adoption: mapan # bawaan rubrik: tercatat di glosarium MDN, tanpa angka survei; https://developer.mozilla.org/en-US/docs/Glossary/CDN
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mempercepat gambar, CSS, dan JavaScript
+  - mengurangi beban server asal
+  - menahan lonjakan pengunjung

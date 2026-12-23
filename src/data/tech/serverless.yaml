@@ -1,0 +1,16 @@
+name: Serverless
+slug: serverless
+type: concept
+domain: cloud
+template: E
+website: https://glossary.cncf.io/serverless/
+docs: https://aws.amazon.com/serverless/
+requires: [cloud-concepts]
+alternatives: []
+tags: [faas, event, cloud]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF dan ditawarkan penyedia cloud besar, tanpa angka survei; https://glossary.cncf.io/serverless/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjalankan kode hanya saat dipanggil
+  - beban kerja yang naik turun
+  - mengurangi pekerjaan mengelola server

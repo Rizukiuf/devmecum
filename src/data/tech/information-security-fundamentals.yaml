@@ -1,0 +1,16 @@
+name: Dasar keamanan informasi
+slug: information-security-fundamentals
+type: concept
+domain: security
+template: E
+website: https://www.nist.gov/cyberframework
+docs: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+requires: [computer-networks, operating-systems]
+alternatives: []
+tags: [cia-triad, risiko, nist]
+adoption: mapan # bawaan rubrik: dirangkum dalam NIST SP 800-12, tanpa angka survei; https://csrc.nist.gov/pubs/sp/800/12/r1/final
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami kerahasiaan, integritas, dan ketersediaan
+  - menilai risiko keamanan
+  - memilih langkah perlindungan yang tepat

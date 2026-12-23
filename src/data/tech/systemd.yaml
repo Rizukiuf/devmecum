@@ -1,0 +1,21 @@
+name: systemd
+slug: systemd
+type: tool
+domain: devops
+template: C
+license: LGPL-2.1-or-later
+website: https://systemd.io
+docs: https://www.freedesktop.org/software/systemd/man/latest/
+latestVersion: "263" # dari GitHub systemd/systemd (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: systemd/systemd, tagPattern: '^v(\d+)$' }
+requires: [linux]
+alternatives: []
+tags: [linux, layanan, init, log]
+adoption: mapan # bawaan rubrik: rilis terbaru 263, tanpa angka survei; https://github.com/systemd/systemd/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: systemd/systemd }
+useCases:
+  - menjalankan aplikasi sebagai layanan
+  - menyalakan layanan otomatis saat server hidup
+  - membaca log layanan

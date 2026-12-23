@@ -1,0 +1,21 @@
+name: Istio
+slug: istio
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://istio.io
+docs: https://istio.io/latest/docs/
+latestVersion: "1.32.2" # dari GitHub istio/istio (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: istio/istio, tagPattern: '^(\d+)\.(\d+)\.(\d+)$' }
+requires: [service-mesh]
+alternatives: []
+tags: [service-mesh, kubernetes, envoy, cncf]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Cloud Service Mesh di Google Cloud dan add-on Istio di AKS; https://learn.microsoft.com/en-us/azure/aks/istio-about
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: istio/istio }
+useCases:
+  - mengenkripsi lalu lintas antarlayanan
+  - rilis bertahap ke sebagian pengguna
+  - mengatur akses antarlayanan

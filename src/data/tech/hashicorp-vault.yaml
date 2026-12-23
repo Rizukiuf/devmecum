@@ -1,0 +1,21 @@
+name: HashiCorp Vault
+slug: hashicorp-vault
+type: tool
+domain: security
+template: C
+license: BUSL-1.1
+website: https://www.hashicorp.com/en/products/vault
+docs: https://developer.hashicorp.com/vault/docs
+latestVersion: "2.2.3" # dari GitHub hashicorp/vault (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: hashicorp/vault, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [secrets-management]
+alternatives: []
+tags: [secret, hashicorp, enkripsi]
+adoption: mapan # bawaan rubrik: rilis terbaru 2.2.3, tanpa angka survei; https://github.com/hashicorp/vault/releases
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI hvac x0,95 (Nov 2025 23.761.759 -> Nov 2026 22.529.467), di antara ambang turun 15% dan 25% di atas pembanding django x1,5 (klien Python); https://clickpy.clickhouse.com/dashboard/hvac
+metrics:
+  github: { repo: hashicorp/vault }
+useCases:
+  - menyimpan secret di satu tempat
+  - membuat kredensial database sementara
+  - mengenkripsi data lewat API

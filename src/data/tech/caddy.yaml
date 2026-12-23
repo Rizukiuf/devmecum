@@ -1,0 +1,21 @@
+name: Caddy
+slug: caddy
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://caddyserver.com
+docs: https://caddyserver.com/docs/
+latestVersion: "2.11.9" # dari GitHub caddyserver/caddy (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: caddyserver/caddy, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [http]
+alternatives: [nginx]
+tags: [web-server, reverse-proxy, https, go]
+adoption: mapan # bawaan rubrik: W3Techs 23 Desember 2026: 1,2% situs, peringkat 7 server web; https://w3techs.com/technologies/overview/web_server
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: caddyserver/caddy }
+useCases:
+  - server web dengan HTTPS otomatis
+  - meneruskan permintaan ke aplikasi
+  - konfigurasi singkat untuk server kecil

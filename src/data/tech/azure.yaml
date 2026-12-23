@@ -1,0 +1,16 @@
+name: Microsoft Azure
+slug: azure
+type: platform
+domain: cloud
+template: C
+website: https://azure.microsoft.com/en-us
+docs: https://learn.microsoft.com/en-us/azure/
+requires: [cloud-concepts]
+alternatives: [aws, google-cloud]
+tags: [cloud, microsoft, infrastruktur]
+adoption: arus-utama # SO Survey 2026: 25,1% responden, peringkat 2 di antara platform cloud yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 26,3% (2025) -> 25,1% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - aplikasi perusahaan berbasis .NET dan Windows
+  - identitas dan akses dengan Microsoft Entra
+  - cloud yang terhubung dengan server sendiri

@@ -1,0 +1,16 @@
+name: GitHub Actions
+slug: github-actions
+type: platform
+domain: devops
+template: C
+website: https://github.com/features/actions
+docs: https://docs.github.com/en/actions
+requires: [github, ci-cd]
+alternatives: [gitlab-ci, jenkins]
+tags: [ci-cd, otomasi, github, yaml]
+adoption: arus-utama # survei CI/CD JetBrains 2025: 41% responden memakainya di organisasi dan 62% untuk proyek pribadi; https://blog.jetbrains.com/teamcity/2025/10/the-state-of-cicd/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - menjalankan tes di tiap pull request
+  - menayangkan aplikasi secara otomatis
+  - menjalankan tugas terjadwal di repositori

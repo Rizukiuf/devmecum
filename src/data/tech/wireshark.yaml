@@ -1,0 +1,21 @@
+name: Wireshark
+slug: wireshark
+type: tool
+domain: security
+template: C
+license: GPL-2.0-or-later
+website: https://www.wireshark.org
+docs: https://www.wireshark.org/docs/
+latestVersion: "5.0.1" # dari GitHub wireshark/wireshark (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: wireshark/wireshark, tagPattern: '^v(\d+)\.(\d*[02468])\.(\d+)$' }
+requires: [tcp-ip]
+alternatives: []
+tags: [jaringan, paket, analisis]
+adoption: mapan # bawaan rubrik: rilis terbaru 5.0.1, tanpa angka survei; https://www.wireshark.org/download.html
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: wireshark/wireshark }
+useCases:
+  - melihat isi lalu lintas jaringan
+  - mencari penyebab masalah koneksi
+  - belajar cara kerja protokol

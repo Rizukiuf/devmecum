@@ -1,0 +1,16 @@
+name: Keamanan jaringan
+slug: network-security
+type: concept
+domain: security
+template: E
+website: https://csrc.nist.gov/pubs/sp/800/215/final
+docs: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+requires: [information-security-fundamentals, tcp-ip]
+alternatives: []
+tags: [firewall, segmentasi, vpn]
+adoption: mapan # bawaan rubrik: pedoman firewall diterbitkan NIST dalam SP 800-41, tanpa angka survei; https://csrc.nist.gov/pubs/sp/800/41/r1/final
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membatasi lalu lintas dengan firewall
+  - memisahkan jaringan internal
+  - mendeteksi lalu lintas yang mencurigakan

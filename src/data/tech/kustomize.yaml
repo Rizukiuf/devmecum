@@ -1,0 +1,21 @@
+name: Kustomize
+slug: kustomize
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://kustomize.io
+docs: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+latestVersion: "5.8.3" # dari GitHub kubernetes-sigs/kustomize (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: kubernetes-sigs/kustomize, tagPattern: '^kustomize/v(\d+)\.(\d+)\.(\d+)$' }
+requires: [kubernetes]
+alternatives: [helm]
+tags: [kubernetes, konfigurasi, yaml]
+adoption: mapan # bawaan rubrik: tersedia langsung di kubectl, tanpa angka survei; https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: kubernetes-sigs/kustomize }
+useCases:
+  - menyesuaikan konfigurasi Kubernetes per lingkungan
+  - mengubah YAML tanpa templat
+  - menambah label dan konfigurasi bersama

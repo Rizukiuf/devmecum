@@ -1,0 +1,21 @@
+name: Terraform
+slug: terraform
+type: tool
+domain: devops
+template: C
+license: BUSL-1.1
+website: https://developer.hashicorp.com/terraform
+docs: https://developer.hashicorp.com/terraform/docs
+latestVersion: "1.17.3" # dari GitHub hashicorp/terraform (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: hashicorp/terraform, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [infrastructure-as-code, cloud-concepts]
+alternatives: [opentofu, pulumi]
+tags: [iac, hashicorp, hcl]
+adoption: arus-utama # SO Survey 2026: 18,3% responden, peringkat 3 di antara alat kontainer dan infrastruktur yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 17,8% (2025) -> 18,3% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: hashicorp/terraform }
+useCases:
+  - membuat infrastruktur cloud dari kode
+  - mengelola beberapa penyedia cloud sekaligus
+  - meninjau perubahan infrastruktur sebelum diterapkan

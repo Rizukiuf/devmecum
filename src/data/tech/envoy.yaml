@@ -1,0 +1,21 @@
+name: Envoy
+slug: envoy
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://www.envoyproxy.io
+docs: https://www.envoyproxy.io/docs/envoy/latest/
+latestVersion: "1.40.2" # dari GitHub envoyproxy/envoy (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: envoyproxy/envoy, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [computer-networks, http]
+alternatives: [nginx]
+tags: [proxy, load-balancer, service-mesh, cncf]
+adoption: mapan # bawaan rubrik: proyek CNCF, status Graduated, tanpa angka survei; https://www.cncf.io/projects/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: envoyproxy/envoy }
+useCases:
+  - proxy di dalam service mesh
+  - gerbang API
+  - membagi beban antarlayanan

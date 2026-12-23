@@ -1,0 +1,21 @@
+name: Helm
+slug: helm
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://helm.sh
+docs: https://helm.sh/docs/
+latestVersion: "4.3.3" # dari GitHub helm/helm (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: helm/helm, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [kubernetes]
+alternatives: [kustomize]
+tags: [kubernetes, paket, chart]
+adoption: arus-utama # SO Survey 2026: 12,4% responden, peringkat 5 di antara alat kontainer dan infrastruktur yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # bawaan rubrik: baru satu titik data survei (2026)
+metrics:
+  github: { repo: helm/helm }
+useCases:
+  - memasang aplikasi siap pakai di Kubernetes
+  - memakai satu templat untuk banyak lingkungan
+  - memperbarui dan membatalkan rilis

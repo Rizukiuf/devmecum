@@ -1,0 +1,16 @@
+name: GitOps
+slug: gitops
+type: concept
+domain: devops
+template: E
+website: https://opengitops.dev
+docs: https://glossary.cncf.io/gitops/
+requires: [git, infrastructure-as-code]
+alternatives: []
+tags: [git, deploy, kubernetes]
+adoption: mapan # bawaan rubrik: prinsipnya dirumuskan proyek OpenGitOps, tanpa angka survei; https://opengitops.dev/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjadikan Git sumber kebenaran infrastruktur
+  - membatalkan perubahan lewat riwayat Git
+  - menyelaraskan kluster secara otomatis

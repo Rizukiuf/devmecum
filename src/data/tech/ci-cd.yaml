@@ -1,0 +1,16 @@
+name: CI/CD
+slug: ci-cd
+type: concept
+domain: devops
+template: E
+website: https://glossary.cncf.io/continuous-integration/
+docs: https://glossary.cncf.io/continuous-delivery/
+requires: [git]
+alternatives: []
+tags: [otomasi, pipeline, rilis]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/continuous-integration/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjalankan tes di tiap perubahan kode
+  - merilis perubahan kecil dengan sering
+  - mengurangi langkah rilis manual

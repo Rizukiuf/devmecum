@@ -1,0 +1,16 @@
+name: Amazon EC2
+slug: amazon-ec2
+type: platform
+domain: cloud
+template: C
+website: https://aws.amazon.com/ec2/
+docs: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
+requires: [aws, linux]
+alternatives: []
+tags: [server-virtual, aws, iaas]
+adoption: arus-utama # klien server virtual yang paling banyak diunduh, di atas @google-cloud/compute dan @azure/arm-compute: @aws-sdk/client-ec2 24.716.410 unduhan npm Nov 2026; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@aws-sdk/client-ec2
+trend: stabil # tanpa data survei dua tahun; unduhan npm @aws-sdk/client-ec2 x4,5 (Nov 2025 5.519.826 -> Nov 2026 24.716.410), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@aws-sdk/client-ec2 , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@aws-sdk/client-ec2
+useCases:
+  - menyewa server virtual
+  - menjalankan aplikasi yang butuh kendali penuh atas sistem operasi
+  - beban kerja dengan GPU atau memori besar

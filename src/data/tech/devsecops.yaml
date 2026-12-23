@@ -1,0 +1,16 @@
+name: DevSecOps
+slug: devsecops
+type: concept
+domain: security
+template: E
+website: https://owasp.org/projects/devsecops-guideline
+docs: https://owasp.org/projects/devsecops-guideline
+requires: [ci-cd, secure-coding]
+alternatives: []
+tags: [ci-cd, pemindaian, otomasi]
+adoption: mapan # bawaan rubrik: panduannya dipelihara OWASP, tanpa angka survei; https://owasp.org/projects/devsecops-guideline
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memindai kerentanan di pipeline CI
+  - menemukan secret yang ikut ter-commit
+  - memeriksa keamanan sejak awal pengembangan

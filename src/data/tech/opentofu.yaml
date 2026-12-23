@@ -1,0 +1,21 @@
+name: OpenTofu
+slug: opentofu
+type: tool
+domain: devops
+template: C
+license: MPL-2.0
+website: https://opentofu.org
+docs: https://opentofu.org/docs/
+latestVersion: "1.13.13" # dari GitHub opentofu/opentofu (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: opentofu/opentofu, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [infrastructure-as-code, cloud-concepts]
+alternatives: [terraform, pulumi]
+tags: [iac, open-source, hcl]
+adoption: mapan # bawaan rubrik: SO Survey 2026: 3,6% responden, peringkat 8 di antara alat kontainer dan infrastruktur yang ditanyakan, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # bawaan rubrik: baru satu titik data survei (2026)
+metrics:
+  github: { repo: opentofu/opentofu }
+useCases:
+  - pengganti Terraform berlisensi open source
+  - membuat infrastruktur cloud dari kode
+  - mengenkripsi berkas state

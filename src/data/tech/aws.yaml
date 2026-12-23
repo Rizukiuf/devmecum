@@ -1,0 +1,16 @@
+name: Amazon Web Services (AWS)
+slug: aws
+type: platform
+domain: cloud
+template: C
+website: https://aws.amazon.com
+docs: https://docs.aws.amazon.com/
+requires: [cloud-concepts]
+alternatives: [google-cloud, azure, cloudflare]
+tags: [cloud, amazon, infrastruktur]
+adoption: arus-utama # SO Survey 2026: 41,8% responden, peringkat 1 di antara platform cloud yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 43,3% (2025) -> 41,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+useCases:
+  - menjalankan aplikasi di server cloud
+  - menyimpan berkas dan database terkelola
+  - sistem berskala besar di banyak wilayah
