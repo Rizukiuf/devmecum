@@ -1,0 +1,16 @@
+name: Data Studio
+slug: data-studio
+type: tool
+domain: data
+template: C
+website: https://cloud.google.com/data-studio
+docs: https://docs.cloud.google.com/data-studio/welcome
+requires: []
+alternatives: [power-bi, tableau, metabase]
+tags: [bi, dasbor, google, laporan]
+adoption: mapan # bawaan rubrik: layanan laporan Google yang masih dikembangkan (dulu Looker Studio), tanpa angka survei; https://docs.cloud.google.com/data-studio/welcome
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - dasbor dan laporan yang mudah dibagikan
+  - menampilkan data Google Analytics dan Google Ads
+  - laporan dari Google Sheets dan BigQuery
