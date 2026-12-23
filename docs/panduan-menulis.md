@@ -1,8 +1,6 @@
 # Panduan menulis Devmecum
 
-Panduan ini adalah standar untuk setiap halaman. Penulis manusia maupun Claude Code mengikutinya. Aturannya berasal dari rancangan §5 dan §10; bila ada beda, rancangan yang berlaku.
-
-Yang mengikat adalah prinsip di §1, struktur halaman, frontmatter, dan aturan sumber. Angka panjang dan jumlah butir hanya gambaran: setiap topik berbeda, jadi isi mengikuti kebutuhan topiknya.
+Standar untuk setiap halaman, baik ditulis manusia maupun Claude Code. Yang mengikat adalah prinsip, struktur halaman, frontmatter, dan aturan sumber. Angka panjang dan jumlah butir hanya gambaran; isi mengikuti kebutuhan topiknya.
 
 ## 1. Prinsip
 
@@ -11,13 +9,13 @@ Delapan standar. Halaman yang melanggar salah satunya belum boleh terbit.
 1. **Bahasa Indonesia yang santai dan natural**, seperti menjelaskan ke teman sesama pembelajar: rapi, tapi tidak kaku.
    - Benar: "Kalau tidak ada hasil, fungsi ini mengembalikan daftar kosong."
    - Salah: "Fungsi tersebut dikembalikan oleh sistem apabila hasil tidak diperoleh." (kaku) atau "Nah gaes, fungsinya bakal balikin list kosong." (terlalu gaul)
-2. **Istilah teknis tetap Inggris**, dijelaskan saat pertama muncul dan di glosarium (M3).
+2. **Istilah teknis tetap Inggris**, dijelaskan saat pertama muncul.
 3. **Satu gagasan per paragraf.** Paragraf yang membahas dua hal dipecah.
 4. **Contoh kode utuh dan bisa dijalankan** apa adanya.
-5. **Keunggulan dan kelemahan berimbang dan berkonteks.**
+5. **Keunggulan dan kelemahan berimbang dan berkonteks.** Setiap butir menyebut pembanding atau kondisinya. Jumlahnya tidak harus sama, tapi halaman tanpa kelemahan belum jujur.
    - Benar: "Startup-nya lambat dibanding Go karena interpreter dimuat dulu."
-   - Salah: "Python itu lambat." / "Python itu bahasa terbaik."
-6. **Setiap angka dan klaim performa bersumber**, dengan tautan dan tanggal akses bila angkanya bisa berubah.
+   - Salah: "Python itu lambat." / "Mudah dipelajari." (bagi siapa? dibanding apa?)
+6. **Setiap versi, tanggal, angka, dan klaim performa bersumber**, tidak dari ingatan, dengan tanggal akses bila angkanya bisa berubah.
    - Benar: "Rilis stabil terbaru 3.15.2 (python.org, per 15 November 2026)."
    - Salah: "Python dipakai jutaan developer."
 7. **Tulisan orisinal.** Jangan menyalin atau memparafrase kalimat per kalimat dari dokumentasi resmi. Pahami, lalu tulis ulang dengan struktur dan contoh sendiri.
@@ -80,7 +78,7 @@ tags: [fungsi, closure]
 - **`techVersion` halaman adalah seri yang dibahas** (`"3.15"`, atau `"3.x"` bila halaman netral terhadap versi), bukan nomor rilis persis. Nomor rilis persis (`3.15.2`) hanya ada di `latestVersion` pada `src/data/tech/<slug>.yaml`; kalau berubah, sesuaikan `techVersion` hanya bila seri-nya ikut berganti.
 - `index.mdx` wajib `chapter: 1` dan `level: umum`. Halaman bab berada di folder `NN-nama-bab/` dengan `NN` sama dengan `chapter`, dan `level` harus sama dengan level bab itu di `src/data/templates.yaml`.
 - Status `terbit` mensyaratkan `factChecked` dan minimal satu sumber (Ringkasan: dua).
-- **`factChecked` hanya diisi oleh skill `verifikasi-halaman`**, sesudah subagent `pemeriksa-fakta` menjawab `HASIL: LOLOS`. Tidak pernah diisi dari penilaian sendiri, dan tidak pernah diisi tangan.
+- **`factChecked` hanya diisi oleh skill `verifikasi-halaman`**, tidak pernah dengan tangan.
 - `codeTested: false` boleh terbit; halaman menampilkan label "Belum diuji otomatis".
 - `lastVerified` diperbarui setiap kali halaman dicocokkan ulang dengan versi terkini.
 
@@ -91,7 +89,6 @@ Urutan keutamaan: (1) dokumentasi resmi, (2) catatan rilis dan changelog, (3) do
 - Ringkasan: minimal dua sumber resmi (dokumentasi, situs resmi, catatan rilis, atau spesifikasi).
 - **Angka popularitas dan penggunaan** boleh bersumber dari survei atau statistik publik yang bisa diperiksa (misalnya Stack Overflow Developer Survey, TIOBE, statistik registri paket). Tulis nama sumber dan tahun atau tanggalnya. Sumber seperti ini hanya untuk angka, bukan untuk klaim tentang cara kerja teknologinya.
 - Perbandingan dengan alternatif memakai dokumentasi resmi kedua pihak. Kalau tidak ada sumber yang membandingkan, tulis perbedaan yang bisa dibuktikan masing-masing, atau lewati.
-- Setiap versi, tanggal, angka, dan klaim performa ditelusuri ke sumbernya; tidak ditulis dari ingatan.
 - Klaim yang tidak ditemukan sumber resminya **dihapus**, bukan dilunakkan.
 - Hanya tautan `https`.
 
@@ -103,17 +100,9 @@ Urutan keutamaan: (1) dokumentasi resmi, (2) catatan rilis dan changelog, (3) do
 - Beri nama file dan sorot baris penting: ` ```python title="halo.py" {2} `.
 - Tampilkan perubahan dengan blok `diff`, dan beberapa bahasa dengan `<Tabs>`.
 - Jalankan sebelum menulis klaim tentang perilakunya (skill `verifikasi-halaman`).
-- **Contoh yang kamu jalankan sendiri bukan klaim untuk pemeriksa fakta.** Kodenya dan keluarannya dibuktikan dengan menjalankannya (`codeTested`), jadi pemeriksa fakta menandainya `contoh kode` dan tidak menghitungnya. Penjelasan di sekitar contoh yang berisi fakta (misalnya "perintah ini ada sejak versi 3.12") tetap harus bersumber.
+- Kode dan keluarannya dibuktikan dengan menjalankannya, jadi tidak perlu sumber. Penjelasan di sekitarnya yang berisi fakta (misalnya "perintah ini ada sejak versi 3.12") tetap harus bersumber.
 
-## 7. Keunggulan dan kelemahan
-
-- Berimbang: tulis keunggulan dan kelemahan yang nyata. Jumlahnya tidak harus sama, tapi halaman tanpa kelemahan belum jujur.
-- Setiap butir menyebut pembanding atau kondisinya.
-- Benar: "Ekosistem pustaka sangat luas, terutama untuk data dan AI."
-- Benar: "Konkurensi berbasis thread terbatas oleh GIL pada pekerjaan yang berat CPU."
-- Salah: "Mudah dipelajari." (bagi siapa? dibanding apa?)
-
-## 8. Komponen
+## 7. Komponen
 
 Impor di MDX dengan `import X from '@components/X.astro';`.
 
@@ -158,12 +147,12 @@ Peringatan tentang hal yang bisa salah.
 - `Diagram`: wajib `title` (dibaca pembaca layar). Hanya bila gambar menjelaskan mekanisme yang sulit dengan kata.
 - Jangan menulis blok kode ` ```mermaid `; itu tidak dirender.
 
-## 9. Rujukan antarhalaman
+## 8. Rujukan antarhalaman
 
 Rujukan selalu **ID**, bukan path atau URL: `python` (Ringkasan), `python/variabel-tipe-data` (halaman). Berlaku di `prerequisites`, `requires`, dan `alternatives`. ID diterjemahkan menjadi URL di satu tempat (`src/lib/ids.ts`), sehingga struktur folder bisa berubah tanpa memutus rujukan.
 
 Tautan di dalam teks memakai path situs (`/languages/python/`); penjaga tautan saat build menolak yang mati.
 
-## 10. Keamanan
+## 9. Keamanan
 
 Materi keamanan menjelaskan ancaman agar pembaca bisa bertahan: cara kerja, tanda-tandanya, dan pencegahannya. Tidak memuat contoh serangan yang siap dipakai terhadap sistem nyata, kode eksploitasi, atau cara menghindari deteksi.

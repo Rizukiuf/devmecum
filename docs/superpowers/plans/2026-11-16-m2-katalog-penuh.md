@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-> **Status per 24 Desember 2026:** Task 1–20 selesai: katalog memuat 440 teknologi (PR #10 sampai #37). Task 21 dikerjakan di cabang `m2/penutup`. Kotak centang di bawah tidak diperbarui.
+> **Status:** selesai 24 Desember 2026 (PR #10 sampai #39); katalog memuat 440 teknologi. Dokumen ini tinggal sebagai arsip; kotak centangnya tidak diperbarui. `docs/katalog.md` yang dirujuk di bawah sudah dihapus karena isinya sama dengan `src/data/tech/`.
 
 **Goal:** Mendaftarkan minimal 300 teknologi (tingkat 0) dan membuat peta itu bisa dijelajahi: katalog berfilter, halaman domain, lencana adopsi dan tren, angka popularitas, pemantau versi, dan pemeriksa tautan eksternal.
 

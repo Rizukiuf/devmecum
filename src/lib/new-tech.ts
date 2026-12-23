@@ -4,7 +4,7 @@
 import { stringify } from 'yaml';
 import type { TechType, TemplateId } from './schemas.ts';
 
-/** Templat bawaan per jenis teknologi (docs/katalog.md). */
+/** Templat bawaan per jenis teknologi. */
 export const DEFAULT_TEMPLATE: Record<TechType, TemplateId> = {
   language: 'A',
   framework: 'B',

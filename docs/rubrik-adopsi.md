@@ -1,6 +1,6 @@
 # Rubrik adopsi dan tren
 
-Rubrik ini menentukan nilai `adoption` dan `trend` di `src/data/tech/<slug>.yaml`. Gaya penulisan mengikuti `docs/panduan-menulis.md`; di sini cukup ditulis apa yang dinilai, dengan bukti apa, dan kapan dinilai ulang.
+Rubrik ini menentukan nilai `adoption` dan `trend` di `src/data/tech/<slug>.yaml`: apa yang dinilai, dengan bukti apa, dan kapan dinilai ulang.
 
 ## Tujuan
 
@@ -18,6 +18,8 @@ Bandingkan teknologi **dengan teknologi sekategori**: database dengan database, 
 Untuk `adoption`, periksa berurutan: `warisan`, `arus-utama`, `berkembang`, `khusus`, lalu `mapan`. **Nilai pertama yang terpenuhi dipakai**, dan yang berikutnya tidak perlu diperiksa lagi.
 
 Satu bukti dari kolom "Terpenuhi bila" sudah cukup. Sumber angka (survei, statistik registri) mengikuti aturan sumber di `docs/panduan-menulis.md` §5.
+
+Angka survei Stack Overflow dibaca dari tabel lengkap per kategori (`https://survey.stackoverflow.co/2026/technology/data/<kategori>`), karena halaman ringkasnya hanya memuat 10 teratas. Untuk 2025 dan sebelumnya, pakai `/<tahun>/technology`. Bila label sebuah teknologi berganti antartahun, sebut kedua label di komentar bukti.
 
 ## Tabel adopsi
 

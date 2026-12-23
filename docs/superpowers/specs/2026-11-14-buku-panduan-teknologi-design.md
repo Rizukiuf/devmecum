@@ -92,7 +92,7 @@ Docusaurus dan Next.js dicoret karena mengirim lebih banyak JavaScript ke browse
 
 Fondasi · Bahasa pemrograman · Web frontend · Web backend dan API · Mobile · Desktop · Database · Data dan analitik · AI dan machine learning · Generative AI dan LLM · Cloud · DevOps dan infrastruktur · Keamanan · Arsitektur dan rekayasa perangkat lunak · Testing dan kualitas · Tools dan produktivitas · Game · Embedded, IoT, dan bidang khusus.
 
-Di luar domain ada bagian lintas topik: roadmap, perbandingan, glosarium, cheat sheet, dan karier. Daftar benih katalog ada di Lampiran A.
+Di luar domain ada bagian lintas topik: roadmap, perbandingan, glosarium, cheat sheet, dan karier. Isi katalog ada di `src/data/tech/`.
 
 ### 5.3 Tingkat kematangan topik [P]
 
@@ -261,7 +261,7 @@ Ini jawaban atas masalah "terlalu banyak materi".
 
 | Lapisan | Pilihan | Catatan |
 |---|---|---|
-| Kerangka | Astro 6.x + Starlight | Pakai rilis stabil terbaru saat scaffold, kunci di lockfile. Starlight 0.41.x terlihat per Juli 2026 |
+| Kerangka | Astro + Starlight | Versi persis dikunci di `package.json` |
 | Konten | MDX + frontmatter tervalidasi (Zod) | |
 | Data | YAML di `src/data/`, dibaca lewat content collections | |
 | Pencarian | Pagefind (bawaan) | |
@@ -305,20 +305,19 @@ devmecum/
 │   ├── data/
 │   │   ├── tech/*.yaml           # satu file per teknologi
 │   │   ├── domains.yaml
-│   │   ├── roadmaps/*.yaml
-│   │   ├── glossary.yaml
+│   │   ├── roadmaps/*.yaml       # M3
+│   │   ├── glossary.yaml         # M3
 │   │   └── metrics/              # hasil pemantau, ditulis skrip
 │   ├── components/               # TechCard, ProsCons, LevelBadge, StageBadge, VersionNote, Prereq, Popularity, …
 │   ├── overrides/                # pengganti komponen Starlight: ThemeSelect, PageTitle, Sidebar
 │   ├── pages/                    # beranda, katalog, roadmap, perbandingan
 │   ├── styles/themes/            # light.css dark.css sepia.css contrast.css
 │   └── lib/                      # pembaca data, penghitung tingkat kematangan, graf prasyarat
-├── templates/                    # kerangka bab per template A–E
+├── templates/                    # kerangka halaman; kerangka bab per template A–E menyusul di M4
 ├── scripts/
-│   ├── new-tech.mjs              # scaffold YAML + folder dari template
+│   ├── new-tech.mjs              # kerangka YAML teknologi baru
 │   ├── validate-content.mjs      # frontmatter, prasyarat, urutan bab
-│   ├── run-code-samples.mjs      # jalankan blok kode bertanda dan bandingkan output
-│   ├── check-freshness.mjs       # halaman yang lama tidak diverifikasi
+│   ├── run-code-samples.mjs      # M4: jalankan blok kode bertanda dan bandingkan output
 │   ├── check-versions.mjs        # bandingkan versi dengan registry
 │   ├── check-links.mjs           # periksa tautan eksternal
 │   ├── rolling-issue.mjs         # perbarui satu issue bergulir dari laporan pemantau
@@ -397,7 +396,7 @@ Setiap tahap proyek (bagian 12) melewati siklus ini dan mendapat dokumen rencana
 | Plugin Superpowers | Alur kerja di 11.2 | Scope proyek, di `.claude/settings.json`. Tidak dipakai untuk pekerjaan konten |
 | Plugin Modern Web Guidance | Panduan API web terkini saat mengubah tampilan | Scope proyek, di `.claude/settings.json` |
 | Context7 (konektor claude.ai) | Dokumentasi library terkini saat menulis kode dan materi | Dipasang di akun claude.ai, bukan di `.mcp.json`; nama alatnya `mcp__claude_ai_Context7__*` |
-| Playwright (MCP) atau panel pratinjau desktop | Memeriksa tampilan situs secara visual | Pilih salah satu |
+| Playwright (MCP) | Memeriksa tampilan situs secara visual | Di `.mcp.json` |
 | `gh` CLI | Issue, pull request, status CI | Lebih hemat konteks daripada server MCP GitHub |
 
 Prinsipnya: pasang sesedikit mungkin. Setiap server MCP dan plugin memakan ruang konteks di setiap sesi.
@@ -410,9 +409,9 @@ Disimpan di `.claude/skills/`, dimuat hanya saat dibutuhkan.
 |---|---|
 | `daftar-teknologi` | Menambah entri katalog: riset data kartu, isi YAML, jalankan validasi |
 | `tulis-ringkasan` | Menulis halaman Ringkasan mengikuti anatomi 5.5 |
-| `tulis-bab` | Menulis satu bab mengikuti template dan anatomi 5.6 |
+| `tulis-bab` (M4) | Menulis satu bab mengikuti template dan anatomi 5.6 |
 | `verifikasi-halaman` | Menjalankan contoh kode, mencocokkan klaim dengan sumber, memperbarui `lastVerified` |
-| `perbarui-versi` | Mengerjakan satu issue versi: baca catatan rilis, perbarui data dan halaman terkait |
+| `perbarui-versi` (sesudah M3) | Mengerjakan satu issue versi: baca catatan rilis, perbarui data dan halaman terkait |
 
 ### 11.5 Subagent khusus proyek
 
@@ -421,9 +420,9 @@ Disimpan di `.claude/agents/`. Masing-masing bekerja di konteks terpisah.
 | Subagent | Tugas | Akses |
 |---|---|---|
 | `peneliti` | Mengumpulkan fakta dari sumber resmi, mengembalikan catatan bersumber | Baca dan web saja |
-| `penulis` | Menulis halaman dari catatan peneliti dan template | Baca dan tulis di `src/content/` |
+| `penulis` (M4) | Menulis halaman dari catatan peneliti dan template | Baca dan tulis di `src/content/` |
 | `pemeriksa-fakta` | Mencari klaim yang tidak didukung sumber; tidak melihat proses penulisan | Baca dan web saja |
-| `penguji-kode` | Menjalankan contoh kode dan melaporkan selisih output | Baca dan shell |
+| `penguji-kode` (M4) | Menjalankan contoh kode dan melaporkan selisih output | Baca dan shell |
 
 ### 11.6 Hooks
 
@@ -469,7 +468,7 @@ Setiap tahap menghasilkan situs yang sudah tayang dan berguna. Setiap tahap mend
 | **M6 Fitur lanjutan** | Progres, bookmark, kuis, PWA, playground, RSS | Pengalaman belajar lengkap |
 | **Berkelanjutan** | Skill `perbarui-versi`; pembaruan versi, tinjauan kedaluwarsa, penambahan topik | Materi tetap mutakhir |
 
-Rencana pelaksanaan pertama mencakup **M0 dan M1**.
+**Status:** M0 dan M1 selesai 16 November 2026; M2 selesai 24 Desember 2026.
 
 ## 13. Risiko
 
@@ -500,27 +499,9 @@ Rencana pelaksanaan pertama mencakup **M0 dan M1**.
 
 ## Lampiran A — Benih katalog
 
-| Domain | Topik |
-|---|---|
-| Fondasi | Cara kerja komputer dan sistem bilangan, logika dan algoritma, struktur data, kompleksitas (Big-O), paradigma pemrograman, sistem operasi dan proses, jaringan komputer, HTTP, terminal dan shell, regular expression, encoding dan Unicode, OOP dan SOLID, clean code |
-| Bahasa pemrograman | Python, JavaScript, TypeScript, SQL, Java, Kotlin, C, C++, C#, Go, Rust, PHP, Swift, Dart, Ruby, Bash, PowerShell, R, Julia, Scala, Elixir, Haskell, Lua, Zig, Assembly, WebAssembly |
-| Web frontend | HTML, CSS, Tailwind CSS, Web API dan DOM, aksesibilitas, performa web dan Core Web Vitals, React, Next.js, Vue, Nuxt, Angular, Svelte dan SvelteKit, Astro, SolidJS, htmx, Vite, TanStack Query, Zustand, Redux Toolkit, PWA |
-| Web backend dan API | Node.js, Deno, Bun, Express, Fastify, Hono, NestJS, Django, FastAPI, Flask, Laravel, Spring Boot, ASP.NET Core, Gin, Echo, Fiber, Ruby on Rails, Phoenix, desain REST API, GraphQL, gRPC, WebSocket, tRPC, OAuth 2.0 dan OIDC, JWT, passkey, caching, message queue |
-| Mobile | Flutter, React Native dan Expo, Android (Kotlin + Jetpack Compose), iOS (Swift + SwiftUI), Kotlin Multiplatform, Ionic dan Capacitor, publikasi ke Play Store dan App Store |
-| Desktop | Electron, Tauri, WPF, WinUI, .NET MAUI, Qt, JavaFX, GTK, Flutter Desktop, Compose Multiplatform |
-| Database | Dasar basis data dan pemodelan, PostgreSQL, MySQL dan MariaDB, SQLite, SQL Server, MongoDB, Redis dan Valkey, Elasticsearch dan OpenSearch, Cassandra, DynamoDB, Firestore, Neo4j, DuckDB, ClickHouse, Supabase, Firebase, Prisma, Drizzle, SQLAlchemy, Hibernate, Eloquent, EF Core, pgvector, Qdrant, Pinecone, Weaviate, Chroma |
-| Data dan analitik | NumPy, Pandas, Polars, Matplotlib, Seaborn, Plotly, Jupyter, statistika untuk data, Apache Spark, Kafka, Airflow, dbt, BigQuery, Snowflake, Databricks, Iceberg, Delta Lake, Power BI, Tableau, Looker Studio, Metabase |
-| AI dan machine learning | Matematika untuk ML, scikit-learn, XGBoost, LightGBM, CatBoost, feature engineering, dasar deep learning, PyTorch, TensorFlow dan Keras, JAX, computer vision (OpenCV, CNN, YOLO, ViT), NLP dan Transformers, Hugging Face, time series, sistem rekomendasi, reinforcement learning, MLflow, DVC, Kubeflow, ONNX, kuantisasi dan model serving |
-| Generative AI dan LLM | Cara kerja LLM, prompt dan context engineering, API model (Claude, OpenAI, Gemini, model open-weight), embeddings dan vector search, RAG, fine-tuning (LoRA, QLoRA), agen AI dan tool use, Model Context Protocol, LangChain dan LangGraph, LlamaIndex, Vercel AI SDK, Pydantic AI, Claude Agent SDK, OpenAI Agents SDK, evaluasi LLM, keamanan LLM, Ollama, llama.cpp, vLLM, model multimodal |
-| Cloud | Konsep cloud, AWS, Google Cloud, Microsoft Azure, Cloudflare, Vercel, Netlify, serverless, edge computing, FinOps |
-| DevOps dan infrastruktur | Git dan GitHub, administrasi Linux, Docker, Kubernetes, Helm, Terraform dan OpenTofu, Ansible, GitHub Actions, GitLab CI, Jenkins, Nginx, Caddy, Prometheus, Grafana, OpenTelemetry, ELK, Argo CD, Flux, service mesh, platform engineering dan SRE |
-| Keamanan | Dasar keamanan informasi, OWASP Top 10, kriptografi terapan, identitas dan akses, secure coding, keamanan jaringan, keamanan cloud, DevSecOps dan supply chain, manajemen secret, dasar pengujian penetrasi yang etis, keamanan aplikasi AI |
-| Arsitektur dan rekayasa perangkat lunak | SDLC, Agile dan Scrum, rekayasa kebutuhan dan UML, design patterns, clean dan hexagonal architecture, Domain-Driven Design, monolith dan microservices, event-driven, RabbitMQ, system design, sistem terdistribusi, desain API, dokumentasi teknis, code review |
-| Testing dan kualitas | Piramida testing, TDD dan BDD, Jest, Vitest, Pytest, JUnit, Playwright, Cypress, Selenium, load testing (k6, JMeter), mutation testing, analisis statis |
-| Tools dan produktivitas | VS Code, JetBrains IDE, Vim dan Neovim, terminal modern, package manager, Postman dan Bruno, Markdown, Figma dasar, Claude Code, GitHub Copilot, Cursor, Codex, cara bekerja efektif dengan asisten AI |
-| Game | Matematika dan fisika game, Unity, Unreal Engine, Godot |
-| Embedded, IoT, dan bidang khusus | Arduino, ESP32, MicroPython, Raspberry Pi, MQTT dan protokol IoT, Solidity dan smart contract, dasar komputasi kuantum (Qiskit), WebXR |
-| Lintas topik: karier | Roadmap per peran, portofolio dan GitHub, persiapan wawancara teknis, kontribusi open source, cara belajar efektif di era AI |
+Benih ini sudah menjadi 440 berkas di `src/data/tech/` pada M2, jadi daftarnya tidak diulang di sini. "Assembly" sengaja tidak didaftarkan karena tidak punya rujukan otoritatif tunggal; topiknya dicakup `how-computers-work`.
+
+Yang belum terdaftar adalah bagian lintas topik **karier**: roadmap per peran, portofolio dan GitHub, persiapan wawancara teknis, kontribusi open source, cara belajar efektif di era AI.
 
 ## Lampiran B — Daftar bab per template
 
