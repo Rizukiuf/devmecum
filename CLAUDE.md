@@ -10,6 +10,10 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 - `pnpm test` — tes unit (Vitest)
 - `pnpm test:e2e` — build dengan konten uji, lalu tes Playwright
 - `pnpm validate` — validasi konten dan data
+- `pnpm new-tech <slug> …` — kerangka YAML teknologi baru
+- `pnpm versions [slug…] [--write]` — cocokkan `latestVersion` dengan registri resmi
+- `pnpm links [berkas…]` — periksa tautan eksternal
+- `pnpm metrics` — ambil angka popularitas ke `src/data/metrics/` (dijalankan saat deploy)
 
 ## Cabang dan commit
 
@@ -32,6 +36,13 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 - Zod diimpor dari `astro/zod`.
 - Jalankan Claude Code dari root repo. Hook memakai `${CLAUDE_PROJECT_DIR}`, yang mengikuti folder tempat sesi dimulai; dari subfolder, hook tidak menemukan skripnya dan perlindungan file tidak berjalan.
 - Rujukan antarhalaman memakai ID (`python`, `python/variabel-tipe-data`), bukan path atau URL.
+
+## Perkakas Claude Code
+
+- Pekerjaan konten mengikuti skill proyek (`daftar-teknologi`, `tulis-ringkasan`, `verifikasi-halaman`) dan tidak memakai Superpowers.
+- Superpowers dipakai untuk rancangan, rencana tahap baru, dan fitur aplikasi yang besar. Perbaikan kecil dikerjakan langsung.
+- Modern Web Guidance dipakai saat mengubah HTML, CSS, atau JavaScript sisi browser.
+- Dokumentasi pustaka dicari lewat Context7, yaitu konektor claude.ai, bukan server di `.mcp.json`.
 
 ## Menulis konten
 

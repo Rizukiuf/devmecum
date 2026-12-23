@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Status per 23 Desember 2026:** Task 1–19 selesai (PR #10 sampai #18). Task 20 kelompok 1 selesai di cabang `konten/katalog-1b-fondasi-bahasa`; kelompok 2–6 belum dimulai. Task 21 belum, kecuali Step 4 (dokumen). Kotak centang di bawah tidak diperbarui. Daftar katalog kini 440 entri karena `assembly` dicoret.
+
 **Goal:** Mendaftarkan minimal 300 teknologi (tingkat 0) dan membuat peta itu bisa dijelajahi: katalog berfilter, halaman domain, lencana adopsi dan tren, angka popularitas, pemantau versi, dan pemeriksa tautan eksternal.
 
 **Architecture:** Aturan baru tetap ditulis sebagai fungsi murni di `src/lib/*.ts` yang dipakai bersama oleh build Astro, skrip Node, dan tes. Katalog dan halaman domain adalah halaman Astro (`StarlightPage`) yang dibangkitkan dari data YAML, jadi menambah teknologi tetap cukup satu file YAML. Teknologi tingkat 0 tidak mendapat halaman sendiri. Pemantau berjalan terjadwal di GitHub Actions dan melapor lewat issue bergulir, tidak meng-commit ke `main`.
