@@ -1,0 +1,16 @@
+name: Claude API
+slug: claude-api
+type: platform
+domain: genai
+template: C
+website: https://claude.com/platform/api
+docs: https://platform.claude.com/docs/en/home
+requires: [how-llms-work, rest-api-design]
+alternatives: [openai-api, gemini-api]
+tags: [llm, api, anthropic, claude]
+adoption: arus-utama # SO Survey 2026 (model dan penyedia LLM): Anthropic 74,6% responden, peringkat 1; https://survey.stackoverflow.co/2026/technology/data/llm
+trend: naik # label survei berubah dari model (2025) ke perusahaan (2026) sehingga tidak sebanding; unduhan Nov 2025 -> Nov 2026: npm @anthropic-ai/sdk x25,3 (pembanding next x6,4), PyPI anthropic x6,85 (pembanding django x1,5); https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@anthropic-ai/sdk , https://clickpy.clickhouse.com/dashboard/anthropic
+useCases:
+  - menambah fitur AI ke aplikasi
+  - agen yang memakai alat
+  - menganalisis dokumen dan gambar

@@ -1,0 +1,16 @@
+name: Keamanan LLM
+slug: llm-security
+type: concept
+domain: genai
+template: E
+website: https://genai.owasp.org/llm-top-10/
+docs: https://owasp.org/projects/top-10-for-large-language-model-applications
+requires: [how-llms-work]
+alternatives: []
+tags: [llm, prompt-injection, owasp]
+adoption: mapan # bawaan rubrik: dirangkum OWASP Top 10 for LLM Applications, tanpa angka survei; https://genai.owasp.org/llm-top-10/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mencegah prompt injection
+  - melindungi data rahasia dari LLM
+  - membatasi izin agen

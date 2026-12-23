@@ -1,0 +1,22 @@
+name: OpenAI Agents SDK
+slug: openai-agents-sdk
+type: library
+domain: genai
+template: B
+license: MIT
+website: https://openai.github.io/openai-agents-python/
+docs: https://openai.github.io/openai-agents-python/
+latestVersion: "0.29.0" # dari PyPI openai-agents per 24 Desember 2026
+versionSource: { kind: pypi, name: openai-agents }
+requires: [openai-api, ai-agents]
+alternatives: [claude-agent-sdk, langgraph, pydantic-ai]
+tags: [python, typescript, agen, openai]
+adoption: arus-utama # SO Survey 2026 (orkestrasi agen AI): 23,8% responden, peringkat 2; https://survey.stackoverflow.co/2026/ai/data/ai-orch
+trend: naik # tanpa data survei dua tahun; unduhan PyPI openai-agents x4,64 (Nov 2025 4.266.090 -> Nov 2026 19.812.182), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/openai-agents
+metrics:
+  github: { repo: openai/openai-agents-python }
+  downloads: { registry: pypi, name: openai-agents }
+useCases:
+  - agen yang saling menyerahkan tugas
+  - agen dengan alat dan pagar pengaman
+  - agen suara

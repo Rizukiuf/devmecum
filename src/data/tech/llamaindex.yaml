@@ -1,0 +1,22 @@
+name: LlamaIndex
+slug: llamaindex
+type: framework
+domain: genai
+template: B
+license: MIT
+website: https://www.llamaindex.ai
+docs: https://developers.llamaindex.ai/python/framework/
+latestVersion: "0.14.26" # dari PyPI llama-index per 24 Desember 2026
+versionSource: { kind: pypi, name: llama-index }
+requires: [python, rag]
+alternatives: [langchain]
+tags: [python, llm, rag, dokumen]
+adoption: mapan # bawaan rubrik: SO Survey 2025: 13,3% responden (orkestrasi agen AI), tidak tercantum di 2026; https://survey.stackoverflow.co/2025/ai
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI llama-index-core x0,91 (Nov 2025 6.020.520 -> Nov 2026 5.489.897), di antara ambang turun 15% dan 25% di atas pembanding django x1,5 (paket inti); https://clickpy.clickhouse.com/dashboard/llama-index-core
+metrics:
+  github: { repo: run-llama/llama_index }
+  downloads: { registry: pypi, name: llama-index }
+useCases:
+  - RAG di atas dokumen sendiri
+  - mengurai dan mengindeks dokumen
+  - agen yang mencari informasi

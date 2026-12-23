@@ -1,0 +1,16 @@
+name: Cara kerja LLM
+slug: how-llms-work
+type: concept
+domain: genai
+template: E
+website: https://web.stanford.edu/~jurafsky/slp3/
+docs: https://web.stanford.edu/~jurafsky/slp3/
+requires: [transformer-architecture]
+alternatives: []
+tags: [llm, token, pelatihan]
+adoption: mapan # bawaan rubrik: dibahas di buku Speech and Language Processing (Stanford), tanpa angka survei; https://web.stanford.edu/~jurafsky/slp3/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami kemampuan dan batas LLM
+  - memperkirakan biaya token
+  - memilih model yang cocok

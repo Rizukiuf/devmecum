@@ -1,0 +1,16 @@
+name: Context engineering
+slug: context-engineering
+type: concept
+domain: genai
+template: E
+website: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+docs: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+requires: [prompt-engineering]
+alternatives: []
+tags: [llm, konteks, agen, memori]
+adoption: mapan # bawaan rubrik: dijelaskan dalam panduan teknik Anthropic, tanpa angka survei; https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memilih informasi yang diberikan ke LLM
+  - menjaga agen tetap fokus dalam tugas panjang
+  - menghemat token

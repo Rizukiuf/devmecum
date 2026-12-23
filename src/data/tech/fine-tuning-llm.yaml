@@ -1,0 +1,16 @@
+name: Fine-tuning LLM
+slug: fine-tuning-llm
+type: concept
+domain: genai
+template: E
+website: https://huggingface.co/docs/transformers/training
+docs: https://huggingface.co/docs/trl/index
+requires: [how-llms-work, deep-learning-fundamentals]
+alternatives: [rag]
+tags: [llm, pelatihan, dataset]
+adoption: mapan # bawaan rubrik: punya panduan resmi di dokumentasi Hugging Face, tanpa angka survei; https://huggingface.co/docs/transformers/training
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menyesuaikan gaya dan format jawaban
+  - melatih model kecil untuk satu tugas
+  - bahasa atau istilah khusus

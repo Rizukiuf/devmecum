@@ -1,0 +1,22 @@
+name: LangChain
+slug: langchain
+type: framework
+domain: genai
+template: B
+license: MIT
+website: https://www.langchain.com/langchain
+docs: https://docs.langchain.com/oss/python/langchain/overview
+latestVersion: "1.7.1" # dari PyPI langchain per 24 Desember 2026
+versionSource: { kind: pypi, name: langchain }
+requires: [python, ai-agents]
+alternatives: [llamaindex, pydantic-ai, vercel-ai-sdk]
+tags: [python, llm, agen, integrasi]
+adoption: arus-utama # SO Survey 2026 (orkestrasi agen AI): 30,2% responden, peringkat 1; https://survey.stackoverflow.co/2026/ai/data/ai-orch
+trend: turun # SO 32,9% (2025) -> 30,2% (2026); https://survey.stackoverflow.co/2025/ai , https://survey.stackoverflow.co/2026/ai/data/ai-orch
+metrics:
+  github: { repo: langchain-ai/langchain }
+  downloads: { registry: pypi, name: langchain }
+useCases:
+  - aplikasi LLM dengan banyak integrasi
+  - agen yang memakai alat
+  - berpindah penyedia model dengan mudah

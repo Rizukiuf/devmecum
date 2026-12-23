@@ -1,0 +1,22 @@
+name: LangGraph
+slug: langgraph
+type: framework
+domain: genai
+template: B
+license: MIT
+website: https://www.langchain.com/langgraph
+docs: https://docs.langchain.com/oss/python/langgraph/overview
+latestVersion: "1.3.6" # dari PyPI langgraph per 24 Desember 2026
+versionSource: { kind: pypi, name: langgraph }
+requires: [python, ai-agents]
+alternatives: [openai-agents-sdk, pydantic-ai]
+tags: [python, agen, graf, orkestrasi]
+adoption: arus-utama # SO Survey 2026 (orkestrasi agen AI): 18,8% responden, peringkat 4; https://survey.stackoverflow.co/2026/ai/data/ai-orch
+trend: naik # SO 16,2% (2025) -> 18,8% (2026); https://survey.stackoverflow.co/2025/ai , https://survey.stackoverflow.co/2026/ai/data/ai-orch
+metrics:
+  github: { repo: langchain-ai/langgraph }
+  downloads: { registry: pypi, name: langgraph }
+useCases:
+  - alur agen dengan langkah yang terkendali
+  - agen yang bisa dijeda dan dilanjutkan
+  - persetujuan manusia di tengah proses

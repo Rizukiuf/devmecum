@@ -1,0 +1,22 @@
+name: Vercel AI SDK
+slug: vercel-ai-sdk
+type: library
+domain: genai
+template: B
+license: Apache-2.0
+website: https://ai-sdk.dev
+docs: https://ai-sdk.dev/docs/introduction
+latestVersion: "7.1.19" # dari npm ai per 24 Desember 2026
+versionSource: { kind: npm, name: ai }
+requires: [typescript, ai-agents]
+alternatives: [langchain]
+tags: [typescript, llm, streaming, ui]
+adoption: berkembang # versi SDK pertama di npm terbit 14 Juni 2023, kurang dari 5 tahun lalu, dan unduhan naik (lihat trend); SO Survey 2026: 9,0% responden, peringkat 8; https://survey.stackoverflow.co/2026/ai/data/ai-orch
+trend: naik # tanpa data survei dua tahun; unduhan npm ai x9,7 (Nov 2025 19.965.492 -> Nov 2026 193.259.083), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/ai , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/ai
+metrics:
+  github: { repo: vercel/ai }
+  downloads: { registry: npm, name: ai }
+useCases:
+  - antarmuka obrolan AI di aplikasi web
+  - satu kode untuk banyak penyedia model
+  - agen dengan TypeScript
