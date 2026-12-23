@@ -1,7 +1,9 @@
 ---
 // Pengganti ThemeProvider Starlight. Skrip inline ini berjalan di <head> sebelum
 // halaman digambar, jadi tema dan pengaturan baca terpasang tanpa kedipan.
+import font from '../assets/fonts/overpass-latin.woff2?url';
 import { bootScript } from '../lib/prefs.ts';
 ---
 
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 <script is:inline set:html={bootScript()} />

@@ -20,9 +20,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: site.title,
+      logo: { src: './src/assets/logo.svg', alt: '' },
       description: site.tagline,
       locales: starlightLocales(),
       customCss: [
+        './src/styles/font.css',
         './src/styles/base.css',
         './src/styles/settings.css',
         './src/styles/themes/light.css',

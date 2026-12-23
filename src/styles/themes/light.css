@@ -1,23 +1,44 @@
-/* Tema Terang. Abu-abu memakai palet terang bawaan Starlight; berkas ini hanya
-   menetapkan warna aksen. Di tema terang, teks tautan memakai --sl-color-accent,
-   jadi nilainya harus berkontras minimal 4,5:1 terhadap latar putih. */
+/* Tema Terang. "white" di Starlight adalah warna teks terkuat, "black" warna latar.
+
+   --dm-line-*: warna jalur di peta dan katalog (kolom `line` di src/data/domains.yaml).
+   Aksen memakai rona yang sama; versi teksnya lebih gelap supaya berkontras ≥ 4,5:1. */
+:root[data-tema='light'] {
+  --sl-color-white: #17212b;
+  --sl-color-gray-1: #202c38;
+  --sl-color-gray-2: #36434f;
+  --sl-color-gray-3: #4d5964;
+  --sl-color-gray-4: #7b8790;
+  --sl-color-gray-5: #c6cdc6;
+  --sl-color-gray-6: #eaede5;
+  --sl-color-gray-7: #f1f3ec;
+  --sl-color-black: #f8f9f5;
+
+  --dm-surface: #ffffff;
+  --dm-line-core: #17212b;
+  --dm-line-web: #c8401f;
+  --dm-line-app: #04708f;
+  --dm-line-data: #7a3fb0;
+  --dm-line-infra: #1b7a43;
+  --dm-line-craft: #8f5600;
+  --dm-on-line: #ffffff;
+}
 :root[data-tema='light'][data-aksen='biru'] {
-  --sl-color-accent-low: #dbeafe;
-  --sl-color-accent: #1d4ed8;
-  --sl-color-accent-high: #1e3a8a;
+  --sl-color-accent-low: #d9edf3;
+  --sl-color-accent: #04647f;
+  --sl-color-accent-high: #04465a;
 }
 :root[data-tema='light'][data-aksen='hijau'] {
-  --sl-color-accent-low: #dcfce7;
-  --sl-color-accent: #166534;
-  --sl-color-accent-high: #14532d;
+  --sl-color-accent-low: #dcf0e2;
+  --sl-color-accent: #17693a;
+  --sl-color-accent-high: #0f4a28;
 }
 :root[data-tema='light'][data-aksen='ungu'] {
-  --sl-color-accent-low: #f3e8ff;
-  --sl-color-accent: #7e22ce;
-  --sl-color-accent-high: #581c87;
+  --sl-color-accent-low: #ece0f7;
+  --sl-color-accent: #7a3fb0;
+  --sl-color-accent-high: #55277f;
 }
 :root[data-tema='light'][data-aksen='jingga'] {
-  --sl-color-accent-low: #ffedd5;
-  --sl-color-accent: #9a3412;
-  --sl-color-accent-high: #7c2d12;
+  --sl-color-accent-low: #fbe3da;
+  --sl-color-accent: #ad3515;
+  --sl-color-accent-high: #7d240c;
 }

@@ -1,6 +1,35 @@
 /* Gaya dasar Devmecum. Tema dan pengaturan baca punya berkas sendiri.
    Semua warna memakai variabel Starlight supaya mengikuti keempat tema. */
 
+/* --- Kerangka halaman --- */
+header.header {
+  background-color: var(--sl-color-bg);
+}
+.site-title {
+  color: var(--sl-color-white) !important;
+  gap: 0.6rem !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+.site-title img {
+  height: 1.75rem !important;
+}
+starlight-lang-select label {
+  --sl-select-width: 11.5em !important;
+}
+.content-panel + .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
+button[data-open-modal] {
+  border-radius: 999px !important;
+}
+.sidebar-content a[aria-current='page'] {
+  background-color: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+}
+
 /* --- Remah roti --- */
 .dm-breadcrumb ol {
   display: flex;
@@ -63,37 +92,13 @@
   color: var(--sl-color-gray-2);
 }
 
-/* Adopsi dan tren: pasangan warna latar/teks semantik Starlight, yang sudah
-   punya varian untuk tema terang dan gelap. Teks label selalu ikut tampil. */
-.dm-badge-adoption[data-adoption='arus-utama'],
-.dm-badge-trend[data-trend='naik'] {
-  background: var(--sl-color-green-low);
-  color: var(--sl-color-green-high);
-  border-color: var(--sl-color-green);
-}
-.dm-badge-adoption[data-adoption='mapan'] {
-  background: var(--sl-color-blue-low);
-  color: var(--sl-color-blue-high);
-  border-color: var(--sl-color-blue);
-}
-.dm-badge-adoption[data-adoption='berkembang'] {
-  background: var(--sl-color-purple-low);
-  color: var(--sl-color-purple-high);
-  border-color: var(--sl-color-purple);
-}
-.dm-badge-adoption[data-adoption='warisan'] {
-  background: var(--sl-color-orange-low);
-  color: var(--sl-color-orange-high);
-  border-color: var(--sl-color-orange);
-}
-.dm-badge-trend[data-trend='turun'] {
-  background: var(--sl-color-red-low);
-  color: var(--sl-color-red-high);
-  border-color: var(--sl-color-red);
-}
-.dm-badge-adoption[data-adoption='khusus'],
-.dm-badge-trend[data-trend='stabil'] {
-  border-color: var(--sl-color-gray-4);
+/* Adopsi dan tren sengaja berupa teks biasa: ratusan pil berwarna di katalog
+   lebih mengganggu daripada membantu. */
+.dm-badge-adoption,
+.dm-badge-trend {
+  padding-inline: 0;
+  border: 0;
+  font-weight: 400;
   color: var(--sl-color-gray-2);
 }
 
@@ -130,8 +135,8 @@
   margin-block: 1rem;
   padding: 0.25rem 1rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
-  background: var(--sl-color-bg-nav);
+  border-radius: 0.75rem;
+  background: var(--dm-surface);
 }
 .dm-techcard dl {
   margin: 0;
@@ -139,8 +144,10 @@
 .dm-techcard dl > div {
   display: grid;
   grid-template-columns: 9rem 1fr;
+  align-items: baseline;
   gap: 0.75rem;
-  padding-block: 0.5rem;
+  margin: 0;
+  padding-block: 0.55rem;
   border-top: 1px solid var(--sl-color-hairline-light);
 }
 .dm-techcard dl > div:first-child {
@@ -153,6 +160,7 @@
 }
 .dm-techcard dd {
   margin: 0;
+  padding: 0;
 }
 .dm-techcard ul {
   display: flex;
@@ -183,13 +191,14 @@
   padding: 0.75rem 1rem;
   border: 1px solid var(--sl-color-gray-5);
   border-top-width: 4px;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--dm-surface);
 }
 .dm-proscons .dm-pros {
-  border-top-color: var(--sl-color-green);
+  border-top-color: var(--dm-line-infra);
 }
 .dm-proscons .dm-cons {
-  border-top-color: var(--sl-color-orange);
+  border-top-color: var(--dm-line-craft);
 }
 .dm-proscons h3 {
   margin: 0 0 0.5rem;

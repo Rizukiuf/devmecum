@@ -1,0 +1,34 @@
+/* Overpass, huruf rambu jalan, di-host sendiri (lisensi: src/assets/fonts/).
+   Satu berkas variabel untuk semua ketebalan. Hanya aksara Latin; aksara lain
+   otomatis memakai font sistem. Bahasa baru yang butuh aksara lain menambah
+   @font-face kedua dengan unicode-range-nya sendiri.
+
+   `optional`: bila font belum siap saat halaman digambar, font sistem dipakai
+   sampai halaman berikutnya, jadi teks tidak pernah bergeser.
+
+   Titik tengah (U+00B7) sengaja dilewati: di Overpass spasinya menyempit. */
+@font-face {
+  font-family: 'Overpass';
+  font-weight: 100 900;
+  font-display: optional;
+  /* Metrik asli menaruh huruf terlalu tinggi di dalam barisnya; ini menengahkannya. */
+  ascent-override: 97%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+  src: url('../assets/fonts/overpass-latin.woff2') format('woff2');
+  unicode-range: U+0000-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --sl-font: 'Overpass';
+  --sl-line-height: 1.7;
+  /* Judul bagian jelas di bawah judul halaman, supaya halaman panjang tetap tenang. */
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.3rem;
+  --sl-text-h4: 1.1rem;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.012em;
+}
