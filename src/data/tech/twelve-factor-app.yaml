@@ -1,0 +1,16 @@
+name: Twelve-Factor App
+slug: twelve-factor-app
+type: concept
+domain: architecture
+template: E
+website: https://12factor.net
+docs: https://12factor.net
+requires: [git]
+alternatives: []
+tags: [cloud, konfigurasi, deploy]
+adoption: mapan # bawaan rubrik: dirumuskan dalam The Twelve-Factor App, tanpa angka survei; https://12factor.net/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membuat aplikasi yang mudah dipindahkan ke cloud
+  - memisahkan konfigurasi dari kode
+  - menyamakan lingkungan pengembangan dan produksi

@@ -6,7 +6,7 @@ template: C
 license: Apache-2.0
 website: https://www.kubeflow.org
 docs: https://www.kubeflow.org/docs/
-requires: [machine-learning-fundamentals]
+requires: [machine-learning-fundamentals, kubernetes]
 alternatives: []
 tags: [mlops, kubernetes, pipeline, cncf]
 adoption: mapan # bawaan rubrik: distribusi komunitas 26.03 dan berstatus proyek CNCF graduated, tanpa angka survei; https://www.kubeflow.org/docs/kubeflow-distribution/releases/

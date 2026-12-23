@@ -1,0 +1,22 @@
+name: Mermaid
+slug: mermaid
+type: tool
+domain: tools
+template: C
+license: MIT
+website: https://mermaid.js.org
+docs: https://mermaid.js.org/intro/
+latestVersion: "13.0.0" # dari npm mermaid per 24 Desember 2026
+versionSource: { kind: npm, name: mermaid }
+requires: [markdown]
+alternatives: []
+tags: [diagram, dokumentasi, javascript]
+adoption: mapan # bawaan rubrik: pustaka diagram berbasis teks yang masih dirilis, tanpa angka survei; https://mermaid.js.org/
+trend: naik # tanpa data survei dua tahun; unduhan npm mermaid x13,5 (Nov 2025 8.464.398 -> Nov 2026 114.252.791), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/mermaid , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/mermaid
+metrics:
+  github: { repo: mermaid-js/mermaid }
+  downloads: { registry: npm, name: mermaid }
+useCases:
+  - membuat diagram dari teks
+  - menampilkan diagram di dokumentasi GitHub
+  - menggambar alur dan sequence diagram

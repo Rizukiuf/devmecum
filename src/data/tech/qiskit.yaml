@@ -1,0 +1,22 @@
+name: Qiskit
+slug: qiskit
+type: library
+domain: embedded
+template: B
+license: Apache-2.0
+website: https://www.ibm.com/quantum/qiskit
+docs: https://quantum.cloud.ibm.com/docs
+latestVersion: "2.6.3" # dari PyPI qiskit per 24 Desember 2026
+versionSource: { kind: pypi, name: qiskit }
+requires: [python, quantum-computing]
+alternatives: []
+tags: [kuantum, python, ibm]
+adoption: khusus # perangkat pemrograman kuantum dari IBM, tanpa angka survei; https://www.ibm.com/quantum/qiskit
+trend: stabil # tanpa data survei dua tahun; unduhan PyPI qiskit x0,95 (Nov 2025 1.193.004 -> Nov 2026 1.128.203), di antara ambang turun 15% dan 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/qiskit
+metrics:
+  github: { repo: Qiskit/qiskit }
+  downloads: { registry: pypi, name: qiskit }
+useCases:
+  - menulis sirkuit kuantum
+  - menjalankan simulasi kuantum
+  - mencoba komputer kuantum IBM

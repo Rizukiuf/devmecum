@@ -1,0 +1,16 @@
+name: Protokol IoT lain (CoAP, LoRaWAN, Zigbee)
+slug: iot-protocols
+type: concept
+domain: embedded
+template: E
+website: https://www.rfc-editor.org/info/rfc7252/
+docs: https://lora-alliance.org
+requires: [computer-networks]
+alternatives: []
+tags: [coap, lorawan, zigbee, iot]
+adoption: mapan # bawaan rubrik: CoAP dibakukan IETF dalam RFC 7252 dan LoRaWAN oleh LoRa Alliance, tanpa angka survei; https://www.rfc-editor.org/info/rfc7252/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memilih protokol menurut jarak dan daya
+  - menghubungkan sensor bertenaga baterai
+  - jaringan perangkat rumah pintar

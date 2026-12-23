@@ -1,0 +1,16 @@
+name: WebGPU
+slug: webgpu
+type: standard
+domain: game
+template: E
+website: https://www.w3.org/TR/webgpu/
+docs: https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API
+requires: [javascript]
+alternatives: [opengl, vulkan]
+tags: [grafis, gpu, web, w3c]
+adoption: khusus # grafis dan komputasi GPU di web; masih Candidate Recommendation Draft (16 November 2026) dan belum Baseline; https://www.w3.org/TR/webgpu/
+trend: stabil # tanpa data survei dua tahun; unduhan npm @webgpu/types x6,8 (Nov 2025 9.176.738 -> Nov 2026 62.038.040), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@webgpu/types , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@webgpu/types
+useCases:
+  - grafik 3D modern di browser
+  - menjalankan model AI di browser
+  - komputasi paralel di web

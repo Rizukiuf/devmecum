@@ -1,0 +1,16 @@
+name: Package manager
+slug: package-manager
+type: concept
+domain: tools
+template: E
+website: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management
+docs: https://packaging.python.org/en/latest/
+requires: [terminal-and-shell]
+alternatives: []
+tags: [dependensi, registri, lockfile]
+adoption: mapan # bawaan rubrik: dijelaskan MDN dan Python Packaging User Guide, tanpa angka survei; https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memasang dan memperbarui pustaka
+  - menyamakan versi dependensi dalam tim
+  - menerbitkan paket sendiri

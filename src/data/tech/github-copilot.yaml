@@ -1,0 +1,16 @@
+name: GitHub Copilot
+slug: github-copilot
+type: tool
+domain: tools
+template: C
+website: https://github.com/features/copilot
+docs: https://docs.github.com/en/copilot
+requires: [git]
+alternatives: [claude-code, codex]
+tags: [ai, asisten-coding, github]
+adoption: arus-utama # SO Survey 2026 (agen dan asisten coding AI): 58,7% responden, peringkat 2; https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+trend: stabil # bawaan rubrik: pertanyaan survei 2025 (hanya pengguna agen, 8.323 responden) dan 2026 (12.255 responden) tidak sebanding, dan tidak ada unduhan yang mewakili seluruh produknya; https://survey.stackoverflow.co/2025/ai , https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+useCases:
+  - melengkapi kode saat mengetik
+  - bertanya tentang kode di editor
+  - meninjau pull request

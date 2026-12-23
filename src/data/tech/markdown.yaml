@@ -1,0 +1,16 @@
+name: Markdown
+slug: markdown
+type: standard
+domain: tools
+template: E
+website: https://commonmark.org
+docs: https://spec.commonmark.org/current/
+requires: []
+alternatives: []
+tags: [dokumentasi, teks, commonmark]
+adoption: arus-utama # SO Survey 2025 (alat dokumentasi dan kolaborasi): berkas Markdown dipakai 34,8% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2025/technology
+trend: stabil # bawaan rubrik: baru satu titik data survei (2025)
+useCases:
+  - menulis README dan dokumentasi
+  - mencatat dengan format sederhana
+  - menulis konten situs statis

@@ -1,0 +1,16 @@
+name: MQTT
+slug: mqtt
+type: standard
+domain: embedded
+template: E
+website: https://mqtt.org
+docs: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+requires: [tcp-ip]
+alternatives: []
+tags: [iot, pub-sub, oasis]
+adoption: mapan # bawaan rubrik: dibakukan OASIS sebagai MQTT 5.0, tanpa angka survei; https://mqtt.org/
+trend: naik # tanpa data survei dua tahun; unduhan PyPI paho-mqtt x3,16 (Nov 2025 4.393.649 -> Nov 2026 13.878.051), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; npm mqtt x3,1 (ambang x8,0); https://clickpy.clickhouse.com/dashboard/paho-mqtt
+useCases:
+  - mengirim data sensor
+  - mengendalikan perangkat dari jauh
+  - komunikasi di jaringan yang lambat

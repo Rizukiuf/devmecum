@@ -1,0 +1,16 @@
+name: Matematika dan fisika game
+slug: game-math-and-physics
+type: concept
+domain: game
+template: E
+website: https://csed.acm.org/graphics-and-interactive-techniques/
+docs: https://docs.godotengine.org/en/stable/tutorials/math/index.html
+requires: []
+alternatives: []
+tags: [vektor, matriks, fisika]
+adoption: mapan # bawaan rubrik: dasar grafiknya dicakup kurikulum CS2023, tanpa angka survei; https://csed.acm.org/graphics-and-interactive-techniques/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menggerakkan objek dengan vektor
+  - mendeteksi tabrakan
+  - menghitung rotasi dan arah kamera

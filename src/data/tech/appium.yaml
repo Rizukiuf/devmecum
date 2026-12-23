@@ -1,0 +1,22 @@
+name: Appium
+slug: appium
+type: framework
+domain: testing
+template: B
+license: Apache-2.0
+website: https://appium.io/docs/en/latest/
+docs: https://appium.io/docs/en/latest/
+latestVersion: "4.1.0" # dari npm appium per 24 Desember 2026
+versionSource: { kind: npm, name: appium }
+requires: [testing-pyramid]
+alternatives: []
+tags: [mobile, e2e, otomasi]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (alat pengujian dan mutu kode): 1,9% responden, peringkat 32, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: stabil # tanpa data survei dua tahun; unduhan npm appium x2,9 (Nov 2025 2.008.531 -> Nov 2026 5.859.630), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/appium , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/appium
+metrics:
+  github: { repo: appium/appium }
+  downloads: { registry: npm, name: appium }
+useCases:
+  - tes end-to-end aplikasi Android dan iOS
+  - menjalankan satu tes di banyak perangkat
+  - mengotomasi aplikasi mobile

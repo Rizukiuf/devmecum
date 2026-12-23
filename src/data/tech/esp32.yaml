@@ -1,0 +1,18 @@
+name: ESP32
+slug: esp32
+type: platform
+domain: embedded
+template: C
+website: https://www.espressif.com/en/products/socs/esp32
+docs: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/
+requires: [c]
+alternatives: [arduino, raspberry-pi]
+tags: [mikrokontroler, wifi, bluetooth, iot]
+adoption: khusus # mikrokontroler Espressif untuk perangkat IoT, tanpa angka survei; https://www.espressif.com/en/products/socs/esp32
+trend: naik # tanpa data survei dua tahun; unduhan PyPI esptool x5,51 (Nov 2025 443.539 -> Nov 2026 2.442.358), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil (alat pemrogram resmi Espressif); https://clickpy.clickhouse.com/dashboard/esptool
+metrics:
+  github: { repo: espressif/esp-idf }
+useCases:
+  - perangkat IoT dengan Wi-Fi dan Bluetooth
+  - sensor yang mengirim data ke server
+  - otomasi rumah

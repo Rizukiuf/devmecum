@@ -1,0 +1,16 @@
+name: Smart contract
+slug: smart-contract
+type: concept
+domain: embedded
+template: E
+website: https://ethereum.org/developers/docs/smart-contracts/
+docs: https://ethereum.org/developers/docs/smart-contracts/
+requires: [blockchain-fundamentals]
+alternatives: []
+tags: [ethereum, blockchain, otomasi]
+adoption: khusus # hanya dipakai di blockchain; https://ethereum.org/developers/docs/smart-contracts/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjalankan perjanjian secara otomatis
+  - membuat token dan pasar digital
+  - menyimpan aturan yang bisa diperiksa publik

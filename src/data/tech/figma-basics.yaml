@@ -1,0 +1,16 @@
+name: Figma dasar
+slug: figma-basics
+type: tool
+domain: tools
+template: C
+website: https://www.figma.com
+docs: https://help.figma.com/hc/en-us
+requires: []
+alternatives: []
+tags: [desain, ui, prototipe]
+adoption: mapan # bawaan rubrik: alat desain yang masih dikembangkan, tanpa angka survei; https://www.figma.com/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+useCases:
+  - membaca rancangan dari desainer
+  - membuat prototipe antarmuka
+  - mengambil ukuran, warna, dan aset

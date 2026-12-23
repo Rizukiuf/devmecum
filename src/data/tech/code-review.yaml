@@ -1,0 +1,16 @@
+name: Code review
+slug: code-review
+type: concept
+domain: architecture
+template: E
+website: https://google.github.io/eng-practices/
+docs: https://google.github.io/eng-practices/review/
+requires: [git]
+alternatives: []
+tags: [pull-request, mutu, kolaborasi]
+adoption: mapan # bawaan rubrik: panduannya diterbitkan Google, tanpa angka survei; https://google.github.io/eng-practices/review/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menemukan masalah sebelum kode digabung
+  - berbagi pengetahuan antaranggota tim
+  - menjaga gaya kode tetap seragam

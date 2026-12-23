@@ -1,0 +1,16 @@
+name: Dependency injection
+slug: dependency-injection
+type: concept
+domain: architecture
+template: E
+website: https://martinfowler.com/articles/injection.html
+docs: https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview
+requires: [oop, solid]
+alternatives: []
+tags: [ioc, desain, pengujian]
+adoption: mapan # bawaan rubrik: istilahnya dijelaskan Martin Fowler, tanpa angka survei; https://martinfowler.com/articles/injection.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengganti komponen saat pengujian
+  - mengurangi ketergantungan antarkelas
+  - mengatur pembuatan objek di satu tempat

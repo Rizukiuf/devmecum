@@ -1,0 +1,19 @@
+name: Cargo
+slug: cargo
+type: tool
+domain: tools
+template: C
+license: MIT OR Apache-2.0
+website: https://doc.rust-lang.org/cargo/
+docs: https://doc.rust-lang.org/cargo/
+requires: [rust, package-manager]
+alternatives: []
+tags: [rust, build, crates]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (manajer paket dan alat build): 16,3% responden, peringkat 11, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 14,4% (2025) -> 16,3% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: rust-lang/cargo }
+useCases:
+  - membangun proyek Rust
+  - mengelola dependensi dari crates.io
+  - menjalankan tes dan benchmark Rust

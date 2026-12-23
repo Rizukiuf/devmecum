@@ -1,0 +1,16 @@
+name: Protokol serial (I2C, SPI, UART)
+slug: serial-protocols
+type: concept
+domain: embedded
+template: E
+website: https://docs.kernel.org/driver-api/i2c.html
+docs: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/index.html
+requires: [how-computers-work]
+alternatives: []
+tags: [i2c, spi, uart, elektronika]
+adoption: mapan # bawaan rubrik: I2C dijelaskan dokumentasi kernel Linux, tanpa angka survei; https://docs.kernel.org/driver-api/i2c.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menghubungkan sensor ke mikrokontroler
+  - membaca pesan debug perangkat
+  - memilih bus menurut kecepatan dan jumlah kabel

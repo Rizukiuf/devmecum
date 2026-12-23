@@ -1,0 +1,16 @@
+name: GDScript
+slug: gdscript
+type: language
+domain: game
+template: A
+website: https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/index.html
+docs: https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/index.html
+requires: [logic-and-algorithms]
+alternatives: []
+tags: [game, godot, scripting]
+adoption: khusus # bahasa bawaan mesin game Godot; SO Survey 2026: 4,0% responden, peringkat 24; https://survey.stackoverflow.co/2026/technology/data/languages
+trend: stabil # SO 3,3% (2025) -> 4,0% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/languages
+useCases:
+  - menulis logika game di Godot
+  - membuat alat bantu di editor Godot
+  - belajar pemrograman lewat game

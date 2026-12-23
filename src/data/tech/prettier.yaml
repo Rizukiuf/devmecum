@@ -1,0 +1,22 @@
+name: Prettier
+slug: prettier
+type: tool
+domain: tools
+template: C
+license: MIT
+website: https://prettier.io
+docs: https://prettier.io/docs/
+latestVersion: "3.10.3" # dari npm prettier per 24 Desember 2026
+versionSource: { kind: npm, name: prettier }
+requires: [javascript]
+alternatives: []
+tags: [formatter, javascript, css]
+adoption: arus-utama # peringkat 2 dari 7 alat linter dan pemformat JavaScript, bersama eslint, oxlint, @biomejs/biome, stylelint, tslint, dan standard: prettier 789.222.566 unduhan npm Nov 2026; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prettier
+trend: stabil # tanpa data survei dua tahun; unduhan npm prettier x3,3 (Nov 2025 242.350.019 -> Nov 2026 789.222.566), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/prettier , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prettier
+metrics:
+  github: { repo: prettier/prettier }
+  downloads: { registry: npm, name: prettier }
+useCases:
+  - menyeragamkan format kode secara otomatis
+  - memformat saat menyimpan berkas
+  - mengakhiri perdebatan gaya kode

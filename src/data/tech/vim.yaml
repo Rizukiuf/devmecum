@@ -1,0 +1,21 @@
+name: Vim
+slug: vim
+type: tool
+domain: tools
+template: C
+license: Vim
+website: https://www.vim.org
+docs: https://www.vim.org/docs.php
+latestVersion: "9.2" # dari GitHub vim/vim (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: vim/vim, tagPattern: '^v(\d+)\.(\d+)\.0000$' }
+requires: [terminal-and-shell]
+alternatives: [neovim]
+tags: [editor, terminal, modal]
+adoption: arus-utama # SO Survey 2026 (lingkungan pengembangan): 27,2% responden, peringkat 4; https://survey.stackoverflow.co/2026/technology/data/dev-ide
+trend: naik # SO 24,3% (2025) -> 27,2% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/dev-ide
+metrics:
+  github: { repo: vim/vim }
+useCases:
+  - mengedit berkas langsung di server
+  - menyunting teks tanpa mouse
+  - mengubah konfigurasi lewat SSH

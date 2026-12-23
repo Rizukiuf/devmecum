@@ -8,7 +8,7 @@ website: https://dvc.org
 docs: https://doc.dvc.org/
 latestVersion: "3.67.1" # dari PyPI dvc per 24 Desember 2026
 versionSource: { kind: pypi, name: dvc }
-requires: [python, machine-learning-fundamentals]
+requires: [python, git, machine-learning-fundamentals]
 alternatives: []
 tags: [versi-data, mlops, git, pipeline]
 adoption: mapan # bawaan rubrik: rilis terbaru 3.67.1, tanpa angka survei; https://pypi.org/project/dvc/

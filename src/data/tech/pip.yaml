@@ -1,0 +1,22 @@
+name: pip
+slug: pip
+type: tool
+domain: tools
+template: C
+license: MIT
+website: https://pip.pypa.io/en/stable/
+docs: https://pip.pypa.io/en/stable/
+latestVersion: "26.3.1" # dari PyPI pip per 24 Desember 2026
+versionSource: { kind: pypi, name: pip }
+requires: [python, package-manager]
+alternatives: [uv]
+tags: [python, pypi, dependensi]
+adoption: arus-utama # SO Survey 2026 (manajer paket dan alat build): 42,1% responden, peringkat 2; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 40,9% (2025) -> 42,1% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: pypa/pip }
+  downloads: { registry: pypi, name: pip }
+useCases:
+  - memasang pustaka Python
+  - memasang dependensi dari requirements.txt
+  - memasang paket ke virtual environment

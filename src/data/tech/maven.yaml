@@ -1,0 +1,21 @@
+name: Apache Maven
+slug: maven
+type: tool
+domain: tools
+template: C
+license: Apache-2.0
+website: https://maven.apache.org
+docs: https://maven.apache.org/guides/
+latestVersion: "3.10.3" # dari GitHub apache/maven (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: apache/maven, tagPattern: '^maven-(\d+)\.(\d+)\.(\d+)$' }
+requires: [java, package-manager]
+alternatives: [gradle]
+tags: [java, build, xml, apache]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (manajer paket dan alat build): 15,3% responden, peringkat 12, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 16,4% (2025) -> 15,3% (2026), < 2 poin, label 2025: Maven (build tool); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: apache/maven }
+useCases:
+  - membangun proyek Java
+  - mengelola dependensi dari Maven Central
+  - menyeragamkan struktur proyek Java

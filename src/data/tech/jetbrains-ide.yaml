@@ -1,0 +1,16 @@
+name: JetBrains IDE
+slug: jetbrains-ide
+type: tool
+domain: tools
+template: C
+website: https://www.jetbrains.com/ides/
+docs: https://www.jetbrains.com/help/
+requires: []
+alternatives: [vs-code]
+tags: [ide, intellij, pycharm, webstorm]
+adoption: arus-utama # SO Survey 2026 (lingkungan pengembangan): IntelliJ IDEA saja 24,3% responden, peringkat 5; https://survey.stackoverflow.co/2026/technology/data/dev-ide
+trend: turun # SO 27,1% (2025) -> 24,3% (2026), angka IntelliJ IDEA; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/dev-ide
+useCases:
+  - mengembangkan aplikasi Java dan Kotlin
+  - refactoring di proyek besar
+  - IDE khusus untuk Python, web, dan .NET

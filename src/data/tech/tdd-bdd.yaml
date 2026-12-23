@@ -1,0 +1,16 @@
+name: TDD dan BDD
+slug: tdd-bdd
+type: concept
+domain: testing
+template: E
+website: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+docs: https://cucumber.io/docs/bdd/
+requires: [testing-pyramid]
+alternatives: []
+tags: [tdd, bdd, unit-test]
+adoption: mapan # bawaan rubrik: BDD didokumentasikan proyek Cucumber, tanpa angka survei; https://cucumber.io/docs/bdd/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menulis tes sebelum kode
+  - menyepakati perilaku fitur lewat contoh
+  - merancang kode yang mudah diuji

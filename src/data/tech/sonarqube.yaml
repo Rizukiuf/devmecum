@@ -1,0 +1,21 @@
+name: SonarQube
+slug: sonarqube
+type: tool
+domain: testing
+template: C
+license: LGPL-3.0-or-later
+website: https://www.sonarsource.com/products/sonarqube/
+docs: https://docs.sonarsource.com/sonarqube-server
+latestVersion: "26.12.0" # dari GitHub SonarSource/sonarqube (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: SonarSource/sonarqube, tagPattern: '^(\d+)\.(\d+)\.(\d+)\.\d+$' }
+requires: [static-analysis]
+alternatives: []
+tags: [mutu-kode, sast, dasbor]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (alat pengujian dan mutu kode): 18,8% responden, peringkat 8, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: stabil # bawaan rubrik: baru satu titik data survei (2026)
+metrics:
+  github: { repo: SonarSource/sonarqube }
+useCases:
+  - memantau mutu kode banyak proyek
+  - menahan rilis yang belum memenuhi standar
+  - menemukan celah keamanan di kode

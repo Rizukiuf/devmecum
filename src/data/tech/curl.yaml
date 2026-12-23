@@ -1,0 +1,21 @@
+name: curl
+slug: curl
+type: tool
+domain: tools
+template: C
+license: curl
+website: https://curl.se
+docs: https://curl.se/docs/
+latestVersion: "8.24.0" # dari GitHub curl/curl (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: curl/curl, tagPattern: '^curl-(\d+)_(\d+)_(\d+)$' }
+requires: [terminal-and-shell, http]
+alternatives: []
+tags: [http, terminal, transfer]
+adoption: mapan # bawaan rubrik: rilis terbaru 8.24.0, tanpa angka survei; https://github.com/curl/curl/tags
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: curl/curl }
+useCases:
+  - mencoba API dari terminal
+  - mengunduh berkas lewat skrip
+  - memeriksa header dan sertifikat situs

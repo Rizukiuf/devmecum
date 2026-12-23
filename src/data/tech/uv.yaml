@@ -1,0 +1,22 @@
+name: uv
+slug: uv
+type: tool
+domain: tools
+template: C
+license: MIT OR Apache-2.0
+website: https://docs.astral.sh/uv/
+docs: https://docs.astral.sh/uv/
+latestVersion: "0.14.0" # dari PyPI uv per 24 Desember 2026
+versionSource: { kind: pypi, name: uv }
+requires: [python, package-manager]
+alternatives: [pip]
+tags: [python, rust, dependensi]
+adoption: arus-utama # SO Survey 2026 (manajer paket dan alat build): 23,3% responden, peringkat 5; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: naik # SO 9,5% (2025) -> 23,3% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: astral-sh/uv }
+  downloads: { registry: pypi, name: uv }
+useCases:
+  - mengelola proyek dan dependensi Python
+  - memasang beberapa versi Python
+  - menjalankan alat Python tanpa memasangnya

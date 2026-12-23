@@ -1,0 +1,16 @@
+name: Rekayasa kebutuhan
+slug: requirements-engineering
+type: concept
+domain: architecture
+template: E
+website: https://www.computer.org/education/bodies-of-knowledge/software-engineering
+docs: https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf
+requires: [sdlc]
+alternatives: []
+tags: [kebutuhan, analisis, user-story]
+adoption: mapan # bawaan rubrik: menjadi salah satu bidang pengetahuan SWEBOK, tanpa angka survei; https://www.computer.org/education/bodies-of-knowledge/software-engineering
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menggali kebutuhan pengguna
+  - menulis kebutuhan yang bisa diuji
+  - menyepakati batas pekerjaan sejak awal

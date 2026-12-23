@@ -1,0 +1,16 @@
+name: Arduino
+slug: arduino
+type: platform
+domain: embedded
+template: C
+website: https://www.arduino.cc
+docs: https://docs.arduino.cc
+requires: [cpp]
+alternatives: [esp32, raspberry-pi]
+tags: [mikrokontroler, elektronika, prototipe]
+adoption: arus-utama # SO Survey 2024 (teknologi embedded): 29,9% responden, peringkat 2, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # bawaan rubrik: baru satu titik data survei (2024)
+useCases:
+  - belajar elektronika dan pemrograman
+  - membaca sensor dan mengendalikan motor
+  - prototipe perangkat pintar

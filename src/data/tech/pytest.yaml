@@ -1,0 +1,22 @@
+name: Pytest
+slug: pytest
+type: framework
+domain: testing
+template: B
+license: MIT
+website: https://docs.pytest.org/en/stable/
+docs: https://docs.pytest.org/en/stable/
+latestVersion: "9.2.0" # dari PyPI pytest per 24 Desember 2026
+versionSource: { kind: pypi, name: pytest }
+requires: [python, testing-pyramid]
+alternatives: []
+tags: [python, unit-test, fixture]
+adoption: arus-utama # SO Survey 2026 (alat pengujian dan mutu kode): 28,0% responden, peringkat 3; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: naik # tanpa data survei dua tahun; unduhan PyPI pytest x3,47 (Nov 2025 290.263.197 -> Nov 2026 1.007.568.887), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/pytest
+metrics:
+  github: { repo: pytest-dev/pytest }
+  downloads: { registry: pypi, name: pytest }
+useCases:
+  - tes unit Python
+  - menyiapkan data uji dengan fixture
+  - menjalankan satu tes dengan banyak masukan

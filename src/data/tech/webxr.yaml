@@ -1,0 +1,16 @@
+name: WebXR
+slug: webxr
+type: standard
+domain: embedded
+template: E
+website: https://www.w3.org/TR/webxr/
+docs: https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
+requires: [javascript]
+alternatives: []
+tags: [vr, ar, web, w3c]
+adoption: khusus # khusus VR dan AR di web; masih Candidate Recommendation Draft (4 Desember 2026) dan belum Baseline; https://www.w3.org/TR/webxr/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - pengalaman VR di browser
+  - menampilkan produk dengan AR
+  - pameran dan tur virtual

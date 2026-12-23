@@ -1,0 +1,20 @@
+name: Vulkan
+slug: vulkan
+type: standard
+domain: game
+template: E
+website: https://www.vulkan.org
+docs: https://docs.vulkan.org/spec/latest/index.html
+latestVersion: "1.4.372" # dari GitHub KhronosGroup/Vulkan-Docs (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: KhronosGroup/Vulkan-Docs, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [opengl]
+alternatives: [opengl, webgpu]
+tags: [grafis, gpu, khronos]
+adoption: khusus # standar pemrograman grafis dari Khronos, kategorinya sendiri ceruk; https://www.vulkan.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+metrics:
+  github: { repo: KhronosGroup/Vulkan-Docs }
+useCases:
+  - grafik 3D dengan kendali penuh atas GPU
+  - mesin game berkinerja tinggi
+  - komputasi di GPU

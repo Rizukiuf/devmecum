@@ -1,0 +1,22 @@
+name: Selenium
+slug: selenium
+type: framework
+domain: testing
+template: B
+license: Apache-2.0
+website: https://www.selenium.dev
+docs: https://www.selenium.dev/documentation/
+latestVersion: "4.55.0" # dari PyPI selenium per 24 Desember 2026
+versionSource: { kind: pypi, name: selenium }
+requires: [html, testing-pyramid]
+alternatives: [playwright, cypress]
+tags: [e2e, browser, webdriver]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (alat pengujian dan mutu kode): 12,0% responden, peringkat 10, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: turun # tanpa data survei dua tahun; unduhan PyPI selenium x0,69 (Nov 2025 40.199.639 -> Nov 2026 27.891.490), turun lebih dari 15%; npm selenium-webdriver x1,3; https://clickpy.clickhouse.com/dashboard/selenium
+metrics:
+  github: { repo: SeleniumHQ/selenium }
+  downloads: { registry: pypi, name: selenium }
+useCases:
+  - tes browser dengan banyak pilihan bahasa
+  - menjalankan tes di banyak browser sekaligus
+  - mengotomasi tugas di browser

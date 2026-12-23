@@ -1,0 +1,22 @@
+name: Ruff
+slug: ruff
+type: tool
+domain: testing
+template: C
+license: MIT
+website: https://docs.astral.sh/ruff/
+docs: https://docs.astral.sh/ruff/
+latestVersion: "0.17.8" # dari PyPI ruff per 24 Desember 2026
+versionSource: { kind: pypi, name: ruff }
+requires: [python, static-analysis]
+alternatives: []
+tags: [linter, formatter, python, rust]
+adoption: arus-utama # peringkat 1 unduhan PyPI Nov 2026 di antara 6 alat linter dan pemformat Python (ruff, mypy, black, isort, flake8, pylint): 439.391.056; https://clickpy.clickhouse.com/dashboard/ruff
+trend: naik # tanpa data survei dua tahun; unduhan PyPI ruff x4,42 (Nov 2025 99.431.745 -> Nov 2026 439.391.056), lebih dari 25% di atas pembanding django x1,5 yang surveinya stabil; https://clickpy.clickhouse.com/dashboard/ruff
+metrics:
+  github: { repo: astral-sh/ruff }
+  downloads: { registry: pypi, name: ruff }
+useCases:
+  - memeriksa kode Python dengan cepat
+  - memformat kode Python
+  - menggantikan beberapa alat linter sekaligus

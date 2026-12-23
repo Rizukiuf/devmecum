@@ -1,0 +1,16 @@
+name: SDLC
+slug: sdlc
+type: concept
+domain: architecture
+template: E
+website: https://csed.acm.org/software-engineering/
+docs: https://www.computer.org/education/bodies-of-knowledge/software-engineering
+requires: []
+alternatives: []
+tags: [proses, rekayasa-perangkat-lunak, swebok]
+adoption: mapan # bawaan rubrik: dicakup SWEBOK dari IEEE Computer Society, tanpa angka survei; https://www.computer.org/education/bodies-of-knowledge/software-engineering
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - memahami tahap dari ide sampai pemeliharaan
+  - memilih proses kerja yang cocok untuk tim
+  - menyusun rencana proyek perangkat lunak

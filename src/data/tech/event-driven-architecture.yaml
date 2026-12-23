@@ -1,0 +1,16 @@
+name: Event-driven architecture
+slug: event-driven-architecture
+type: concept
+domain: architecture
+template: E
+website: https://glossary.cncf.io/event-driven-architecture/
+docs: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
+requires: [message-queue]
+alternatives: []
+tags: [event, asinkron, pub-sub]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/event-driven-architecture/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menghubungkan layanan tanpa saling menunggu
+  - memproses kejadian secara real-time
+  - menambah fitur tanpa mengubah layanan pengirim

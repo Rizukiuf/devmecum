@@ -1,0 +1,16 @@
+name: Kanban
+slug: kanban
+type: concept
+domain: architecture
+template: E
+website: https://kanbanguides.org/
+docs: https://kanbanguides.org/the-kanban-guide/2025.5/
+requires: [sdlc]
+alternatives: [agile-and-scrum]
+tags: [alur-kerja, papan, wip]
+adoption: mapan # bawaan rubrik: dirumuskan dalam Kanban Guide, tanpa angka survei; https://kanbanguides.org/the-kanban-guide/2025.5/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - melihat semua pekerjaan dalam satu papan
+  - membatasi pekerjaan yang berjalan bersamaan
+  - mengelola permintaan yang datang terus-menerus

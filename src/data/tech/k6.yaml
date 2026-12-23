@@ -1,0 +1,21 @@
+name: k6
+slug: k6
+type: tool
+domain: testing
+template: C
+license: AGPL-3.0-only
+website: https://grafana.com/oss/k6/
+docs: https://grafana.com/docs/k6/latest/
+latestVersion: "2.4.0" # dari GitHub grafana/k6 (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: grafana/k6, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [javascript, http]
+alternatives: [jmeter]
+tags: [load-testing, performa, grafana]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (alat pengujian dan mutu kode): 3,7% responden, peringkat 25, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/code-test
+trend: stabil # bawaan rubrik: baru satu titik data survei (2026)
+metrics:
+  github: { repo: grafana/k6 }
+useCases:
+  - menguji kekuatan API saat ramai
+  - menjalankan tes beban di CI
+  - menulis skenario beban dengan JavaScript

@@ -1,0 +1,21 @@
+name: Windows Subsystem for Linux (WSL)
+slug: wsl
+type: tool
+domain: tools
+template: C
+license: MIT
+website: https://learn.microsoft.com/en-us/windows/wsl/
+docs: https://learn.microsoft.com/en-us/windows/wsl/
+latestVersion: "3.0.5" # dari GitHub microsoft/WSL (rilis) per 24 Desember 2026
+versionSource: { kind: github, repo: microsoft/WSL }
+requires: [terminal-and-shell]
+alternatives: []
+tags: [windows, linux, microsoft]
+adoption: arus-utama # SO Survey 2025 (sistem operasi untuk bekerja): 16,8% responden, peringkat 4, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2025/technology
+trend: stabil # SO, untuk bekerja: 16,8% (2024) -> 16,8% (2025), < 2 poin; https://survey.stackoverflow.co/2024/technology , https://survey.stackoverflow.co/2025/technology
+metrics:
+  github: { repo: microsoft/WSL }
+useCases:
+  - menjalankan alat Linux di Windows
+  - menjalankan Docker di Windows
+  - mengembangkan aplikasi untuk server Linux

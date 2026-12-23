@@ -1,0 +1,16 @@
+name: Unreal Engine
+slug: unreal-engine
+type: framework
+domain: game
+template: B
+website: https://www.unrealengine.com/en-US
+docs: https://dev.epicgames.com/documentation/en-us/unreal-engine
+requires: [cpp, game-math-and-physics]
+alternatives: [unity, godot]
+tags: [game-engine, cpp, 3d]
+adoption: khusus # mesin khusus pembuatan game; SO Survey 2024: 3,0% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2024/technology
+trend: stabil # SO 3,1% (2023) -> 3,0% (2024), < 2 poin, dua survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2023/ , https://survey.stackoverflow.co/2024/technology
+useCases:
+  - game 3D dengan grafik realistis
+  - game konsol dan PC berskala besar
+  - visualisasi arsitektur dan film

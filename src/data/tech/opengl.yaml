@@ -1,0 +1,16 @@
+name: OpenGL
+slug: opengl
+type: standard
+domain: game
+template: E
+website: https://www.khronos.org/opengl/
+docs: https://registry.khronos.org/OpenGL/
+requires: [cpp, game-math-and-physics]
+alternatives: [vulkan, webgpu]
+tags: [grafis, gpu, khronos]
+adoption: khusus # standar pemrograman grafis dari Khronos, kategorinya sendiri ceruk; https://www.khronos.org/opengl/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menggambar grafik 3D lintas platform
+  - belajar dasar pemrograman grafis
+  - aplikasi CAD dan visualisasi
