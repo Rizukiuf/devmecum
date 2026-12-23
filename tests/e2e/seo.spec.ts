@@ -52,3 +52,11 @@ test('halaman baca tidak memuat apa pun dari origin lain', async ({ page }) => {
   await page.goto('/fondasi/uji-komponen/', { waitUntil: 'networkidle' });
   expect(foreign).toEqual([]);
 });
+
+test('font situs di-host sendiri, dimuat awal, dan sampai ke halaman', async ({ page }) => {
+  await page.goto('/fondasi/uji-komponen/', { waitUntil: 'networkidle' });
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute('href', /^\/_astro\/overpass-latin\..+\.woff2$/);
+  expect(await page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family))).toEqual([
+    'Overpass',
+  ]);
+});

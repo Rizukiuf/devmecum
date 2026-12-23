@@ -22,6 +22,15 @@
   --sl-color-hairline: #8a8a8a;
   --sl-color-hairline-light: #bdbdbd;
   --sl-color-hairline-shade: #ffffff;
+
+  --dm-surface: #0a0a0a;
+  --dm-line-core: #ffffff;
+  --dm-line-web: #ff9d80;
+  --dm-line-app: #6fd8f0;
+  --dm-line-data: #cdb8ff;
+  --dm-line-infra: #8be3a7;
+  --dm-line-craft: #ffc861;
+  --dm-on-line: #000000;
 }
 
 /* Tautan selalu bergaris bawah: warna saja tidak cukup sebagai penanda. */

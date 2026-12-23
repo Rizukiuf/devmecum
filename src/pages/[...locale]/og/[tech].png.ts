@@ -8,6 +8,9 @@ import { useI18n } from '../../../lib/i18n.ts';
 import { localeParams } from '../../../lib/locales.ts';
 import type { Tech } from '../../../lib/schemas.ts';
 
+/** Warna lima jalur, sama dengan --dm-line-* di tema terang dan gelap. */
+const LINES = ['#c8401f', '#04708f', '#7a3fb0', '#1b7a43', '#8f5600'];
+
 const escapeXml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -32,12 +35,12 @@ export const GET: APIRoute = async (context) => {
   // Ukuran huruf mengecil untuk nama panjang supaya tidak terpotong.
   const nameSize = tech.name.length > 18 ? 84 : 120;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0f172a"/>
-  <rect x="0" y="0" width="16" height="630" fill="#3b82f6"/>
-  <text x="80" y="140" font-family="sans-serif" font-size="40" fill="#93c5fd">${escapeXml(domain?.name ?? '')}</text>
+  <rect width="1200" height="630" fill="#17212b"/>
+  ${LINES.map((color, i) => `<rect x="${i * 240}" y="610" width="240" height="20" fill="${color}"/>`).join('')}
+  <text x="80" y="140" font-family="sans-serif" font-size="40" fill="#8ddcee">${escapeXml(domain?.name ?? '')}</text>
   <text x="80" y="340" font-family="sans-serif" font-size="${nameSize}" font-weight="700" fill="#ffffff">${escapeXml(tech.name)}</text>
-  <text x="80" y="540" font-family="sans-serif" font-size="44" fill="#e2e8f0">${escapeXml(site.title)}</text>
-  <text x="80" y="590" font-family="sans-serif" font-size="30" fill="#94a3b8">${escapeXml(t('dm.site.tagline'))}</text>
+  <text x="80" y="500" font-family="sans-serif" font-size="44" fill="#eff3f1">${escapeXml(site.title)}</text>
+  <text x="80" y="552" font-family="sans-serif" font-size="30" fill="#c5ced2">${escapeXml(t('dm.site.tagline'))}</text>
 </svg>`;
 
   const png = await sharp(Buffer.from(svg)).png().toBuffer();
