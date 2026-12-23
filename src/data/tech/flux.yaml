@@ -1,0 +1,21 @@
+name: Flux
+slug: flux
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://fluxcd.io
+docs: https://fluxcd.io/flux/
+latestVersion: "2.10.2" # dari GitHub fluxcd/flux2 (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: fluxcd/flux2, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [gitops, kubernetes]
+alternatives: [argo-cd]
+tags: [gitops, kubernetes, deploy, cncf]
+adoption: mapan # bawaan rubrik: proyek CNCF, status Graduated, tanpa angka survei; layanan terkelola hanya ditemukan di Azure; https://www.cncf.io/projects/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: fluxcd/flux2 }
+useCases:
+  - menerapkan aplikasi ke Kubernetes dari Git
+  - memperbarui rilis Helm secara otomatis
+  - GitOps tanpa antarmuka web

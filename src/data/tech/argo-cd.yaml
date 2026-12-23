@@ -1,0 +1,21 @@
+name: Argo CD
+slug: argo-cd
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://argoproj.github.io/cd/
+docs: https://argo-cd.readthedocs.io/en/stable/
+latestVersion: "3.6.7" # dari GitHub argoproj/argo-cd (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: argoproj/argo-cd, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [gitops, kubernetes]
+alternatives: [flux]
+tags: [gitops, kubernetes, deploy, cncf]
+adoption: mapan # bawaan rubrik: proyek CNCF, status Graduated, tanpa angka survei; layanan terkelola baru di AWS, sedangkan di Azure masih pratinjau; https://www.cncf.io/projects/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: argoproj/argo-cd }
+useCases:
+  - menerapkan aplikasi ke Kubernetes dari Git
+  - melihat perbedaan antara Git dan kluster
+  - mengelola banyak kluster dari satu tempat

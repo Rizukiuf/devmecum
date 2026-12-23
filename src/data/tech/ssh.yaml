@@ -1,0 +1,16 @@
+name: SSH
+slug: ssh
+type: standard
+domain: devops
+template: E
+website: https://www.openssh.org
+docs: https://www.rfc-editor.org/rfc/rfc4251.html
+requires: [terminal-and-shell, computer-networks]
+alternatives: []
+tags: [akses-jarak-jauh, enkripsi, protokol]
+adoption: mapan # bawaan rubrik: protokolnya dibakukan IETF dalam RFC 4251, tanpa angka survei; https://www.rfc-editor.org/info/rfc4251/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - masuk ke server dari jarak jauh
+  - menyalin berkas dengan aman
+  - masuk ke GitHub tanpa kata sandi

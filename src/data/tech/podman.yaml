@@ -1,0 +1,21 @@
+name: Podman
+slug: podman
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://podman.io
+docs: https://docs.podman.io/en/latest/
+latestVersion: "6.2.1" # dari GitHub podman-container-tools/podman (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: podman-container-tools/podman, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [linux]
+alternatives: [docker]
+tags: [kontainer, rootless, red-hat]
+adoption: arus-utama # SO Survey 2026: 13,0% responden, peringkat 4 di antara alat kontainer dan infrastruktur yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 11,1% (2025) -> 13,0% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: podman-container-tools/podman }
+useCases:
+  - menjalankan kontainer tanpa daemon
+  - kontainer tanpa hak akses root
+  - pengganti perintah Docker

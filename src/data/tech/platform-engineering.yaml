@@ -1,0 +1,16 @@
+name: Platform engineering
+slug: platform-engineering
+type: concept
+domain: devops
+template: E
+website: https://glossary.cncf.io/platform-engineering/
+docs: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+requires: [ci-cd, infrastructure-as-code]
+alternatives: []
+tags: [platform-internal, developer-experience]
+adoption: mapan # bawaan rubrik: dirangkum dalam makalah platform CNCF, tanpa angka survei; https://tag-app-delivery.cncf.io/whitepapers/platforms/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menyediakan platform internal untuk pengembang
+  - menyamakan cara tim menayangkan aplikasi
+  - mengurangi pekerjaan infrastruktur yang berulang

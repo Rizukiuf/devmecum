@@ -1,0 +1,21 @@
+name: Grafana
+slug: grafana
+type: tool
+domain: devops
+template: C
+license: AGPL-3.0-only
+website: https://grafana.com/oss/grafana/
+docs: https://grafana.com/docs/grafana/latest/
+latestVersion: "13.4.1" # dari GitHub grafana/grafana (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: grafana/grafana, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [observability]
+alternatives: []
+tags: [dasbor, monitoring, visualisasi]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon Managed Grafana dan Azure Managed Grafana; https://learn.microsoft.com/en-us/azure/managed-grafana/overview
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: grafana/grafana }
+useCases:
+  - dasbor metrik, log, dan trace
+  - menggabungkan data dari banyak sumber
+  - peringatan dari data pemantauan

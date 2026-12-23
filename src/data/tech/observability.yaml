@@ -1,0 +1,16 @@
+name: Observability
+slug: observability
+type: concept
+domain: devops
+template: E
+website: https://glossary.cncf.io/observability/
+docs: https://opentelemetry.io/docs/concepts/observability-primer/
+requires: []
+alternatives: []
+tags: [log, metrik, trace]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/observability/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mencari penyebab gangguan di produksi
+  - memahami perilaku sistem terdistribusi
+  - mengukur kinerja aplikasi

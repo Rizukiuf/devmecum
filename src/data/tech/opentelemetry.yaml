@@ -1,0 +1,21 @@
+name: OpenTelemetry
+slug: opentelemetry
+type: standard
+domain: devops
+template: E
+license: Apache-2.0
+website: https://opentelemetry.io
+docs: https://opentelemetry.io/docs/specs/otel/
+latestVersion: "1.64.0" # dari GitHub open-telemetry/opentelemetry-specification (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: open-telemetry/opentelemetry-specification, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [observability]
+alternatives: []
+tags: [trace, metrik, log, cncf]
+adoption: mapan # bawaan rubrik: standar telemetri CNCF, status Graduated sejak 11 Mei 2026, tanpa angka survei; https://www.cncf.io/projects/opentelemetry/
+trend: naik # tanpa data survei; unduhan Nov 2025 -> Nov 2026: PyPI opentelemetry-api x4,55 (ambang x1,88) dan opentelemetry-sdk x1,61, npm @opentelemetry/api x6,3 (ambang x8,0); https://clickpy.clickhouse.com/dashboard/opentelemetry-api , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@opentelemetry/api
+metrics:
+  github: { repo: open-telemetry/opentelemetry-specification }
+useCases:
+  - mengumpulkan trace, metrik, dan log dengan satu standar
+  - mengikuti perjalanan permintaan antarlayanan
+  - berganti alat pemantauan tanpa menulis ulang kode

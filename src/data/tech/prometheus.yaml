@@ -1,0 +1,21 @@
+name: Prometheus
+slug: prometheus
+type: tool
+domain: devops
+template: C
+license: Apache-2.0
+website: https://prometheus.io
+docs: https://prometheus.io/docs/introduction/overview/
+latestVersion: "3.17.0" # dari GitHub prometheus/prometheus (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: prometheus/prometheus, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [observability]
+alternatives: []
+tags: [monitoring, metrik, alert, cncf]
+adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon Managed Service for Prometheus, Google Cloud Managed Service for Prometheus, dan Azure Monitor; https://docs.cloud.google.com/stackdriver/docs/managed-prometheus
+trend: naik # baru satu titik data survei (2025); unduhan pustaka klien Nov 2025 -> Nov 2026: PyPI prometheus-client x1,89 (ambang x1,88), npm prom-client x3,7 (ambang x8,0); https://clickpy.clickhouse.com/dashboard/prometheus-client , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prom-client
+metrics:
+  github: { repo: prometheus/prometheus }
+useCases:
+  - mengumpulkan metrik server dan aplikasi
+  - mengirim peringatan saat ada masalah
+  - memantau kluster Kubernetes

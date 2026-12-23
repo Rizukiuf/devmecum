@@ -1,0 +1,16 @@
+name: Site Reliability Engineering (SRE)
+slug: sre
+type: concept
+domain: devops
+template: E
+website: https://sre.google
+docs: https://sre.google/sre-book/table-of-contents/
+requires: [observability]
+alternatives: []
+tags: [keandalan, slo, insiden]
+adoption: mapan # bawaan rubrik: praktiknya dibukukan Google, tanpa angka survei; https://sre.google/sre-book/table-of-contents/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menentukan target keandalan layanan
+  - menangani dan belajar dari insiden
+  - mengurangi pekerjaan operasional manual

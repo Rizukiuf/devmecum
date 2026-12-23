@@ -1,0 +1,16 @@
+name: Service mesh
+slug: service-mesh
+type: concept
+domain: devops
+template: E
+website: https://glossary.cncf.io/service-mesh/
+docs: https://istio.io/latest/about/service-mesh/
+requires: [kubernetes, computer-networks]
+alternatives: []
+tags: [microservices, jaringan, mtls]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/service-mesh/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengamankan komunikasi antarlayanan
+  - mengatur lalu lintas saat rilis bertahap
+  - melihat hubungan dan kesehatan layanan

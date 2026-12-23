@@ -1,0 +1,21 @@
+name: Kubernetes
+slug: kubernetes
+type: platform
+domain: devops
+template: C
+license: Apache-2.0
+website: https://kubernetes.io
+docs: https://kubernetes.io/docs/home/
+latestVersion: "1.38.0" # dari GitHub kubernetes/kubernetes (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: kubernetes/kubernetes, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [docker]
+alternatives: []
+tags: [kontainer, orkestrasi, cncf]
+adoption: arus-utama # SO Survey 2026: 26,0% responden, peringkat 2 di antara alat kontainer dan infrastruktur yang ditanyakan; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: turun # SO 28,5% (2025) -> 26,0% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: kubernetes/kubernetes }
+useCases:
+  - menjalankan banyak kontainer di banyak server
+  - menambah dan mengurangi kapasitas otomatis
+  - memperbarui aplikasi tanpa henti layanan

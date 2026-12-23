@@ -1,0 +1,21 @@
+name: Git
+slug: git
+type: tool
+domain: devops
+template: C
+license: GPL-2.0-only
+website: https://git-scm.com
+docs: https://git-scm.com/doc
+latestVersion: "2.98.0" # dari GitHub git/git (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: git/git, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [terminal-and-shell]
+alternatives: []
+tags: [version-control, cabang, commit]
+adoption: arus-utama # SO Survey 2022: 93,9% responden, survei terakhir yang menanyakannya; https://survey.stackoverflow.co/2022/
+trend: stabil # bawaan rubrik: baru satu titik data survei (2022)
+metrics:
+  github: { repo: git/git }
+useCases:
+  - menyimpan riwayat perubahan kode
+  - bekerja bersama lewat cabang
+  - kembali ke versi sebelumnya

@@ -1,0 +1,16 @@
+name: Infrastructure as Code
+slug: infrastructure-as-code
+type: concept
+domain: devops
+template: E
+website: https://glossary.cncf.io/infrastructure-as-code/
+docs: https://glossary.cncf.io/infrastructure-as-code/
+requires: [cloud-concepts, git]
+alternatives: []
+tags: [iac, otomasi, cloud]
+adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/infrastructure-as-code/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membuat lingkungan yang sama berulang kali
+  - meninjau perubahan infrastruktur seperti kode
+  - memulihkan infrastruktur dari nol

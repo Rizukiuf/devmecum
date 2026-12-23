@@ -1,0 +1,22 @@
+name: Ansible
+slug: ansible
+type: tool
+domain: devops
+template: C
+license: GPL-3.0-or-later
+website: https://www.redhat.com/en/ansible-collaborative
+docs: https://docs.ansible.com/
+latestVersion: "15.1.0" # dari PyPI ansible per 24 Desember 2026
+versionSource: { kind: pypi, name: ansible }
+requires: [linux, ssh, infrastructure-as-code]
+alternatives: []
+tags: [otomasi, konfigurasi, yaml, server]
+adoption: mapan # bawaan rubrik: SO Survey 2026: 12,0% responden, peringkat 6 di antara alat kontainer dan infrastruktur yang ditanyakan, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: stabil # SO 11,7% (2025) -> 12,0% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: ansible/ansible }
+  downloads: { registry: pypi, name: ansible }
+useCases:
+  - mengatur banyak server sekaligus
+  - memasang dan memperbarui perangkat lunak
+  - otomasi perangkat jaringan

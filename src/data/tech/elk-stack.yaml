@@ -1,0 +1,20 @@
+name: ELK Stack
+slug: elk-stack
+type: platform
+domain: devops
+template: C
+website: https://www.elastic.co/elastic-stack
+docs: https://www.elastic.co/docs/get-started/the-stack
+latestVersion: "9.6.0" # dari GitHub elastic/kibana (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: elastic/kibana, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [observability, elasticsearch]
+alternatives: [grafana]
+tags: [log, pencarian, elasticsearch, kibana, logstash]
+adoption: mapan # bawaan rubrik: rilis terbaru 9.6.0, tanpa angka survei; https://github.com/elastic/kibana/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: elastic/kibana }
+useCases:
+  - mengumpulkan dan mencari log
+  - dasbor dari data log
+  - menyelidiki kejadian keamanan
