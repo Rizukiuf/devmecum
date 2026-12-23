@@ -1,0 +1,16 @@
+name: Passkey (WebAuthn)
+slug: passkey
+type: standard
+domain: web-backend
+template: E
+website: https://passkeys.dev/
+docs: https://www.w3.org/TR/webauthn-3/
+requires: [web-api-dom]
+alternatives: []
+tags: [autentikasi, webauthn, tanpa-kata-sandi]
+adoption: mapan # bawaan rubrik: WebAuthn Level 3 berstatus W3C Recommendation sejak 25 Agustus 2026, tanpa angka survei; https://www.w3.org/TR/webauthn-3/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - masuk tanpa kata sandi
+  - mencegah phishing akun
+  - autentikasi dengan sidik jari atau wajah

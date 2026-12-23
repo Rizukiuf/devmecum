@@ -1,0 +1,23 @@
+name: Bootstrap
+slug: bootstrap
+type: framework
+domain: web-frontend
+template: B
+firstRelease: 2011 # sumber: https://getbootstrap.com/docs/5.3/about/overview/
+license: MIT
+website: https://getbootstrap.com
+docs: https://getbootstrap.com/docs/
+latestVersion: "5.3.9" # dari npm bootstrap per 24 Desember 2026
+versionSource: { kind: npm, name: bootstrap }
+requires: [css]
+alternatives: [tailwind-css, mui]
+tags: [css, komponen-ui, responsif]
+adoption: arus-utama # peringkat 2 unduhan npm Nov 2026 di antara pustaka komponen UI (@mui/material, antd, @mantine/core, @chakra-ui/react, react-bootstrap): 33.519.033; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/bootstrap
+trend: stabil # tanpa data survei dua tahun; unduhan npm x1,6 (Nov 2025 20.378.096 -> Nov 2026 33.519.033), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/bootstrap , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/bootstrap
+metrics:
+  github: { repo: twbs/bootstrap }
+  downloads: { registry: npm, name: bootstrap }
+useCases:
+  - situs responsif dengan komponen siap pakai
+  - purwarupa cepat
+  - halaman admin internal

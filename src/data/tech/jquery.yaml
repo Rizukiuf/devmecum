@@ -1,0 +1,23 @@
+name: jQuery
+slug: jquery
+type: library
+domain: web-frontend
+template: B
+firstRelease: 2006 # sumber: https://jquery.com/history/
+license: MIT
+website: https://jquery.com
+docs: https://api.jquery.com/
+latestVersion: "4.1.0" # dari npm jquery per 24 Desember 2026
+versionSource: { kind: npm, name: jquery }
+requires: [javascript, web-api-dom]
+alternatives: [react, vue]
+tags: [dom, javascript, ajax]
+adoption: arus-utama # SO Survey 2026 (kerangka dan teknologi web): 19,7% responden, peringkat 5; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: turun # SO 23,4% (2025) -> 19,7% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: jquery/jquery }
+  downloads: { registry: npm, name: jquery }
+useCases:
+  - memelihara situs lama
+  - plugin dan tema WordPress
+  - manipulasi DOM sederhana

@@ -1,0 +1,15 @@
+name: SOAP
+slug: soap
+type: standard
+domain: web-backend
+template: E
+website: https://www.w3.org/TR/soap/
+docs: https://www.w3.org/TR/soap12-part1/
+requires: [http]
+alternatives: [rest-api-design, grpc]
+tags: [xml, web-service, enterprise, w3c]
+adoption: warisan # tidak dikembangkan lagi: W3C menutup XML Protocol Working Group pada 10 Juli 2009; https://www.w3.org/2000/xp/Group/
+trend: turun # berstatus warisan
+useCases:
+  - memelihara integrasi perusahaan lama
+  - layanan perbankan dan pemerintahan berbasis XML

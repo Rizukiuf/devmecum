@@ -1,0 +1,21 @@
+name: Phoenix
+slug: phoenix
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://www.phoenixframework.org
+docs: https://phoenix.hexdocs.pm/overview.html
+latestVersion: "1.8.19" # dari GitHub phoenixframework/phoenix (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: phoenixframework/phoenix, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [elixir, http]
+alternatives: [ruby-on-rails, django]
+tags: [elixir, full-stack, realtime]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 2,5% responden, peringkat 31, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 2,4% (2025) -> 2,5% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: phoenixframework/phoenix }
+useCases:
+  - aplikasi web waktu nyata
+  - antarmuka interaktif dengan LiveView
+  - layanan dengan banyak koneksi bersamaan

@@ -1,0 +1,16 @@
+name: Web API dan DOM
+slug: web-api-dom
+type: standard
+domain: web-frontend
+template: B
+website: https://dom.spec.whatwg.org/
+docs: https://developer.mozilla.org/en-US/docs/Web/API
+requires: [html, javascript]
+alternatives: []
+tags: [dom, browser, api, whatwg]
+adoption: mapan # bawaan rubrik: DOM adalah Living Standard WHATWG yang dipakai semua browser, tanpa angka survei; https://dom.spec.whatwg.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mengubah isi halaman lewat JavaScript
+  - menangani peristiwa pengguna
+  - memakai fitur browser seperti penyimpanan dan jaringan

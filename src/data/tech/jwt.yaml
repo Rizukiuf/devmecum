@@ -1,0 +1,16 @@
+name: JWT
+slug: jwt
+type: standard
+domain: web-backend
+template: E
+website: https://www.rfc-editor.org/info/rfc7519/
+docs: https://www.rfc-editor.org/rfc/rfc7519.html
+requires: [json]
+alternatives: []
+tags: [token, autentikasi, ietf]
+adoption: mapan # bawaan rubrik: RFC 7519 berstatus Proposed Standard, tanpa angka survei; https://www.rfc-editor.org/info/rfc7519/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - membawa identitas pengguna antarlayanan
+  - token akses API
+  - ID token di OpenID Connect

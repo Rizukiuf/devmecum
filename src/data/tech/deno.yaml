@@ -1,0 +1,21 @@
+name: Deno
+slug: deno
+type: platform
+domain: web-backend
+template: C
+license: MIT
+website: https://deno.com
+docs: https://docs.deno.com/runtime/
+latestVersion: "2.9.10" # dari GitHub denoland/deno (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: denoland/deno, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [typescript]
+alternatives: [nodejs, bun]
+tags: [runtime, typescript, keamanan]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 4,0% responden, peringkat 26, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 4,0% (2025) -> 4,0% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: denoland/deno }
+useCases:
+  - menjalankan TypeScript tanpa konfigurasi
+  - skrip dengan izin yang dibatasi
+  - server dan API

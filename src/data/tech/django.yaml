@@ -1,0 +1,24 @@
+name: Django
+slug: django
+type: framework
+domain: web-backend
+template: B
+creator: Adrian Holovaty, Simon Willison # sumber: https://docs.djangoproject.com/en/stable/faq/general/
+firstRelease: 2005 # sumber: https://docs.djangoproject.com/en/stable/faq/general/
+license: BSD-3-Clause
+website: https://www.djangoproject.com
+docs: https://docs.djangoproject.com/en/stable/
+latestVersion: "6.1.4" # dari PyPI Django per 24 Desember 2026
+versionSource: { kind: pypi, name: Django }
+requires: [python, http]
+alternatives: [flask, fastapi, ruby-on-rails, laravel]
+tags: [python, full-stack, orm]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 11,3% responden, peringkat 14, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 12,6% (2025) -> 11,3% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: django/django }
+  downloads: { registry: pypi, name: Django }
+useCases:
+  - aplikasi web dengan basis data
+  - situs dengan panel admin bawaan
+  - backend konten dan berita

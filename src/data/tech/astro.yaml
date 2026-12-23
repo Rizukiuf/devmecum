@@ -1,0 +1,22 @@
+name: Astro
+slug: astro
+type: framework
+domain: web-frontend
+template: B
+license: MIT
+website: https://astro.build
+docs: https://docs.astro.build/en/getting-started/
+latestVersion: "7.5.3" # dari npm astro per 24 Desember 2026
+versionSource: { kind: npm, name: astro }
+requires: [html, css, javascript]
+alternatives: [nextjs, nuxt, sveltekit]
+tags: [situs-statis, konten, islands]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 6,2% responden, peringkat 18, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 4,5% (2025) -> 6,2% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: withastro/astro }
+  downloads: { registry: npm, name: astro }
+useCases:
+  - situs dokumentasi dan blog
+  - situs pemasaran yang cepat
+  - situs statis dengan sedikit JavaScript

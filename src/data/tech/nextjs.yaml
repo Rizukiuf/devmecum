@@ -1,0 +1,22 @@
+name: Next.js
+slug: nextjs
+type: framework
+domain: web-frontend
+template: B
+license: MIT
+website: https://nextjs.org
+docs: https://nextjs.org/docs
+latestVersion: "16.5.3" # dari npm next per 24 Desember 2026
+versionSource: { kind: npm, name: next }
+requires: [react]
+alternatives: [nuxt, sveltekit, astro, react-router]
+tags: [react, full-stack, ssr]
+adoption: arus-utama # SO Survey 2026 (kerangka dan teknologi web): 20,6% responden, peringkat 3; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 20,8% (2025) -> 20,6% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: vercel/next.js }
+  downloads: { registry: npm, name: next }
+useCases:
+  - aplikasi React dengan rendering di server
+  - situs yang butuh SEO baik
+  - aplikasi full-stack dalam satu proyek

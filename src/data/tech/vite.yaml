@@ -1,0 +1,22 @@
+name: Vite
+slug: vite
+type: tool
+domain: web-frontend
+template: C
+license: MIT
+website: https://vite.dev
+docs: https://vite.dev/guide/
+latestVersion: "8.4.5" # dari npm vite per 24 Desember 2026
+versionSource: { kind: npm, name: vite }
+requires: [javascript]
+alternatives: [webpack]
+tags: [build-tool, bundler, dev-server]
+adoption: arus-utama # SO Survey 2026 (alat cloud, build, dan paket): 28,1% responden, peringkat 5; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: naik # SO 25,4% (2025) -> 28,1% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: vitejs/vite }
+  downloads: { registry: npm, name: vite }
+useCases:
+  - server pengembangan yang cepat
+  - membangun aplikasi frontend untuk produksi
+  - menyiapkan proyek React, Vue, atau Svelte

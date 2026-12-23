@@ -1,0 +1,16 @@
+name: CSS
+slug: css
+type: standard
+domain: web-frontend
+template: B
+website: https://www.w3.org/Style/CSS/
+docs: https://developer.mozilla.org/en-US/docs/Web/CSS
+requires: [html]
+alternatives: [tailwind-css, sass]
+tags: [gaya, tata-letak, web, w3c]
+adoption: arus-utama # SO Survey 2026 (bahasa, HTML/CSS digabung): 58,2% responden, peringkat 3; https://survey.stackoverflow.co/2026/technology/data/languages
+trend: turun # SO HTML/CSS 61,9% (2025) -> 58,2% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/languages
+useCases:
+  - mengatur tampilan dan tata letak halaman
+  - menyesuaikan tampilan dengan ukuran layar
+  - animasi dan transisi antarmuka

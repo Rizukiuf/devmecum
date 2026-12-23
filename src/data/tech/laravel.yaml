@@ -1,0 +1,21 @@
+name: Laravel
+slug: laravel
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://laravel.com
+docs: https://laravel.com/docs
+latestVersion: "13.49.0" # dari GitHub laravel/framework (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: laravel/framework, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [php, http]
+alternatives: [django, ruby-on-rails, wordpress]
+tags: [php, full-stack, orm]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 7,6% responden, peringkat 16, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 8,9% (2025) -> 7,6% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: laravel/framework }
+useCases:
+  - aplikasi web PHP dengan basis data
+  - toko daring dan aplikasi SaaS
+  - backend API

@@ -1,0 +1,22 @@
+name: Svelte
+slug: svelte
+type: framework
+domain: web-frontend
+template: B
+license: MIT
+website: https://svelte.dev
+docs: https://svelte.dev/docs/svelte/overview
+latestVersion: "5.63.0" # dari npm svelte per 24 Desember 2026
+versionSource: { kind: npm, name: svelte }
+requires: [javascript, web-api-dom]
+alternatives: [react, vue, solidjs, angular]
+tags: [ui, compiler, reaktif, frontend]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 7,8% responden, peringkat 15, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 7,2% (2025) -> 7,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: sveltejs/svelte }
+  downloads: { registry: npm, name: svelte }
+useCases:
+  - antarmuka web interaktif dengan kode ringkas
+  - widget kecil yang disematkan di halaman
+  - visualisasi data interaktif

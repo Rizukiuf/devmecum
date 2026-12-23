@@ -1,0 +1,22 @@
+name: React
+slug: react
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://react.dev
+docs: https://react.dev/learn
+latestVersion: "19.3.1" # dari npm react per 24 Desember 2026
+versionSource: { kind: npm, name: react }
+requires: [javascript, web-api-dom]
+alternatives: [vue, angular, svelte, solidjs]
+tags: [ui, komponen, javascript, frontend]
+adoption: arus-utama # SO Survey 2026 (kerangka dan teknologi web): 41,5% responden, peringkat 2; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: turun # SO 44,7% (2025) -> 41,5% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: react/react }
+  downloads: { registry: npm, name: react }
+useCases:
+  - antarmuka web interaktif berbasis komponen
+  - aplikasi satu halaman
+  - aplikasi mobile lewat React Native

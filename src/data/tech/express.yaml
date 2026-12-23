@@ -1,0 +1,22 @@
+name: Express
+slug: express
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://expressjs.com
+docs: https://expressjs.com/en/starter/installing/
+latestVersion: "5.3.0" # dari npm express per 24 Desember 2026
+versionSource: { kind: npm, name: express }
+requires: [nodejs]
+alternatives: [fastify, hono, nestjs]
+tags: [nodejs, api, middleware]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 15,6% responden, peringkat 9, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: turun # SO 19,9% (2025) -> 15,6% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: expressjs/express }
+  downloads: { registry: npm, name: express }
+useCases:
+  - REST API dengan Node.js
+  - server web sederhana
+  - lapisan backend untuk aplikasi frontend

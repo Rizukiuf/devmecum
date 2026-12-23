@@ -1,0 +1,21 @@
+name: Spring Boot
+slug: spring-boot
+type: framework
+domain: web-backend
+template: B
+license: Apache-2.0
+website: https://spring.io/projects/spring-boot/
+docs: https://docs.spring.io/spring-boot/
+latestVersion: "4.2.1" # dari Maven Central org.springframework.boot:spring-boot per 24 Desember 2026
+versionSource: { kind: maven, name: "org.springframework.boot:spring-boot" }
+requires: [java, http]
+alternatives: [aspnet-core, nestjs]
+tags: [java, enterprise, microservices]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 12,8% responden, peringkat 12, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 14,7% (2025) -> 12,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: spring-projects/spring-boot }
+useCases:
+  - backend perusahaan dengan Java
+  - layanan mikro
+  - REST API

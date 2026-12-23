@@ -1,0 +1,22 @@
+name: Redux Toolkit
+slug: redux-toolkit
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://redux.js.org/toolkit/
+docs: https://redux.js.org/toolkit/introduction/getting-started
+latestVersion: "2.17.0" # dari npm @reduxjs/toolkit per 24 Desember 2026
+versionSource: { kind: npm, name: "@reduxjs/toolkit" }
+requires: [react]
+alternatives: [zustand, tanstack-query, pinia]
+tags: [state-management, redux, react]
+adoption: arus-utama # peringkat 3 unduhan npm Nov 2026 di antara pustaka state (zustand, redux, jotai, xstate, mobx, valtio): 210.767.336; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@reduxjs/toolkit
+trend: stabil # tanpa data survei dua tahun; unduhan npm x6,8 (Nov 2025 31.015.460 -> Nov 2026 210.767.336), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@reduxjs/toolkit , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@reduxjs/toolkit
+metrics:
+  github: { repo: reduxjs/redux-toolkit }
+  downloads: { registry: npm, name: "@reduxjs/toolkit" }
+useCases:
+  - state global di aplikasi React yang besar
+  - alur perubahan state yang mudah dilacak
+  - mengambil data API dengan RTK Query

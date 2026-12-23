@@ -1,0 +1,22 @@
+name: WordPress
+slug: wordpress
+type: platform
+domain: web-backend
+template: C
+creator: Mike Little, Matt Mullenweg # sumber: https://wordpress.org/about/
+license: GPL-2.0-or-later
+website: https://wordpress.org
+docs: https://developer.wordpress.org/
+latestVersion: "7.2" # dari GitHub WordPress/WordPress (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: WordPress/WordPress, tagPattern: '^(\d+)\.(\d+)(?:\.(\d+))?$' }
+requires: [php]
+alternatives: [laravel]
+tags: [cms, php, blog]
+adoption: arus-utama # CMS paling banyak dipakai: 37,6% dari semua situs, pangsa CMS 57,3% (Desember 2026); https://w3techs.com/technologies/overview/content_management
+trend: stabil # SO 13,6% (2025) -> 13,3% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: WordPress/WordPress }
+useCases:
+  - blog dan situs berita
+  - situs perusahaan dan organisasi
+  - toko daring dengan WooCommerce

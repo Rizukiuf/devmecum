@@ -1,0 +1,16 @@
+name: Web Components
+slug: web-components
+type: standard
+domain: web-frontend
+template: E
+website: https://html.spec.whatwg.org/multipage/custom-elements.html
+docs: https://developer.mozilla.org/en-US/docs/Web/API/Web_components
+requires: [web-api-dom]
+alternatives: []
+tags: [custom-elements, shadow-dom, standar]
+adoption: mapan # bawaan rubrik: custom elements bagian dari HTML Living Standard, tanpa angka survei; https://html.spec.whatwg.org/multipage/custom-elements.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - komponen yang bisa dipakai di kerangka kerja apa pun
+  - sistem desain lintas tim
+  - widget yang disematkan di situs lain

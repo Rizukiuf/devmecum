@@ -1,0 +1,22 @@
+name: SolidJS
+slug: solidjs
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://www.solidjs.com
+docs: https://docs.solidjs.com/
+latestVersion: "2.0.6" # dari npm solid-js per 24 Desember 2026
+versionSource: { kind: npm, name: solid-js }
+requires: [javascript, web-api-dom]
+alternatives: [react, svelte, vue]
+tags: [ui, signals, reaktif, frontend]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 1,5% responden, peringkat 35, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 1,2% (2024) -> 1,5% (2026), < 2 poin; https://survey.stackoverflow.co/2024/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: solidjs/solid }
+  downloads: { registry: npm, name: solid-js }
+useCases:
+  - antarmuka web yang sering diperbarui
+  - aplikasi satu halaman berukuran kecil
+  - komponen dengan sintaks JSX tanpa virtual DOM

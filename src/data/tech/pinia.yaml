@@ -1,0 +1,22 @@
+name: Pinia
+slug: pinia
+type: library
+domain: web-frontend
+template: B
+license: MIT
+website: https://pinia.vuejs.org
+docs: https://pinia.vuejs.org/introduction.html
+latestVersion: "4.1.1" # dari npm pinia per 24 Desember 2026
+versionSource: { kind: npm, name: pinia }
+requires: [vue]
+alternatives: [zustand, redux-toolkit]
+tags: [state-management, vue]
+adoption: mapan # bawaan rubrik: pustaka state resmi Vue, rilis 4.1.1 pada 16 Desember 2026, tanpa angka survei; https://registry.npmjs.org/pinia
+trend: stabil # tanpa data survei dua tahun; unduhan npm x3,3 (Nov 2025 9.797.299 -> Nov 2026 31.929.693), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/pinia , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/pinia
+metrics:
+  github: { repo: vuejs/pinia }
+  downloads: { registry: npm, name: pinia }
+useCases:
+  - berbagi state antarkomponen Vue
+  - state global di aplikasi Nuxt
+  - state bertipe dengan TypeScript

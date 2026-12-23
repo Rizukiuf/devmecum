@@ -1,0 +1,16 @@
+name: Message queue
+slug: message-queue
+type: concept
+domain: web-backend
+template: E
+website: https://www.oasis-open.org/standard/amqp/
+docs: https://docs.oasis-open.org/amqp/core/v1.0/os/amqp-core-overview-v1.0-os.html
+requires: [computer-networks]
+alternatives: []
+tags: [antrean, asinkron, messaging]
+adoption: mapan # bawaan rubrik: AMQP 1.0 berstatus OASIS Standard, tanpa angka survei; https://www.oasis-open.org/standard/amqp/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - menjalankan pekerjaan berat di latar belakang
+  - memisahkan layanan supaya tidak saling menunggu
+  - meredam lonjakan permintaan

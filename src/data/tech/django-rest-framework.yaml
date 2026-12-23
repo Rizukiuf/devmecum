@@ -1,0 +1,22 @@
+name: Django REST Framework
+slug: django-rest-framework
+type: framework
+domain: web-backend
+template: B
+license: BSD-3-Clause
+website: https://www.django-rest-framework.org
+docs: https://www.django-rest-framework.org/tutorial/quickstart/
+latestVersion: "3.18.3" # dari PyPI djangorestframework per 24 Desember 2026
+versionSource: { kind: pypi, name: djangorestframework }
+requires: [django, rest-api-design]
+alternatives: [fastapi]
+tags: [python, django, api]
+adoption: mapan # bawaan rubrik: rilis 3.18.3 pada 6 Oktober 2026, tanpa angka survei; https://pypi.org/project/djangorestframework/
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: encode/django-rest-framework }
+  downloads: { registry: pypi, name: djangorestframework }
+useCases:
+  - REST API di atas Django
+  - serialisasi model Django
+  - API dengan autentikasi dan izin

@@ -1,0 +1,20 @@
+name: Node.js
+slug: nodejs
+type: platform
+domain: web-backend
+template: C
+website: https://nodejs.org
+docs: https://nodejs.org/docs/latest/api/
+latestVersion: "26.15.1" # dari GitHub nodejs/node (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: nodejs/node, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [javascript]
+alternatives: [deno, bun]
+tags: [runtime, javascript, server]
+adoption: arus-utama # SO Survey 2026 (kerangka dan teknologi web): 46,4% responden, peringkat 1; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: turun # SO 48,7% (2025) -> 46,4% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: nodejs/node }
+useCases:
+  - server dan API dengan JavaScript
+  - alat command-line
+  - alat build frontend

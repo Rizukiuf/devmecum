@@ -1,0 +1,16 @@
+name: Performa web dan Core Web Vitals
+slug: web-performance
+type: concept
+domain: web-frontend
+template: E
+website: https://webperfwg.org/
+docs: https://web.dev/articles/vitals
+requires: [html, http]
+alternatives: []
+tags: [performa, core-web-vitals, optimasi]
+adoption: mapan # bawaan rubrik: dikerjakan W3C Web Performance Working Group, tanpa angka survei; https://webperfwg.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mempercepat pemuatan halaman
+  - mengukur Core Web Vitals (LCP, INP, CLS)
+  - menetapkan anggaran performa

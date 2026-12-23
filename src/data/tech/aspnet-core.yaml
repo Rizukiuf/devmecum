@@ -1,0 +1,21 @@
+name: ASP.NET Core
+slug: aspnet-core
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://dotnet.microsoft.com/en-us/apps/aspnet
+docs: https://learn.microsoft.com/en-us/aspnet/core/
+latestVersion: "11.0.1" # dari GitHub dotnet/aspnetcore (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: dotnet/aspnetcore, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [dotnet, http]
+alternatives: [spring-boot, nestjs]
+tags: [csharp, dotnet, api]
+adoption: arus-utama # SO Survey 2026 (kerangka dan teknologi web): 19,9% responden, peringkat 4; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 19,7% (2025) -> 19,9% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: dotnet/aspnetcore }
+useCases:
+  - aplikasi web dan API dengan C#
+  - aplikasi perusahaan di Azure
+  - aplikasi waktu nyata dengan SignalR

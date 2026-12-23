@@ -1,0 +1,22 @@
+name: Bun
+slug: bun
+type: platform
+domain: web-backend
+template: C
+license: MIT
+website: https://bun.com
+docs: https://bun.com/docs
+latestVersion: "1.5.0" # dari npm bun per 24 Desember 2026
+versionSource: { kind: npm, name: bun }
+requires: [javascript]
+alternatives: [nodejs, deno]
+tags: [runtime, bundler, package-manager]
+adoption: berkembang # stabil pertama 8 September 2023 (https://bun.com/blog/bun-v1.0) dan tumbuh; SO Survey 2026: 8,7% responden; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: naik # SO 5,5% (2025) -> 8,7% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+metrics:
+  github: { repo: oven-sh/bun }
+  downloads: { registry: npm, name: bun }
+useCases:
+  - menjalankan JavaScript dan TypeScript di server
+  - memasang paket npm dengan cepat
+  - menguji dan membundel dengan satu alat

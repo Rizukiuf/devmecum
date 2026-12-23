@@ -1,0 +1,22 @@
+name: SvelteKit
+slug: sveltekit
+type: framework
+domain: web-frontend
+template: B
+license: MIT
+website: https://svelte.dev/docs/kit
+docs: https://svelte.dev/docs/kit/introduction
+latestVersion: "3.7.0" # dari npm @sveltejs/kit per 24 Desember 2026
+versionSource: { kind: npm, name: "@sveltejs/kit" }
+requires: [svelte]
+alternatives: [nextjs, nuxt, astro]
+tags: [svelte, full-stack, ssr]
+adoption: mapan # bawaan rubrik: SO Survey 2026: 5,6% responden, peringkat 23; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # tanpa data survei dua tahun; unduhan npm x7,5 (Nov 2025 2.796.685 -> Nov 2026 21.050.476), kurang dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@sveltejs/kit , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@sveltejs/kit
+metrics:
+  github: { repo: sveltejs/kit }
+  downloads: { registry: npm, name: "@sveltejs/kit" }
+useCases:
+  - aplikasi Svelte dengan rendering di server
+  - situs statis berbasis Svelte
+  - aplikasi full-stack dengan Svelte

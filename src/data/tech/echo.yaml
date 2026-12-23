@@ -1,0 +1,21 @@
+name: Echo
+slug: echo
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://echo.labstack.com
+docs: https://echo.labstack.com/docs
+latestVersion: "5.5.0" # dari GitHub labstack/echo (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: labstack/echo, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [go, http]
+alternatives: [gin, fiber]
+tags: [go, api, middleware]
+adoption: mapan # bawaan rubrik: rilis 5.5.0 pada 12 Desember 2026, tanpa angka survei; https://github.com/labstack/echo/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: labstack/echo }
+useCases:
+  - REST API dengan Go
+  - server web dengan middleware
+  - layanan mikro
