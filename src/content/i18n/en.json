@@ -83,6 +83,7 @@
   "dm.catalog.search": "Search by name",
   "dm.catalog.count": "Showing {{shown}} of {{total}} technologies",
   "dm.catalog.reset": "Reset",
+  "dm.catalog.compact": "Compact view",
   "dm.catalog.empty": "No technology matches these filters.",
 
   "dm.domain.count": "Technologies listed: {{total}}",

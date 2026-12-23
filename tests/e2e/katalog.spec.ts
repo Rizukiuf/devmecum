@@ -290,3 +290,24 @@ test('tautan "Situs resmi" dan "Dokumentasi" tiap kartu membawa nama teknologi u
   });
   expect(visible).toBeLessThanOrEqual(1);
 });
+
+test('tampilan ringkas: ubin, alamat, dan seluruh ubin bisa diklik', async ({ page }) => {
+  await page.goto(URL);
+  const python = card(page, 'python');
+  await filter(page).getByLabel('Tampilan ringkas').check();
+  await expect(page).toHaveURL(/\/katalog\/\?tampilan=tabel$/);
+  await expect(python.locator('.dm-tile')).toHaveText('Py');
+  await expect(python.locator('.dm-catalog-links')).toBeHidden();
+
+  // Filter tetap bekerja dan "Atur ulang" tidak mengubah tampilan yang dipilih.
+  await filter(page).getByLabel('Cari nama').fill('pyt');
+  await expect(card(page, 'uji-komponen')).toBeHidden();
+  await filter(page).getByRole('button', { name: 'Atur ulang' }).click();
+  await expect(page).toHaveURL(/\?tampilan=tabel$/);
+
+  await page.reload();
+  await expect(filter(page).getByLabel('Tampilan ringkas')).toBeChecked();
+  await expect(python.locator('.dm-catalog-links')).toBeHidden();
+  await python.click({ position: { x: 10, y: 10 } });
+  await expect(page).toHaveURL(/\/bahasa\/python\/$/);
+});

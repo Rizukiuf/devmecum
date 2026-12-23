@@ -83,6 +83,7 @@
   "dm.catalog.search": "Cari nama",
   "dm.catalog.count": "Menampilkan {{shown}} dari {{total}} teknologi",
   "dm.catalog.reset": "Atur ulang",
+  "dm.catalog.compact": "Tampilan ringkas",
   "dm.catalog.empty": "Tidak ada teknologi yang cocok dengan filter ini.",
 
   "dm.domain.count": "{{total}} teknologi terdaftar",

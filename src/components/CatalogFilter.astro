@@ -58,10 +58,18 @@ const countTemplate = t('dm.catalog.count', { shown: '{shown}', total: '{total}'
     <div class="dm-catalog-actions">
       <p class="dm-catalog-count" aria-live="polite" data-template={countTemplate}>{t('dm.catalog.count', { shown: total, total })}</p>
       <button type="button" class="dm-catalog-reset">{t('dm.catalog.reset')}</button>
+      <label class="dm-catalog-view">
+        <input type="checkbox" name="tampilan" value="tabel" />
+        {t('dm.catalog.compact')}
+      </label>
     </div>
   </form>
   <script is:inline>
-    document.currentScript.previousElementSibling.hidden = false;
+    {
+      const form = document.currentScript.previousElementSibling;
+      form.hidden = false;
+      if (new URLSearchParams(location.search).get('tampilan') === 'tabel') form.parentElement.dataset.view = 'tabel';
+    }
   </script>
   <p class="dm-catalog-empty" hidden>{t('dm.catalog.empty')}</p>
   <slot />
@@ -106,7 +114,8 @@ const countTemplate = t('dm.catalog.count', { shown: '{shown}', total: '{total}'
       const reset = this.querySelector<HTMLButtonElement>('.dm-catalog-reset');
       if (!form || !count || !empty || !reset) return;
 
-      const controls = [...form.querySelectorAll<Control>('select[name], input[name]')];
+      const controls = [...form.querySelectorAll<Control>('select[name], input[type="search"]')];
+      const compact = form.querySelector<HTMLInputElement>('input[name="tampilan"]');
       const domainSelect = form.querySelector<HTMLSelectElement>('select[name="domain"]');
       const domainIds = domainSelect ? [...domainSelect.options].map((option) => option.value).filter(Boolean) : [];
       const cards = [...this.querySelectorAll<HTMLElement>('article.dm-catalog-card')].map((card) => ({
@@ -118,7 +127,11 @@ const countTemplate = t('dm.catalog.count', { shown: '{shown}', total: '{total}'
         // Nilai kontrol dibaca lewat parseFilters juga, jadi hanya nilai yang sah yang dipakai.
         const params = new URLSearchParams();
         for (const control of controls) params.set(control.name, control.value);
+        if (compact?.checked) params.set('tampilan', compact.value);
         const filters = parseFilters(params.toString(), domainIds);
+
+        if (filters.tampilan === undefined) delete this.dataset.view;
+        else this.dataset.view = filters.tampilan;
 
         let shown = 0;
         for (const { card, entry } of cards) {
@@ -156,6 +169,8 @@ const countTemplate = t('dm.catalog.count', { shown: '{shown}', total: '{total}'
           control.value = value;
         }
       }
+
+      if (compact) compact.checked = initial.tampilan === 'tabel';
 
       form.addEventListener('input', update);
       form.addEventListener('change', update);

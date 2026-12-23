@@ -12,6 +12,7 @@
 // hanya menjadi derau di hasil pencarian.
 import type { CatalogEntry } from '../lib/catalog.ts';
 import { useI18n } from '../lib/i18n.ts';
+import { symbolOf } from '../lib/symbol.ts';
 import AdoptionBadge from './AdoptionBadge.astro';
 import Popularity from './Popularity.astro';
 import StageBadge from './StageBadge.astro';
@@ -22,11 +23,12 @@ interface Props {
 }
 const { entry } = Astro.props;
 const { t } = useI18n(Astro);
-const meta = [t(`dm.type.${entry.type}`), entry.domainName, entry.latestVersion].filter(Boolean).join(' · ');
+const meta = [entry.domainName, entry.latestVersion].filter(Boolean).join(' · ');
 ---
 
 <article
   class="dm-catalog-card"
+  data-line={entry.line}
   data-slug={entry.slug}
   data-domain={entry.domain}
   data-jenis={entry.type}
@@ -35,6 +37,7 @@ const meta = [t(`dm.type.${entry.type}`), entry.domainName, entry.latestVersion]
   data-tren={entry.trend}
   data-tags={JSON.stringify(entry.tags)}
 >
+  <span class="dm-tile" aria-hidden="true" data-pagefind-ignore>{symbolOf(entry.name)}</span>
   <h3>{entry.href ? <a href={entry.href}>{entry.name}</a> : entry.name}</h3>
   <p class="dm-catalog-badges" data-pagefind-ignore>
     <StageBadge stage={entry.stage} />

@@ -1,0 +1,245 @@
+/* Halaman domain dan katalog. Warna jalur (--line) dipasang di peta.css. */
+:root[data-lebar]:has(.dm-catalog-grid) {
+  --sl-content-width: 72rem;
+}
+:root:has(.dm-catalog-grid) .sl-markdown-content > p {
+  max-width: 43rem;
+}
+.dm-domain-summary {
+  color: var(--sl-color-gray-2);
+}
+
+/* --- Kartu --- */
+.dm-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem;
+}
+.dm-catalog-card {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  column-gap: 0.9rem;
+  padding: 1.1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background: var(--dm-surface);
+}
+.dm-catalog-card > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.dm-tile {
+  display: grid;
+  grid-area: 1 / 1 / span 3 / 2;
+  place-items: center;
+  align-self: start;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  background: var(--line);
+  color: var(--dm-on-line);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.dm-catalog-card h3,
+.dm-catalog-card h3 ~ .dm-catalog-badges,
+.dm-catalog-card h3 ~ .dm-catalog-meta:not(.dm-popularity) {
+  grid-column: 2;
+}
+.dm-catalog-card h3 {
+  font-size: var(--sl-text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--sl-color-white);
+  overflow-wrap: break-word;
+}
+/* Nama bergaris bawah berarti teknologi itu sudah punya halaman. */
+.dm-catalog-card h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+.dm-catalog-meta,
+.dm-catalog-badges {
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+  color: var(--sl-color-gray-3);
+}
+.dm-catalog-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+.dm-catalog-badges .dm-badge {
+  font-size: inherit;
+}
+.dm-catalog-badges .dm-badge-stage {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sl-color-text-accent);
+}
+.dm-catalog-badges .dm-badge-stage[data-stage='0'] {
+  font-weight: 400;
+  color: inherit;
+}
+.dm-catalog-card > .dm-popularity {
+  margin-top: 0.75rem;
+}
+.dm-catalog-usecases {
+  margin-top: 0.85rem !important;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+}
+.dm-catalog-usecases li {
+  padding-block: 0.15rem;
+}
+.dm-catalog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.85rem !important;
+  font-size: var(--sl-text-sm);
+}
+.dm-catalog-links a {
+  color: var(--sl-color-text-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* --- Filter --- */
+/* Elemen kustom bawaannya inline; isinya blok. */
+.dm-catalog-filter {
+  display: block;
+}
+/* Kartu dan formulir memakai `display`, yang mengalahkan gaya bawaan [hidden]. */
+.dm-catalog-card[hidden],
+.dm-catalog-filter [hidden] {
+  display: none;
+}
+.dm-catalog-filter form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin-block: 1.5rem 1.25rem;
+}
+.dm-catalog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: var(--sl-text-sm);
+}
+.dm-catalog-field label {
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+}
+.dm-catalog-field select,
+.dm-catalog-field input {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 0.5rem;
+  background: var(--dm-surface);
+  color: var(--sl-color-white);
+  font: inherit;
+}
+.dm-catalog-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: var(--sl-text-sm);
+}
+.dm-catalog-count {
+  margin: 0;
+  margin-inline-end: auto;
+  color: var(--sl-color-gray-2);
+}
+.dm-catalog-reset {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sl-color-white);
+  font: inherit;
+  cursor: pointer;
+}
+.dm-catalog-reset:hover {
+  border-color: var(--sl-color-gray-2);
+}
+.dm-catalog-view {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  color: var(--sl-color-white);
+  cursor: pointer;
+}
+.dm-catalog-view input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--sl-color-text-accent);
+}
+.dm-catalog-empty {
+  font-weight: 600;
+}
+
+/* --- Tampilan ringkas: satu ubin per teknologi, seperti tabel unsur --- */
+[data-view='tabel'] .dm-catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  gap: 0.5rem;
+}
+[data-view='tabel'] .dm-catalog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 6.75rem;
+  padding: 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+}
+[data-view='tabel'] .dm-catalog-card[hidden] {
+  display: none;
+}
+[data-view='tabel'] .dm-catalog-card > :not(.dm-tile, h3) {
+  display: none;
+}
+[data-view='tabel'] .dm-tile {
+  display: block;
+  aspect-ratio: auto;
+  background: none;
+  color: var(--sl-color-white);
+  font-size: 1.6rem;
+}
+[data-view='tabel'] .dm-catalog-card h3 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+/* Ubin penuh: sudah punya halaman, seluruh ubin bisa diklik. */
+[data-view='tabel'] .dm-catalog-card:has(h3 a) {
+  background: var(--line);
+}
+[data-view='tabel'] .dm-catalog-card:has(h3 a) :is(.dm-tile, h3, a) {
+  color: var(--dm-on-line);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+}
+[data-view='tabel'] .dm-catalog-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}

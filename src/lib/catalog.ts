@@ -1,6 +1,6 @@
 // Logika katalog teknologi, dipakai halaman Astro dan elemen kustom di browser.
 // Murni: tanpa API Node, tanpa `astro:content`, dan tanpa zod (ikut bundel browser).
-import { ADOPTIONS, STAGES, TECH_TYPES, TRENDS, type Adoption, type Stage, type TechType, type Trend } from './enums.ts';
+import { ADOPTIONS, STAGES, TECH_TYPES, TRENDS, type Adoption, type Line, type Stage, type TechType, type Trend } from './enums.ts';
 import type { Domain, Tech } from './schemas.ts';
 
 export type CatalogEntry = {
@@ -9,6 +9,7 @@ export type CatalogEntry = {
   domain: string;
   domainName: string;
   domainOrder: number;
+  line: Line;
   type: TechType;
   stage: Stage;
   adoption?: Adoption;
@@ -28,6 +29,8 @@ export type CatalogFilters = {
   adopsi?: Adoption;
   tren?: Trend;
   q?: string;
+  /** Tampilan ringkas; tidak menyaring apa pun, tetapi ikut di alamat supaya bisa dibagikan. */
+  tampilan?: 'tabel';
 };
 
 export function buildCatalog(input: {
@@ -49,6 +52,7 @@ export function buildCatalog(input: {
       domain: tech.domain,
       domainName: domain?.name ?? tech.domain,
       domainOrder: domain?.order ?? Number.MAX_SAFE_INTEGER,
+      line: domain?.line ?? 'core',
       type: tech.type,
       stage: input.stages.get(tech.slug) ?? 0,
       ...(tech.adoption !== undefined && { adoption: tech.adoption }),
@@ -90,11 +94,12 @@ export function parseFilters(search: string, domainIds: readonly string[]): Cata
   if (tren !== undefined) filters.tren = tren;
   const q = params.get('q')?.trim();
   if (q) filters.q = q;
+  if (params.get('tampilan') === 'tabel') filters.tampilan = 'tabel';
 
   return filters;
 }
 
-/** Urutan kunci tetap: domain, jenis, tingkat, adopsi, tren, q. Kosong bila tanpa filter. */
+/** Urutan kunci tetap: domain, jenis, tingkat, adopsi, tren, q, tampilan. Kosong bila tanpa filter. */
 export function filtersToSearch(filters: CatalogFilters): string {
   const params = new URLSearchParams();
   if (filters.domain !== undefined) params.set('domain', filters.domain);
@@ -103,6 +108,7 @@ export function filtersToSearch(filters: CatalogFilters): string {
   if (filters.adopsi !== undefined) params.set('adopsi', filters.adopsi);
   if (filters.tren !== undefined) params.set('tren', filters.tren);
   if (filters.q !== undefined && filters.q.trim() !== '') params.set('q', filters.q.trim());
+  if (filters.tampilan !== undefined) params.set('tampilan', filters.tampilan);
   const text = params.toString();
   return text === '' ? '' : `?${text}`;
 }
