@@ -9,6 +9,7 @@ const PAGES = [
   '/fondasi/uji-komponen/03-konsep-inti-dan-teori/halaman-diagram/',
   '/fondasi/',
   '/bahasa/python/',
+  '/',
 ];
 
 const AKSEN = ['biru', 'hijau', 'ungu', 'jingga'];
@@ -63,7 +64,7 @@ for (const tema of ['light', 'dark']) {
   test(`tidak ada pelanggaran WCAG 2 A/AA di tema ${tema}`, async ({ page }) => {
     test.setTimeout(LONG_TEST_TIMEOUT);
     // Light dan dark dengan aksen biru termasuk kombinasi katalog, jadi katalog ikut diperiksa penuh.
-    for (const url of ['/', ...PAGES, CATALOG]) {
+    for (const url of [...PAGES, CATALOG]) {
       await open(page, url, tema, 'biru');
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(summarize(result.violations), url).toEqual([]);

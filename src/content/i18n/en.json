@@ -34,6 +34,16 @@
   "dm.trend.stabil": "Stable",
   "dm.trend.turun": "Declining",
 
+  "dm.line.core": "Fundamentals and languages",
+  "dm.line.web": "Web",
+  "dm.line.app": "Apps and databases",
+  "dm.line.data": "Data and AI",
+  "dm.line.infra": "Infrastructure",
+  "dm.line.craft": "Practices and special fields",
+  "dm.map.label": "Map of fields",
+  "dm.map.count": "{{total}} listed",
+  "dm.map.legend": "Filled stops already list technologies. Open stops are on the way.",
+
   "dm.stage.0": "Listed",
   "dm.stage.1": "Overview",
   "dm.stage.2": "Beginner",

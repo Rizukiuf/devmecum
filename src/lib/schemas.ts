@@ -2,7 +2,7 @@
 // dan oleh validator di luar Astro (src/lib/validate.ts), supaya satu aturan
 // hanya punya satu implementasi.
 import { z } from 'astro/zod';
-import { ADOPTIONS, LEVELS, STATUSES, TECH_TYPES, TRENDS } from './enums.ts';
+import { ADOPTIONS, LEVELS, LINES, STATUSES, TECH_TYPES, TRENDS } from './enums.ts';
 import { DEFAULT_LOCALE, LOCALES } from './locales.ts';
 
 // Pesan galat bawaan Zod dalam bahasa Indonesia, untuk build maupun validator.
@@ -147,6 +147,7 @@ export const domainSchema = z.strictObject({
   name: z.string().min(1),
   description: z.string().min(1).max(200),
   order: z.number().int().min(1),
+  line: z.enum(LINES),
   freshnessMonths: z.union([z.literal(3), z.literal(6)]),
   translations: translations({ name: z.string().min(1), description: z.string().min(1).max(200) }),
 });
