@@ -1,0 +1,21 @@
+name: Gin
+slug: gin
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://gin-gonic.com
+docs: https://gin-gonic.com/en/docs/
+latestVersion: "1.12.0" # dari GitHub gin-gonic/gin (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: gin-gonic/gin, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [go, http]
+alternatives: [echo, fiber]
+tags: [go, api, performa]
+adoption: mapan # bawaan rubrik: rilis 1.12.0 pada 28 Februari 2026, tanpa angka survei; https://github.com/gin-gonic/gin/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: gin-gonic/gin }
+useCases:
+  - REST API dengan Go
+  - layanan mikro
+  - server HTTP berkinerja tinggi

@@ -1,0 +1,22 @@
+name: Hono
+slug: hono
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://hono.dev
+docs: https://hono.dev/docs
+latestVersion: "5.0.5" # dari npm hono per 24 Desember 2026
+versionSource: { kind: npm, name: hono }
+requires: [typescript, http]
+alternatives: [express, fastify]
+tags: [edge, api, web-standards]
+adoption: berkembang # 1.0.0 terbit 22 April 2022 (https://registry.npmjs.org/hono) dan tumbuh; SO Survey 2026: 2,8% responden; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: naik # tanpa data survei dua tahun; unduhan npm x32,4 (Nov 2025 14.271.605 -> Nov 2026 461.953.725), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/hono , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/hono
+metrics:
+  github: { repo: honojs/hono }
+  downloads: { registry: npm, name: hono }
+useCases:
+  - API di platform edge dan serverless
+  - backend ringan lintas runtime
+  - API bertipe dengan TypeScript

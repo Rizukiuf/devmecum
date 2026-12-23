@@ -1,0 +1,16 @@
+name: OAuth 2.0 dan OIDC
+slug: oauth2-oidc
+type: standard
+domain: web-backend
+template: E
+website: https://www.rfc-editor.org/info/rfc6749/
+docs: https://openid.net/specs/openid-connect-core-1_0.html
+requires: [http, json]
+alternatives: []
+tags: [otorisasi, identitas, login, ietf]
+adoption: mapan # bawaan rubrik: RFC 6749 dan OpenID Connect Core 1.0 (final), tanpa angka survei; https://openid.net/specs/openid-connect-core-1_0.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - masuk dengan akun Google atau penyedia lain
+  - memberi aplikasi akses terbatas ke data pengguna
+  - single sign-on perusahaan

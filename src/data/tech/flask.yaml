@@ -1,0 +1,22 @@
+name: Flask
+slug: flask
+type: framework
+domain: web-backend
+template: B
+license: BSD-3-Clause
+website: https://flask.palletsprojects.com
+docs: https://flask.palletsprojects.com/en/stable/
+latestVersion: "3.1.3" # dari PyPI Flask per 24 Desember 2026
+versionSource: { kind: pypi, name: Flask }
+requires: [python, http]
+alternatives: [fastapi, django]
+tags: [python, microframework, web]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 12,5% responden, peringkat 13, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 14,4% (2025) -> 12,5% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: pallets/flask }
+  downloads: { registry: pypi, name: Flask }
+useCases:
+  - aplikasi web kecil
+  - API sederhana
+  - purwarupa dengan Python

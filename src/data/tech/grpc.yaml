@@ -1,0 +1,22 @@
+name: gRPC
+slug: grpc
+type: framework
+domain: web-backend
+template: B
+creator: Google # sumber: https://grpc.io/about/
+license: Apache-2.0
+website: https://grpc.io
+docs: https://grpc.io/docs/
+latestVersion: "1.86.1" # dari GitHub grpc/grpc (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: grpc/grpc, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [http]
+alternatives: [rest-api-design, graphql]
+tags: [rpc, protobuf, microservices]
+adoption: mapan # bawaan rubrik: rilis 1.86.1 pada 14 Desember 2026, tanpa angka survei; https://github.com/grpc/grpc/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: grpc/grpc }
+useCases:
+  - komunikasi antarlayanan
+  - API bertipe lintas bahasa
+  - aliran data dua arah

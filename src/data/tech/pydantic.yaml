@@ -1,0 +1,22 @@
+name: Pydantic
+slug: pydantic
+type: library
+domain: web-backend
+template: B
+license: MIT
+website: https://pydantic.dev/docs/validation/latest/
+docs: https://pydantic.dev/docs/validation/latest/get-started/
+latestVersion: "2.14.4" # dari PyPI pydantic per 24 Desember 2026
+versionSource: { kind: pypi, name: pydantic }
+requires: [python]
+alternatives: []
+tags: [python, validasi, type-hints]
+adoption: mapan # bawaan rubrik: SO Survey 2025: 10,1% responden, tidak ditanyakan di 2026; https://survey.stackoverflow.co/2025/technology
+trend: stabil # bawaan rubrik: baru satu titik data survei
+metrics:
+  github: { repo: pydantic/pydantic }
+  downloads: { registry: pypi, name: pydantic }
+useCases:
+  - memvalidasi data masukan API
+  - membaca konfigurasi aplikasi
+  - mendefinisikan skema data di Python

@@ -1,0 +1,21 @@
+name: Ruby on Rails
+slug: ruby-on-rails
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://rubyonrails.org
+docs: https://guides.rubyonrails.org/
+latestVersion: "8.1.4.1" # dari GitHub rails/rails (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: rails/rails, tagPattern: '^v(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$' }
+requires: [ruby, http]
+alternatives: [django, laravel, phoenix]
+tags: [ruby, full-stack, orm]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 5,7% responden, peringkat 22, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 5,9% (2025) -> 5,7% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: rails/rails }
+useCases:
+  - aplikasi web dengan basis data
+  - produk rintisan yang perlu cepat jadi
+  - aplikasi SaaS

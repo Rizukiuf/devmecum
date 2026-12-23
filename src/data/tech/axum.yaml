@@ -1,0 +1,22 @@
+name: Axum
+slug: axum
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://github.com/tokio-rs/axum
+docs: https://docs.rs/axum/latest/axum/
+latestVersion: "0.8.9" # dari crates.io axum per 24 Desember 2026
+versionSource: { kind: crates, name: axum }
+requires: [rust, http]
+alternatives: [gin]
+tags: [rust, api, async]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 3,6% responden, peringkat 28, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 2,8% (2025) -> 3,6% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: tokio-rs/axum }
+  downloads: { registry: crates, name: axum }
+useCases:
+  - REST API dengan Rust
+  - layanan mikro berkinerja tinggi
+  - server di ekosistem Tokio

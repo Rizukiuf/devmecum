@@ -1,0 +1,21 @@
+name: OpenAPI
+slug: openapi
+type: standard
+domain: web-backend
+template: E
+license: Apache-2.0
+website: https://openapis.org/
+docs: https://spec.openapis.org/oas/latest.html
+latestVersion: "3.2.1" # dari GitHub OAI/OpenAPI-Specification (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: OAI/OpenAPI-Specification, tagPattern: '^v?(\d+)\.(\d+)\.(\d+)$' }
+requires: [rest-api-design, json]
+alternatives: [graphql]
+tags: [api, spesifikasi, dokumentasi]
+adoption: mapan # bawaan rubrik: spesifikasi 3.2.1 terbit 10 September 2026, tanpa angka survei; https://spec.openapis.org/oas/latest.html
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+metrics:
+  github: { repo: OAI/OpenAPI-Specification }
+useCases:
+  - mendeskripsikan REST API
+  - membuat dokumentasi dan klien API otomatis
+  - menyepakati kontrak sebelum menulis kode

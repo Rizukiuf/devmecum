@@ -1,0 +1,22 @@
+name: Fastify
+slug: fastify
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://fastify.dev
+docs: https://fastify.dev/docs/latest/
+latestVersion: "5.12.10" # dari npm fastify per 24 Desember 2026
+versionSource: { kind: npm, name: fastify }
+requires: [nodejs]
+alternatives: [express, hono, nestjs]
+tags: [nodejs, api, performa]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 3,5% responden, peringkat 29, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 2,9% (2025) -> 3,5% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: fastify/fastify }
+  downloads: { registry: npm, name: fastify }
+useCases:
+  - REST API berkinerja tinggi
+  - API dengan validasi skema
+  - layanan mikro Node.js

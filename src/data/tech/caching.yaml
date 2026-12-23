@@ -1,0 +1,16 @@
+name: Caching
+slug: caching
+type: concept
+domain: web-backend
+template: E
+website: https://www.rfc-editor.org/info/rfc9111/
+docs: https://www.rfc-editor.org/rfc/rfc9111.html
+requires: [http]
+alternatives: []
+tags: [cache, performa, http]
+adoption: mapan # bawaan rubrik: caching HTTP distandarkan RFC 9111, tanpa angka survei; https://www.rfc-editor.org/info/rfc9111/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+useCases:
+  - mempercepat respons
+  - mengurangi beban basis data
+  - mengatur masa simpan lewat header HTTP

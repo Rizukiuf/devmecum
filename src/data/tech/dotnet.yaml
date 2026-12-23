@@ -1,0 +1,21 @@
+name: .NET
+slug: dotnet
+type: platform
+domain: web-backend
+template: C
+license: MIT
+website: https://dotnet.microsoft.com
+docs: https://learn.microsoft.com/en-us/dotnet/
+latestVersion: "11.0.1" # dari GitHub dotnet/runtime (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: dotnet/runtime, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [csharp]
+alternatives: [nodejs]
+tags: [platform, csharp, runtime]
+adoption: arus-utama # peringkat 4 di antara teknologi lain di SO Survey 2025 (.NET 8+): 19,2% responden, tidak ditanyakan di 2026; https://survey.stackoverflow.co/2025/technology
+trend: stabil # bawaan rubrik: baru satu titik data survei dengan label .NET 8+
+metrics:
+  github: { repo: dotnet/runtime }
+useCases:
+  - aplikasi web dan API
+  - aplikasi desktop Windows
+  - aplikasi lintas platform dengan C#

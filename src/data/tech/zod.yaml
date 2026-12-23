@@ -1,0 +1,22 @@
+name: Zod
+slug: zod
+type: library
+domain: web-backend
+template: B
+license: MIT
+website: https://zod.dev
+docs: https://zod.dev/api
+latestVersion: "4.6.7" # dari npm zod per 24 Desember 2026
+versionSource: { kind: npm, name: zod }
+requires: [typescript]
+alternatives: []
+tags: [typescript, validasi, skema]
+adoption: arus-utama # peringkat 2 unduhan npm Nov 2026 di antara pustaka validasi JavaScript (ajv, valibot, joi, yup, superstruct): 1.936.963.690; https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zod
+trend: naik # tanpa data survei dua tahun; unduhan npm x8,2 (Nov 2025 237.051.143 -> Nov 2026 1.936.963.690), lebih dari 25% di atas pembanding next x6,4 yang surveinya stabil; https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/zod , https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zod
+metrics:
+  github: { repo: colinhacks/zod }
+  downloads: { registry: npm, name: zod }
+useCases:
+  - memvalidasi data dari API dan formulir
+  - menurunkan tipe TypeScript dari skema
+  - memeriksa konfigurasi lingkungan

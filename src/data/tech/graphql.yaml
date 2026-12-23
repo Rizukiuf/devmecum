@@ -1,0 +1,18 @@
+name: GraphQL
+slug: graphql
+type: standard
+domain: web-backend
+template: E
+website: https://graphql.org
+docs: https://graphql.org/learn/
+requires: [http, json]
+alternatives: [rest-api-design, trpc, grpc]
+tags: [api, kueri, skema]
+adoption: mapan # bawaan rubrik: spesifikasi terakhir September 2026, tanpa angka survei; https://spec.graphql.org/
+trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+metrics:
+  github: { repo: graphql/graphql-spec }
+useCases:
+  - mengambil data sesuai kebutuhan klien
+  - menggabungkan beberapa sumber data
+  - API untuk aplikasi web dan mobile

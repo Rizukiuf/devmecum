@@ -1,0 +1,21 @@
+name: Fiber
+slug: fiber
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://gofiber.io
+docs: https://docs.gofiber.io/
+latestVersion: "3.8.0" # dari GitHub gofiber/fiber (tag) per 24 Desember 2026
+versionSource: { kind: github, repo: gofiber/fiber, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
+requires: [go, http]
+alternatives: [gin, echo]
+tags: [go, api, performa]
+adoption: mapan # bawaan rubrik: rilis 3.8.0 pada 14 Desember 2026, tanpa angka survei; https://github.com/gofiber/fiber/releases
+trend: stabil # bawaan rubrik: belum ada dua titik data survei atau unduhan
+metrics:
+  github: { repo: gofiber/fiber }
+useCases:
+  - REST API dengan Go
+  - pindah ke Go dari Express
+  - layanan mikro

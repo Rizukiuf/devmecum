@@ -1,0 +1,22 @@
+name: NestJS
+slug: nestjs
+type: framework
+domain: web-backend
+template: B
+license: MIT
+website: https://nestjs.com
+docs: https://docs.nestjs.com/
+latestVersion: "12.7.6" # dari npm @nestjs/core per 24 Desember 2026
+versionSource: { kind: npm, name: "@nestjs/core" }
+requires: [typescript, nodejs]
+alternatives: [express, fastify, spring-boot]
+tags: [nodejs, typescript, modular]
+adoption: mapan # bawaan rubrik: SO Survey 2026 (kerangka dan teknologi web): 5,8% responden, peringkat 21, di bawah 20% dan di luar lima besar; https://survey.stackoverflow.co/2026/technology/data/web-framework
+trend: stabil # SO 6,7% (2025) -> 5,8% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/web-framework
+metrics:
+  github: { repo: nestjs/nest }
+  downloads: { registry: npm, name: "@nestjs/core" }
+useCases:
+  - backend TypeScript berskala besar
+  - layanan mikro
+  - API dengan struktur modul yang baku
