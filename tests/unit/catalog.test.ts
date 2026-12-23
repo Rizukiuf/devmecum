@@ -98,6 +98,7 @@ test('pulang-pergi', () => {
     adopsi: 'arus-utama',
     tren: 'stabil',
     q: 'a b&c',
+    tampilan: 'tabel',
   };
   expect(parseFilters(filtersToSearch(f), ids)).toEqual(f);
 });

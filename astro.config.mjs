@@ -27,6 +27,7 @@ export default defineConfig({
         './src/styles/font.css',
         './src/styles/base.css',
         './src/styles/peta.css',
+        './src/styles/katalog.css',
         './src/styles/settings.css',
         './src/styles/themes/light.css',
         './src/styles/themes/dark.css',
