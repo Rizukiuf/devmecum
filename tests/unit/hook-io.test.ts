@@ -107,6 +107,8 @@ versionSource: { kind: github, repo: python/cpython }
 requires: []
 alternatives: []
 tags: [serbaguna]
+adoption: arus-utama
+trend: stabil
 useCases: [otomasi]
 `;
 

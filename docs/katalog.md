@@ -546,8 +546,8 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 
 | Domain | Jumlah |
 |---|---|
-| Fondasi (fondasi) | 21 |
-| Bahasa pemrograman (bahasa) | 34 |
+| Fondasi (foundations) | 21 |
+| Bahasa pemrograman (languages) | 34 |
 | Web frontend (web-frontend) | 35 |
 | Web backend dan API (web-backend) | 36 |
 | Mobile (mobile) | 15 |
@@ -558,8 +558,8 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | Generative AI dan LLM (genai) | 29 |
 | Cloud (cloud) | 15 |
 | DevOps dan infrastruktur (devops) | 34 |
-| Keamanan (keamanan) | 20 |
-| Arsitektur dan rekayasa perangkat lunak (arsitektur) | 22 |
+| Keamanan (security) | 20 |
+| Arsitektur dan rekayasa perangkat lunak (architecture) | 22 |
 | Testing dan kualitas (testing) | 20 |
 | Tools dan produktivitas (tools) | 27 |
 | Game (game) | 9 |

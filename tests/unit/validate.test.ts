@@ -120,13 +120,12 @@ test('V3 requires menunjuk teknologi tak terdaftar', async () => {
   );
 });
 
-test('V4 alternatives tak terdaftar hanya peringatan', async () => {
-  const found = await problems({
-    'src/data/tech/python.yaml': pythonYaml.replace('alternatives: []', 'alternatives: [ruby]'),
-  });
-  expect(found).toHaveLength(1);
-  expect(found[0]!.severity).toBe('warning');
-  expect(found[0]!.message).toContain('ruby');
+test('V4 alternatives menunjuk teknologi tak terdaftar', async () => {
+  await expectOneError(
+    { 'src/data/tech/python.yaml': pythonYaml.replace('alternatives: []', 'alternatives: [ruby]') },
+    'src/data/tech/python.yaml',
+    'ruby',
+  );
 });
 
 test('V5 halaman materi tanpa tech', async () => {
@@ -352,12 +351,12 @@ test('halaman di <domain>/index.mdx ditolak', async () => {
   );
 });
 
-test('adoption atau trend kosong menjadi peringatan', async () => {
+test('adoption atau trend kosong menjadi galat', async () => {
   const yaml = pythonYaml.replace('adoption: arus-utama\n', '').replace('trend: stabil\n', '');
   const found = await problems({ 'src/data/tech/python.yaml': yaml });
   expect(found).toHaveLength(2);
   for (const problem of found) {
-    expect(problem.severity).toBe('warning');
+    expect(problem.severity).toBe('error');
     expect(problem.file).toBe('src/data/tech/python.yaml');
     expect(problem.message).toContain('belum dinilai menurut docs/rubrik-adopsi.md');
   }
