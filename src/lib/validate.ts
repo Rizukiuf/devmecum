@@ -129,7 +129,6 @@ function parseList<T>(
 export function validateProject(project: Project, now: Date): Problem[] {
   const problems: Problem[] = [];
   const error = (file: string, message: string) => problems.push({ file, message, severity: 'error' });
-  const warning = (file: string, message: string) => problems.push({ file, message, severity: 'warning' });
 
   const domains = parseList<Domain>(project.domainsFile, domainSchema, problems);
   const templates = parseList<Template>(project.templatesFile, templateSchema, problems);
@@ -343,7 +342,7 @@ export function validateProject(project: Project, now: Date): Problem[] {
         continue;
       }
       const problem = checkId(id, index);
-      if (problem) warning(ref.file, `alternatives: ${problem}`);
+      if (problem) error(ref.file, `alternatives: ${problem}`);
     }
   }
 
@@ -358,11 +357,11 @@ export function validateProject(project: Project, now: Date): Problem[] {
     error(first, `requires membentuk lingkaran: ${cycle.join(' → ')}`);
   }
 
-  // Adopsi dan tren belum dinilai (K11): peringatan, bukan galat.
+  // Adopsi dan tren wajib dinilai (K11).
   for (const ref of references) {
     const raw = project.techFiles.find((file) => file.file === ref.file)?.data as Record<string, unknown> | undefined;
     for (const key of ['adoption', 'trend'] as const) {
-      if (raw?.[key] === undefined) warning(ref.file, `${key} belum dinilai menurut docs/rubrik-adopsi.md`);
+      if (raw?.[key] === undefined) error(ref.file, `${key} belum dinilai menurut docs/rubrik-adopsi.md`);
     }
   }
 
