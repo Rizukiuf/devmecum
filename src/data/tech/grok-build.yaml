@@ -1,0 +1,16 @@
+name: Grok Build
+slug: grok-build
+type: tool
+domain: tools
+template: C
+website: https://grok.com/product/build
+docs: https://docs.grok.com/build
+requires: [git]
+alternatives: [claude-code, github-copilot, codex, vs-code]
+tags: [ai, editor, agen-coding, cursor]
+adoption: arus-utama # SO Survey 2026 (agen dan asisten coding AI): 25,5% responden, peringkat 4, dengan nama lamanya, Cursor (https://grok.com/product/build menyatakan "Cursor is now Grok Build"); https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+trend: turun # SO, sebagai Cursor di pertanyaan lingkungan pengembangan: 17,9% (2025) -> 14,9% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/dev-ide
+useCases:
+  - menulis kode bersama agen AI di editor
+  - mengubah banyak berkas sekaligus
+  - bertanya tentang isi proyek
