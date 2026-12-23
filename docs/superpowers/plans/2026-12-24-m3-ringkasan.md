@@ -1,6 +1,6 @@
 # Devmecum M3 — Ringkasan dan arah belajar
 
-> **Status:** usulan 24 Desember 2026, menunggu persetujuan pemilik.
+> **Status:** disetujui pemilik 24 Desember 2026.
 
 **Tujuan:** setiap topik punya halaman Ringkasan, dan pembaca tahu harus mulai dari mana.
 
@@ -14,9 +14,9 @@ M3 punya dua jalur yang bisa berjalan bersamaan: **konten** (439 halaman Ringkas
 - Jalur `tulis-ringkasan` → `verifikasi-halaman` baru teruji pada satu topik. Python butuh sekitar 9 menit dan tiga putaran pemeriksaan pada percobaan pertama, lalu 7,5 menit dan dua putaran pada penulisan ulang.
 - Jalur itu belum pernah dipakai untuk templat B, C, D, dan E. Templat E (konsep) adalah yang terbanyak: 149 topik.
 
-## Keputusan yang perlu disetujui
+## Keputusan
 
-| # | Usulan | Alasan |
+| # | Keputusan | Alasan |
 |---|---|---|
 | K1 | Topik dikerjakan per gelombang (tabel di bawah), bukan per domain | Topik yang menjadi prasyarat banyak topik lain berguna paling awal, dan roadmap langsung punya isi |
 | K2 | Berhenti sejenak sesudah gelombang 2, lalu pilih: lanjut ke gelombang 3–4, atau mulai M4 (pendalaman Python) dulu | Saat itu 161 topik terpenting sudah selesai. Sisanya topik yang lebih jarang dicari |
@@ -24,7 +24,7 @@ M3 punya dua jalur yang bisa berjalan bersamaan: **konten** (439 halaman Ringkas
 | K4 | Batas "perlu ditinjau" untuk Ringkasan menjadi dua kali batas domainnya: 12 bulan, dan 6 bulan untuk domain yang cepat berubah. Bab mendalam tetap 6 dan 3 bulan | Dengan batas sekarang, 440 halaman berarti sekitar 87 pemeriksaan ulang per bulan; dengan usulan ini sekitar 43. Nomor versi di kartu data sudah dipantau terpisah |
 | K5 | "Mulai dari sini" dan daftar roadmap menjadi satu halaman, `/roadmaps/` | Keduanya menjawab pertanyaan yang sama: "saya ingin jadi apa?" |
 | K6 | Istilah glosarium ditandai penulis dengan `<Term id="…">`, bukan ditautkan otomatis | Penautan otomatis mudah salah sasaran, misalnya "Go" atau "port" |
-| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` (Sonnet) untuk tiap topik | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
+| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` untuk tiap topik. Modelnya biasanya Sonnet high; sementara ini Opus high, diatur di `.claude/agents/` | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
 
 ## Jalur konten
 

@@ -2,7 +2,7 @@
 name: pemeriksa-fakta
 description: Memeriksa satu halaman Devmecum terhadap sumber di frontmatter-nya dan mencari klaim yang tidak didukung sumber. Masukan hanya path file halaman, tanpa catatan penulis. Mengembalikan tabel klaim dan baris akhir HASIL LOLOS atau GAGAL. Tidak mengubah file.
 tools: Read, WebFetch, WebSearch
-model: sonnet
+model: opus
 effort: high
 ---
 
