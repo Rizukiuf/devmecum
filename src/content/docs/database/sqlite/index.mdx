@@ -1,0 +1,181 @@
+---
+title: SQLite
+description: Pengenalan SQLite, database SQL yang berjalan di dalam aplikasimu dan menyimpan semua datanya dalam satu file.
+tech: sqlite
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.55"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://sqlite.org/about.html
+  - https://sqlite.org/whentouse.html
+  - https://sqlite.org/famous.html
+  - https://sqlite.org/serverless.html
+  - https://sqlite.org/onefile.html
+  - https://sqlite.org/transactional.html
+  - https://sqlite.org/copyright.html
+  - https://sqlite.org/quirks.html
+  - https://sqlite.org/stricttables.html
+  - https://sqlite.org/foreignkeys.html
+  - https://sqlite.org/omitted.html
+  - https://sqlite.org/datatype3.html
+  - https://sqlite.org/wal.html
+  - https://sqlite.org/cli.html
+  - https://sqlite.org/howtocorrupt.html
+  - https://sqlite.org/lts.html
+  - https://sqlite.org/changes.html
+  - https://docs.python.org/3/library/sqlite3.html
+  - https://duckdb.org/why_duckdb
+  - https://www.postgresql.org/docs/current/tutorial-arch.html
+  - https://www.postgresql.org/docs/current/mvcc-intro.html
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [relasional, sql, embedded, satu-berkas]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Biasanya database adalah program terpisah yang harus dipasang, dijalankan, dan dijaga. SQLite tidak begitu: ia library yang berjalan di dalam aplikasimu dan membaca atau menulis langsung ke file biasa. Seluruh isinya, dari tabel sampai indeks, tersimpan di satu file itu, dan kamu mengolahnya dengan SQL.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+SQLite cocok menjadi penyimpanan data di sisi aplikasi: perangkat embedded dan IoT, format file aplikasi desktop, cache, situs web dengan lalu lintas rendah sampai menengah, analisis data, dan tempat belajar SQL.
+
+Kemungkinan besar kamu sudah memakainya. Menurut daftar pemakai di situs resminya, Android dan Chrome dari Google memakai SQLite, begitu juga banyak aplikasi bawaan macOS dan iOS, Firefox, dan Windows 10. Airbus memakainya di perangkat lunak penerbangan keluarga A350 XWB.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 42,1% responden, peringkat 2 di bawah PostgreSQL (57,9%).
+- **Stack Overflow Developer Survey 2025:** 37,5%, peringkat 3 di bawah PostgreSQL dan MySQL.
+- **Masih aktif dikembangkan?** Ya. Versi 3.55.0 terbit pada 7 Desember 2026 (sqlite.org, per 24 Desember 2026). Pengembangnya berniat mendukung SQLite sampai tahun 2050.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak ada server yang perlu dipasang atau dikonfigurasi. PostgreSQL, misalnya, butuh proses server yang terus berjalan.
+- Mudah dipindahkan: formatnya sama di sistem 32-bit maupun 64-bit, jadi satu file bisa langsung dibuka di komputer lain.
+- Transaksinya ACID, dan tetap utuh walau program crash atau listrik padam di tengah jalan.
+- Library-nya kecil. Dengan semua fitur aktif, ukurannya bisa di bawah 900 KiB.
+- Kodenya public domain, jadi bebas dipakai untuk tujuan apa pun.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Hanya ada satu penulis pada satu waktu untuk setiap file database, walau pembacanya boleh banyak.
+- Tipe kolom longgar secara bawaan. Teks `'wxyz'` bisa masuk ke kolom `INTEGER` tanpa protes.
+- Foreign key tidak ditegakkan sampai kamu menyalakannya di setiap koneksi dengan `PRAGMA foreign_keys = ON;`.
+- Tidak punya `GRANT` dan `REVOKE`. Siapa yang boleh membuka data ditentukan oleh izin file di sistem operasi.
+- Berisiko kalau filenya ditaruh di filesystem jaringan, karena penguncian file di sana sering bermasalah dan bisa merusak database.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+SQLite cocok untuk:
+
+- Data yang disimpan di perangkat yang sama dengan aplikasinya.
+- Situs yang menerima kurang dari 100 ribu hit per hari. Dokumentasinya menyebut angka ini perkiraan yang hati-hati.
+- Belajar, demo, dan prototipe.
+
+Pilih database client/server seperti PostgreSQL kalau:
+
+- Aplikasi dan datanya berada di komputer yang berbeda.
+- Banyak proses harus menulis pada saat yang sama.
+- Datanya mendekati ukuran terabyte. Batas SQLite memang 281 TB, tetapi semuanya harus muat dalam satu file.
+
+## Contoh minimal
+
+Python membawa modul `sqlite3`, jadi kamu bisa mencobanya tanpa memasang database. Simpan sebagai `buku.py`:
+
+```python title="buku.py"
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE buku (id INTEGER PRIMARY KEY, judul TEXT, tahun INTEGER)")
+
+with con:
+    con.executemany(
+        "INSERT INTO buku (judul, tahun) VALUES (?, ?)",
+        [("Laskar Pelangi", 2005), ("Bumi Manusia", 1980), ("Cantik Itu Luka", 2002)],
+    )
+
+for judul, tahun in con.execute("SELECT judul, tahun FROM buku WHERE tahun > ? ORDER BY tahun", (2000,)):
+    print(tahun, judul)
+
+con.close()
+```
+
+Jalankan dengan `python buku.py`:
+
+```text
+2002 Cantik Itu Luka
+2005 Laskar Pelangi
+```
+
+`:memory:` membuat database sementara yang hilang saat program selesai. Ganti dengan nama file seperti `buku.db` kalau datanya ingin disimpan. Tanda `?` diisi oleh library, bukan dengan menyambung teks sendiri; cara ini melindungimu dari SQL injection.
+
+## Konsep kunci
+
+- **Embedded:** mesin database berjalan di dalam proses aplikasi. SQLite juga menyebutnya *serverless*, yang artinya berbeda dari layanan serverless di cloud.
+- **`sqlite3`:** program baris perintah untuk membuka dan mengolah file SQLite. Ia terpisah dari library-nya.
+- **Dot-command:** perintah khusus program `sqlite3`, misalnya `.tables`. Ini bukan SQL.
+- **Type affinity:** tipe yang disarankan untuk sebuah kolom, tetapi tidak dipaksakan.
+- **Tabel `STRICT`:** tabel yang menolak nilai dengan tipe yang salah.
+- **Transaksi:** sekumpulan perubahan yang masuk semua atau tidak sama sekali.
+- **WAL:** mode yang membuat pembaca dan penulis tidak saling menunggu. Penulisnya tetap satu.
+- **`PRAGMA`:** perintah untuk membaca atau mengubah pengaturan SQLite.
+
+<VersionNote version="3.37.0">
+Tabel `STRICT` tersedia sejak versi ini. Tambahkan kata `STRICT` di akhir `CREATE TABLE` kalau kamu ingin tipe kolom benar-benar ditegakkan.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu dasar database (tabel, baris, kunci) dan SQL sederhana seperti `SELECT` dan `INSERT`. Kalau contoh di atas terasa asing, mulai dari [Python](/languages/python/).
+
+Sesudah itu, baca [keanehan SQLite](https://sqlite.org/quirks.html) sebelum memindahkan kebiasaan dari database lain. Lalu pelajari transaksi, WAL, dan cara membuat backup. Jangan sekadar menyalin filenya saat ada transaksi yang berjalan, karena salinannya bisa rusak.
+
+## Alternatif
+
+- **DuckDB:** sama-sama berjalan di dalam aplikasi, tetapi dirancang untuk kueri analitik.
+- **PostgreSQL:** memakai model client/server, sehingga aplikasinya boleh berada di komputer lain, dan membaca data tidak menghalangi penulisan.
+
+## Sumber resmi
+
+- [Tentang SQLite](https://sqlite.org/about.html)
+- [Kapan memakai SQLite](https://sqlite.org/whentouse.html)
+- [Pemakai SQLite](https://sqlite.org/famous.html)
+- [SQLite tanpa server](https://sqlite.org/serverless.html)
+- [Database satu file](https://sqlite.org/onefile.html)
+- [Transaksi](https://sqlite.org/transactional.html)
+- [Hak cipta](https://sqlite.org/copyright.html)
+- [Keanehan SQLite](https://sqlite.org/quirks.html)
+- [Tabel STRICT](https://sqlite.org/stricttables.html)
+- [Foreign key](https://sqlite.org/foreignkeys.html)
+- [Fitur SQL yang tidak ada](https://sqlite.org/omitted.html)
+- [Tipe data](https://sqlite.org/datatype3.html)
+- [WAL](https://sqlite.org/wal.html)
+- [Program `sqlite3`](https://sqlite.org/cli.html)
+- [Penyebab file rusak](https://sqlite.org/howtocorrupt.html)
+- [Dukungan jangka panjang](https://sqlite.org/lts.html)
+- [Riwayat rilis](https://sqlite.org/changes.html)
+- [Modul `sqlite3` di Python](https://docs.python.org/3/library/sqlite3.html)
+- [Mengapa DuckDB](https://duckdb.org/why_duckdb)
+- [Arsitektur PostgreSQL](https://www.postgresql.org/docs/current/tutorial-arch.html)
+- [MVCC di PostgreSQL](https://www.postgresql.org/docs/current/mvcc-intro.html)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)

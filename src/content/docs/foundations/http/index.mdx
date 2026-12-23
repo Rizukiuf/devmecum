@@ -1,0 +1,204 @@
+---
+title: HTTP
+description: Pengenalan HTTP, protokol tanya-jawab antara klien dan server yang menjadi dasar web dan banyak API.
+tech: http
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.1, 2, dan 3"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/rfc/rfc9110.html
+  - https://www.rfc-editor.org/rfc/rfc9111.html
+  - https://www.rfc-editor.org/rfc/rfc9112.html
+  - https://www.rfc-editor.org/rfc/rfc9113.html
+  - https://www.rfc-editor.org/rfc/rfc9114.html
+  - https://www.rfc-editor.org/rfc/rfc9205.html
+  - https://www.rfc-editor.org/rfc/rfc6265.html
+  - https://www.rfc-editor.org/rfc/rfc6455.html
+  - https://www.rfc-editor.org/rfc/rfc10008.html
+  - https://datatracker.ietf.org/doc/rfc9110/
+  - https://datatracker.ietf.org/wg/httpbis/about/
+  - https://grpc.io/docs/what-is-grpc/faq/
+  - https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+  - https://docs.python.org/3/library/http.server.html
+  - https://w3techs.com/technologies/history_overview/site_element/all
+codeTested: true
+tags: [web, protokol, api, ietf]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Setiap kali kamu membuka halaman web, browser bertanya dan server menjawab. HTTP adalah aturan tanya-jawab itu: klien mengirim request, server membalas dengan response. Aturan yang sama dipakai aplikasi untuk saling bicara lewat API.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+HTTP sudah menjadi protokol utama World Wide Web sejak 1990. Pengirim request tidak harus browser; program apa pun yang memulai request termasuk klien.
+
+Banyak protokol lain juga menumpang di atasnya. Contohnya gRPC, yang berjalan di atas HTTP/2. IETF bahkan punya dokumen panduan khusus, RFC 9205, untuk orang yang membangun protokol di atas HTTP.
+
+## Popularitas dan status
+
+- **HTTP/2:** dipakai 34,6% situs web (W3Techs, 23 Desember 2026).
+- **HTTP/3:** dipakai 42,2% situs web, naik dari 36,4% pada 1 Desember 2025 (W3Techs).
+- **HTTPS sebagai protokol bawaan:** 91,6% situs web (W3Techs, 23 Desember 2026).
+- **Masih dikembangkan?** Ya. Spesifikasi intinya, RFC 9110, berstatus Internet Standard dan terbit pada Juni 2022. Method baru bernama QUERY menyusul lewat RFC 10008 pada Juni 2026. Perawatannya dipegang kelompok kerja HTTP di IETF.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Sudah dikenal luas, dan tersedia banyak klien, server, dan proxy yang siap pakai.
+- Caching sudah menjadi bagian dari rancangannya, sehingga latensi, pemakaian bandwidth, dan beban server bisa berkurang.
+- Setiap request bisa dipahami sendiri, tanpa server perlu mengingat request sebelumnya.
+- Method, kode status, dan header punya arti yang sama di HTTP/1.1, HTTP/2, dan HTTP/3. Yang berbeda adalah cara pesannya dikirim.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- `http://` polos tidak melindungi isi pesan. Pakai `https://`, yang mewajibkan koneksi diamankan dengan TLS.
+- Karena server tidak mengingat apa pun, sesi login butuh mekanisme tambahan seperti cookie.
+- Di HTTP/1.1, jawaban dalam satu koneksi harus dikirim sesuai urutan pertanyaannya, jadi satu jawaban lambat menahan yang lain.
+- HTTP/2 bisa menjalankan banyak request dalam satu koneksi, tetapi satu paket TCP yang hilang masih membuat semuanya tersendat. HTTP/3 mengatasinya dengan QUIC, yang berjalan di atas UDP.
+- Kurang pas untuk percakapan dua arah, karena klien harus terus bertanya untuk tahu ada kabar baru.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+HTTP cocok untuk:
+
+- Situs web dan API yang diakses banyak jenis klien.
+- Komunikasi berpola "klien meminta, server menjawab".
+- Data yang bisa disimpan sementara di cache.
+
+Pertimbangkan yang lain kalau:
+
+- Server perlu mengirim pesan kapan saja ke browser. WebSocket dibuat untuk itu.
+- Perangkatmu kecil, bandwidth-nya terbatas, dan polanya publish/subscribe. MQTT dirancang untuk keadaan seperti ini.
+
+## Contoh minimal
+
+Beginilah bentuk pesannya, disederhanakan. Klien mengirim:
+
+```http
+GET /kopi HTTP/1.1
+Host: kedai.example
+```
+
+Lalu server menjawab dengan kode status, header, baris kosong, dan isinya:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+
+Kopi tubruk, 12000
+```
+
+Mau melihatnya berjalan? Program Python ini membuat server kecil di komputermu, lalu bertanya dua kali kepadanya. Simpan sebagai `kedai.py`:
+
+```python title="kedai.py"
+from http.client import HTTPConnection
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
+
+MENU = {"/kopi": "Kopi tubruk, 12000"}
+
+
+class Kedai(BaseHTTPRequestHandler):
+    def do_GET(self):
+        isi = MENU.get(self.path)
+        self.send_response(200 if isi else 404)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write((isi or "Tidak ada di menu").encode())
+
+    def log_message(self, *args):
+        pass  # matikan log supaya keluarannya ringkas
+
+
+server = HTTPServer(("127.0.0.1", 0), Kedai)
+Thread(target=server.serve_forever, daemon=True).start()
+
+for path in ("/kopi", "/teh"):
+    klien = HTTPConnection("127.0.0.1", server.server_port)
+    klien.request("GET", path)
+    respons = klien.getresponse()
+    print(f"GET {path} -> {respons.status} {respons.reason}")
+    print(f"  {respons.getheader('Content-Type')}")
+    print(f"  {respons.read().decode()}")
+
+server.shutdown()
+```
+
+Jalankan dengan `python kedai.py`:
+
+```text
+GET /kopi -> 200 OK
+  text/plain; charset=utf-8
+  Kopi tubruk, 12000
+GET /teh -> 404 Not Found
+  text/plain; charset=utf-8
+  Tidak ada di menu
+```
+
+Modul `http.server` ini untuk belajar saja; dokumentasinya tidak menyarankannya untuk produksi.
+
+## Konsep kunci
+
+- **Resource:** sasaran sebuah request, misalnya halaman, gambar, atau data pesanan.
+- **Method:** maksud dari request. `GET` mengambil, `POST` mengirim data untuk diproses, `PUT` mengganti, `DELETE` menghapus.
+- **Kode status:** hasilnya dalam tiga angka. 2xx berhasil, 3xx dialihkan, 4xx ada yang salah di sisi klien, 5xx ada yang salah di server.
+- **Header:** keterangan tambahan yang dikirim sebelum isi pesan, seperti jenis isinya.
+- **Safe:** method yang hanya membaca, seperti `GET`.
+- **Idempotent:** diulang beberapa kali, efeknya tetap sama. `PUT` dan `DELETE` termasuk, `POST` tidak.
+- **Stateless:** server memahami setiap request tanpa bergantung pada request sebelumnya.
+- **Cookie:** data kecil yang dititipkan server lewat `Set-Cookie`, lalu dikirim balik oleh klien di request berikutnya.
+- **`Cache-Control`:** header pengatur cache. Hati-hati, `no-cache` tetap boleh disimpan asal dicek ulang ke server; yang melarang penyimpanan adalah `no-store`.
+
+<VersionNote version="HTTP/3">
+HTTP/3 memakai QUIC di atas UDP, bukan TCP. Kalau jaringan memblokir UDP, klien sebaiknya kembali ke versi HTTP yang memakai TCP.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Cukup paham gambaran besar jaringan komputer: apa itu klien, server, alamat, dan port. Port bawaan `http` adalah 80, sedangkan `https` 443.
+
+Sesudah ini, buka tab Network di developer tools browser dan amati request yang lewat. Lalu lanjut ke TLS, caching, dan desain REST API.
+
+## Alternatif
+
+Pilihannya tergantung kebutuhanmu:
+
+- **WebSocket:** percakapan dua arah lewat satu koneksi TCP. Perkenalannya (handshake) memakai HTTP.
+- **gRPC:** memanggil fungsi di server lain dengan streaming dua arah, dibangun di atas HTTP/2.
+- **MQTT:** protokol publish/subscribe yang ringan di atas TCP/IP.
+
+## Sumber resmi
+
+- [RFC 9110: semantik HTTP](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9111: caching](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [RFC 9205: membangun protokol di atas HTTP](https://www.rfc-editor.org/rfc/rfc9205.html)
+- [RFC 6265: cookie](https://www.rfc-editor.org/rfc/rfc6265.html)
+- [RFC 6455: WebSocket](https://www.rfc-editor.org/rfc/rfc6455.html)
+- [RFC 10008: method QUERY](https://www.rfc-editor.org/rfc/rfc10008.html)
+- [Status RFC 9110](https://datatracker.ietf.org/doc/rfc9110/)
+- [Kelompok kerja HTTP di IETF](https://datatracker.ietf.org/wg/httpbis/about/)
+- [FAQ gRPC](https://grpc.io/docs/what-is-grpc/faq/)
+- [Spesifikasi MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
+- [Modul `http.server` di Python](https://docs.python.org/3/library/http.server.html)
+- [W3Techs: elemen situs](https://w3techs.com/technologies/history_overview/site_element/all)
