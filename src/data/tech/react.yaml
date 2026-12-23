@@ -3,6 +3,8 @@ slug: react
 type: library
 domain: web-frontend
 template: B
+creator: Meta # sumber: https://react.dev/blog/2025/10/07/introducing-the-react-foundation
+firstRelease: 2013 # sumber: https://github.com/react/react/releases/tag/v0.3.0 (rilis publik pertama)
 license: MIT
 website: https://react.dev
 docs: https://react.dev/learn
