@@ -3,6 +3,7 @@ slug: sqlite
 type: database
 domain: database
 template: D
+firstRelease: 2000 # sumber: https://sqlite.org/chronology.html (1.0, 17 Agustus 2000)
 website: https://sqlite.org
 docs: https://sqlite.org/docs.html
 latestVersion: "3.55.0" # dari GitHub sqlite/sqlite (tag) per 24 Desember 2026

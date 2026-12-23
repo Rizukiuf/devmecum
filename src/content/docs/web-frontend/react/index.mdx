@@ -1,0 +1,207 @@
+---
+title: React
+description: Pengenalan React, library JavaScript untuk membangun antarmuka dari komponen, di web maupun aplikasi native.
+tech: react
+chapter: 1
+level: umum
+status: terbit
+techVersion: "19.3"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://react.dev/learn
+  - https://react.dev/learn/creating-a-react-app
+  - https://react.dev/learn/build-a-react-app-from-scratch
+  - https://react.dev/learn/add-react-to-an-existing-project
+  - https://react.dev/learn/render-and-commit
+  - https://react.dev/learn/describing-the-ui
+  - https://react.dev/learn/writing-markup-with-jsx
+  - https://react.dev/learn/you-might-not-need-an-effect
+  - https://react.dev/learn/typescript
+  - https://react.dev/learn/tutorial-tic-tac-toe
+  - https://react.dev/reference/rules
+  - https://react.dev/reference/react/hooks
+  - https://react.dev/reference/react/useState
+  - https://react.dev/community/versioning-policy
+  - https://react.dev/blog/2025/10/07/introducing-the-react-foundation
+  - https://react.dev/blog/2025/10/07/react-compiler-1
+  - https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
+  - https://react.dev/blog/2026/02/24/the-react-foundation
+  - https://github.com/react/react
+  - https://github.com/react/react/releases/tag/v19.3.1
+  - https://reactnative.dev/
+  - https://vite.dev/guide/
+  - https://vuejs.org/guide/introduction.html
+  - https://angular.dev/overview
+  - https://svelte.dev/docs/svelte/overview
+  - https://docs.solidjs.com/
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [ui, komponen, javascript, frontend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Bayangkan halaman web sebagai susunan balok: tombol, kartu, daftar, formulir. Dengan React, setiap balok kamu tulis sebagai komponen, yaitu fungsi JavaScript yang mengembalikan tampilan, lalu kamu rangkai menjadi halaman utuh. Saat datanya berubah, React yang memperbarui bagian layar yang perlu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+React dipakai untuk antarmuka yang interaktif, dari satu tombol di halaman lama sampai aplikasi penuh. Kamu tidak perlu menulis ulang situsmu; dokumentasinya punya panduan untuk menambahkan React ke sebagian halaman saja.
+
+Konsep yang sama juga terpakai di aplikasi Android dan iOS lewat React Native. Situs React Native menampilkan Microsoft Teams, Discord, dan Amazon Shopping sebagai contoh pemakainya.
+
+React awalnya dikembangkan di Meta. Sejak Februari 2026 pemiliknya adalah React Foundation, yayasan di bawah Linux Foundation, dengan Amazon, Meta, Microsoft, dan Vercel di antara anggota pendirinya.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 41,5% responden, peringkat 2 di kelompok teknologi web, di bawah Node.js (46,4%).
+- **Stack Overflow Developer Survey 2025:** 44,7% responden.
+- **Masih aktif dikembangkan?** Ya. Versi 19.3.1 terbit pada 14 Oktober 2026 (GitHub, per 24 Desember 2026).
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Deklaratif: kamu menulis seperti apa tampilannya untuk setiap keadaan, bukan langkah demi langkah cara mengubah halaman.
+- DOM hanya diubah di bagian yang hasilnya berbeda. Teks yang sedang diketik di sebuah `<input>` tidak hilang saat komponen di sekitarnya dirender ulang.
+- Bisa diadopsi bertahap di situs yang sudah berjalan.
+- Sebisa mungkin, perubahan yang merusak kode lama didahului peringatan di mode development, dan perbaikan keamanan juga diberikan ke versi mayor lama yang terdampak.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak membawa router atau pengambil data. Angular menyediakan router, form, dan dependency injection sekaligus, sedangkan di React kamu merangkainya sendiri atau memakai framework seperti Next.js.
+- Hook punya aturan yang harus dihafal: hanya boleh dipanggil di tingkat teratas komponen, tidak di dalam kondisi atau loop.
+- Perubahan state baru terlihat di render berikutnya. Membaca nilainya tepat sesudah memanggil fungsi `set` masih memberi nilai lama; dokumentasinya menandai ini sebagai jebakan.
+- Tidak semua hal butuh Effect. Dokumentasinya sampai menyediakan satu halaman khusus berisi contoh Effect yang sebaiknya dihapus.
+- React Server Components menambah kode yang berjalan di server dan harus dijaga. Pada Desember 2025 diumumkan celah bernilai CVSS 10,0 di sana. Aplikasi yang tidak memakai server tidak terdampak.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+React cocok untuk:
+
+- Antarmuka dengan banyak interaksi yang bisa dipecah menjadi komponen.
+- Menambahkan bagian interaktif ke situs yang sudah ada.
+- Aplikasi baru yang penuh, dengan bantuan framework seperti Next.js atau React Router.
+
+Pikirkan ulang kalau:
+
+- Kamu ingin router, form, dan perlengkapan lain datang dari satu paket. Angular menyediakannya.
+- Kamu butuh routing tetapi tidak ingin merangkai alat sendiri. Jangan mulai dari React polos; pakai framework.
+
+## Contoh minimal
+
+Contoh ini membuat dua tombol penghitung dari satu komponen. Kamu butuh Node.js 20.19 atau lebih baru di seri 20, atau 22.12 ke atas. Buat proyeknya dengan Vite:
+
+```sh
+npm create vite@latest hitung -- --template react
+cd hitung
+npm install
+```
+
+Ganti isi `src/App.jsx` dengan ini:
+
+```jsx title="src/App.jsx" {4}
+import { useState } from 'react';
+
+function Penghitung({ nama }) {
+  const [jumlah, setJumlah] = useState(0);
+
+  return (
+    <button onClick={() => setJumlah(jumlah + 1)}>
+      {nama}: {jumlah}
+    </button>
+  );
+}
+
+export default function App() {
+  return (
+    <main>
+      <h1>Dua penghitung</h1>
+      <Penghitung nama="Kopi" />
+      <Penghitung nama="Teh" />
+    </main>
+  );
+}
+```
+
+Jalankan `npm run dev`, lalu buka alamat yang ditampilkan, biasanya `http://localhost:5173`. Tombolnya mula-mula bertuliskan `Kopi: 0` dan `Teh: 0`. Sesudah tombol Kopi diklik dua kali dan Teh sekali, tulisannya menjadi:
+
+```text
+Kopi: 2
+Teh: 1
+```
+
+Komponennya satu, tetapi setiap pemakaian menyimpan hitungannya sendiri.
+
+## Konsep kunci
+
+- **Component:** fungsi JavaScript yang mengembalikan tampilan. Namanya selalu diawali huruf besar.
+- **JSX:** cara menulis tampilan mirip HTML di dalam JavaScript.
+- **Props:** data yang diberikan komponen induk ke anaknya, seperti `nama` di contoh.
+- **State:** data yang diingat sebuah komponen. Mengubahnya membuat komponen dirender ulang.
+- **Hook:** fungsi berawalan `use`, seperti `useState`, yang memberi komponen akses ke fitur React.
+- **Render dan commit:** React memanggil komponen untuk menghitung tampilan baru, lalu menerapkan perbedaannya ke DOM.
+- **Key:** penanda unik untuk setiap elemen dalam sebuah daftar.
+- **Effect:** cara menghubungkan komponen dengan hal di luar React, misalnya jaringan.
+
+<VersionNote version="React Compiler 1.0">
+Sejak Oktober 2025 React punya compiler opsional yang melakukan memoization otomatis saat build, jadi `useMemo` dan `useCallback` lebih jarang perlu ditulis tangan. Compiler ini mendukung React 17 ke atas.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu JavaScript, terutama fungsi, array dengan `map()`, destructuring, dan `import`/`export`, karena contoh di dokumentasi React memakainya terus.
+
+Sesudah contoh di atas, kerjakan [tutorial tic-tac-toe](https://react.dev/learn/tutorial-tic-tac-toe) yang tidak menuntut pengalaman React. Lalu coba salah satu framework. TypeScript bisa menyusul; React mendukungnya, tetapi tidak mewajibkannya.
+
+## Alternatif
+
+- **Vue:** memakai template di atas HTML dan melacak perubahan state secara otomatis.
+- **Angular:** framework dari tim di Google, dengan router, form, dan dependency injection bawaan.
+- **Svelte:** compiler yang mengubah komponen menjadi JavaScript yang ringkas.
+- **SolidJS:** juga memakai JSX, tetapi fungsi komponennya hanya berjalan sekali.
+
+## Sumber resmi
+
+- [Mulai belajar React](https://react.dev/learn)
+- [Membuat aplikasi React](https://react.dev/learn/creating-a-react-app)
+- [Membangun aplikasi React dari nol](https://react.dev/learn/build-a-react-app-from-scratch)
+- [Menambahkan React ke proyek yang ada](https://react.dev/learn/add-react-to-an-existing-project)
+- [Render dan commit](https://react.dev/learn/render-and-commit)
+- [Menggambarkan UI](https://react.dev/learn/describing-the-ui)
+- [Menulis markup dengan JSX](https://react.dev/learn/writing-markup-with-jsx)
+- [Kapan tidak butuh Effect](https://react.dev/learn/you-might-not-need-an-effect)
+- [React dengan TypeScript](https://react.dev/learn/typescript)
+- [Tutorial tic-tac-toe](https://react.dev/learn/tutorial-tic-tac-toe)
+- [Aturan React](https://react.dev/reference/rules)
+- [Referensi Hook](https://react.dev/reference/react/hooks)
+- [Referensi `useState`](https://react.dev/reference/react/useState)
+- [Kebijakan versi](https://react.dev/community/versioning-policy)
+- [Pengumuman React Foundation](https://react.dev/blog/2025/10/07/introducing-the-react-foundation)
+- [React Compiler 1.0](https://react.dev/blog/2025/10/07/react-compiler-1)
+- [Celah keamanan React Server Components](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components)
+- [React Foundation resmi berdiri](https://react.dev/blog/2026/02/24/the-react-foundation)
+- [Repositori React](https://github.com/react/react)
+- [Rilis 19.3.1](https://github.com/react/react/releases/tag/v19.3.1)
+- [React Native](https://reactnative.dev/)
+- [Panduan Vite](https://vite.dev/guide/)
+- [Pengantar Vue](https://vuejs.org/guide/introduction.html)
+- [Ikhtisar Angular](https://angular.dev/overview)
+- [Ikhtisar Svelte](https://svelte.dev/docs/svelte/overview)
+- [Dokumentasi SolidJS](https://docs.solidjs.com/)
+- [Stack Overflow Developer Survey 2026: teknologi web](https://survey.stackoverflow.co/2026/technology/data/web-framework)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
