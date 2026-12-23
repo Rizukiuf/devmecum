@@ -41,6 +41,18 @@ Satu bukti dari kolom "Terpenuhi bila" sudah cukup. Sumber angka (survei, statis
 
 **Kenaikan unduhan selalu dibandingkan dengan paket pembanding**, yaitu paket besar di registri yang sama yang surveinya stabil pada periode itu. Tanpa pembanding, hampir semua paket terlihat naik: dari November 2025 ke November 2026 unduhan npm `next` naik ×6,4, padahal surveinya tetap (20,8% lalu 20,6%). Untuk periode itu, tren `naik` berarti kenaikan di atas ×8,0 (6,4 × 1,25). Penurunan ≥ 15% dihitung langsung, tanpa pembanding.
 
+Pembanding dan ambang per registri untuk November 2025 ke November 2026:
+
+| Registri | Pembanding | Kenaikannya | `naik` mulai dari | Sumber dua titik data |
+|---|---|---|---|---|
+| npm | `next` | ×6,4 | ×8,0 | `https://api.npmjs.org/downloads/point/<rentang>/<paket>` |
+| PyPI | `django` (survei 12,6% lalu 11,3%) | ×1,5 | ×1,88 | dataset publik ClickPy, `https://clickpy.clickhouse.com/dashboard/<paket>` |
+
+Dua hal yang sering menyesatkan saat membaca unduhan:
+
+- **Paket yang dipecah** dinilai dari paket intinya. Contohnya `apache-airflow-core`, bukan `apache-airflow`, karena unduhan paket lama turun hanya akibat pemecahan itu.
+- **Dua registri yang berlawanan arah** (satu `naik`, satu `turun`) menghasilkan `stabil`, dan keduanya dicatat di komentar.
+
 Konsep dan disiplin (templat E) dinilai dari seberapa luas dipraktikkan atau diajarkan. Tanpa bukti kuantitatif, nilainya `mapan` dan `stabil`, dengan alasan tertulis.
 
 ## Format bukti
