@@ -130,11 +130,14 @@ test('classifyLink: 302/303/307 (sementara) → ok, berapa pun tujuannya', () =>
   }
 });
 
-test('classifyLink: 404, 410, ENOTFOUND, ECONNREFUSED → mati', () => {
+test('classifyLink: 404, 410, ENOTFOUND → mati', () => {
   expect(classifyLink({ status: 404 })).toBe('mati');
   expect(classifyLink({ status: 410 })).toBe('mati');
   expect(classifyLink({ errorCode: 'ENOTFOUND' })).toBe('mati');
-  expect(classifyLink({ errorCode: 'ECONNREFUSED' })).toBe('mati');
+});
+
+test('classifyLink: ECONNREFUSED → tak-pasti (situs hidup bisa menolak runner CI)', () => {
+  expect(classifyLink({ errorCode: 'ECONNREFUSED' })).toBe('tak-pasti');
 });
 
 test('classifyLink: situs pemblokir bot dan masalah sementara → tak-pasti, tidak pernah mati', () => {

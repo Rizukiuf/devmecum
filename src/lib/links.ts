@@ -111,12 +111,13 @@ function sameUrl(a: string, b: string): boolean {
  * - 301/308 dengan `location` ke URL lain → `pindah`. Bila `url` diberikan dan
  *   `location` menunjuk URL yang sama (garis miring penutup, jangkar) → `ok`.
  *   Tanpa `location` → `tak-pasti`.
- * - 404, 410, `ENOTFOUND`, `ECONNREFUSED` → `mati`.
- * - Sisanya (401, 403, 429, 5xx, kehabisan waktu, galat TLS, …) → `tak-pasti`:
- *   situs yang memblokir bot tidak boleh dilaporkan mati.
+ * - 404, 410, `ENOTFOUND` → `mati`.
+ * - Sisanya (401, 403, 429, 5xx, `ECONNREFUSED`, kehabisan waktu, galat TLS, …) →
+ *   `tak-pasti`: situs yang memblokir bot tidak boleh dilaporkan mati (tiobe.com
+ *   menolak koneksi runner CI pada Desember 2026 padahal situsnya hidup).
  */
 export function classifyLink(r: { status?: number; location?: string; errorCode?: string; url?: string }): LinkStatus {
-  if (r.status === undefined) return r.errorCode === 'ENOTFOUND' || r.errorCode === 'ECONNREFUSED' ? 'mati' : 'tak-pasti';
+  if (r.status === undefined) return r.errorCode === 'ENOTFOUND' ? 'mati' : 'tak-pasti';
   const { status } = r;
   if (status >= 200 && status < 300) return 'ok';
   if (status === 301 || status === 308) {
