@@ -1,7 +1,7 @@
 name: Encoding dan Unicode
-slug: encoding-dan-unicode
+slug: encoding-and-unicode
 type: standard
-domain: fondasi
+domain: foundations
 template: E
 website: https://www.unicode.org/standard/standard.html
 docs: https://www.rfc-editor.org/rfc/rfc3629.html

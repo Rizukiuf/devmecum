@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const CARD = 'article.dm-catalog-card';
-const URL = '/katalog/';
+const URL = '/catalog/';
 
 const filter = (page: Page) => page.locator('dm-catalog-filter');
 const card = (page: Page, slug: string) => page.locator(`${CARD}[data-slug="${slug}"]`);
@@ -50,7 +50,7 @@ test.describe('tanpa JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('tanpa JavaScript semua kartu tampil', async ({ page }) => {
-    const res = await page.goto(`${URL}?domain=fondasi`);
+    const res = await page.goto(`${URL}?domain=foundations`);
     expect(res?.status()).toBe(200);
     const total = await page.locator(CARD).count();
     expect(total).toBeGreaterThan(0);
@@ -70,7 +70,7 @@ test('filter kematangan', async ({ page }) => {
   const stages = (await visibleCards(page)).map((item) => item.tingkat);
   expect(stages.length).toBeGreaterThan(0);
   expect(new Set(stages)).toEqual(new Set(['0']));
-  await expect(page).toHaveURL(/\/katalog\/\?tingkat=0$/);
+  await expect(page).toHaveURL(/\/catalog\/\?tingkat=0$/);
 });
 
 test('filter domain menyaring kartu dan URL', async ({ page }) => {
@@ -82,9 +82,9 @@ test('filter domain menyaring kartu dan URL', async ({ page }) => {
 
   await expect(card(page, 'uji-komponen')).toBeVisible();
   await expect(card(page, 'python')).toBeHidden();
-  await expect(page).toHaveURL(/\/katalog\/\?domain=fondasi$/);
-  expect(new Set((await visibleCards(page)).map((item) => item.domain))).toEqual(new Set(['fondasi']));
-  const shown = await page.locator(`${CARD}[data-domain="fondasi"]`).count();
+  await expect(page).toHaveURL(/\/catalog\/\?domain=foundations$/);
+  expect(new Set((await visibleCards(page)).map((item) => item.domain))).toEqual(new Set(['foundations']));
+  const shown = await page.locator(`${CARD}[data-domain="foundations"]`).count();
   await expect(counter(page)).toHaveText(`Menampilkan ${shown} dari ${total} teknologi`);
 });
 
@@ -118,13 +118,13 @@ test('cari nama', async ({ page }) => {
   await expect(card(page, 'python')).toBeVisible();
   await expect(card(page, 'uji-komponen')).toBeHidden();
   await expect(card(page, 'uji-terdaftar')).toBeHidden();
-  await expect(page).toHaveURL(/\/katalog\/\?q=pyt$/);
+  await expect(page).toHaveURL(/\/catalog\/\?q=pyt$/);
   await expectVisibleMatchSearch(page, 'pyt');
 
   await filter(page).getByRole('button', { name: 'Atur ulang' }).click();
   await expect(page.locator(`${CARD}:visible`)).toHaveCount(total);
   await expect(filter(page).getByLabel('Cari nama')).toHaveValue('');
-  await expect(page).toHaveURL(/\/katalog\/$/);
+  await expect(page).toHaveURL(/\/catalog\/$/);
 });
 
 test('tanpa hasil', async ({ page }) => {
@@ -187,14 +187,14 @@ test('formulir bisa dipakai dengan papan ketik', async ({ page }) => {
   await expectVisibleMatchSearch(page, 'pyt');
   // Enter di kotak pencarian tidak memuat ulang halaman.
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/katalog\/\?q=pyt$/);
+  await expect(page).toHaveURL(/\/catalog\/\?q=pyt$/);
 
   await page.keyboard.press('Tab');
   const reset = filter(page).getByRole('button', { name: 'Atur ulang' });
   await expect(reset).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator(`${CARD}:visible`)).toHaveCount(total);
-  await expect(page).toHaveURL(/\/katalog\/$/);
+  await expect(page).toHaveURL(/\/catalog\/$/);
 });
 
 test('kartu menampilkan bintang GitHub ringkas bila datanya ada', async ({ page }) => {
@@ -295,7 +295,7 @@ test('tampilan ringkas: ubin, alamat, dan seluruh ubin bisa diklik', async ({ pa
   await page.goto(URL);
   const python = card(page, 'python');
   await filter(page).getByLabel('Tampilan ringkas').check();
-  await expect(page).toHaveURL(/\/katalog\/\?tampilan=tabel$/);
+  await expect(page).toHaveURL(/\/catalog\/\?tampilan=tabel$/);
   await expect(python.locator('.dm-tile')).toHaveText('Py');
   await expect(python.locator('.dm-catalog-links')).toBeHidden();
 
@@ -309,5 +309,5 @@ test('tampilan ringkas: ubin, alamat, dan seluruh ubin bisa diklik', async ({ pa
   await expect(filter(page).getByLabel('Tampilan ringkas')).toBeChecked();
   await expect(python.locator('.dm-catalog-links')).toBeHidden();
   await python.click({ position: { x: 10, y: 10 } });
-  await expect(page).toHaveURL(/\/bahasa\/python\/$/);
+  await expect(page).toHaveURL(/\/languages\/python\/$/);
 });

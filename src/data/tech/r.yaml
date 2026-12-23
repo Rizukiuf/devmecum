@@ -1,7 +1,7 @@
 name: R
 slug: r
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: GPL-2.0-only OR GPL-3.0-only # sumber: https://cran.r-project.org/doc/FAQ/R-FAQ.html ("GNU General Public License (GPL), version 2 or version 3")
 website: https://www.r-project.org

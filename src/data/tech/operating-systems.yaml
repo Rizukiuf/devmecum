@@ -1,11 +1,11 @@
 name: Sistem operasi dan proses
-slug: sistem-operasi
+slug: operating-systems
 type: concept
-domain: fondasi
+domain: foundations
 template: E
 website: https://csed.acm.org/operating-systems/
 docs: https://csed.acm.org/operating-systems/
-requires: [cara-kerja-komputer]
+requires: [how-computers-work]
 alternatives: []
 tags: [sistem-operasi, proses, memori, penjadwalan]
 adoption: mapan # bawaan rubrik: konsep fondasi tanpa bukti kuantitatif; rujukan ACM/IEEE-CS/AAAI CS2023, area Operating Systems https://csed.acm.org/operating-systems/

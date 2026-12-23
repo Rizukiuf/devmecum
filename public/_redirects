@@ -1,0 +1,12 @@
+# Alamat lama berbahasa Indonesia (sebelum Desember 2026). Jangan dihapus:
+# tautan dan hasil pencarian yang sudah beredar masih menunjuk ke sini.
+/fondasi /foundations/ 301
+/bahasa /languages/ 301
+/keamanan /security/ 301
+/arsitektur /architecture/ 301
+/katalog /catalog/ 301
+/fondasi/* /foundations/:splat 301
+/bahasa/* /languages/:splat 301
+/keamanan/* /security/:splat 301
+/arsitektur/* /architecture/:splat 301
+/katalog/* /catalog/:splat 301

@@ -15,7 +15,7 @@ export function activeLocales(): string[] {
   return [DEFAULT_LOCALE, ...others];
 }
 
-/** Memisahkan awalan bahasa dari alamat (`/en/katalog/`) atau path berkas (`en/index.mdx`). */
+/** Memisahkan awalan bahasa dari alamat (`/en/catalog/`) atau path berkas (`en/index.mdx`). */
 export function splitLocale(path: string): { locale: string; rest: string } {
   const match = /^(\/?)([^/]+)(?:\/(.*))?$/.exec(path);
   const code = match?.[2];

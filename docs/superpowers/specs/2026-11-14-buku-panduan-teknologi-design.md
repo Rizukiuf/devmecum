@@ -298,7 +298,7 @@ devmecum/
 ├── src/
 │   ├── content.config.ts         # skema frontmatter dan data
 │   ├── content/docs/             # SEMUA materi, satu folder per domain
-│   │   └── bahasa/python/
+│   │   └── languages/python/
 │   │       ├── index.mdx         # halaman Ringkasan
 │   │       ├── 02-pengenalan/…
 │   │       └── …

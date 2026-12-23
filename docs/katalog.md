@@ -4,41 +4,41 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 
 ## Aturan
 
-- **Sumber:** benih di Lampiran A rancangan (`docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md`), kecuali baris "Lintas topik: karier" yang menjadi bagian lintas topik M3. Entri bercatatan "Tambahan" berasal dari pelengkapan sesuai §14: masih dipakai industri atau penting untuk belajar, dan punya dokumentasi resmi. Entri konsep (`concept`) cukup bila ada rujukan otoritatif, misalnya badan standar, spesifikasi, atau panduan yang diakui. Pemilik boleh mencoret entri "Tambahan" saat meninjau; dari 440 entri, sekitar 318 berasal dari benih dan 122 adalah tambahan. Benih "Assembly" sengaja tidak didaftarkan: ia bukan satu bahasa atau standar, jadi tidak punya rujukan otoritatif tunggal. Topiknya dicakup `cara-kerja-komputer`.
+- **Sumber:** benih di Lampiran A rancangan (`docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md`), kecuali baris "Lintas topik: karier" yang menjadi bagian lintas topik M3. Entri bercatatan "Tambahan" berasal dari pelengkapan sesuai §14: masih dipakai industri atau penting untuk belajar, dan punya dokumentasi resmi. Entri konsep (`concept`) cukup bila ada rujukan otoritatif, misalnya badan standar, spesifikasi, atau panduan yang diakui. Pemilik boleh mencoret entri "Tambahan" saat meninjau; dari 440 entri, sekitar 318 berasal dari benih dan 122 adalah tambahan. Benih "Assembly" sengaja tidak didaftarkan: ia bukan satu bahasa atau standar, jadi tidak punya rujukan otoritatif tunggal. Topiknya dicakup `how-computers-work`.
 - **Dipisah** bila tiap bagian punya dokumentasi dan rilis sendiri (misalnya Svelte dan SvelteKit). **Disatukan** bila konsep selalu dibahas bersama (misalnya TDD dan BDD).
-- **Slug** huruf kecil dan tanda hubung, unik di seluruh katalog, tidak berawalan `uji-`.
+- **Slug** berbahasa Inggris karena menjadi alamat halaman di semua bahasa; huruf kecil dan tanda hubung, unik di seluruh katalog, tidak berawalan `uji-`.
 - **`type`** salah satu dari `language`, `framework`, `library`, `tool`, `platform`, `database`, `concept`, `standard`.
 - **Templat bawaan menurut `type`:** `language` A; `framework` dan `library` B; `tool` dan `platform` C; `database` D; `concept` dan `standard` E. Pengecualian ditulis di kolom Catatan.
 - Kolom `domain` tidak ada karena tiap tabel mewakili satu domain.
 - "Calon adopsi warisan" atau "calon adopsi mapan" hanyalah dugaan awal; nilai adopsi ditentukan lewat `docs/rubrik-adopsi.md` saat entri didaftarkan.
 
-## Fondasi (fondasi)
+## Fondasi (foundations)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `cara-kerja-komputer` | Cara kerja komputer | concept | E | Dipisah dari sistem bilangan |
-| `sistem-bilangan` | Sistem bilangan | concept | E | Biner, heksadesimal, representasi bilangan |
-| `logika-dan-algoritma` | Logika dan algoritma | concept | E |  |
-| `struktur-data` | Struktur data | concept | E |  |
-| `kompleksitas-big-o` | Kompleksitas (Big-O) | concept | E |  |
-| `paradigma-pemrograman` | Paradigma pemrograman | concept | E |  |
-| `sistem-operasi` | Sistem operasi dan proses | concept | E |  |
-| `jaringan-komputer` | Jaringan komputer | concept | E |  |
+| `how-computers-work` | Cara kerja komputer | concept | E | Dipisah dari sistem bilangan |
+| `number-systems` | Sistem bilangan | concept | E | Biner, heksadesimal, representasi bilangan |
+| `logic-and-algorithms` | Logika dan algoritma | concept | E |  |
+| `data-structures` | Struktur data | concept | E |  |
+| `big-o-complexity` | Kompleksitas (Big-O) | concept | E |  |
+| `programming-paradigms` | Paradigma pemrograman | concept | E |  |
+| `operating-systems` | Sistem operasi dan proses | concept | E |  |
+| `computer-networks` | Jaringan komputer | concept | E |  |
 | `http` | HTTP | standard | E |  |
-| `terminal-dan-shell` | Terminal dan shell | concept | E | Konsep; alat spesifik ada di domain tools |
+| `terminal-and-shell` | Terminal dan shell | concept | E | Konsep; alat spesifik ada di domain tools |
 | `regular-expression` | Regular expression | concept | E |  |
-| `encoding-dan-unicode` | Encoding dan Unicode | standard | E |  |
+| `encoding-and-unicode` | Encoding dan Unicode | standard | E |  |
 | `oop` | Pemrograman berorientasi objek (OOP) | concept | E | Dipisah dari SOLID |
 | `solid` | Prinsip SOLID | concept | E |  |
 | `clean-code` | Clean code | concept | E |  |
 | `tcp-ip` | TCP/IP | standard | E | Tambahan; fondasi jaringan |
 | `dns` | DNS | standard | E | Tambahan |
 | `json` | JSON | standard | E | Tambahan; format tukar data paling umum |
-| `kompilator-dan-interpreter` | Kompilator dan interpreter | concept | E | Tambahan |
-| `konkurensi-dan-paralelisme` | Konkurensi dan paralelisme | concept | E | Tambahan |
-| `matematika-diskret` | Matematika diskret | concept | E | Tambahan; dasar logika, graf, dan kombinatorik |
+| `compilers-and-interpreters` | Kompilator dan interpreter | concept | E | Tambahan |
+| `concurrency-and-parallelism` | Konkurensi dan paralelisme | concept | E | Tambahan |
+| `discrete-mathematics` | Matematika diskret | concept | E | Tambahan; dasar logika, graf, dan kombinatorik |
 
-## Bahasa pemrograman (bahasa)
+## Bahasa pemrograman (languages)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
@@ -85,8 +85,8 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `css` | CSS | standard | B | Pengecualian: templat B, bukan E |
 | `tailwind-css` | Tailwind CSS | framework | B |  |
 | `web-api-dom` | Web API dan DOM | standard | B | Pengecualian: templat B karena berupa API yang dipakai langsung |
-| `aksesibilitas-web` | Aksesibilitas web | standard | E | WCAG dan WAI-ARIA |
-| `performa-web` | Performa web dan Core Web Vitals | concept | E |  |
+| `web-accessibility` | Aksesibilitas web | standard | E | WCAG dan WAI-ARIA |
+| `web-performance` | Performa web dan Core Web Vitals | concept | E |  |
 | `react` | React | library | B |  |
 | `nextjs` | Next.js | framework | B |  |
 | `vue` | Vue | framework | B |  |
@@ -115,7 +115,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `web-components` | Web Components | standard | E | Tambahan |
 | `threejs` | Three.js | library | B | Tambahan |
 | `d3` | D3.js | library | B | Tambahan; visualisasi data di web |
-| `desain-responsif` | Desain responsif | concept | E | Tambahan |
+| `responsive-design` | Desain responsif | concept | E | Tambahan |
 
 ## Web backend dan API (web-backend)
 
@@ -139,7 +139,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `fiber` | Fiber | framework | B |  |
 | `ruby-on-rails` | Ruby on Rails | framework | B |  |
 | `phoenix` | Phoenix | framework | B |  |
-| `desain-rest-api` | Desain REST API | concept | E | Desain API umum ada di arsitektur |
+| `rest-api-design` | Desain REST API | concept | E | Desain API umum ada di arsitektur |
 | `graphql` | GraphQL | standard | E |  |
 | `grpc` | gRPC | framework | B |  |
 | `websocket` | WebSocket | standard | E |  |
@@ -172,7 +172,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `kotlin-multiplatform` | Kotlin Multiplatform | framework | B |  |
 | `ionic` | Ionic | framework | B | Dipisah dari Capacitor |
 | `capacitor` | Capacitor | framework | B |  |
-| `publikasi-aplikasi-mobile` | Publikasi ke Play Store dan App Store | concept | E | Disatukan |
+| `mobile-app-publishing` | Publikasi ke Play Store dan App Store | concept | E | Disatukan |
 | `uikit` | UIKit | framework | B | Tambahan; calon adopsi mapan |
 | `fastlane` | fastlane | tool | C | Tambahan |
 | `cordova` | Apache Cordova | framework | B | Tambahan; calon adopsi warisan |
@@ -199,7 +199,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `dasar-basis-data` | Dasar basis data dan pemodelan | concept | E |  |
+| `database-fundamentals` | Dasar basis data dan pemodelan | concept | E |  |
 | `postgresql` | PostgreSQL | database | D |  |
 | `mysql` | MySQL | database | D | Dipisah dari MariaDB |
 | `mariadb` | MariaDB | database | D |  |
@@ -245,7 +245,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `seaborn` | Seaborn | library | B |  |
 | `plotly` | Plotly | library | B |  |
 | `jupyter` | Jupyter | tool | C |  |
-| `statistika-data` | Statistika untuk data | concept | E |  |
+| `statistics-for-data` | Statistika untuk data | concept | E |  |
 | `apache-spark` | Apache Spark | framework | B |  |
 | `apache-kafka` | Apache Kafka | platform | C |  |
 | `apache-airflow` | Apache Airflow | tool | C |  |
@@ -264,22 +264,22 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `apache-parquet` | Apache Parquet | standard | E | Tambahan |
 | `hadoop` | Apache Hadoop | platform | C | Tambahan; calon adopsi warisan |
 | `streamlit` | Streamlit | framework | B | Tambahan |
-| `etl-dan-elt` | ETL dan ELT | concept | E | Tambahan |
+| `etl-and-elt` | ETL dan ELT | concept | E | Tambahan |
 | `data-warehouse-lakehouse` | Data warehouse dan lakehouse | concept | E | Tambahan |
 
 ## AI dan machine learning (ai-ml)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `matematika-ml` | Matematika untuk ML | concept | E |  |
-| `machine-learning-dasar` | Dasar machine learning | concept | E | Tambahan |
+| `math-for-ml` | Matematika untuk ML | concept | E |  |
+| `machine-learning-fundamentals` | Dasar machine learning | concept | E | Tambahan |
 | `scikit-learn` | scikit-learn | library | B |  |
 | `xgboost` | XGBoost | library | B |  |
 | `lightgbm` | LightGBM | library | B |  |
 | `catboost` | CatBoost | library | B |  |
 | `feature-engineering` | Feature engineering | concept | E |  |
-| `evaluasi-model-ml` | Evaluasi model ML | concept | E | Tambahan |
-| `dasar-deep-learning` | Dasar deep learning | concept | E |  |
+| `ml-model-evaluation` | Evaluasi model ML | concept | E | Tambahan |
+| `deep-learning-fundamentals` | Dasar deep learning | concept | E |  |
 | `pytorch` | PyTorch | framework | B |  |
 | `tensorflow` | TensorFlow | framework | B | Dipisah dari Keras |
 | `keras` | Keras | framework | B |  |
@@ -290,37 +290,37 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `yolo` | YOLO | framework | B |  |
 | `vision-transformer` | Vision Transformer (ViT) | concept | E |  |
 | `nlp` | NLP | concept | E | Dipisah dari arsitektur Transformer |
-| `arsitektur-transformer` | Arsitektur Transformer | concept | E |  |
+| `transformer-architecture` | Arsitektur Transformer | concept | E |  |
 | `hugging-face` | Hugging Face | platform | C | Termasuk pustaka Transformers |
 | `time-series` | Time series | concept | E |  |
-| `sistem-rekomendasi` | Sistem rekomendasi | concept | E |  |
+| `recommender-systems` | Sistem rekomendasi | concept | E |  |
 | `reinforcement-learning` | Reinforcement learning | concept | E |  |
 | `mlflow` | MLflow | tool | C |  |
 | `dvc` | DVC | tool | C |  |
 | `kubeflow` | Kubeflow | platform | C |  |
 | `onnx` | ONNX | standard | E |  |
-| `kuantisasi-model` | Kuantisasi model | concept | E | Dipisah dari model serving |
+| `model-quantization` | Kuantisasi model | concept | E | Dipisah dari model serving |
 | `model-serving` | Model serving | concept | E |  |
 | `mlops` | MLOps | concept | E | Tambahan |
-| `model-difusi` | Model difusi | concept | E | Tambahan |
+| `diffusion-models` | Model difusi | concept | E | Tambahan |
 | `spacy` | spaCy | library | B | Tambahan |
 
 ## Generative AI dan LLM (genai)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `cara-kerja-llm` | Cara kerja LLM | concept | E |  |
+| `how-llms-work` | Cara kerja LLM | concept | E |  |
 | `prompt-engineering` | Prompt engineering | concept | E | Dipisah dari context engineering |
 | `context-engineering` | Context engineering | concept | E |  |
 | `claude-api` | Claude API | platform | C | API model; dipisah per penyedia |
 | `openai-api` | OpenAI API | platform | C |  |
 | `gemini-api` | Gemini API | platform | C |  |
-| `model-open-weight` | Model open-weight | concept | E | Llama, Mistral, Qwen, dan sejenisnya |
+| `open-weight-models` | Model open-weight | concept | E | Llama, Mistral, Qwen, dan sejenisnya |
 | `embeddings-vector-search` | Embeddings dan vector search | concept | E | Disatukan |
 | `rag` | Retrieval-Augmented Generation (RAG) | concept | E |  |
 | `fine-tuning-llm` | Fine-tuning LLM | concept | E | Dipisah dari LoRA dan QLoRA |
 | `lora-qlora` | LoRA dan QLoRA | concept | E |  |
-| `agen-ai` | Agen AI dan tool use | concept | E |  |
+| `ai-agents` | Agen AI dan tool use | concept | E |  |
 | `model-context-protocol` | Model Context Protocol (MCP) | standard | E |  |
 | `langchain` | LangChain | framework | B | Dipisah dari LangGraph |
 | `langgraph` | LangGraph | framework | B |  |
@@ -329,12 +329,12 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `pydantic-ai` | Pydantic AI | framework | B |  |
 | `claude-agent-sdk` | Claude Agent SDK | library | B |  |
 | `openai-agents-sdk` | OpenAI Agents SDK | library | B |  |
-| `evaluasi-llm` | Evaluasi LLM | concept | E |  |
-| `keamanan-llm` | Keamanan LLM | concept | E | Prompt injection dan sejenisnya; keamanan aplikasi AI umum ada di domain keamanan |
+| `llm-evaluation` | Evaluasi LLM | concept | E |  |
+| `llm-security` | Keamanan LLM | concept | E | Prompt injection dan sejenisnya; keamanan aplikasi AI umum ada di domain keamanan |
 | `ollama` | Ollama | tool | C |  |
 | `llama-cpp` | llama.cpp | library | B |  |
 | `vllm` | vLLM | framework | B |  |
-| `model-multimodal` | Model multimodal | concept | E |  |
+| `multimodal-models` | Model multimodal | concept | E |  |
 | `structured-output-llm` | Structured output LLM | concept | E | Tambahan |
 | `dspy` | DSPy | framework | B | Tambahan |
 | `a2a` | Agent2Agent Protocol (A2A) | standard | E | Tambahan |
@@ -343,7 +343,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `konsep-cloud` | Konsep cloud | concept | E |  |
+| `cloud-concepts` | Konsep cloud | concept | E |  |
 | `aws` | Amazon Web Services (AWS) | platform | C |  |
 | `google-cloud` | Google Cloud | platform | C |  |
 | `azure` | Microsoft Azure | platform | C |  |
@@ -398,22 +398,22 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `gitops` | GitOps | concept | E | Tambahan |
 | `observability` | Observability | concept | E | Tambahan |
 
-## Keamanan (keamanan)
+## Keamanan (security)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `dasar-keamanan-informasi` | Dasar keamanan informasi | concept | E |  |
+| `information-security-fundamentals` | Dasar keamanan informasi | concept | E |  |
 | `owasp-top-10` | OWASP Top 10 | standard | E |  |
-| `kriptografi-terapan` | Kriptografi terapan | concept | E |  |
+| `applied-cryptography` | Kriptografi terapan | concept | E |  |
 | `identity-access-management` | Identitas dan akses (IAM) | concept | E |  |
 | `secure-coding` | Secure coding | concept | E |  |
-| `keamanan-jaringan` | Keamanan jaringan | concept | E |  |
-| `keamanan-cloud` | Keamanan cloud | concept | E |  |
+| `network-security` | Keamanan jaringan | concept | E |  |
+| `cloud-security` | Keamanan cloud | concept | E |  |
 | `devsecops` | DevSecOps | concept | E | Dipisah dari keamanan supply chain |
-| `keamanan-supply-chain` | Keamanan supply chain | concept | E |  |
-| `manajemen-secret` | Manajemen secret | concept | E |  |
-| `pentest-etis` | Dasar pengujian penetrasi yang etis | concept | E |  |
-| `keamanan-aplikasi-ai` | Keamanan aplikasi AI | concept | E | Beririsan dengan keamanan-llm |
+| `supply-chain-security` | Keamanan supply chain | concept | E |  |
+| `secrets-management` | Manajemen secret | concept | E |  |
+| `ethical-pentesting` | Dasar pengujian penetrasi yang etis | concept | E |  |
+| `ai-application-security` | Keamanan aplikasi AI | concept | E | Beririsan dengan keamanan-llm |
 | `tls` | TLS | standard | E | Tambahan |
 | `hashicorp-vault` | HashiCorp Vault | tool | C | Tambahan |
 | `wireshark` | Wireshark | tool | C | Tambahan |
@@ -423,38 +423,38 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `cve-cvss` | CVE dan CVSS | standard | E | Tambahan |
 | `threat-modeling` | Threat modeling | concept | E | Tambahan |
 
-## Arsitektur dan rekayasa perangkat lunak (arsitektur)
+## Arsitektur dan rekayasa perangkat lunak (architecture)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
 | `sdlc` | SDLC | concept | E |  |
-| `agile-dan-scrum` | Agile dan Scrum | concept | E | Disatukan |
-| `rekayasa-kebutuhan` | Rekayasa kebutuhan | concept | E | Dipisah dari UML |
+| `agile-and-scrum` | Agile dan Scrum | concept | E | Disatukan |
+| `requirements-engineering` | Rekayasa kebutuhan | concept | E | Dipisah dari UML |
 | `uml` | UML | standard | E |  |
 | `design-patterns` | Design patterns | concept | E |  |
 | `clean-hexagonal-architecture` | Clean dan hexagonal architecture | concept | E | Disatukan |
 | `domain-driven-design` | Domain-Driven Design | concept | E |  |
-| `monolith-dan-microservices` | Monolith dan microservices | concept | E | Disatukan |
+| `monoliths-and-microservices` | Monolith dan microservices | concept | E | Disatukan |
 | `event-driven-architecture` | Event-driven architecture | concept | E |  |
 | `rabbitmq` | RabbitMQ | tool | C |  |
 | `system-design` | System design | concept | E |  |
-| `sistem-terdistribusi` | Sistem terdistribusi | concept | E |  |
-| `desain-api` | Desain API | concept | E | Umum: kontrak dan versi; REST ada di web-backend |
-| `dokumentasi-teknis` | Dokumentasi teknis | concept | E |  |
+| `distributed-systems` | Sistem terdistribusi | concept | E |  |
+| `api-design` | Desain API | concept | E | Umum: kontrak dan versi; REST ada di web-backend |
+| `technical-documentation` | Dokumentasi teknis | concept | E |  |
 | `code-review` | Code review | concept | E |  |
 | `kanban` | Kanban | concept | E | Tambahan |
 | `cqrs-event-sourcing` | CQRS dan event sourcing | concept | E | Tambahan |
 | `twelve-factor-app` | Twelve-Factor App | concept | E | Tambahan |
 | `refactoring` | Refactoring | concept | E | Tambahan |
 | `dependency-injection` | Dependency injection | concept | E | Tambahan |
-| `pola-arsitektur-ui` | Pola arsitektur UI (MVC, MVVM) | concept | E | Tambahan |
+| `ui-architecture-patterns` | Pola arsitektur UI (MVC, MVVM) | concept | E | Tambahan |
 | `semantic-versioning` | Semantic Versioning | standard | E | Tambahan |
 
 ## Testing dan kualitas (testing)
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `piramida-testing` | Piramida testing | concept | E |  |
+| `testing-pyramid` | Piramida testing | concept | E |  |
 | `tdd-bdd` | TDD dan BDD | concept | E | Disatukan |
 | `jest` | Jest | framework | B |  |
 | `vitest` | Vitest | framework | B |  |
@@ -466,7 +466,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `k6` | k6 | tool | C | Dipisah dari JMeter |
 | `jmeter` | Apache JMeter | tool | C |  |
 | `mutation-testing` | Mutation testing | concept | E |  |
-| `analisis-statis` | Analisis statis | concept | E |  |
+| `static-analysis` | Analisis statis | concept | E |  |
 | `testing-library` | Testing Library | library | B | Tambahan |
 | `appium` | Appium | framework | B | Tambahan |
 | `sonarqube` | SonarQube | tool | C | Tambahan |
@@ -483,17 +483,17 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `jetbrains-ide` | JetBrains IDE | tool | C |  |
 | `vim` | Vim | tool | C | Dipisah dari Neovim |
 | `neovim` | Neovim | tool | C |  |
-| `terminal-modern` | Terminal modern | tool | C | Windows Terminal, WezTerm, dan sejenisnya |
+| `modern-terminals` | Terminal modern | tool | C | Windows Terminal, WezTerm, dan sejenisnya |
 | `package-manager` | Package manager | concept | E | Konsep umum; tiap manajer paket punya entri sendiri |
 | `postman` | Postman | tool | C | Dipisah dari Bruno |
 | `bruno` | Bruno | tool | C |  |
 | `markdown` | Markdown | standard | E |  |
-| `figma-dasar` | Figma dasar | tool | C |  |
+| `figma-basics` | Figma dasar | tool | C |  |
 | `claude-code` | Claude Code | tool | C |  |
 | `github-copilot` | GitHub Copilot | tool | C |  |
 | `cursor` | Cursor | tool | C |  |
 | `codex` | Codex | tool | C |  |
-| `bekerja-dengan-asisten-ai` | Bekerja efektif dengan asisten AI | concept | E |  |
+| `working-with-ai-assistants` | Bekerja efektif dengan asisten AI | concept | E |  |
 | `npm` | npm | tool | C | Tambahan |
 | `pnpm` | pnpm | tool | C | Tambahan |
 | `pip` | pip | tool | C | Tambahan |
@@ -511,7 +511,7 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 
 | slug | Nama | type | Templat | Catatan |
 |---|---|---|---|---|
-| `matematika-fisika-game` | Matematika dan fisika game | concept | E |  |
+| `game-math-and-physics` | Matematika dan fisika game | concept | E |  |
 | `unity` | Unity | framework | B |  |
 | `unreal-engine` | Unreal Engine | framework | B |  |
 | `godot` | Godot | framework | B |  |
@@ -530,16 +530,16 @@ Daftar teknologi yang direncanakan masuk katalog Devmecum, satu tabel per domain
 | `micropython` | MicroPython | platform | C |  |
 | `raspberry-pi` | Raspberry Pi | platform | C |  |
 | `mqtt` | MQTT | standard | E | Dipisah dari protokol IoT lain |
-| `protokol-iot` | Protokol IoT lain (CoAP, LoRaWAN, Zigbee) | concept | E |  |
+| `iot-protocols` | Protokol IoT lain (CoAP, LoRaWAN, Zigbee) | concept | E |  |
 | `solidity` | Solidity | language | A | Dipisah dari konsep smart contract |
 | `smart-contract` | Smart contract | concept | E |  |
-| `komputasi-kuantum` | Dasar komputasi kuantum | concept | E | Dipisah dari Qiskit |
+| `quantum-computing` | Dasar komputasi kuantum | concept | E | Dipisah dari Qiskit |
 | `qiskit` | Qiskit | library | B |  |
 | `webxr` | WebXR | standard | E |  |
 | `platformio` | PlatformIO | tool | C | Tambahan |
 | `freertos` | FreeRTOS | platform | C | Tambahan |
-| `protokol-serial` | Protokol serial (I2C, SPI, UART) | concept | E | Tambahan |
-| `blockchain-dasar` | Dasar blockchain | concept | E | Tambahan |
+| `serial-protocols` | Protokol serial (I2C, SPI, UART) | concept | E | Tambahan |
+| `blockchain-fundamentals` | Dasar blockchain | concept | E | Tambahan |
 | `ethereum` | Ethereum | platform | C | Tambahan |
 
 ## Jumlah per domain

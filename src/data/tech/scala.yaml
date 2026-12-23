@@ -1,7 +1,7 @@
 name: Scala
 slug: scala
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: Apache-2.0 # sumber: https://raw.githubusercontent.com/scala/scala3/main/LICENSE
 website: https://www.scala-lang.org

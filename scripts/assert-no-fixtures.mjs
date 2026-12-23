@@ -13,8 +13,8 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-if (existsSync(`${dist}fondasi/uji-komponen/`)) {
-  failures.push('dist/ memuat konten uji (fondasi/uji-komponen).');
+if (existsSync(`${dist}foundations/uji-komponen/`)) {
+  failures.push('dist/ memuat konten uji (foundations/uji-komponen).');
 }
 
 // Bahasa yang belum tayang tidak boleh ikut terbit.
@@ -32,7 +32,7 @@ if (existsSync(ogDir)) {
 }
 
 // Halaman daftar dan peta situs tidak boleh menyebut teknologi uji.
-const scanned = ['katalog/index.html', 'fondasi/index.html'];
+const scanned = ['catalog/index.html', 'foundations/index.html'];
 for (const name of readdirSync(dist)) {
   if (/^sitemap.*\.xml$/.test(name)) scanned.push(name);
 }

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-const USANG = '/fondasi/uji-komponen/02-prasyarat/halaman-usang/';
+const USANG = '/foundations/uji-komponen/02-prasyarat/halaman-usang/';
 
 test('peta situs memuat halaman terbit dan tidak memuat draf', async ({ request }) => {
   const xml = await (await request.get('/sitemap-0.xml')).text();
-  expect(xml).toContain('/fondasi/uji-komponen/');
+  expect(xml).toContain('/foundations/uji-komponen/');
   expect(xml).not.toContain('halaman-draf');
 });
 
@@ -34,7 +34,7 @@ test('halaman tanpa teknologi memakai gambar pratinjau bawaan Starlight, bukan m
 });
 
 test('setiap halaman punya deskripsi dan URL kanonik', async ({ page }) => {
-  for (const url of ['/', '/fondasi/uji-komponen/', USANG]) {
+  for (const url of ['/', '/foundations/uji-komponen/', USANG]) {
     await page.goto(url);
     expect(await page.locator('meta[name="description"]').getAttribute('content'), url).toBeTruthy();
     expect(await page.locator('link[rel="canonical"]').getAttribute('href'), url).toMatch(
@@ -49,12 +49,12 @@ test('halaman baca tidak memuat apa pun dari origin lain', async ({ page }) => {
     const url = request.url();
     if (!url.startsWith('http://localhost:4321') && !url.startsWith('data:')) foreign.push(url);
   });
-  await page.goto('/fondasi/uji-komponen/', { waitUntil: 'networkidle' });
+  await page.goto('/foundations/uji-komponen/', { waitUntil: 'networkidle' });
   expect(foreign).toEqual([]);
 });
 
 test('font situs di-host sendiri, dimuat awal, dan sampai ke halaman', async ({ page }) => {
-  await page.goto('/fondasi/uji-komponen/', { waitUntil: 'networkidle' });
+  await page.goto('/foundations/uji-komponen/', { waitUntil: 'networkidle' });
   await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute('href', /^\/_astro\/overpass-latin\..+\.woff2$/);
   expect(await page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family))).toEqual([
     'Overpass',

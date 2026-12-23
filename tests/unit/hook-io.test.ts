@@ -65,7 +65,7 @@ test('resolveRepoPath sama di semua platform: absolut atau relatif, `\\` atau `/
 
 test('klasifikasi path konten', () => {
   expect(isContentPath('src/data/tech/python.yaml')).toBe(true);
-  expect(isContentPath('src/content/docs/bahasa/python/index.mdx')).toBe(true);
+  expect(isContentPath('src/content/docs/languages/python/index.mdx')).toBe(true);
   expect(isContentPath('src/lib/ids.ts')).toBe(false);
   expect(isContentPath('src/content.config.ts')).toBe(false);
 });
@@ -98,7 +98,7 @@ async function projectWith(pythonYaml: string): Promise<string> {
 const goodYaml = `name: Python
 slug: python
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://www.python.org
 docs: https://docs.python.org/3/
@@ -156,8 +156,8 @@ const ringkasan = (tech: string, extra: Fm = {}): Fm => ({
 });
 const bab4 = (tech: string, extra: Fm = {}): Fm => ringkasan(tech, { title: 'Bab 4', chapter: 4, level: 'dasar', ...extra });
 
-const PY = 'src/content/docs/bahasa/python/';
-const RB = 'src/content/docs/bahasa/ruby/';
+const PY = 'src/content/docs/languages/python/';
+const RB = 'src/content/docs/languages/ruby/';
 
 /** Proyek python + ruby yang sah, ditambah `files`. */
 async function projectWithPages(files: Record<string, string> = {}): Promise<string> {
@@ -184,7 +184,7 @@ test('validateFile hanya melaporkan berkas itu', async () => {
   expect(await validateFile(dir, join(dir, PY + 'index.mdx'), NOW)).toEqual([]);
   const errors = await validateFile(dir, join(dir, PY + '27-bonus/rusak.mdx'), NOW);
   expect(errors).toHaveLength(1);
-  expect(errors[0]).toMatch(/^src\/content\/docs\/bahasa\/python\/27-bonus\/rusak\.mdx: .*27/);
+  expect(errors[0]).toMatch(/^src\/content\/docs\/languages\/python\/27-bonus\/rusak\.mdx: .*27/);
 });
 
 test('validateFile tetap menolak prasyarat ke halaman draf', async () => {
@@ -200,7 +200,7 @@ test('validateFile tetap menolak prasyarat ke halaman draf', async () => {
 
   const project = (await loadProjectFor(dir, join(dir, PY + 'index.mdx')))!;
   const read = project.pages.filter((p) => !p.skipped).map((p) => p.docsPath);
-  expect(read).toEqual(['bahasa/python/index.mdx', 'bahasa/ruby/04-sintaks-dasar/blok.mdx', 'bahasa/ruby/index.mdx']);
+  expect(read).toEqual(['languages/python/index.mdx', 'languages/ruby/04-sintaks-dasar/blok.mdx', 'languages/ruby/index.mdx']);
 });
 
 test('validateFile menemukan slug kembar di teknologi yang sama', async () => {

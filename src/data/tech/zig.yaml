@@ -1,7 +1,7 @@
 name: Zig
 slug: zig
 type: language
-domain: bahasa
+domain: languages
 template: A
 creator: Andrew Kelley # sumber: https://ziglang.org/ ("Andrew Kelley, the creator of Zig")
 license: MIT # sumber: https://codeberg.org/ziglang/zig/raw/branch/master/LICENSE

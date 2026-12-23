@@ -1,7 +1,7 @@
 name: PHP
 slug: php
 type: language
-domain: bahasa
+domain: languages
 template: A
 creator: Rasmus Lerdorf # sumber: https://www.php.net/manual/en/history.php.php
 firstRelease: 1995 # sumber: https://www.php.net/manual/en/history.php.php ("In June of 1995, Rasmus released the source code for PHP Tools to the public")

@@ -4,11 +4,11 @@ import { expect, test, type Page } from '@playwright/test';
 const KEY = 'devmecum:tampilan';
 /** Halaman yang diperiksa kontrasnya. Task berikutnya menambah halaman ke daftar ini. */
 const PAGES = [
-  '/fondasi/uji-komponen/',
-  '/fondasi/uji-komponen/02-prasyarat/halaman-usang/',
-  '/fondasi/uji-komponen/03-konsep-inti-dan-teori/halaman-diagram/',
-  '/fondasi/',
-  '/bahasa/python/',
+  '/foundations/uji-komponen/',
+  '/foundations/uji-komponen/02-prasyarat/halaman-usang/',
+  '/foundations/uji-komponen/03-konsep-inti-dan-teori/halaman-diagram/',
+  '/foundations/',
+  '/languages/python/',
   '/',
 ];
 
@@ -33,7 +33,7 @@ const COMBOS: [string, string][] = [
  *  - contrast + biru: satu-satunya tema dengan skala abu-abu dan tautan kuning sendiri;
  *    aksen diabaikan di tema ini.
  *  Semua halaman lain tetap diperiksa pada seluruh kombinasi. */
-const CATALOG = ['/katalog/', '/katalog/?tampilan=tabel'];
+const CATALOG = ['/catalog/', '/catalog/?tampilan=tabel'];
 const CONTRAST_COMBOS_CATALOG = new Set(['light/biru', 'dark/biru', 'sepia/jingga', 'contrast/biru']);
 
 /** Tes yang mengunjungi banyak halaman dengan axe butuh 6-16 dtk di laptop cepat dan lebih

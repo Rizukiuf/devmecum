@@ -1,7 +1,7 @@
 name: Go
 slug: go
 type: language
-domain: bahasa
+domain: languages
 template: A
 creator: Robert Griesemer, Rob Pike, Ken Thompson # sumber: https://go.dev/doc/faq#history
 firstRelease: 2009 # sumber: https://go.dev/doc/faq#history

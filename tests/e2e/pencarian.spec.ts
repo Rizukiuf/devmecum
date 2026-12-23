@@ -10,7 +10,7 @@ test('pencarian menemukan kata unik dan menawarkan filter', async ({ page }) => 
   // Pagefind dimuat malas; beri waktu lebih saat suite lain berjalan paralel.
   const result = page.locator('.pagefind-ui__result-link').first();
   await expect(result).toContainText('Halaman usang', { timeout: 20_000 });
-  await expect(result).toHaveAttribute('href', /\/fondasi\/uji-komponen\/02-prasyarat\/halaman-usang\//, {
+  await expect(result).toHaveAttribute('href', /\/foundations\/uji-komponen\/02-prasyarat\/halaman-usang\//, {
     timeout: 20_000,
   });
 
@@ -20,7 +20,7 @@ test('pencarian menemukan kata unik dan menawarkan filter', async ({ page }) => 
 });
 
 test('halaman materi membawa nilai filter domain, level, dan jenis', async ({ page }) => {
-  await page.goto('/fondasi/uji-komponen/02-prasyarat/halaman-usang/');
+  await page.goto('/foundations/uji-komponen/02-prasyarat/halaman-usang/');
   const filter = (name: string) => page.locator(`meta[data-pagefind-filter="${name}[content]"]`);
   await expect(filter('domain')).toHaveAttribute('content', 'Fondasi');
   await expect(filter('level')).toHaveAttribute('content', 'Dasar');

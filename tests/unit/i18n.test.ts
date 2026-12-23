@@ -78,22 +78,22 @@ describe('bahasa dan alamat', () => {
   });
 
   test.each([
-    ['/en/katalog/', 'en', '/katalog/'],
+    ['/en/catalog/', 'en', '/catalog/'],
     ['/en/', 'en', '/'],
     ['/en', 'en', '/'],
     ['/', 'id', '/'],
-    ['/katalog/', 'id', '/katalog/'],
+    ['/catalog/', 'id', '/catalog/'],
     ['/entah/', 'id', '/entah/'],
-    ['en/bahasa/python/index.mdx', 'en', 'bahasa/python/index.mdx'],
-    ['bahasa/python/index.mdx', 'id', 'bahasa/python/index.mdx'],
+    ['en/languages/python/index.mdx', 'en', 'languages/python/index.mdx'],
+    ['languages/python/index.mdx', 'id', 'languages/python/index.mdx'],
   ])('splitLocale(%s)', (path, locale, rest) => {
     expect(splitLocale(path)).toEqual({ locale, rest });
   });
 
   test('localizePath memindah bahasa tanpa menyentuh alamat luar', () => {
-    expect(localizePath('/katalog/?domain=data', 'en')).toBe('/en/katalog/?domain=data');
-    expect(localizePath('/en/katalog/', 'id')).toBe('/katalog/');
-    expect(localizePath('/en/katalog/', 'en')).toBe('/en/katalog/');
+    expect(localizePath('/catalog/?domain=data', 'en')).toBe('/en/catalog/?domain=data');
+    expect(localizePath('/en/catalog/', 'id')).toBe('/catalog/');
+    expect(localizePath('/en/catalog/', 'en')).toBe('/en/catalog/');
     expect(localizePath('/', 'en')).toBe('/en/');
     for (const path of ['https://example.com/', '//example.com/', '#bagian']) expect(localizePath(path, 'en')).toBe(path);
   });

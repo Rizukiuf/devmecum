@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const TECH = '/fondasi/uji-komponen/';
+const TECH = '/foundations/uji-komponen/';
 const USANG = TECH + '02-prasyarat/halaman-usang/';
 
 test('halaman segar: stempel tanpa lencana tinjau', async ({ page }) => {
@@ -49,11 +49,11 @@ test('tautan sunting dan lapor menuju repo GitHub', async ({ page }) => {
   await page.goto(TECH);
   await expect(page.getByRole('link', { name: 'Sunting halaman' })).toHaveAttribute(
     'href',
-    /github\.com\/.+\/devmecum\/edit\/main\/src\/content\/docs\/fondasi\/uji-komponen\/index\.mdx$/,
+    /github\.com\/.+\/devmecum\/edit\/main\/src\/content\/docs\/foundations\/uji-komponen\/index\.mdx$/,
   );
   const report = page.getByRole('link', { name: 'Lapor kesalahan' });
   await expect(report).toHaveAttribute('href', /github\.com\/.+\/devmecum\/issues\/new\?/);
-  expect(decodeURIComponent((await report.getAttribute('href'))!)).toContain('/fondasi/uji-komponen/');
+  expect(decodeURIComponent((await report.getAttribute('href'))!)).toContain('/foundations/uji-komponen/');
 });
 
 test('beranda tidak menampilkan stempel atau remah roti', async ({ page }) => {

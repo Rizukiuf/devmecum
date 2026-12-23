@@ -1,7 +1,7 @@
 name: Erlang
 slug: erlang
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: Apache-2.0 # sumber: https://raw.githubusercontent.com/erlang/otp/master/LICENSE.txt
 website: https://www.erlang.org

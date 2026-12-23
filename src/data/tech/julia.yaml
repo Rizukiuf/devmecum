@@ -1,7 +1,7 @@
 name: Julia
 slug: julia
 type: language
-domain: bahasa
+domain: languages
 template: A
 license: MIT # sumber: https://julialang.org/ ("made available under the MIT license")
 website: https://julialang.org

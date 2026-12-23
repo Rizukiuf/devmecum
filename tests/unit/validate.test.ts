@@ -11,7 +11,7 @@ const NOW = new Date('2026-11-15T00:00:00Z');
 const pythonYaml = `name: Python
 slug: python
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://www.python.org
 docs: https://docs.python.org/3/
@@ -47,7 +47,7 @@ const ringkasan: Fm = {
 /** Halaman bab 4 (Sintaks dasar, level dasar di templat A). */
 const bab4: Fm = { ...ringkasan, title: 'Variabel', chapter: 4, level: 'dasar', sources: ['https://docs.python.org/3/'] };
 
-const PY = 'src/content/docs/bahasa/python/';
+const PY = 'src/content/docs/languages/python/';
 const baseFiles: Record<string, string> = {
   'src/data/tech/python.yaml': pythonYaml,
   [PY + 'index.mdx']: page(ringkasan),
@@ -106,7 +106,7 @@ test('V1 kunci tak dikenal di data teknologi', async () => {
 
 test('V2 domain tidak ada', async () => {
   await expectOneError(
-    { 'src/data/tech/python.yaml': pythonYaml.replace('domain: bahasa', 'domain: sihir'), [PY + 'index.mdx']: null },
+    { 'src/data/tech/python.yaml': pythonYaml.replace('domain: languages', 'domain: sihir'), [PY + 'index.mdx']: null },
     'src/data/tech/python.yaml',
     'sihir',
   );
@@ -142,14 +142,14 @@ test('V5 halaman di folder domain yang salah', async () => {
   await expectOneError(
     { [PY + 'index.mdx']: null, 'src/content/docs/web-frontend/python/index.mdx': page(ringkasan) },
     'src/content/docs/web-frontend/python/index.mdx',
-    'bahasa/python',
+    'languages/python',
   );
 });
 
 test('V5 tech tidak terdaftar', async () => {
   await expectOneError(
-    { 'src/content/docs/bahasa/cobol/index.mdx': page({ ...ringkasan, tech: 'cobol' }) },
-    'src/content/docs/bahasa/cobol/index.mdx',
+    { 'src/content/docs/languages/cobol/index.mdx': page({ ...ringkasan, tech: 'cobol' }) },
+    'src/content/docs/languages/cobol/index.mdx',
     'cobol',
   );
 });
@@ -224,9 +224,9 @@ test('V10 prerequisites menunjuk halaman tak ada', async () => {
 
 test('V10 prerequisites berupa path, bukan ID', async () => {
   await expectOneError(
-    { [PY + '04-sintaks-dasar/variabel.mdx']: page({ ...bab4, prerequisites: ['/bahasa/python/'] }) },
+    { [PY + '04-sintaks-dasar/variabel.mdx']: page({ ...bab4, prerequisites: ['/languages/python/'] }) },
     PY + '04-sintaks-dasar/variabel.mdx',
-    '/bahasa/python/',
+    '/languages/python/',
   );
 });
 
@@ -301,7 +301,7 @@ test('YAML teknologi yang rusak dilaporkan, bukan melempar', async () => {
 const techYaml = (slug: string, name: string, requires: string[] = [], alternatives: string[] = []) => `name: ${name}
 slug: ${slug}
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://example.com
 docs: https://example.com/docs
@@ -346,8 +346,8 @@ test('nama teknologi kembar ditolak', async () => {
 
 test('halaman di <domain>/index.mdx ditolak', async () => {
   await expectOneError(
-    { 'src/content/docs/bahasa/index.mdx': page({ title: 'Bahasa', description: 'Halaman domain.' }) },
-    'src/content/docs/bahasa/index.mdx',
+    { 'src/content/docs/languages/index.mdx': page({ title: 'Bahasa', description: 'Halaman domain.' }) },
+    'src/content/docs/languages/index.mdx',
     'Halaman domain dibangkitkan otomatis dari src/data/domains.yaml',
   );
 });
@@ -370,7 +370,7 @@ test('loadProject hanya membaca halaman terpilih', async () => {
     files[`${PY}05-alur-kontrol/halaman-${String(i).padStart(3, '0')}.mdx`] = page({ ...bab4, chapter: 5 });
   }
   const root = await makeProject(files);
-  const target = 'bahasa/python/05-alur-kontrol/halaman-250.mdx';
+  const target = 'languages/python/05-alur-kontrol/halaman-250.mdx';
   const project = await loadProject(root, { pages: (p) => p === target });
 
   expect(project.pages).toHaveLength(502);
@@ -399,7 +399,7 @@ test('halaman yang dilewati tidak diperiksa', async () => {
   expect(validateProject(await loadProject(root, { pages: () => false }), NOW)).toEqual([]);
 });
 
-const EN_PY = 'src/content/docs/en/bahasa/python/';
+const EN_PY = 'src/content/docs/en/languages/python/';
 
 test('halaman terjemahan mengikuti aturan yang sama dan tidak dianggap slug kembar', async () => {
   expect(await problems({ [EN_PY + 'index.mdx']: page({ ...ringkasan, description: 'Python overview.' }) })).toEqual([]);

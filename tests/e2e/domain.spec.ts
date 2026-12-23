@@ -14,24 +14,24 @@ test('setiap domain punya halaman', async ({ request, page }) => {
 });
 
 test('halaman domain memuat kartu teknologinya', async ({ page }) => {
-  await page.goto('/fondasi/');
+  await page.goto('/foundations/');
   const card = page.locator('[data-slug="uji-komponen"]');
-  await expect(card.getByRole('link', { name: 'Uji Komponen', exact: true })).toHaveAttribute('href', '/fondasi/uji-komponen/');
+  await expect(card.getByRole('link', { name: 'Uji Komponen', exact: true })).toHaveAttribute('href', '/foundations/uji-komponen/');
   await expect(card.getByText('Khusus', { exact: true })).toBeVisible();
   await expect(card.getByText('Turun', { exact: true })).toBeVisible();
 
-  await page.goto('/bahasa/');
-  await expect(page.locator('[data-slug="python"]').getByRole('link', { name: 'Python', exact: true })).toHaveAttribute('href', '/bahasa/python/');
+  await page.goto('/languages/');
+  await expect(page.locator('[data-slug="python"]').getByRole('link', { name: 'Python', exact: true })).toHaveAttribute('href', '/languages/python/');
 });
 
 test('halaman materi tidak tertimpa halaman domain', async ({ page }) => {
-  const res = await page.goto('/bahasa/python/');
+  const res = await page.goto('/languages/python/');
   expect(res?.status()).toBe(200);
   await expect(page.getByRole('region', { name: 'Kartu data' })).toBeVisible();
 });
 
 test('teknologi tingkat 0 tampil tanpa tautan', async ({ page }) => {
-  await page.goto('/fondasi/');
+  await page.goto('/foundations/');
   const card = page.locator('[data-slug="uji-terdaftar"]');
   await expect(card.locator('.dm-badge-stage')).toHaveText('Terdaftar');
   await expect(card.getByRole('heading', { name: 'Uji Terdaftar' })).toBeVisible();
@@ -39,9 +39,9 @@ test('teknologi tingkat 0 tampil tanpa tautan', async ({ page }) => {
 });
 
 test('kartu mengekspos atribut data untuk filter', async ({ page }) => {
-  await page.goto('/fondasi/');
+  await page.goto('/foundations/');
   const card = page.locator('[data-slug="uji-komponen"]');
-  await expect(card).toHaveAttribute('data-domain', 'fondasi');
+  await expect(card).toHaveAttribute('data-domain', 'foundations');
   await expect(card).toHaveAttribute('data-jenis', 'concept');
   await expect(card).toHaveAttribute('data-tingkat', '1');
   await expect(card).toHaveAttribute('data-adopsi', 'khusus');
@@ -50,14 +50,14 @@ test('kartu mengekspos atribut data untuk filter', async ({ page }) => {
 });
 
 test('kartu dikelompokkan per jenis', async ({ page }) => {
-  await page.goto('/fondasi/');
+  await page.goto('/foundations/');
   await expect(page.getByRole('heading', { level: 2, name: 'Konsep' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Tool' })).toBeVisible();
 });
 
 test('halaman domain menautkan katalog berfilter', async ({ page }) => {
-  await page.goto('/fondasi/');
-  await expect(page.locator('main a[href="/katalog/?domain=fondasi"]')).toBeVisible();
+  await page.goto('/foundations/');
+  await expect(page.locator('main a[href="/catalog/?domain=foundations"]')).toBeVisible();
   // Ada spasi antara titik tengah dan tautan.
   await expect(page.locator('.dm-domain-summary')).toContainText('terdaftar · Lihat di katalog berfilter');
 });

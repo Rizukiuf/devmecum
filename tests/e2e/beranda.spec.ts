@@ -18,12 +18,12 @@ test('halaman tak dikenal memberi 404', async ({ page }) => {
 test('beranda mengarahkan ke Ringkasan Python', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Mulai dari Python' }).click();
-  await expect(page).toHaveURL(/\/bahasa\/python\/$/);
+  await expect(page).toHaveURL(/\/languages\/python\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Python');
 });
 
 test('Ringkasan Python memuat kartu data, lencana, dan stempel verifikasi', async ({ page }) => {
-  const res = await page.goto('/bahasa/python/');
+  const res = await page.goto('/languages/python/');
   expect(res?.status()).toBe(200);
   const card = page.getByRole('region', { name: 'Kartu data' });
   await expect(card.getByText('Bahasa pemrograman')).toBeVisible();
@@ -33,14 +33,14 @@ test('Ringkasan Python memuat kartu data, lencana, dan stempel verifikasi', asyn
 });
 
 test('sidebar Python tidak memuat teknologi lain', async ({ page }) => {
-  await page.goto('/bahasa/python/');
+  await page.goto('/languages/python/');
   const hrefs = await page
     .locator('nav[aria-label="Utama"]')
     .first()
     .locator('a')
     .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-  expect(hrefs).toEqual(['/', '/katalog/', '/bahasa/', '/bahasa/python/']);
-  expect(await page.content()).not.toContain('/fondasi/uji-komponen/');
+  expect(hrefs).toEqual(['/', '/catalog/', '/languages/', '/languages/python/']);
+  expect(await page.content()).not.toContain('/foundations/uji-komponen/');
 });
 
 test('peta beranda menautkan semua domain dan menghitung isinya', async ({ page }) => {

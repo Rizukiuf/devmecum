@@ -19,7 +19,7 @@ const validTech = {
   name: 'Python',
   slug: 'python',
   type: 'language',
-  domain: 'bahasa',
+  domain: 'languages',
   template: 'A',
   website: 'https://www.python.org',
   docs: 'https://docs.python.org/3/',

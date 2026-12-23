@@ -6,7 +6,7 @@ test('parseId menerima ID teknologi dan ID halaman', () => {
   expect(parseId('python/variabel-tipe-data')).toEqual({ tech: 'python', page: 'variabel-tipe-data' });
 });
 
-test.each(['', 'Python', '/python', 'python/', 'a/b/c', 'bahasa/python/index.mdx', 'https://x.dev', 'python/Variabel'])(
+test.each(['', 'Python', '/python', 'python/', 'a/b/c', 'languages/python/index.mdx', 'https://x.dev', 'python/Variabel'])(
   'parseId menolak %j',
   (bad) => {
     expect(parseId(bad)).toBeNull();
@@ -21,7 +21,7 @@ test('pageSlug mengambil nama file tanpa folder dan ekstensi', () => {
 
 const { index, duplicates } = buildIdIndex(
   [
-    { slug: 'python', domain: 'bahasa' },
+    { slug: 'python', domain: 'languages' },
     { slug: 'react', domain: 'web-frontend' },
   ],
   [
@@ -32,8 +32,8 @@ const { index, duplicates } = buildIdIndex(
 );
 
 test('URL mengikuti /{domain}/{teknologi}/…', () => {
-  expect(resolveId('python', index)).toBe('/bahasa/python/');
-  expect(resolveId('python/variabel-tipe-data', index)).toBe('/bahasa/python/04-sintaks-dasar/variabel-tipe-data/');
+  expect(resolveId('python', index)).toBe('/languages/python/');
+  expect(resolveId('python/variabel-tipe-data', index)).toBe('/languages/python/04-sintaks-dasar/variabel-tipe-data/');
 });
 
 test('teknologi terdaftar punya URL walau belum punya halaman', () => {

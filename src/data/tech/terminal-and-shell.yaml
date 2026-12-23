@@ -1,11 +1,11 @@
 name: Terminal dan shell
-slug: terminal-dan-shell
+slug: terminal-and-shell
 type: concept
-domain: fondasi
+domain: foundations
 template: E
 website: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
 docs: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
-requires: [sistem-operasi]
+requires: [operating-systems]
 alternatives: []
 tags: [shell, terminal, posix, command-line]
 adoption: mapan # bawaan rubrik: konsep fondasi tanpa bukti kuantitatif; rujukan POSIX.1-2024 (The Open Group), Shell Command Language https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html

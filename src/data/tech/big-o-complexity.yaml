@@ -1,7 +1,7 @@
 name: Kompleksitas (Big-O)
-slug: kompleksitas-big-o
+slug: big-o-complexity
 type: concept
-domain: fondasi
+domain: foundations
 template: E
 website: https://xlinux.nist.gov/dads/HTML/bigOnotation.html
 docs: https://xlinux.nist.gov/dads/HTML/bigOnotation.html

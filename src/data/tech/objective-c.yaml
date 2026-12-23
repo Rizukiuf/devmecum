@@ -1,7 +1,7 @@
 name: Objective-C
 slug: objective-c
 type: language
-domain: bahasa
+domain: languages
 template: A
 website: https://developer.apple.com/documentation/objectivec # Apple Developer Documentation: Objective-C Runtime
 docs: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html # tanpa pemantau versi: bahasa dirilis lewat toolchain Apple, tanpa repo atau registri rilis tersendiri
