@@ -13,8 +13,8 @@ Standar penulisan: `docs/panduan-menulis.md` §1–6. Nadanya santai dan natural
 
 1. **Siapkan.**
    - Pastikan `src/data/tech/<slug>.yaml` ada, lalu jalankan `pnpm validate`; harus tanpa galat.
-   - Pastikan berada di cabang `konten/<slug>` (buat dari `main` bila belum: `git switch -c konten/<slug>`). Pekerjaan konten tidak boleh mengubah kode aplikasi.
-2. **Teliti.** Jalankan subagent `peneliti` dengan masukan slug itu. Ia butuh izin WebFetch dan WebSearch; setujui bila diminta. Tunggu catatan lengkapnya.
+   - Pastikan berada di cabang `konten/…`: cabang kelompok yang sedang dikerjakan, atau `konten/<slug>` baru dari `main`.
+2. **Teliti.** Jalankan subagent `peneliti` dengan masukan slug itu. Tunggu catatan lengkapnya.
 3. **Tulis.**
    - Salin `templates/ringkasan.mdx` ke `src/content/docs/<domain>/<slug>/index.mdx` (`<domain>` dari kolom `domain` di file data).
    - Ganti semua penanda `GANTI-…`: `title` = nama teknologi, `tech`, `techVersion` = seri yang dibahas dalam tanda kutip (`"3.15"`, bukan `"3.15.2"`), `lastVerified` = tanggal hari ini, `sources` = minimal dua URL resmi dari catatan peneliti (survei atau statistik publik boleh ditambahkan untuk angka popularitas), `codeTested` tetap `false` sampai kodenya dijalankan.
@@ -31,10 +31,6 @@ Bila peneliti melaporkan terlalu banyak hal tak terpastikan sehingga sebuah bagi
 ## Mode pembaruan
 
 Bila `index.mdx` teknologi itu sudah ada (misalnya untuk memperbarui versi atau gaya bahasa), jangan menyalin templat di atasnya. Pakai halaman yang ada sebagai bahan: tulis ulang prosanya, kembalikan `status: draf`, hapus `factChecked` selagi menulis, lalu lanjut ke `verifikasi-halaman`. Fakta lama yang tidak ada di catatan peneliti yang baru tetap harus diperiksa ulang, jadi jangan dianggap aman.
-
-## Bila izin ditolak
-
-Bila sebuah perintah ditolak izinnya (shell, git, atau tulis berkas), jangan mencari jalan lain. Berhenti, lalu laporkan perintah persisnya supaya pemilik bisa menjalankannya atau memberi izin.
 
 ## Mode tanpa antarmuka (`claude -p`)
 

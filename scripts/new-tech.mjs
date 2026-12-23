@@ -1,7 +1,7 @@
 // Membuat kerangka berkas teknologi baru.
 // Pemakaian:
 //   pnpm new-tech <slug> --name "<Nama>" --domain <id> --type <jenis> [--template <A-E>]
-// Hanya menulis src/data/tech/<slug>.yaml (folder MDX dibuat di M3). Akar proyek
+// Hanya menulis src/data/tech/<slug>.yaml (folder MDX dibuat skill tulis-ringkasan). Akar proyek
 // adalah folder kerja saat ini (jalankan dari root repo, seperti perintah pnpm lain).
 // Keluar 1 bila masukan tidak sah atau berkas sudah ada; berkas lama tidak disentuh.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

@@ -17,7 +17,7 @@ Argumen: `$ARGUMENTS` = slug teknologi (halaman `index.mdx`-nya) atau path file 
    - Semua contoh cocok → `codeTested: true`. Bahasanya tidak bisa dijalankan di sini, atau contohnya butuh versi lebih baru dari yang terpasang → `codeTested: false`, dan sebut alasannya di laporan.
    - Runtime lokal boleh lebih lama dari `techVersion` **selama contohnya tidak memakai fitur khusus versi baru**. Tulis kedua versi di laporan ("dijalankan di 3.11.9; halaman membahas 3.15").
    - Perintah PowerShell berinterpolasi string (`"$d\..."`) bisa ditolak pemeriksa sintaks alat. Itu bukan penolakan izin: tulis ulang dengan path literal dan lanjutkan.
-2. **Periksa fakta.** Jalankan subagent `pemeriksa-fakta` dengan **hanya path file** halaman itu. Ia butuh izin WebFetch dan WebSearch; setujui bila diminta.
+2. **Periksa fakta.** Jalankan subagent `pemeriksa-fakta` dengan **hanya path file** halaman itu.
 3. **Bila `HASIL: GAGAL`:**
    - Untuk setiap klaim `tidak didukung` atau `salinan`: tambahkan sumber resmi yang memuatnya ke `sources`, tulis ulang dengan kata sendiri, atau hapus klaimnya.
    - Ganti URL di `sources` yang tidak terbuka dengan sumber resmi yang terbuka.
@@ -32,7 +32,3 @@ Argumen: `$ARGUMENTS` = slug teknologi (halaman `index.mdx`-nya) atau path file 
 ## Pemeriksaan ulang halaman terbit
 
 Lakukan langkah 1–4 tanpa mengubah `status`. Bila versi teknologi berubah, perbarui `techVersion` dan semua yang terikat versi (cari `<VersionNote`) sebelum memanggil pemeriksa.
-
-## Bila izin ditolak
-
-Bila sebuah perintah ditolak izinnya (misalnya `git add`), jangan mencari jalan lain. Berhenti, biarkan halaman di working tree, dan laporkan perintah persisnya untuk dijalankan pemilik.
