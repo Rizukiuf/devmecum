@@ -24,7 +24,7 @@ M3 punya dua jalur yang bisa berjalan bersamaan: **konten** (439 halaman Ringkas
 | K4 | Batas "perlu ditinjau" untuk Ringkasan menjadi dua kali batas domainnya: 12 bulan, dan 6 bulan untuk domain yang cepat berubah. Bab mendalam tetap 6 dan 3 bulan | Dengan batas sekarang, 440 halaman berarti sekitar 87 pemeriksaan ulang per bulan; dengan usulan ini sekitar 43. Nomor versi di kartu data sudah dipantau terpisah |
 | K5 | "Mulai dari sini" dan daftar roadmap menjadi satu halaman, `/roadmaps/` | Keduanya menjawab pertanyaan yang sama: "saya ingin jadi apa?" |
 | K6 | Istilah glosarium ditandai penulis dengan `<Term id="…">`, bukan ditautkan otomatis | Penautan otomatis mudah salah sasaran, misalnya "Go" atau "port" |
-| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` untuk tiap topik. Modelnya biasanya Sonnet high; sementara ini Opus high, diatur di `.claude/agents/` | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
+| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` untuk tiap topik. Modelnya biasanya Sonnet high; gelombang 0 memakai Opus high, sejak PR 1a Opus medium, diatur di `.claude/agents/` | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
 
 ## Jalur konten
 
