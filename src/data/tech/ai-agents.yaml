@@ -8,8 +8,8 @@ docs: https://arxiv.org/abs/2210.03629
 requires: [how-llms-work, prompt-engineering]
 alternatives: []
 tags: [llm, tool-use, otomatisasi]
-adoption: mapan # bawaan rubrik: dijelaskan dalam panduan teknik Anthropic, tanpa angka survei; https://www.anthropic.com/research/building-effective-agents
-trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+adoption: arus-utama # SO Survey 2026: 26,2% responden memakai agen AI atau alur kerja otomatis di pekerjaan; https://survey.stackoverflow.co/2026/ai/data
+trend: stabil # bawaan rubrik: pertanyaan survei SO 2025 dan 2026 berbeda, jadi belum ada dua titik data yang sebanding; https://survey.stackoverflow.co/2025/ai , https://survey.stackoverflow.co/2026/ai/data
 useCases:
   - asisten yang menjalankan tugas bertahap
   - agen penulis kode
