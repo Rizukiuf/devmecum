@@ -1,0 +1,149 @@
+---
+title: Administrasi Linux
+description: Pengenalan administrasi Linux, dari distribusi dan izin berkas sampai pengguna, paket, layanan, dan log di sebuah server.
+tech: linux
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.kernel.org/linux.html
+  - https://www.kernel.org/category/releases.html
+  - https://www.kernel.org/category/faq.html
+  - https://docs.kernel.org/admin-guide/README.html
+  - https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html
+  - https://ubuntu.com/about/release-cycle
+  - https://ubuntu.com/tutorials/command-line-for-beginners
+  - https://ubuntu.com/server/docs/how-to/software/package-management/
+  - https://ubuntu.com/server/docs/how-to/security/user-management/
+  - https://dnf.readthedocs.io/en/latest/command_ref.html
+  - https://systemd.io/
+  - https://man7.org/linux/man-pages/man1/systemctl.1.html
+  - https://man7.org/linux/man-pages/man1/journalctl.1.html
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  - https://man7.org/linux/man-pages/man1/stat.1.html
+  - https://man7.org/linux/man-pages/man7/hier.7.html
+  - https://docs.docker.com/learn/content/what-is-a-container/
+  - https://learn.microsoft.com/en-us/windows/wsl/install
+  - https://learn.microsoft.com/en-us/windows/wsl/faq
+  - https://learn.microsoft.com/en-us/windows-server/get-started/overview
+  - https://docs.freebsd.org/en/articles/explaining-bsd/
+  - https://w3techs.com/technologies/details/os-linux
+codeTested: false
+tags: [sistem-operasi, server, izin, layanan]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan sebuah server tanpa layar yang harus kamu urus dari jauh. Administrasi Linux adalah pekerjaan merawat komputer seperti itu: siapa yang boleh masuk, program apa yang terpasang, dan layanan apa yang harus tetap hidup.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Server web:** sebagian besar situs yang sistem operasinya diketahui W3Techs memakai Linux.
+- **Container:** container Linux membutuhkan kernel Linux. Di Windows dan macOS, Docker Desktop menyediakannya lewat mesin virtual kecil.
+- **Pengembangan:** di Windows, WSL memberi developer lingkungan Linux tanpa meninggalkan Windows.
+
+## Popularitas dan status
+
+Menurut W3Techs per 23 Desember 2026, Linux dipakai 65,1% situs yang sistem operasinya diketahui.
+
+Kernelnya terus dikembangkan. Versi utama baru keluar tiap 9–10 minggu. Nomor versi kernel ini berbeda dari nomor versi distribusi seperti Ubuntu 26.04 LTS.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kernelnya perangkat lunak bebas berlisensi GPL versi 2.
+- Berjalan di banyak jenis prosesor, termasuk ARM dan x86.
+- Ada distribusi dengan dukungan panjang. Ubuntu LTS mendapat pembaruan keamanan standar selama lima tahun.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Perkakasnya berbeda antar-distribusi. Untuk memasang paket, Ubuntu memakai `apt`, sedangkan distribusi berbasis RPM bisa memakai `dnf`.
+- Sebagian perangkat keras tidak berfungsi tanpa firmware dari pabriknya.
+- Salah perintah sebagai root bisa merusak sistem, karena root boleh menghapus berkas apa pun.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** menjalankan container, atau memakai pustaka yang tidak tersedia di Windows. Sebagian paket Ruby dan npm termasuk di sini.
+- **Pertimbangkan Windows Server:** kalau kantormu bertumpu pada Active Directory atau SQL Server.
+- **Baru mau belajar:** tidak perlu mengganti sistem operasi. Di Windows 11, jalankan `wsl --install` dan Ubuntu akan terpasang.
+
+## Contoh minimal
+
+Contoh ini membuat berkas yang boleh diubah pemiliknya, boleh dibaca grupnya, dan tertutup bagi yang lain. Jalankan di Linux. Kalau memakai WSL, lakukan di folder home, bukan di `/mnt/c`.
+
+```sh
+touch catatan.txt
+chmod 640 catatan.txt
+stat -c '%a %A %n' catatan.txt
+```
+
+Keluarannya:
+
+```text
+640 -rw-r----- catatan.txt
+```
+
+Angka `640` dibaca satu per satu: pemilik, grup, lalu yang lain. Tiap angka adalah jumlah dari 4 (baca), 2 (tulis), dan 1 (eksekusi). Jadi 6 berarti baca dan tulis, 4 berarti baca saja, dan 0 berarti tidak boleh apa-apa.
+
+## Konsep kunci
+
+- **Kernel:** inti sistem operasi. Secara ketat, nama "Linux" merujuk ke bagian ini.
+- **Distribusi:** kernel yang dikemas bersama perangkat lunak lain menjadi sistem lengkap, seperti Ubuntu dan Debian.
+- **root:** pengguna dengan hak penuh.
+- **`sudo`:** menjalankan perintah dengan hak lebih tinggi untuk sementara.
+- **Pengguna dan grup:** dasar pembagian izin. Daftarnya ada di `/etc/passwd` dan `/etc/group`.
+- **`/etc` dan `/var/log`:** tempat konfigurasi dan tempat log.
+- **systemd:** proses pertama yang berjalan di sistem yang memakainya. Ia menyalakan layanan lainnya.
+- **`systemctl`:** `start` menyalakan layanan sekarang, sedangkan `enable` membuatnya bisa menyala otomatis, misalnya saat boot.
+- **`journalctl`:** membaca log. Tambahkan `-u` dan nama layanan untuk melihat satu layanan saja.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [terminal dan shell](/foundations/terminal-and-shell/) serta [sistem operasi dan proses](/foundations/operating-systems/).
+
+Sesudah nyaman dengan pengguna, izin, dan layanan, lanjut ke SSH, systemd, Nginx, atau Docker.
+
+## Alternatif
+
+- **FreeBSD:** proyek BSD merawat sistem operasinya secara utuh. Di Linux, kernel dan perkakasnya baru disatukan oleh distribusi.
+- **Windows Server:** platform server dari Microsoft, dengan Active Directory sebagai layanan direktorinya.
+
+## Sumber resmi
+
+- [kernel.org: tentang Linux](https://www.kernel.org/linux.html)
+- [kernel.org: rilis kernel](https://www.kernel.org/category/releases.html)
+- [kernel.org: tanya jawab](https://www.kernel.org/category/faq.html)
+- [Panduan administrasi kernel](https://docs.kernel.org/admin-guide/README.html)
+- [Debian: definisi dasar](https://www.debian.org/doc/manuals/debian-faq/basic-defs.en.html)
+- [Ubuntu: siklus rilis](https://ubuntu.com/about/release-cycle)
+- [Ubuntu: baris perintah untuk pemula](https://ubuntu.com/tutorials/command-line-for-beginners)
+- [Ubuntu Server: mengelola paket](https://ubuntu.com/server/docs/how-to/software/package-management/)
+- [Ubuntu Server: mengelola pengguna](https://ubuntu.com/server/docs/how-to/security/user-management/)
+- [DNF: daftar perintah](https://dnf.readthedocs.io/en/latest/command_ref.html)
+- [systemd](https://systemd.io/)
+- [Manual `systemctl`](https://man7.org/linux/man-pages/man1/systemctl.1.html)
+- [Manual `journalctl`](https://man7.org/linux/man-pages/man1/journalctl.1.html)
+- [Manual `chmod`](https://man7.org/linux/man-pages/man1/chmod.1.html)
+- [Manual `stat`](https://man7.org/linux/man-pages/man1/stat.1.html)
+- [Manual hierarki direktori](https://man7.org/linux/man-pages/man7/hier.7.html)
+- [Docker: apa itu container](https://docs.docker.com/learn/content/what-is-a-container/)
+- [Microsoft: memasang WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+- [Microsoft: tanya jawab WSL](https://learn.microsoft.com/en-us/windows/wsl/faq)
+- [Microsoft: Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/overview)
+- [FreeBSD: menjelaskan BSD](https://docs.freebsd.org/en/articles/explaining-bsd/)
+- [W3Techs: Linux](https://w3techs.com/technologies/details/os-linux)
