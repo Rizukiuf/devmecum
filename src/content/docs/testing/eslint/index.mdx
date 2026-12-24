@@ -1,0 +1,196 @@
+---
+title: ESLint
+description: Pengenalan ESLint, linter untuk menemukan masalah di kode JavaScript.
+tech: eslint
+chapter: 1
+level: umum
+status: terbit
+techVersion: "10.17"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://eslint.org/
+  - https://eslint.org/docs/latest/about/
+  - https://eslint.org/docs/latest/use/getting-started
+  - https://eslint.org/docs/latest/use/core-concepts/
+  - https://eslint.org/docs/latest/use/core-concepts/glossary
+  - https://eslint.org/docs/latest/use/command-line-interface
+  - https://eslint.org/docs/latest/use/formatters/
+  - https://eslint.org/docs/latest/use/configure/configuration-files
+  - https://eslint.org/docs/latest/use/configure/rules
+  - https://eslint.org/docs/latest/use/configure/plugins
+  - https://eslint.org/docs/latest/use/configure/parser
+  - https://eslint.org/docs/latest/use/suppressions
+  - https://eslint.org/docs/latest/use/integrations
+  - https://eslint.org/docs/latest/extend/custom-rules
+  - https://eslint.org/version-support/
+  - https://eslint.org/blog/2026/02/eslint-v10.0.0-released/
+  - https://eslint.org/blog/2026/12/eslint-v10.17.0-released/
+  - https://eslint.org/blog/2023/10/deprecating-formatting-rules/
+  - https://eslint.org/blog/2024/10/eslint-json-markdown-support/
+  - https://eslint.org/blog/2025/02/eslint-css-support/
+  - https://typescript-eslint.io/
+  - https://typescript-eslint.io/troubleshooting/typed-linting/performance/
+  - https://prettier.io/docs/comparison
+  - https://biomejs.dev/
+  - https://oxc.rs/docs/guide/usage/linter.html
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+codeTested: true
+tags: [linter, javascript, typescript]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pernah salah ketik nama variabel, lalu baru ketahuan saat programnya dijalankan? ESLint membaca kode JavaScript tanpa menjalankannya, lalu menunjukkan baris yang bermasalah. Sebagian masalah bisa langsung ia perbaiki.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menemukan kemungkinan bug di kode JavaScript dan JSX.
+- Menerapkan aturan kode yang sama untuk satu tim.
+- Memeriksa kode di editor dan di pipeline CI.
+
+Lewat plugin resmi, ESLint juga bisa memeriksa JSON, Markdown, dan CSS. Situs resminya menyebut Microsoft, Airbnb, dan Netflix sebagai pemakai.
+
+## Popularitas dan status
+
+- **Pemakaian:** 37,1% responden pertanyaan alat pengujian dan mutu kode di Stack Overflow Developer Survey 2026, tertinggi di daftar itu.
+- **Asal:** dibuat Nicholas C. Zakas pada Juni 2013.
+- **Versi:** seri 10 terbit pada 6 Februari 2026. Rilis 10.17.0 terbit pada 11 Desember 2026.
+- **Dukungan:** seri 9 sudah tidak didukung sejak 6 Agustus 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Setiap aturan bisa dimatikan, dijadikan peringatan, atau dijadikan error.
+- Kamu bisa menambah aturan lewat plugin, atau menulisnya sendiri.
+- `--fix` langsung memperbaiki masalah yang punya perbaikan otomatis.
+- Di proyek lama, pelanggaran yang sudah ada bisa dikesampingkan dulu. Kode baru tetap diperiksa.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- TypeScript tidak dibaca langsung. Kamu perlu menambah typescript-eslint.
+- Aturan yang memakai informasi tipe membuat pemeriksaan lebih lambat, kira-kira selama memeriksa tipe proyek yang sama.
+- Kenaikan versi mayor bisa merusak pengaturan lama. ESLint 10 tidak lagi membaca `.eslintrc`.
+- Tanpa aturan yang diaktifkan, ESLint tidak memeriksa apa pun.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+ESLint cocok untuk proyek JavaScript yang butuh aturan sendiri atau plugin tertentu. Di proyek TypeScript, pakai bersama typescript-eslint.
+
+ESLint bukan alat yang tepat untuk:
+
+- **Merapikan format kode.** Serahkan ke [Prettier](/tools/prettier/). Aturan format bawaan ESLint sudah berstatus deprecated.
+- **Memeriksa tipe.** Itu tugas [TypeScript](/languages/typescript/).
+
+## Contoh minimal
+
+Pasang ESLint di folder proyek:
+
+```sh
+npm install --save-dev eslint @eslint/js
+```
+
+Buat konfigurasinya. Contoh ini memakai aturan yang disarankan ESLint, ditambah satu aturan lain:
+
+```js title="eslint.config.mjs"
+import { defineConfig } from 'eslint/config';
+import js from '@eslint/js';
+
+export default defineConfig([
+  {
+    files: ['**/*.js'],
+    plugins: { js },
+    extends: ['js/recommended'],
+    rules: { 'prefer-const': 'error' },
+  },
+]);
+```
+
+Lalu buat kode yang sengaja salah ketik:
+
+```js title="keranjang.js" {4}
+let diskon = 0.1;
+
+export function hitungTotal(harga, jumlah) {
+  return harga * jumlah * (1 - diskn);
+}
+```
+
+Jalankan `npx eslint .`. Di bawah nama berkasnya muncul:
+
+```text
+  1:5   error  'diskon' is assigned a value but never used        no-unused-vars
+  1:5   error  'diskon' is never reassigned. Use 'const' instead  prefer-const
+  4:32  error  'diskn' is not defined                             no-undef
+
+✖ 3 problems (3 errors, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+```
+
+Baca baris ketiga: `4:32` menunjuk baris 4 kolom 32, tepat di `diskn`. Di ujung kanannya ada nama aturan yang dilanggar, `no-undef`.
+
+Sekarang jalankan `npx eslint --fix .`. ESLint mengganti `let` menjadi `const`, tetapi salah ketiknya tetap harus kamu betulkan sendiri.
+
+## Konsep kunci
+
+- **Rule:** satu aturan pemeriksaan, misalnya `no-undef`.
+- **Severity:** tingkat sebuah aturan, yaitu `off`, `warn`, atau `error`.
+- **`eslint.config.js`:** berkas konfigurasi di folder proyek. Bentuk ini disebut flat config.
+- **Shareable config:** kumpulan pengaturan siap pakai yang bisa dibagikan antarproyek.
+- **Plugin:** paket yang menambah aturan atau kemampuan lain.
+- **Parser:** bagian yang mengubah teks kode menjadi struktur yang bisa diperiksa.
+- **AST (abstract syntax tree):** struktur hasil parser. Aturan bekerja di atasnya.
+- **Fix dan suggestion:** fix bisa diterapkan otomatis, suggestion harus kamu pilih sendiri.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [JavaScript](/languages/javascript/) dan [Node.js](/web-backend/nodejs/) untuk menjalankannya. Baca juga [analisis statis](/testing/static-analysis/) supaya paham apa yang bisa ditemukan alat seperti ini.
+
+Sesudah itu, pasang ekstensi ESLint di editormu. Lalu coba tambah aturan satu per satu sesuai kebutuhan tim.
+
+## Alternatif
+
+- **Biome:** linter dan formatter dalam satu alat, dengan satu konfigurasi.
+- **Oxlint:** linter untuk JavaScript dan TypeScript. Pembuatnya mengklaim 50 sampai 100 kali lebih cepat dari ESLint. Dukungan plugin JavaScript-nya masih alpha.
+
+## Sumber resmi
+
+- [Situs ESLint](https://eslint.org/)
+- [Tentang ESLint](https://eslint.org/docs/latest/about/)
+- [Memulai](https://eslint.org/docs/latest/use/getting-started)
+- [Konsep inti](https://eslint.org/docs/latest/use/core-concepts/)
+- [Istilah](https://eslint.org/docs/latest/use/core-concepts/glossary)
+- [CLI](https://eslint.org/docs/latest/use/command-line-interface)
+- [Bentuk keluaran](https://eslint.org/docs/latest/use/formatters/)
+- [Berkas konfigurasi](https://eslint.org/docs/latest/use/configure/configuration-files)
+- [Mengatur aturan](https://eslint.org/docs/latest/use/configure/rules)
+- [Plugin](https://eslint.org/docs/latest/use/configure/plugins)
+- [Parser](https://eslint.org/docs/latest/use/configure/parser)
+- [Menunda pelanggaran lama](https://eslint.org/docs/latest/use/suppressions)
+- [Integrasi editor](https://eslint.org/docs/latest/use/integrations)
+- [Menulis aturan sendiri](https://eslint.org/docs/latest/extend/custom-rules)
+- [Dukungan versi](https://eslint.org/version-support/)
+- [ESLint 10](https://eslint.org/blog/2026/02/eslint-v10.0.0-released/)
+- [Rilis 10.17.0](https://eslint.org/blog/2026/12/eslint-v10.17.0-released/)
+- [Aturan format yang deprecated](https://eslint.org/blog/2023/10/deprecating-formatting-rules/)
+- [Dukungan JSON dan Markdown](https://eslint.org/blog/2024/10/eslint-json-markdown-support/)
+- [Dukungan CSS](https://eslint.org/blog/2025/02/eslint-css-support/)
+- [typescript-eslint](https://typescript-eslint.io/)
+- [Performa aturan bertipe](https://typescript-eslint.io/troubleshooting/typed-linting/performance/)
+- [Perbandingan dari Prettier](https://prettier.io/docs/comparison)
+- [Biome](https://biomejs.dev/)
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter.html)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/code-test)
