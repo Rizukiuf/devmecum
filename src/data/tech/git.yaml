@@ -3,6 +3,8 @@ slug: git
 type: tool
 domain: devops
 template: C
+creator: Linus Torvalds # sumber: https://git-scm.com/docs/git
+firstRelease: 2005 # sumber: https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git
 license: GPL-2.0-only
 website: https://git-scm.com
 docs: https://git-scm.com/doc

@@ -1,0 +1,194 @@
+---
+title: Git
+description: Pengenalan Git, sistem version control terdistribusi untuk mencatat riwayat perubahan berkas dan bekerja bersama lewat cabang.
+tech: git
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.98"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://git-scm.com/
+  - https://git-scm.com/about
+  - https://git-scm.com/install/
+  - https://git-scm.com/docs/git
+  - https://git-scm.com/docs/git-init
+  - https://git-scm.com/docs/git-log
+  - https://git-scm.com/docs/git-commit-tree
+  - https://git-scm.com/docs/gitfaq
+  - https://git-scm.com/docs/gitglossary
+  - https://git-scm.com/docs/BreakingChanges
+  - https://git-scm.com/book/en/v2
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git
+  - https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+  - https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
+  - https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+  - https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging
+  - https://git-scm.com/book/en/v2/Git-Branching-Rebasing
+  - https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes
+  - https://docs.kernel.org/process/howto.html
+  - https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+  - https://git-lfs.com/
+  - https://subversion.apache.org/features.html
+  - https://www.mercurial-scm.org/
+  - https://docs.jj-vcs.dev/latest/git-compatibility/
+  - https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use/
+codeTested: true
+tags: [version-control, cabang, commit]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pernah punya berkas bernama `laporan-final-revisi-3-fix`? Git menggantikan kebiasaan itu: setiap kali kamu membuat commit, keadaan proyek saat itu ikut tersimpan dan bisa dibuka lagi nanti. Git gratis, open source, dan terdistribusi, artinya setiap orang memegang salinan proyek lengkap dengan seluruh riwayatnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Git dipakai untuk mengembalikan berkas ke keadaan sebelumnya, membandingkan perubahan, dan mencari tahu siapa mengubah apa dan kapan. Kalau sesuatu rusak, kamu punya titik untuk kembali.
+
+Pemakai yang paling dekat dengan asal-usulnya adalah kernel Linux. Pada 2005, izin pakai gratis untuk BitKeeper, alat yang sebelumnya dipakai komunitas kernel, dicabut. Mereka lalu membuat alat sendiri, dan lahirlah Git. Sampai sekarang kode sumber kernel Linux dikelola dengan Git.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2022:** 93% developer memakai Git, menurut blog resmi Stack Overflow.
+- **Masih aktif dikembangkan?** Ya. Versi 2.98.0 terbit pada 21 Desember 2026 (git-scm.com, per 24 Desember 2026).
+- **Yang akan datang:** Git 3.0 sedang disiapkan dan belum punya tanggal rilis. Rencananya, repositori baru akan memakai `main` sebagai nama cabang awal dan SHA-256 sebagai hash bawaan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Sebagian besar pekerjaan berjalan tanpa jaringan, termasuk melihat riwayat dan membuat commit. Internet baru dibutuhkan saat kamu bertukar perubahan dengan orang lain.
+- Membuat cabang itu ringan, karena cabang hanyalah penunjuk ke sebuah commit, bukan salinan seluruh folder proyek.
+- Tidak bergantung pada satu server. Kalau server rusak, salinan milik siapa pun di tim bisa dipakai untuk memulihkannya.
+- Semua yang disimpan diberi checksum, jadi isi yang berubah atau rusak akan ketahuan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Kurang cocok untuk berkas biner dan hasil build. Untuk berkas besar tersedia alat terpisah seperti Git LFS, yang menyimpan isinya di server lain dan menaruh penunjuk teks di repositori.
+- Kata sandi atau kunci API yang telanjur ter-commit sulit dibersihkan, sebab salinannya bisa tetap ada di clone dan fork milik orang lain. Langkah pertamanya: cabut atau ganti dulu rahasia itu.
+- Kalau dua cabang mengubah bagian yang sama secara berbeda, Git berhenti dan kamu harus menyelesaikan konfliknya sendiri.
+- Perubahan yang belum di-commit tetap bisa hilang. Jaring pengaman Git baru bekerja sesudah commit.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Git cocok untuk:
+
+- Kode dan berkas teks lain yang riwayatnya ingin kamu lacak.
+- Mencoba ide di cabang terpisah tanpa mengganggu versi utama.
+- Kerja tim, baik lewat satu maupun beberapa repositori bersama.
+
+Pikirkan ulang kalau:
+
+- Isinya terutama hasil build atau dependensi biner. FAQ Git menyarankan server artefak atau paket untuk itu.
+- Foldernya ada di layanan sinkronisasi cloud. FAQ Git memperingatkan repositori bisa rusak; pakai push dan pull sebagai gantinya.
+- Timmu perlu mengunci berkas sebelum mengeditnya. Subversion menyediakan penguncian sebagai fitur opsional.
+
+## Contoh minimal
+
+Di contoh ini kamu menyimpan satu catatan, mencoba ide di cabang lain, lalu menggabungkannya. Kalau baru pertama kali memakai Git di komputermu, atur dulu nama dan email, karena keduanya ikut tercatat di setiap commit:
+
+```sh
+git config --global user.name "Rani"
+git config --global user.email "rani@example.com"
+```
+
+Buat folder kosong, masuk ke dalamnya, lalu buat berkas `catatan.txt` berisi satu baris: `beli kopi`. Setelah itu, simpan versi pertamanya:
+
+```sh
+git init -b main
+git add catatan.txt
+git commit -m "Tambah catatan"
+```
+
+Sekarang buat cabang `ide`:
+
+```sh
+git switch -c ide
+```
+
+Tambahkan baris `beli teh` di `catatan.txt`, lalu simpan perubahannya, kembali ke `main`, dan gabungkan:
+
+```sh
+git commit -am "Tambah teh"
+git switch main
+git merge ide
+git log --oneline
+```
+
+Perintah terakhir menampilkan riwayatnya, dari yang terbaru:
+
+```text
+ce1feb4 Tambah teh
+2e0f435 Tambah catatan
+```
+
+Kode di depan tiap baris adalah hash commit yang disingkat. Kodemu akan berbeda karena sebuah commit juga memuat nama, email, dan waktu pembuatannya.
+
+## Konsep kunci
+
+- **Repository:** tempat Git menyimpan proyekmu beserta seluruh riwayatnya.
+- **Commit:** satu titik dalam riwayat, berisi potret keadaan proyek saat itu.
+- **Working tree:** berkas yang sedang kamu lihat dan ubah di folder proyek.
+- **Staging area:** ruang tunggu untuk perubahan yang akan masuk ke commit berikutnya. `git add` menaruh perubahan di sini.
+- **Branch:** jalur pengembangan terpisah. Penunjuknya maju setiap kali kamu membuat commit di sana.
+- **HEAD:** penanda cabang yang sedang kamu pakai.
+- **Merge:** menggabungkan perubahan dari cabang lain ke cabang yang aktif.
+- **Remote:** salinan proyek di tempat lain. Setelah `git clone`, sumbernya otomatis bernama `origin`.
+- **Fetch, pull, push:** fetch mengunduh tanpa menggabungkan, pull mengunduh sekaligus menggabungkan, dan push mengirim commit-mu.
+
+## Prasyarat dan langkah berikutnya
+
+Biasakan dulu dirimu dengan terminal: berpindah folder dan menjalankan perintah. Git tersedia untuk Windows, macOS, dan Linux di [halaman unduhnya](https://git-scm.com/install/).
+
+Sesudah contoh di atas lancar, pelajari cara membaca riwayat, menyelesaikan konflik, dan bekerja dengan remote. Rebase bisa menyusul, dengan satu pegangan: jangan me-rebase commit yang sudah dibagikan dan mungkin dipakai orang lain. Buku gratis [Pro Git](https://git-scm.com/book/en/v2) membahas semuanya.
+
+## Alternatif
+
+- **Subversion:** terpusat, dengan satu repositori di server, dan menyediakan penguncian berkas.
+- **Mercurial:** sama-sama terdistribusi; setiap clone juga membawa riwayat lengkap.
+- **Jujutsu (`jj`):** bisa menyimpan commit di repositori Git biasa, jadi kamu tetap bisa bekerja sama dengan pemakai Git, tetapi tidak memakai staging area.
+
+GitHub bukan alternatif Git. Ia layanan untuk menaruh repositori Git dan bekerja sama di atasnya.
+
+## Sumber resmi
+
+- [Situs Git](https://git-scm.com/)
+- [Tentang Git](https://git-scm.com/about)
+- [Memasang Git](https://git-scm.com/install/)
+- [Manual `git`](https://git-scm.com/docs/git)
+- [Manual `git init`](https://git-scm.com/docs/git-init)
+- [Manual `git log`](https://git-scm.com/docs/git-log)
+- [Manual `git commit-tree`](https://git-scm.com/docs/git-commit-tree)
+- [FAQ Git](https://git-scm.com/docs/gitfaq)
+- [Glosarium Git](https://git-scm.com/docs/gitglossary)
+- [Rencana perubahan Git 3.0](https://git-scm.com/docs/BreakingChanges)
+- [Buku Pro Git](https://git-scm.com/book/en/v2)
+- [Pro Git: tentang version control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+- [Pro Git: sejarah singkat](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)
+- [Pro Git: apa itu Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
+- [Pro Git: pengaturan awal](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)
+- [Pro Git: cabang](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+- [Pro Git: merge](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+- [Pro Git: rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
+- [Pro Git: remote](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)
+- [Dokumentasi kernel Linux](https://docs.kernel.org/process/howto.html)
+- [GitHub: menghapus data sensitif](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+- [Git LFS](https://git-lfs.com/)
+- [Fitur Subversion](https://subversion.apache.org/features.html)
+- [Mercurial](https://www.mercurial-scm.org/)
+- [Jujutsu dan Git](https://docs.jj-vcs.dev/latest/git-compatibility/)
+- [Blog Stack Overflow: selain Git](https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use/)
