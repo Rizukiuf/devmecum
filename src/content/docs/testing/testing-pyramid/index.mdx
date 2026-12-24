@@ -1,0 +1,158 @@
+---
+title: Piramida testing
+description: Pengenalan piramida testing, cara membagi porsi unit test, integration test, dan end-to-end test.
+tech: testing-pyramid
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://martinfowler.com/bliki/TestPyramid.html
+  - https://martinfowler.com/articles/practical-test-pyramid.html
+  - https://martinfowler.com/articles/2021-test-shapes.html
+  - https://martinfowler.com/bliki/TestDouble.html
+  - https://abseil.io/resources/swe-book/html/ch11.html
+  - https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/testing
+  - https://developer.android.com/training/testing/fundamentals/strategies
+  - https://engineering.atspotify.com/2018/01/testing-of-microservices
+  - https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications
+  - https://docs.python.org/3/library/unittest.html
+  - https://docs.python.org/3/library/sqlite3.html
+  - https://playwright.dev/docs/intro
+codeTested: true
+tags: [unit-test, integration-test, end-to-end]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau mengecek mobil baru, kamu bisa memeriksa tiap komponennya atau langsung mencobanya di jalan. Dua-duanya perlu, tapi porsinya berbeda. Piramida testing membantu mengatur porsi itu: banyak tes kecil di dasar, sedikit tes besar di puncak.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Piramida ini membagi tes menjadi tiga lapisan, dari bawah ke atas:
+
+- **Unit test:** menguji bagian kecil, misalnya satu function.
+- **Integration test:** menguji hubungan aplikasi dengan bagian lain, misalnya database.
+- **End-to-end test:** menguji seluruh sistem seperti saat dipakai pengguna.
+
+Google memakai versinya sendiri, dengan perkiraan 80% unit test, 15% integration test, dan 5% end-to-end test. Porsi di tiap timnya bisa sedikit berbeda.
+
+## Popularitas dan status
+
+- **Asal:** diperkenalkan Mike Cohn lewat buku *Succeeding with Agile* pada 2009.
+- **Pemakaian:** piramida ini ada di panduan Microsoft Azure, dokumentasi Android, dan buku *Software Engineering at Google*.
+- **Perdebatan:** ada juga bentuk lain seperti honeycomb dan trophy, yang porsi integration test-nya lebih besar.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Hasil tes cepat didapat, karena sebagian besar tesnya kecil.
+- Penyebab kegagalan lebih mudah dicari dari unit test.
+- Tes lewat tampilan aplikasi, yang lambat dan gampang rusak, jumlahnya sedikit.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Modelnya terlalu sederhana untuk sebagian aplikasi modern.
+- Batas antara unit test dan integration test tidak selalu jelas.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** sebagian besar logika aplikasi bisa diuji dalam bagian kecil.
+- **Cocok:** tesmu sekarang lambat karena kebanyakan end-to-end test.
+- **Sesuaikan porsinya:** untuk microservices. Spotify, misalnya, lebih mengutamakan integration test.
+- **Sesuaikan porsinya:** kalau tes besarmu ternyata cepat, stabil, dan murah diubah.
+
+## Contoh minimal
+
+Contoh ini memakai Python dengan modul `unittest` dan `sqlite3`. Ada dua unit test untuk menghitung total, dan satu integration test yang menyimpan pesanan ke database. Simpan sebagai `test_toko.py`:
+
+```python
+import sqlite3
+import unittest
+
+
+def hitung_total(harga, jumlah):
+    return harga * jumlah
+
+
+def simpan_pesanan(db, total):
+    db.execute("INSERT INTO pesanan VALUES (?)", (total,))
+
+
+class TesUnit(unittest.TestCase):
+    def test_total(self):
+        self.assertEqual(hitung_total(5000, 3), 15000)
+
+    def test_tanpa_barang(self):
+        self.assertEqual(hitung_total(5000, 0), 0)
+
+
+class TesIntegrasi(unittest.TestCase):
+    def test_pesanan_tersimpan(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE pesanan (total INTEGER)")
+        simpan_pesanan(db, 15000)
+        hasil = db.execute("SELECT total FROM pesanan").fetchone()
+        db.close()
+        self.assertEqual(hasil, (15000,))
+```
+
+Jalankan dengan `python -m unittest`. Hasilnya kira-kira begini, dengan waktu yang bisa berbeda:
+
+```text
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK
+```
+
+Unit test hanya memanggil satu function. Integration test butuh database dulu, jadi persiapannya lebih panjang.
+
+## Konsep kunci
+
+- **Test double:** pengganti objek asli saat tes. Contohnya stub dan mock.
+- **Contract test:** memeriksa apakah penyedia dan pemakai sebuah API masih sepakat soal bentuknya.
+- **Flaky test:** tes yang kadang gagal walaupun tidak ada bug.
+- **Ice cream cone:** piramida terbalik, yaitu banyak end-to-end test dan sedikit unit test.
+- **Arrange, act, assert:** susunan tes berupa siapkan, jalankan, lalu periksa.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [SDLC](/architecture/sdlc/) supaya tahu posisi pengujian dalam pembuatan aplikasi.
+
+Sesudah ini, coba satu alat tes untuk bahasamu, misalnya pytest untuk Python. Untuk end-to-end test aplikasi web, ada Playwright.
+
+## Alternatif
+
+- **Testing honeycomb:** diusulkan Spotify untuk microservices. Integration test jadi porsi terbesar.
+- **Testing trophy:** diusulkan Kent C. Dodds. Ada tambahan lapisan bernama static, contohnya memakai ESLint.
+
+## Sumber resmi
+
+- [Martin Fowler: Test Pyramid](https://martinfowler.com/bliki/TestPyramid.html)
+- [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
+- [Martin Fowler: ragam bentuk tes](https://martinfowler.com/articles/2021-test-shapes.html)
+- [Martin Fowler: Test Double](https://martinfowler.com/bliki/TestDouble.html)
+- [Software Engineering at Google, bab 11](https://abseil.io/resources/swe-book/html/ch11.html)
+- [Microsoft: strategi pengujian](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/testing)
+- [Android: strategi pengujian](https://developer.android.com/training/testing/fundamentals/strategies)
+- [Spotify: menguji microservices](https://engineering.atspotify.com/2018/01/testing-of-microservices)
+- [Kent C. Dodds: Testing Trophy](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications)
+- [Python: unittest](https://docs.python.org/3/library/unittest.html)
+- [Python: sqlite3](https://docs.python.org/3/library/sqlite3.html)
+- [Playwright](https://playwright.dev/docs/intro)
