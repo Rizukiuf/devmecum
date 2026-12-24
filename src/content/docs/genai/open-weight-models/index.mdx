@@ -1,0 +1,173 @@
+---
+title: Model open-weight
+description: Pengenalan model open-weight, model AI yang bobotnya dibagikan sehingga bisa dijalankan dan disetel sendiri.
+tech: open-weight-models
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://opensource.org/ai/open-weights
+  - https://opensource.org/ai/open-source-ai-definition
+  - https://www.ntia.gov/programs-and-initiatives/artificial-intelligence/open-model-weights-report/background
+  - https://www.ntia.gov/programs-and-initiatives/artificial-intelligence/open-model-weights-report
+  - https://digital-strategy.ec.europa.eu/en/faqs/general-purpose-ai-models-ai-act-questions-answers
+  - https://openai.com/index/introducing-gpt-oss/
+  - https://huggingface.co/openai/gpt-oss-20b
+  - https://gemma.ai/get-started/
+  - https://allenai.org/olmo
+  - https://dev.meta.ai/llama/llama3_1/license
+  - https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+  - https://huggingface.co/docs/transformers/llm_tutorial_optimization
+  - https://huggingface.co/docs/transformers/installation
+  - https://huggingface.co/docs/peft/index
+  - https://huggingface.co/docs/safetensors/metadata_parsing
+  - https://raw.githubusercontent.com/huggingface/safetensors/main/README.md
+  - https://huggingface.co/docs/hub/gguf
+  - https://huggingface.co/docs/hub/models-gated
+  - https://huggingface.co/docs/hub/security-pickle
+  - https://huggingface.co/docs/hub/repositories-licenses
+  - https://docs.ollama.com/quickstart
+  - https://docs.vllm.ai/en/latest/
+codeTested: true
+tags: [llm, bobot-model, lisensi, lokal]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Sebagian model AI hanya bisa dipanggil lewat API milik pembuatnya. Model open-weight berbeda: file bobotnya dibagikan, jadi kamu bisa menjalankannya di komputer atau server sendiri. Bobot adalah angka-angka hasil pelatihan yang menentukan jawaban model.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Menjaga data:** prompt diproses di tempatmu, tidak dikirim ke pihak lain.
+- **Menyesuaikan model:** misalnya <Term id="fine-tuning">fine-tuning</Term> dengan data khusus.
+- **Menjalankan di perangkat:** model dipakai langsung di komputer pengguna.
+
+Beberapa pembuat model merilis bobotnya. Contohnya OpenAI dengan gpt-oss, Google DeepMind dengan Gemma, dan Ai2 dengan Olmo.
+
+## Popularitas dan status
+
+Istilah open-weight dibahas Open Source Initiative (OSI) untuk membedakan model yang hanya membagikan bobot dari AI yang benar-benar open source.
+
+- **Contoh unduhan:** gpt-oss-20b diunduh sekitar 4,9 juta kali dalam sebulan di Hugging Face, per 25 Desember 2026. Itu jumlah unduhan, bukan jumlah pemakai.
+- **Aturan:** di Uni Eropa, kewajiban bagi penyedia model AI serbaguna berlaku sejak 2 Agustus 2025.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Data tidak perlu sampai ke pengembang model, berbeda dengan pemakaian lewat API.
+- Bisa disetel ulang. Metode seperti PEFT cuma melatih sebagian kecil parameternya.
+- Setelah diunduh, model bisa dipakai tanpa internet.
+- Salinan yang sudah kamu unduh tidak bisa ditarik pembuatnya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Butuh memori besar. Model 70 miliar parameter perlu sekitar 140 GB pada presisi 16-bit.
+- Tidak bisa diaudit penuh, karena data dan kode pelatihannya tidak ikut dibagikan.
+- Lisensinya bisa membatasi. Llama 3.1, misalnya, mewajibkan tulisan "Built with Llama" saat didistribusikan.
+- Penyalahgunaannya lebih sulit dipantau dibanding model yang diakses lewat API.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Model open-weight cocok kalau:
+
+- Datanya harus tetap di infrastruktur sendiri.
+- Kamu ingin menyetel model dengan data khusus.
+- Lisensinya mengizinkan rencana pemakaianmu.
+
+Pertimbangkan yang lain kalau:
+
+- Memori perangkatmu tidak cukup, bahkan setelah modelnya diperkecil.
+- Pemakaiannya berisiko tinggi dan butuh audit menyeluruh, seperti di bidang kesehatan. Menurut OSI, bobot saja tidak cukup untuk itu.
+
+## Contoh minimal
+
+Cukupkah memorimu? Hitung dari jumlah parameternya. Contoh ini membaca keterangan sebuah model kecil di Hugging Face tanpa mengunduh seluruh modelnya. Pasang dulu dengan `pip install huggingface_hub`, lalu simpan sebagai `ukuran.py`:
+
+```python title="ukuran.py"
+from huggingface_hub import get_safetensors_metadata
+
+info = get_safetensors_metadata("HuggingFaceTB/SmolLM2-135M-Instruct")
+print(info.parameter_count)
+
+jumlah = info.parameter_count["BF16"]
+print(f"16-bit: {jumlah * 2 / 1_000_000:.0f} MB")
+print(f" 4-bit: {jumlah / 2 / 1_000_000:.0f} MB")
+```
+
+Jalankan dengan `python ukuran.py`:
+
+```text
+{'BF16': 134515008}
+16-bit: 269 MB
+ 4-bit: 67 MB
+```
+
+Kalau muncul peringatan tentang `HF_TOKEN`, abaikan saja untuk contoh ini.
+
+BF16 menyimpan tiap parameter dalam 16 bit, yaitu 2 byte. Pada presisi 4-bit, satu byte memuat dua parameter. Angka ini baru bobotnya. Saat dipakai, model butuh memori tambahan yang ikut bertambah seiring panjang teks.
+
+## Konsep kunci
+
+- **Bobot (weights):** angka hasil pelatihan yang menentukan keluaran model.
+- **Open source AI:** menurut OSI, sistem yang juga menyediakan kode dan informasi rinci tentang data pelatihannya, bukan cuma bobot.
+- **Quantization:** menurunkan presisi bobot supaya hemat memori. Akurasinya bisa ikut turun.
+- **PEFT:** cara menyetel model dengan melatih sebagian kecil parameter saja.
+- **Safetensors:** format file bobot yang tidak memuat kode yang bisa dijalankan.
+- **GGUF:** format file model yang dipakai antara lain oleh llama.cpp dan Ollama.
+- **Gated model:** model yang baru bisa diunduh setelah kamu login dan permintaan aksesmu disetujui.
+
+:::caution
+Bobot berformat pickle bisa menjalankan kode apa saja saat dimuat. Ambil hanya dari pihak yang kamu percaya, atau pilih format safetensors.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [cara kerja LLM](/genai/how-llms-work/), terutama arti parameter dan token.
+
+Sesudah itu, coba jalankan satu model kecil di komputermu. Ollama tersedia untuk macOS, Windows, dan Linux. Kalau nanti perlu melayani banyak pengguna, kenali vLLM, pustaka untuk menyajikan model lewat server.
+
+## Alternatif
+
+- **Model tertutup lewat API:** kamu mengirim masukan dan menerima hasilnya, tanpa akses ke bobot.
+- **Open source AI:** kode pelatihan dan informasi datanya ikut dibuka. Olmo 3 dari Ai2 menyediakan bobot, data, dan kode pelatihannya.
+
+## Sumber resmi
+
+- [Open weights menurut OSI](https://opensource.org/ai/open-weights)
+- [Definisi open source AI](https://opensource.org/ai/open-source-ai-definition)
+- [Laporan NTIA: latar belakang](https://www.ntia.gov/programs-and-initiatives/artificial-intelligence/open-model-weights-report/background)
+- [Laporan NTIA tentang bobot terbuka](https://www.ntia.gov/programs-and-initiatives/artificial-intelligence/open-model-weights-report)
+- [Kewajiban penyedia model di Uni Eropa](https://digital-strategy.ec.europa.eu/en/faqs/general-purpose-ai-models-ai-act-questions-answers)
+- [Pengenalan gpt-oss](https://openai.com/index/introducing-gpt-oss/)
+- [gpt-oss-20b di Hugging Face](https://huggingface.co/openai/gpt-oss-20b)
+- [Mulai memakai Gemma](https://gemma.ai/get-started/)
+- [Olmo](https://allenai.org/olmo)
+- [Lisensi Llama 3.1](https://dev.meta.ai/llama/llama3_1/license)
+- [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)
+- [Memori dan quantization](https://huggingface.co/docs/transformers/llm_tutorial_optimization)
+- [Memakai Transformers tanpa internet](https://huggingface.co/docs/transformers/installation)
+- [PEFT](https://huggingface.co/docs/peft/index)
+- [Membaca metadata safetensors](https://huggingface.co/docs/safetensors/metadata_parsing)
+- [Format safetensors](https://raw.githubusercontent.com/huggingface/safetensors/main/README.md)
+- [Format GGUF](https://huggingface.co/docs/hub/gguf)
+- [Gated model](https://huggingface.co/docs/hub/models-gated)
+- [Keamanan pickle](https://huggingface.co/docs/hub/security-pickle)
+- [Lisensi repo di Hugging Face](https://huggingface.co/docs/hub/repositories-licenses)
+- [Mulai memakai Ollama](https://docs.ollama.com/quickstart)
+- [vLLM](https://docs.vllm.ai/en/latest/)
