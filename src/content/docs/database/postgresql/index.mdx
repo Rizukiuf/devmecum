@@ -1,0 +1,239 @@
+---
+title: PostgreSQL
+description: Pengenalan PostgreSQL, database relasional open source untuk aplikasi yang datanya dipakai banyak pengguna sekaligus.
+tech: postgresql
+chapter: 1
+level: umum
+status: terbit
+techVersion: "19"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.postgresql.org/docs/current/intro-whatis.html
+  - https://www.postgresql.org/about/
+  - https://www.postgresql.org/docs/current/history.html
+  - https://www.postgresql.org/about/licence/
+  - https://www.postgresql.org/support/versioning/
+  - https://www.postgresql.org/docs/19/release-19.html
+  - https://www.postgresql.org/docs/current/tutorial.html
+  - https://www.postgresql.org/docs/current/tutorial-arch.html
+  - https://www.postgresql.org/docs/current/tutorial-transactions.html
+  - https://www.postgresql.org/docs/current/mvcc-intro.html
+  - https://www.postgresql.org/docs/current/routine-vacuuming.html
+  - https://www.postgresql.org/docs/current/wal-intro.html
+  - https://www.postgresql.org/docs/current/upgrading.html
+  - https://www.postgresql.org/docs/current/connect-estab.html
+  - https://www.postgresql.org/docs/current/runtime-config-connection.html
+  - https://www.postgresql.org/docs/current/indexes-intro.html
+  - https://www.postgresql.org/docs/current/ddl-constraints.html
+  - https://www.postgresql.org/docs/current/datatype-json.html
+  - https://www.postgresql.org/docs/current/functions-json.html
+  - https://www.postgresql.org/docs/current/sql-createextension.html
+  - https://www.postgresql.org/docs/current/app-psql.html
+  - https://hub.docker.com/_/postgres
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+  - https://postgis.net/
+  - https://github.com/pgvector/pgvector
+  - https://docs.gitlab.com/install/requirements/
+  - https://supabase.com/docs/guides/database/overview
+  - https://www.sqlite.org/whentouse.html
+  - https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html
+  - https://mariadb.org/about/
+  - https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server
+  - https://redis.io/docs/latest/develop/reference/eviction/
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: false
+tags: [relasional, sql, sumber-terbuka]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Begitu aplikasimu dipakai banyak orang, datanya harus tetap benar walau dibaca dan diubah bersamaan. PostgreSQL dibuat untuk pekerjaan itu. Ia berjalan sebagai server terpisah, menyimpan data dalam tabel, dan kamu mengolahnya dengan SQL. Nama pendeknya Postgres.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi web:** web server mengambil data dari PostgreSQL untuk ditampilkan di halaman.
+- **Data yang saling terkait:** beberapa perubahan bisa digabung jadi satu transaksi, misalnya saat memindahkan saldo.
+- **Data JSON:** disimpan di kolom `jsonb` bersama data biasa.
+- **Data lokasi:** lewat extension PostGIS.
+
+GitLab hanya mendukung PostgreSQL sebagai database-nya. Supabase memberi setiap proyek satu database Postgres.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 57,9% responden, peringkat 1 di antara database.
+- **Stack Overflow Developer Survey 2025:** 55,6%, juga peringkat 1.
+- **Masih aktif dikembangkan?** Ya. Versi 19 terbit pada 19 November 2026. Versi major baru keluar sekitar setahun sekali, dan tiap versi didukung lima tahun.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Membaca data tidak menghalangi penulisan, dan sebaliknya. Banyak penulis bisa bekerja bersamaan, sedangkan SQLite hanya mengizinkan satu.
+- Database ikut menjaga kebenaran data lewat foreign key dan aturan seperti `CHECK`.
+- Kemampuannya bisa ditambah dengan extension, misalnya PostGIS untuk peta dan pgvector untuk pencarian vektor.
+- Lisensinya longgar dan mirip BSD atau MIT, jadi bebas dipakai untuk produk komersial.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Ada server yang harus dijalankan dan dirawat, sedangkan SQLite cukup satu file.
+- Setiap koneksi memakai satu proses di server, dan batas bawaannya umumnya 100 koneksi.
+- Baris yang diubah atau dihapus meninggalkan versi lama. Ruangnya baru bisa dipakai lagi sesudah dibersihkan oleh vacuum.
+- Pindah versi major butuh langkah khusus seperti `pg_upgrade`, tidak cukup mengganti programnya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+PostgreSQL cocok untuk:
+
+- Aplikasi yang datanya diakses lewat jaringan oleh banyak pengguna.
+- Data yang saling berhubungan dan tidak boleh setengah jadi.
+- Data tabel yang bercampur dengan JSON atau lokasi.
+
+Pertimbangkan yang lain kalau:
+
+- Datanya hanya disimpan di satu perangkat bersama aplikasinya. [SQLite](/database/sqlite/) lebih sederhana.
+- Kamu butuh cache sementara di memori. [Redis](/database/redis/) lebih pas.
+
+## Contoh minimal
+
+Contoh ini membuat dua tabel yang saling terhubung, lalu sengaja memasukkan satu data yang salah. Simpan sebagai `toko.sql`:
+
+```sql title="toko.sql"
+CREATE TABLE pelanggan (
+    id   bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nama text NOT NULL
+);
+
+CREATE TABLE pesanan (
+    id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    pelanggan_id bigint NOT NULL REFERENCES pelanggan (id),
+    total        integer NOT NULL CHECK (total > 0),
+    catatan      jsonb
+);
+
+INSERT INTO pelanggan (nama) VALUES ('Budi'), ('Sari');
+INSERT INTO pesanan (pelanggan_id, total, catatan) VALUES
+    (1, 30000, '{"bungkus": true}'),
+    (1, 45000, NULL),
+    (2, 20000, '{"bungkus": false}');
+
+SELECT p.nama, count(*) AS jumlah, sum(s.total) AS total
+FROM pelanggan p JOIN pesanan s ON s.pelanggan_id = p.id
+GROUP BY p.nama ORDER BY total DESC;
+
+SELECT id, total FROM pesanan WHERE catatan ->> 'bungkus' = 'true';
+
+INSERT INTO pesanan (pelanggan_id, total) VALUES (99, 10000);
+```
+
+Jalankan servernya lewat Docker, tunggu beberapa detik, lalu kirim filenya:
+
+```sh
+docker run -d --name pg-coba -e POSTGRES_PASSWORD=rahasia postgres:19
+docker cp toko.sql pg-coba:/toko.sql
+docker exec pg-coba psql -U postgres -f /toko.sql
+```
+
+```text
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 3
+ nama | jumlah | total
+------+--------+-------
+ Budi |      2 | 75000
+ Sari |      1 | 20000
+(2 rows)
+
+ id | total
+----+-------
+  1 | 30000
+(1 row)
+
+psql:/toko.sql:25: ERROR:  insert or update on table "pesanan" violates foreign key constraint "pesanan_pelanggan_id_fkey"
+DETAIL:  Key (pelanggan_id)=(99) is not present in table "pelanggan".
+```
+
+Baris terakhir memang harus gagal: pelanggan nomor 99 tidak ada, jadi PostgreSQL menolak pesanannya. Operator `->>` mengambil isi JSON sebagai teks.
+
+Kalau sudah selesai, hapus server percobaan ini dengan `docker rm -f pg-coba`.
+
+## Konsep kunci
+
+- **`psql`:** program terminal untuk mengirim SQL. Ketik `\dt` untuk melihat tabel dan `\q` untuk keluar.
+- **Transaksi:** beberapa langkah yang berlaku semua atau batal semua, ditulis di antara `BEGIN` dan `COMMIT`.
+- **Constraint:** aturan pada tabel. Data yang melanggar akan ditolak.
+- **Foreign key:** kolom yang isinya harus ada di tabel lain.
+- **Indeks:** struktur tambahan supaya baris bisa ditemukan tanpa membaca seluruh tabel.
+- **MVCC:** cara PostgreSQL memberi tiap perintah potret datanya sendiri, sehingga pembaca dan penulis tidak saling menunggu.
+- **Vacuum:** pembersihan versi baris lama. Autovacuum menjalankannya otomatis.
+- **WAL:** catatan perubahan yang ditulis lebih dulu, dipakai untuk memulihkan data sesudah crash.
+- **Extension:** paket kemampuan tambahan yang dipasang dengan `CREATE EXTENSION`.
+
+<VersionNote version="18">
+Sejak versi 18, image Docker resminya menyimpan data di `/var/lib/postgresql`. Di versi 17 ke bawah, lokasinya `/var/lib/postgresql/data`. Perhatikan ini saat memasang volume.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [dasar database](/database/database-fundamentals/) dan [SQL](/languages/sql/). Untuk mengikuti contoh di atas, kamu juga butuh [Docker](/devops/docker/).
+
+Sesudah itu, ikuti [tutorial resminya](https://www.postgresql.org/docs/current/tutorial.html), lalu pelajari transaksi dan indeks. Terakhir, sambungkan database-nya ke aplikasi buatanmu.
+
+## Alternatif
+
+- **MySQL:** juga database client/server, dikembangkan Oracle dengan lisensi GPL atau komersial.
+- **MariaDB:** dibuat oleh para pengembang asli MySQL, berlisensi GPLv2.
+- **SQL Server:** buatan Microsoft, memakai dialek SQL bernama T-SQL.
+- **SQLite:** berjalan di dalam aplikasi tanpa server.
+
+## Sumber resmi
+
+- [Apa itu PostgreSQL](https://www.postgresql.org/docs/current/intro-whatis.html)
+- [Tentang PostgreSQL](https://www.postgresql.org/about/)
+- [Sejarah dan nama](https://www.postgresql.org/docs/current/history.html)
+- [Lisensi](https://www.postgresql.org/about/licence/)
+- [Jadwal versi](https://www.postgresql.org/support/versioning/)
+- [Catatan rilis 19](https://www.postgresql.org/docs/19/release-19.html)
+- [Tutorial](https://www.postgresql.org/docs/current/tutorial.html)
+- [Arsitektur](https://www.postgresql.org/docs/current/tutorial-arch.html)
+- [Transaksi](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [MVCC](https://www.postgresql.org/docs/current/mvcc-intro.html)
+- [Vacuum](https://www.postgresql.org/docs/current/routine-vacuuming.html)
+- [WAL](https://www.postgresql.org/docs/current/wal-intro.html)
+- [Upgrade](https://www.postgresql.org/docs/current/upgrading.html)
+- [Proses koneksi](https://www.postgresql.org/docs/current/connect-estab.html)
+- [Batas koneksi](https://www.postgresql.org/docs/current/runtime-config-connection.html)
+- [Indeks](https://www.postgresql.org/docs/current/indexes-intro.html)
+- [Constraint](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [Tipe JSON](https://www.postgresql.org/docs/current/datatype-json.html)
+- [Operator JSON](https://www.postgresql.org/docs/current/functions-json.html)
+- [`CREATE EXTENSION`](https://www.postgresql.org/docs/current/sql-createextension.html)
+- [`psql`](https://www.postgresql.org/docs/current/app-psql.html)
+- [Image Docker](https://hub.docker.com/_/postgres)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)
+- [PostGIS](https://postgis.net/)
+- [pgvector](https://github.com/pgvector/pgvector)
+- [Syarat pemasangan GitLab](https://docs.gitlab.com/install/requirements/)
+- [Database di Supabase](https://supabase.com/docs/guides/database/overview)
+- [Kapan memakai SQLite](https://www.sqlite.org/whentouse.html)
+- [Apa itu MySQL](https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html)
+- [Tentang MariaDB](https://mariadb.org/about/)
+- [Apa itu SQL Server](https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server)
+- [Redis sebagai cache](https://redis.io/docs/latest/develop/reference/eviction/)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
