@@ -1,0 +1,201 @@
+---
+title: Next.js
+description: Pengenalan Next.js, framework React untuk membuat aplikasi web yang sebagian kodenya berjalan di server.
+tech: nextjs
+chapter: 1
+level: umum
+status: terbit
+techVersion: "16.5"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://nextjs.org/docs
+  - https://nextjs.org/docs/app/getting-started/installation
+  - https://nextjs.org/docs/app/getting-started/layouts-and-pages
+  - https://nextjs.org/docs/app/getting-started/server-and-client-components
+  - https://nextjs.org/docs/app/getting-started/route-handlers
+  - https://nextjs.org/docs/app/getting-started/images
+  - https://nextjs.org/docs/app/getting-started/fonts
+  - https://nextjs.org/docs/app/getting-started/deploying
+  - https://nextjs.org/docs/app/glossary
+  - https://nextjs.org/docs/app/guides/static-exports
+  - https://nextjs.org/docs/app/guides/self-hosting
+  - https://nextjs.org/docs/app/guides/upgrading/version-16
+  - https://nextjs.org/support-policy
+  - https://nextjs.org/blog/december-2026-security-release
+  - https://nextjs.org/showcase
+  - https://react.dev/learn/creating-a-react-app
+  - https://react.dev/learn/build-a-react-app-from-scratch
+  - https://nuxt.com/docs/4.x/getting-started/introduction
+  - https://svelte.dev/docs/kit/introduction
+  - https://docs.astro.build/en/concepts/why-astro/
+  - https://docs.astro.build/en/guides/framework-components/
+  - https://reactrouter.com/start/modes
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [react, full-stack, ssr]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+React mengurus tampilan, tetapi tidak membawa routing atau cara mengambil data. Next.js melengkapinya: halaman dibuat dari susunan folder, dan sebagian komponen bisa berjalan di server sebelum hasilnya dikirim ke browser.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membuat aplikasi React dengan banyak halaman.
+- Mengambil data di server, tanpa menaruh kunci rahasia di browser.
+- Menggabungkan halaman statis dan dinamis dalam satu proyek.
+- Membuat API kecil di proyek yang sama.
+
+Nike, OpenAI, dan Netflix Jobs ada di daftar contoh situs Next.js.
+
+## Popularitas dan status
+
+- **Pemakaian:** 20,6% responden Stack Overflow Developer Survey 2026, peringkat 3 di kelompok teknologi web. Setahun sebelumnya 20,8%.
+- **Asal:** rilis pertamanya 25 Oktober 2016. Vercel yang memeliharanya.
+- **Versi:** seri 16 didukung penuh. Seri 15 hanya menerima perbaikan penting sampai 31 Januari 2027, dan seri 14 ke bawah sudah tidak didukung.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Alamat halaman mengikuti nama folder, tanpa daftar rute terpisah.
+- Server Component tidak menambah JavaScript yang diunduh pengunjung.
+- Optimasi gambar dan huruf sudah tersedia.
+- Tidak terikat ke Vercel. Semua fiturnya juga jalan di server Node.js atau Docker.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Kalau diekspor menjadi situs statis, fitur yang butuh server hilang, misalnya cookie dan Server Action.
+- Dijalankan di beberapa server sekaligus, cache-nya perlu pengaturan tambahan.
+- Versi mayor bisa mematahkan kode lama. Di versi 16, `params` dan `cookies()` harus dibaca secara async.
+- Pembaruan keamanan perlu diikuti. Rilis Desember 2026 menutup delapan celah.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Next.js cocok untuk aplikasi React yang butuh routing, data dari server, dan halaman yang sudah jadi sebelum sampai di browser.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu baru belajar dasar React. Untuk itu, kamu bisa mulai dari nol dengan alat seperti [Vite](/web-frontend/vite/).
+- Situsmu terutama berisi tulisan, seperti blog atau dokumentasi. Astro dirancang untuk itu.
+- Hosting-mu hanya bisa menyajikan berkas statis, padahal kamu butuh fitur server.
+
+## Contoh minimal
+
+Kamu perlu [Node.js](/web-backend/nodejs/) 20.9 ke atas. Di folder kosong, pasang tiga paket ini:
+
+```sh
+npm init -y
+npm install next@latest react@latest react-dom@latest
+```
+
+Buat dua berkas di folder `app`:
+
+```jsx title="app/layout.js"
+export default function RootLayout({ children }) {
+  return (
+    <html lang="id">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+```jsx title="app/page.js"
+const menu = [
+  { nama: 'Kopi tubruk', harga: 12000 },
+  { nama: 'Teh tarik', harga: 15000 },
+];
+
+export default function Page() {
+  return (
+    <main>
+      <h1>Menu warung</h1>
+      <ul>
+        {menu.map(({ nama, harga }) => (
+          <li key={nama}>
+            {nama}: Rp{harga}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
+Jalankan `npx next dev`, lalu buka `http://localhost:3000`:
+
+```text
+Menu warung
+Kopi tubruk: Rp12000
+Teh tarik: Rp15000
+```
+
+`page.js` mengisi alamat `/`. Untuk membuat alamat `/tentang`, tambahkan `app/tentang/page.js`.
+
+## Konsep kunci
+
+- **App Router:** sistem rute berbasis folder `app`, tersedia sejak versi 13. Pendahulunya, Pages Router, memakai folder `pages`.
+- **Page:** tampilan untuk satu alamat.
+- **Layout:** kerangka yang dipakai bersama oleh beberapa halaman.
+- **Server Component:** komponen yang berjalan di server. Ini bawaan di App Router.
+- **Client Component:** komponen yang kodenya ikut dikirim ke browser, dipakai untuk interaksi. Ditandai dengan `'use client'`.
+- **Hydration:** proses React memasang interaksi ke HTML yang sudah tampil.
+- **Prerendering:** membuat HTML sebelum ada yang memintanya, misalnya saat build.
+- **Server Action:** fungsi di server yang bisa dipanggil dari formulir atau komponen.
+- **Route Handler:** cara membuat API di dalam folder `app`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [React](/web-frontend/react/), terutama komponen, <Term id="props">props</Term>, dan <Term id="state">state</Term>.
+
+Untuk proyek sungguhan, mulai dengan `npx create-next-app@latest`. Sesudah itu, pelajari kapan memakai Server Component dan kapan Client Component, lalu cara mengambil data.
+
+## Alternatif
+
+- **Nuxt:** framework serupa untuk Vue.
+- **SvelteKit:** framework serupa untuk Svelte.
+- **Astro:** berfokus pada situs yang banyak isinya, dan bisa memuat komponen React.
+- **React Router:** punya mode framework untuk aplikasi React, tetapi bisa juga dipakai sebagai library rute saja.
+
+## Sumber resmi
+
+- [Dokumentasi Next.js](https://nextjs.org/docs)
+- [Pemasangan](https://nextjs.org/docs/app/getting-started/installation)
+- [Layout dan page](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
+- [Server dan Client Component](https://nextjs.org/docs/app/getting-started/server-and-client-components)
+- [Route Handler](https://nextjs.org/docs/app/getting-started/route-handlers)
+- [Optimasi gambar](https://nextjs.org/docs/app/getting-started/images)
+- [Optimasi huruf](https://nextjs.org/docs/app/getting-started/fonts)
+- [Pilihan deploy](https://nextjs.org/docs/app/getting-started/deploying)
+- [Glosarium](https://nextjs.org/docs/app/glossary)
+- [Ekspor statis](https://nextjs.org/docs/app/guides/static-exports)
+- [Hosting sendiri](https://nextjs.org/docs/app/guides/self-hosting)
+- [Pindah ke versi 16](https://nextjs.org/docs/app/guides/upgrading/version-16)
+- [Kebijakan dukungan](https://nextjs.org/support-policy)
+- [Rilis keamanan Desember 2026](https://nextjs.org/blog/december-2026-security-release)
+- [Contoh situs](https://nextjs.org/showcase)
+- [Membuat aplikasi React](https://react.dev/learn/creating-a-react-app)
+- [React dari nol](https://react.dev/learn/build-a-react-app-from-scratch)
+- [Pengenalan Nuxt](https://nuxt.com/docs/4.x/getting-started/introduction)
+- [Pengenalan SvelteKit](https://svelte.dev/docs/kit/introduction)
+- [Alasan memakai Astro](https://docs.astro.build/en/concepts/why-astro/)
+- [Komponen framework di Astro](https://docs.astro.build/en/guides/framework-components/)
+- [Mode React Router](https://reactrouter.com/start/modes)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/web-framework)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)

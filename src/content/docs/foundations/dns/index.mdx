@@ -1,0 +1,172 @@
+---
+title: DNS
+description: Pengenalan DNS, sistem yang menerjemahkan nama domain menjadi alamat IP, dari resolver dan cache sampai jenis record.
+tech: dns
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/info/rfc1034
+  - https://www.rfc-editor.org/rfc/rfc1034.html
+  - https://www.rfc-editor.org/info/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc1035.html
+  - https://www.rfc-editor.org/rfc/rfc9499.html
+  - https://www.rfc-editor.org/rfc/rfc2308.html
+  - https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml
+  - https://www.rfc-editor.org/rfc/rfc5321.html
+  - https://www.rfc-editor.org/rfc/rfc7208.html
+  - https://www.rfc-editor.org/rfc/rfc3833.html
+  - https://www.rfc-editor.org/rfc/rfc4033.html
+  - https://www.rfc-editor.org/rfc/rfc9364.html
+  - https://www.rfc-editor.org/rfc/rfc9076.html
+  - https://www.rfc-editor.org/rfc/rfc7858.html
+  - https://www.rfc-editor.org/rfc/rfc8484.html
+  - https://www.rfc-editor.org/rfc/rfc6761.html
+  - https://www.rfc-editor.org/rfc/rfc6762.html
+  - https://man7.org/linux/man-pages/man5/hosts.5.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  - https://www.icann.org/resources/pages/what-2012-02-25-en
+  - https://root-servers.org/
+  - https://root-servers.org/faq/
+  - https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work
+codeTested: true
+tags: [dns, nama-domain, protokol, ietf]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu mengetik `example.com`, bukan deretan angka. Padahal komputer saling menemukan lewat <Term id="alamat-ip">alamat IP</Term>. DNS (Domain Name System) yang mencarikan pasangannya, dan pasangan itu bisa diganti kapan saja tanpa mengubah namanya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Membuka situs web.** Browser mencari alamat IP situsnya lebih dulu, lalu bisa menyimpannya untuk kunjungan berikutnya.
+- **Mengirim email.** Server pengirim mencari record MX untuk tahu ke mana surat harus diantar.
+- **Membatasi pengirim email.** Lewat SPF, pemilik domain mengumumkan server mana yang boleh mengirim atas namanya.
+
+Domain umumnya didaftarkan lewat perusahaan yang disebut registrar.
+
+## Popularitas dan status
+
+DNS berstatus Internet Standard. Dua dokumen intinya, RFC 1034 dan RFC 1035, terbit pada November 1987 dan diperbarui lewat banyak RFC sesudahnya.
+
+Di puncaknya ada root server. Namanya hanya 13, tetapi per 24 Desember 2026 ada 2.060 server yang menjalankannya, dikelola 12 operator (root-servers.org).
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Datanya tersebar. Dulu semua nama ada di satu berkas yang harus diunduh setiap komputer.
+- Pengelolaannya bisa dibagi. Pemilik sebuah domain bisa menyerahkan subdomainnya ke server lain.
+- Jawaban disimpan di <Term id="cache">cache</Term>, jadi pencarian yang sama tidak selalu harus lewat jaringan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Perubahan tidak langsung terlihat di semua tempat, karena jawaban lama masih tersimpan di cache.
+- DNS klasik tidak dienkripsi, jadi nama yang kamu cari bisa dilihat penyadap. DoT dan DoH menutup celah ini.
+- Jawabannya bisa dipalsukan. DNSSEC menambahkan tanda tangan, tetapi menurut perkiraan yang dikutip RFC 9364 (2023), kurang dari 10% nama domain situs web memakainya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+DNS cocok kalau layananmu butuh nama yang tetap walaupun alamat IP-nya berganti, atau domainmu perlu menerima email.
+
+Ada kasus yang lebih pas dengan cara lain:
+
+- **Uji di komputer sendiri:** pakai `localhost`, atau tulis namanya di berkas hosts.
+- **Jaringan lokal tanpa server DNS:** multicast DNS mengurus nama berakhiran `.local`.
+- **Data rahasia:** jangan ditaruh di DNS, karena isinya bersifat publik.
+
+## Contoh minimal
+
+Seperti apa pertanyaan yang dikirim ke server DNS? Program Python ini menyusunnya sendiri, tanpa jaringan. Simpan sebagai `kueri.py`:
+
+```python title="kueri.py"
+import struct
+
+
+def buat_kueri(nama, tipe):
+    header = struct.pack(">6H", 0, 0x0100, 1, 0, 0, 0)
+    label = b"".join(bytes([len(bagian)]) + bagian.encode() for bagian in nama.split("."))
+    return header + label + b"\0" + struct.pack(">2H", tipe, 1)
+
+
+kueri = buat_kueri("www.example.com", 1)  # 1 = record A
+print(len(kueri), "byte")
+print(kueri[12:])
+```
+
+Jalankan dengan `python kueri.py`:
+
+```text
+33 byte
+b'\x03www\x07example\x03com\x00\x00\x01\x00\x01'
+```
+
+Setiap bagian nama didahului panjangnya: 3 untuk `www`, 7 untuk `example`, 3 untuk `com`. Byte nol menandai akhir nama.
+
+Untuk bertanya sungguhan, coba `nslookup example.com` di terminal.
+
+## Konsep kunci
+
+- **Record:** satu data milik sebuah nama. Tipe A berisi alamat IPv4, AAAA alamat IPv6, MX penerima email, dan TXT teks bebas.
+- **CNAME:** record yang menjadikan sebuah nama alias dari nama lain.
+- **Resolver rekursif:** server yang mencarikan jawaban untukmu sampai ketemu, lalu biasanya menyimpannya.
+- **Server otoritatif:** server yang memegang data asli sebuah zona.
+- **Zona:** bagian dari ruang nama yang dikelola sebagai satu kesatuan.
+- **TTL:** berapa lama sebuah record boleh disimpan di cache.
+- **NXDOMAIN:** jawaban bahwa nama itu tidak ada. Jawaban ini juga bisa tersimpan di cache.
+- **Port 53:** pintu yang dipakai DNS, lewat UDP maupun TCP.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [jaringan komputer](/foundations/computer-networks/), terutama alamat IP dan port.
+
+Sesudah ini, lanjut ke [HTTP](/foundations/http/), yang bekerja setelah alamat server ditemukan. Kalau suatu saat kamu memindahkan situs ke server baru, ingat trik ini: turunkan TTL lebih dulu, pindahkan, lalu naikkan lagi.
+
+## Alternatif
+
+Pilihan ini melengkapi DNS atau mengubah cara mengirimnya:
+
+- **Berkas hosts:** daftar alamat IP dan nama di komputermu sendiri.
+- **Multicast DNS:** bertanya ke semua perangkat di jaringan lokal, tanpa server DNS biasa.
+- **DNS over TLS (DoT) dan DNS over HTTPS (DoH):** tetap DNS, tetapi lalu lintasnya dienkripsi.
+
+## Sumber resmi
+
+- [Status RFC 1034](https://www.rfc-editor.org/info/rfc1034)
+- [RFC 1034: konsep DNS](https://www.rfc-editor.org/rfc/rfc1034.html)
+- [Status RFC 1035](https://www.rfc-editor.org/info/rfc1035)
+- [RFC 1035: spesifikasi DNS](https://www.rfc-editor.org/rfc/rfc1035.html)
+- [RFC 9499: istilah DNS](https://www.rfc-editor.org/rfc/rfc9499.html)
+- [RFC 2308: cache untuk jawaban negatif](https://www.rfc-editor.org/rfc/rfc2308.html)
+- [Tipe record DNS di IANA](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml)
+- [RFC 5321: SMTP](https://www.rfc-editor.org/rfc/rfc5321.html)
+- [RFC 7208: SPF](https://www.rfc-editor.org/rfc/rfc7208.html)
+- [RFC 3833: ancaman terhadap DNS](https://www.rfc-editor.org/rfc/rfc3833.html)
+- [RFC 4033: DNSSEC](https://www.rfc-editor.org/rfc/rfc4033.html)
+- [RFC 9364: status DNSSEC](https://www.rfc-editor.org/rfc/rfc9364.html)
+- [RFC 9076: privasi DNS](https://www.rfc-editor.org/rfc/rfc9076.html)
+- [RFC 7858: DNS over TLS](https://www.rfc-editor.org/rfc/rfc7858.html)
+- [RFC 8484: DNS over HTTPS](https://www.rfc-editor.org/rfc/rfc8484.html)
+- [RFC 6761: nama khusus](https://www.rfc-editor.org/rfc/rfc6761.html)
+- [RFC 6762: multicast DNS](https://www.rfc-editor.org/rfc/rfc6762.html)
+- [Berkas hosts di Linux](https://man7.org/linux/man-pages/man5/hosts.5.html)
+- [Perintah nslookup](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup)
+- [ICANN: apa yang diurusnya](https://www.icann.org/resources/pages/what-2012-02-25-en)
+- [Root server](https://root-servers.org/)
+- [Tanya jawab root server](https://root-servers.org/faq/)
+- [MDN: cara kerja browser](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work)
