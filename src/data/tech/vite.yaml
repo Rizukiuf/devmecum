@@ -6,7 +6,7 @@ template: C
 license: MIT
 website: https://vite.dev
 docs: https://vite.dev/guide/
-latestVersion: "8.4.5" # dari npm vite per 24 Desember 2026
+latestVersion: "8.4.6" # dari npm vite per 24 Desember 2026
 versionSource: { kind: npm, name: vite }
 requires: [javascript]
 alternatives: [webpack]

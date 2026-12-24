@@ -1,0 +1,187 @@
+---
+title: Vite
+description: Pengenalan Vite, alat untuk menjalankan server pengembangan dan membangun berkas produksi proyek web.
+tech: vite
+chapter: 1
+level: umum
+status: terbit
+techVersion: "8.4"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://vite.dev/guide/
+  - https://vite.dev/guide/why
+  - https://vite.dev/guide/features
+  - https://vite.dev/guide/using-plugins
+  - https://vite.dev/guide/dep-pre-bundling
+  - https://vite.dev/guide/build
+  - https://vite.dev/guide/static-deploy
+  - https://vite.dev/guide/env-and-mode
+  - https://vite.dev/guide/backend-integration
+  - https://vite.dev/guide/migration
+  - https://vite.dev/config/
+  - https://vite.dev/team
+  - https://vite.dev/blog/announcing-vite2
+  - https://vite.dev/blog/announcing-vite8
+  - https://raw.githubusercontent.com/vitejs/vite/main/packages/vite/CHANGELOG.md
+  - https://vitest.dev/guide/
+  - https://react.dev/learn/build-a-react-app-from-scratch
+  - https://nuxt.com/docs/4.x/getting-started/introduction
+  - https://webpack.js.org/concepts/
+  - https://webpack.js.org/guides/development/
+  - https://rspack.rs/guide/start/introduction
+  - https://nextjs.org/docs/app/api-reference/turbopack
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [build-tool, dev-server, frontend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Saat membuat halaman web, enaknya hasil perubahan langsung terlihat begitu berkas disimpan. Vite menjalankan server pengembangan untuk itu. Setelah proyekmu siap tayang, Vite juga yang menyusun berkas akhirnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memulai proyek Vue, React, Svelte, atau JavaScript biasa dari templat `create-vite`.
+- Melihat perubahan kode di browser tanpa memuat ulang seluruh halaman.
+- Membangun berkas produksi, termasuk untuk library.
+- Mengurus bagian frontend di proyek dengan backend terpisah, misalnya Laravel atau Rails.
+
+Nuxt, SvelteKit, Astro, dan React Router dibangun di atas Vite. Vitest dan Storybook juga.
+
+## Popularitas dan status
+
+- **Pemakaian:** 28,1% responden Stack Overflow Developer Survey 2026, naik dari 25,4% setahun sebelumnya. webpack 14,7%.
+- **Asal:** dibuat Evan You, yang juga membuat Vue. Versi stabil pertamanya, 2.0, terbit pada 16 Februari 2021.
+- **Versi:** seri 8 terbit pada 12 Maret 2026. Rilis terbarunya 8.4.6, pada 24 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Servernya mengirim kode sumber saat browser memintanya. Tidak perlu membundel seluruh aplikasi dulu.
+- Saat kamu mengedit satu modul, hanya bagian yang terkait yang diganti.
+- TypeScript, CSS Modules, dan PostCSS bisa langsung dipakai.
+- Banyak plugin Rollup bisa dipakai di Vite.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- TypeScript hanya diubah menjadi JavaScript, tidak diperiksa tipenya. Jalankan `tsc --noEmit` terpisah.
+- Hasil build bawaannya untuk browser yang cukup baru, misalnya Chrome 111 dan Safari 16.4. Browser lama butuh plugin tambahan.
+- Routing dan pengambilan data tidak termasuk. Kamu memilih alatnya sendiri.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Vite cocok untuk memulai aplikasi Vue, React, atau JavaScript biasa yang berjalan di browser.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh rendering di server beserta routing-nya. Pakai framework seperti [Next.js](/web-frontend/nextjs/) atau Nuxt.
+- Kamu mencari server untuk produksi. `vite preview` hanya untuk mengecek hasil build di komputermu.
+
+## Contoh minimal
+
+Kamu perlu [Node.js](/web-backend/nodejs/) 20.19 atau 22.12 ke atas. Di folder kosong, pasang Vite:
+
+```sh
+npm init -y
+npm install -D vite
+```
+
+Buat tiga berkas ini:
+
+```html title="index.html"
+<h1>Daftar belanja</h1>
+<ul id="daftar"></ul>
+<script type="module" src="/main.js"></script>
+```
+
+```js title="belanja.js"
+export const belanja = ['Beras', 'Telur', 'Kopi'];
+```
+
+```js title="main.js"
+import { belanja } from './belanja.js';
+
+const daftar = document.querySelector('#daftar');
+for (const barang of belanja) {
+  const butir = document.createElement('li');
+  butir.textContent = barang;
+  daftar.append(butir);
+}
+```
+
+Jalankan `npx vite`, lalu buka `http://localhost:5173`. Halamannya berisi:
+
+```text
+Daftar belanja
+Beras
+Telur
+Kopi
+```
+
+Coba tambahkan satu barang di `belanja.js` dan simpan. Untuk membuat berkas produksi, jalankan `npx vite build`. Hasilnya ada di folder `dist`.
+
+## Konsep kunci
+
+- **Dev server:** server di komputermu yang dipakai selama menulis kode.
+- **Native ESM:** `import` dan `export` yang dipahami langsung oleh browser. Dev server Vite memanfaatkannya.
+- **HMR (hot module replacement):** mengganti modul yang berubah tanpa memuat ulang halaman.
+- **Bundling:** menggabungkan banyak modul menjadi lebih sedikit berkas.
+- **Rolldown:** bundler yang dipakai Vite sejak versi 8.
+- **Pre-bundling:** <Term id="dependensi">dependensi</Term> diolah lebih dulu supaya siap dimuat browser.
+- **`vite.config.js`:** berkas pengaturan, termasuk daftar plugin.
+- **Variabel `VITE_`:** ikut terkirim ke browser. Jangan isi dengan kunci rahasia.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu dasar [HTML](/web-frontend/html/) dan [JavaScript](/languages/javascript/), terutama `import` dan `export`.
+
+Sesudah itu, buat proyek dengan templat, misalnya `npm create vite@latest toko -- --template vue`. Lalu tambahkan tes dengan [Vitest](/testing/vitest/), yang bisa membaca konfigurasi Vite-mu.
+
+## Alternatif
+
+- **webpack:** bundler yang menyusun grafik dependensi. Dev server-nya menyajikan hasil bundel dari memori.
+- **Rspack:** bundler berbasis Rust yang dirancang kompatibel dengan webpack.
+- **Turbopack:** bundler berbasis Rust yang terpasang di Next.js.
+
+## Sumber resmi
+
+- [Panduan Vite](https://vite.dev/guide/)
+- [Alasan memakai Vite](https://vite.dev/guide/why)
+- [Fitur](https://vite.dev/guide/features)
+- [Plugin](https://vite.dev/guide/using-plugins)
+- [Pre-bundling dependensi](https://vite.dev/guide/dep-pre-bundling)
+- [Build produksi](https://vite.dev/guide/build)
+- [Menayangkan situs statis](https://vite.dev/guide/static-deploy)
+- [Env dan mode](https://vite.dev/guide/env-and-mode)
+- [Integrasi backend](https://vite.dev/guide/backend-integration)
+- [Migrasi dari versi 7](https://vite.dev/guide/migration)
+- [Konfigurasi](https://vite.dev/config/)
+- [Tim Vite](https://vite.dev/team)
+- [Pengumuman Vite 2.0](https://vite.dev/blog/announcing-vite2)
+- [Pengumuman Vite 8](https://vite.dev/blog/announcing-vite8)
+- [Catatan perubahan](https://raw.githubusercontent.com/vitejs/vite/main/packages/vite/CHANGELOG.md)
+- [Panduan Vitest](https://vitest.dev/guide/)
+- [React dari nol](https://react.dev/learn/build-a-react-app-from-scratch)
+- [Pengenalan Nuxt](https://nuxt.com/docs/4.x/getting-started/introduction)
+- [Konsep webpack](https://webpack.js.org/concepts/)
+- [Pengembangan dengan webpack](https://webpack.js.org/guides/development/)
+- [Pengenalan Rspack](https://rspack.rs/guide/start/introduction)
+- [Turbopack](https://nextjs.org/docs/app/api-reference/turbopack)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
