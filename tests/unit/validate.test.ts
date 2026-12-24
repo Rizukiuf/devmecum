@@ -49,6 +49,7 @@ const bab4: Fm = { ...ringkasan, title: 'Variabel', chapter: 4, level: 'dasar', 
 
 const PY = 'src/content/docs/languages/python/';
 const baseFiles: Record<string, string> = {
+  'src/data/glossary.yaml': '[]\n',
   'src/data/tech/python.yaml': pythonYaml,
   [PY + 'index.mdx']: page(ringkasan),
   'src/content/docs/index.mdx': page({ title: 'Beranda', description: 'Beranda Devmecum.' }),
@@ -460,4 +461,20 @@ test('roadmap: id beda dengan nama file, pendahulu tak dikenal, lingkaran, dan I
     RM + 'a.yaml',
     'lingkaran',
   );
+});
+
+const GL = 'src/data/glossary.yaml';
+const istilah = (id: string, term: string, tech = 'python') => `- { id: ${id}, term: ${term}, description: Isi., tech: [${tech}] }\n`;
+
+test('glosarium: ID dan nama unik, dan teknologinya terdaftar', async () => {
+  expect(await problems({ [GL]: istilah('cache', 'Cache') + istilah('port', 'Port') })).toEqual([]);
+  await expectOneError({ [GL]: istilah('cache', 'Cache') + istilah('cache', 'Port') }, GL, 'lebih dari sekali');
+  await expectOneError({ [GL]: istilah('cache', 'Cache') + istilah('cache-cpu', 'cache') }, GL, 'sudah ada');
+  await expectOneError({ [GL]: istilah('cache', 'Cache', 'cobol') }, GL, 'cobol');
+});
+
+test('<Term> di halaman harus merujuk istilah yang ada', async () => {
+  const isi = (id: string) => ({ [GL]: istilah('cache', 'Cache'), [PY + 'index.mdx']: page(ringkasan, `Ada <Term id="${id}">cache</Term>.\n`) });
+  expect(await problems(isi('cache'))).toEqual([]);
+  await expectOneError(isi('kas'), PY + 'index.mdx', '<Term id="kas">');
 });

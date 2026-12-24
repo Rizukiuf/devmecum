@@ -18,6 +18,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     home: t('dm.nav.home'),
     roadmaps: t('dm.nav.roadmaps'),
     catalog: t('dm.nav.catalog'),
+    glossary: t('dm.nav.glossary'),
     domains: t('dm.nav.domains'),
     overview: t('dm.stage.1'),
     path,

@@ -1,0 +1,56 @@
+---
+// Glosarium: semua istilah dari src/data/glossary.yaml, dikelompokkan per huruf.
+// Tiap istilah berupa heading ber-ID, jadi bisa ditautkan (`<Term>`) dan muncul
+// sendiri-sendiri di hasil pencarian.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { GetStaticPaths } from 'astro';
+import { getGlossary } from '../../lib/data.ts';
+import { groupByInitial } from '../../lib/glossary.ts';
+import { useI18n } from '../../lib/i18n.ts';
+import { WIDE_LAYOUT_HEAD } from '../../lib/layout.ts';
+import { localeParams } from '../../lib/locales.ts';
+
+export const getStaticPaths = (() =>
+  localeParams().map(({ param }) => ({ params: { locale: param } }))) satisfies GetStaticPaths;
+
+const { locale, t } = useI18n(Astro);
+const groups = groupByInitial(await getGlossary(locale), locale);
+const description = t('dm.glossary.description');
+// Awalan supaya tidak bertabrakan dengan ID istilah.
+const anchor = (initial: string) => `letter-${initial === '#' ? 'other' : initial.toLowerCase()}`;
+---
+
+<StarlightPage frontmatter={{ title: t('dm.nav.glossary'), description, tableOfContents: false, head: WIDE_LAYOUT_HEAD }}>
+  <p>{description}</p>
+  <nav class="dm-letters not-content" aria-label={t('dm.glossary.letters')} data-pagefind-ignore>
+    <ul>
+      {groups.map(({ initial }) => <li><a href={`#${anchor(initial)}`}>{initial}</a></li>)}
+    </ul>
+  </nav>
+  {
+    groups.map(({ initial, entries }) => (
+      <section class="dm-glossary not-content" aria-labelledby={anchor(initial)}>
+        <h2 id={anchor(initial)}>{initial}</h2>
+        <ul>
+          {entries.map(({ id, term, description, line, related }) => (
+            <li data-slug={id} data-line={line}>
+              <h3 id={id}>{term}</h3>
+              <div>
+                <p>{description}</p>
+                <p class="dm-glossary-related" data-pagefind-ignore>
+                  {t('dm.glossary.related')}{' '}
+                  {related.map(({ label, href }, index) => (
+                    <Fragment>
+                      {index > 0 && ', '}
+                      {href === undefined ? label : <a href={href}>{label}</a>}
+                    </Fragment>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</StarlightPage>

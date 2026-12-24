@@ -42,6 +42,7 @@ const text = {
   home: 'Beranda',
   roadmaps: 'Roadmap',
   catalog: 'Katalog',
+  glossary: 'Glosarium',
   domains: 'Domain',
   overview: 'Ringkasan',
   path: (path: string) => path,
@@ -56,12 +57,13 @@ const group = (entries: Entry[], label: string) => {
 };
 const tech = group(sb, 'Python');
 
-test('Beranda, Roadmap, Katalog, domain, lalu grup teknologi', () => {
-  expect(sb.map((e) => e.label)).toEqual(['Beranda', 'Roadmap', 'Katalog', 'Bahasa pemrograman', 'Python']);
+test('Beranda, Roadmap, Katalog, Glosarium, domain, lalu grup teknologi', () => {
+  expect(sb.map((e) => e.label)).toEqual(['Beranda', 'Roadmap', 'Katalog', 'Glosarium', 'Bahasa pemrograman', 'Python']);
   expect(sb[0]).toMatchObject({ type: 'link', href: '/', isCurrent: false });
   expect(sb[1]).toMatchObject({ type: 'link', href: '/roadmaps/', isCurrent: false });
   expect(sb[2]).toMatchObject({ type: 'link', href: '/catalog/', isCurrent: false });
-  expect(sb[3]).toMatchObject({ type: 'link', href: '/languages/', isCurrent: false });
+  expect(sb[3]).toMatchObject({ type: 'link', href: '/glossary/', isCurrent: false });
+  expect(sb[4]).toMatchObject({ type: 'link', href: '/languages/', isCurrent: false });
 });
 
 test('Ringkasan lalu subgrup per bab berurutan', () => {
@@ -91,9 +93,9 @@ test('setiap entri punya bentuk yang diminta Starlight', () => {
   expect(tech.badge).toBeUndefined();
 });
 
-test('halaman tanpa teknologi mendapat Beranda, Roadmap, Katalog, dan grup Domain', () => {
+test('halaman tanpa teknologi mendapat Beranda, Roadmap, Katalog, Glosarium, dan grup Domain', () => {
   const site = siteSidebar('/', domains, text);
-  expect(site.map((e) => e.label)).toEqual(['Beranda', 'Roadmap', 'Katalog', 'Domain']);
+  expect(site.map((e) => e.label)).toEqual(['Beranda', 'Roadmap', 'Katalog', 'Glosarium', 'Domain']);
   expect(site[0]).toMatchObject({ type: 'link', href: '/', isCurrent: true });
   expect(site[2]).toMatchObject({ type: 'link', href: '/catalog/', isCurrent: false });
   const grup = group(site, 'Domain');
@@ -136,7 +138,7 @@ test('pagination untuk halaman yang tidak dikenal kosong', () => {
 });
 
 test('sidebar bahasa lain memakai teks dan alamat bahasanya', () => {
-  const en = { home: 'Home', roadmaps: 'Roadmaps', catalog: 'Catalog', domains: 'Fields', overview: 'Overview', path: (path: string) => `/en${path}` };
+  const en = { home: 'Home', roadmaps: 'Roadmaps', catalog: 'Catalog', glossary: 'Glossary', domains: 'Fields', overview: 'Overview', path: (path: string) => `/en${path}` };
   const site = siteSidebar('/en/catalog/', [{ id: 'foundations', name: 'Fundamentals' }], en);
   expect(site[0]).toMatchObject({ label: 'Home', href: '/en/' });
   expect(site[2]).toMatchObject({ label: 'Catalog', href: '/en/catalog/', isCurrent: true });

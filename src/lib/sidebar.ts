@@ -33,6 +33,7 @@ export type SidebarText = {
   home: string;
   roadmaps: string;
   catalog: string;
+  glossary: string;
   domains: string;
   overview: string;
   path: (path: string) => string;
@@ -42,9 +43,10 @@ const topLinks = (currentHref: string, text: SidebarText): SidebarLink[] => [
   link(text.home, text.path('/'), currentHref),
   link(text.roadmaps, text.path('/roadmaps/'), currentHref),
   link(text.catalog, text.path('/catalog/'), currentHref),
+  link(text.glossary, text.path('/glossary/'), currentHref),
 ];
 
-/** Sidebar untuk halaman yang bukan milik teknologi mana pun: beranda, roadmap, katalog, dan semua domain. */
+/** Sidebar untuk halaman yang bukan milik teknologi mana pun: beranda, roadmap, katalog, glosarium, dan semua domain. */
 export function siteSidebar(currentHref: string, domains: DomainRef[], text: SidebarText): SidebarEntry[] {
   return [
     ...topLinks(currentHref, text),

@@ -1,0 +1,9 @@
+# Glosarium (/glossary/). Aturan pengisiannya di docs/panduan-menulis.md §11.
+
+# Istilah uji, bukan konten nyata. Hanya ikut dibangun bila DEVMECUM_FIXTURES=1.
+- id: uji-istilah
+  term: Uji Istilah
+  description: Istilah untuk menguji tampilan glosarium.
+  tech: [uji-komponen, uji-terdaftar]
+  translations:
+    en: { term: Term Test, description: A term for testing how the glossary looks. }

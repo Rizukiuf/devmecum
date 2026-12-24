@@ -21,6 +21,7 @@ Standar penulisan: `docs/panduan-menulis.md` §1–6. Nadanya santai dan natural
    - Isi bagian-bagiannya dari catatan peneliti dengan kata-kata sendiri, lalu hapus semua komentar kerangka.
    - **Setiap klaim faktual** (fitur, perilaku, angka, versi, tanggal, pemakai, perbandingan) harus bisa kamu tunjuk ke satu butir catatan peneliti yang ber-URL. Jangan menambah generalisasi sendiri seperti "sering dipakai" atau "mudah dipelajari" tanpa butirnya. Kalimat penjelas, analogi, pertanyaan pemancing, dan transisi bukan klaim; tulis bebas dan natural selama tidak menyelipkan fakta baru.
    - Hal yang ada di daftar "Tidak ditemukan sumber resmi" **tidak ditulis**.
+   - Istilah lintas topik ditambahkan ke `src/data/glossary.yaml` (panduan §11), dan istilah dari topik lain ditandai `<Term id>` (panduan §7).
    - Biarkan `status: draf` dan jangan menambah `factChecked`.
 4. **Perbarui data.** Bila catatan peneliti menunjukkan versi terbaru yang berbeda dari `latestVersion` di file data, perbarui nilai itu (dalam tanda kutip) dan samakan `techVersion` halaman bila seri-nya berganti.
 5. **Sisir kalimat sendiri.** Sebelum memanggil pemeriksa, baca ulang dan perbaiki atau hapus:

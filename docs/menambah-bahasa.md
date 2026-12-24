@@ -9,7 +9,8 @@ Menambah bahasa tidak menuntut perubahan kode. Contoh di bawah memakai `ja`.
 5. Terjemahkan isinya:
    - halaman: salin ke `src/content/docs/ja/` dengan path yang sama, mis. `ja/languages/python/index.mdx`;
    - data teknologi: `translations: { ja: { useCases: [...] } }` di berkas YAML-nya, dan `name` bila namanya memang berbeda;
-   - roadmap: `translations.ja` di tingkat roadmap (`name`, `description`) dan di setiap tahap (`title`, `description`).
+   - roadmap: `translations.ja` di tingkat roadmap (`name`, `description`) dan di setiap tahap (`title`, `description`);
+   - glosarium: `translations.ja` di setiap istilah (`description`, dan `term` bila namanya berbeda).
 6. Ubah menjadi `published: true` bila isinya sudah layak tayang.
 
 Yang belum diterjemahkan tetap tampil dalam bahasa Indonesia. Halaman seperti itu diberi keterangan oleh Starlight.

@@ -135,6 +135,8 @@ Impor di MDX dengan `import X from '@components/X.astro';`.
 
 <VersionNote version="3.12">Perilaku yang baru ada sejak versi ini.</VersionNote>
 
+Server menyimpan jawabannya di <Term id="cache">cache</Term>.
+
 <Diagram title="Alur permintaan" code={`flowchart LR
   A[Klien] --> B[Server]`} />
 
@@ -154,6 +156,7 @@ Peringatan tentang hal yang bisa salah.
 - `TechCard`: sekali per Ringkasan; isinya dari file data, jangan diulang di teks.
 - `VersionNote`: bungkus semua detail yang terikat versi supaya mudah dicari saat versi baru rilis. Konsep ditulis netral terhadap versi.
 - `Diagram`: wajib `title` (dibaca pembaca layar). Hanya bila gambar menjelaskan mekanisme yang sulit dengan kata.
+- `Term`: istilah dari topik lain yang belum dijelaskan di halaman itu, pada kemunculan pertamanya di dalam kalimat. Cukup yang benar-benar menolong pembaca, umumnya paling banyak tiga per halaman; jangan di judul, di "Konsep kunci", atau di dalam tautan. ID-nya ada di `src/data/glossary.yaml`.
 - Jangan menulis blok kode ` ```mermaid `; itu tidak dirender.
 
 ## 8. Rujukan antarhalaman
@@ -173,3 +176,12 @@ Satu berkas `src/data/roadmaps/<id>.yaml` per tujuan belajar. Contoh yang memuat
 - `need: wajib` hanya untuk yang tidak bisa dilewati. Sisanya `opsional`, atau `pilih` bila cukup satu dari beberapa.
 - Setiap prasyarat (`requires`) harus sudah muncul sebelumnya di roadmap itu atau di pendahulunya (`after`). Butir `pilih` di pendahulu tidak dihitung, karena pembaca hanya mengambil salah satunya.
 - Judul tahap berupa ajakan ("Simpan data"), dan penjelasannya satu atau dua kalimat nasihat tanpa klaim yang butuh sumber. Keterangan tiap topik diambil dari butir pertama `useCases` teknologinya.
+
+## 11. Glosarium
+
+Semua istilah ada di `src/data/glossary.yaml`, urut `id`.
+
+- Yang masuk: istilah yang muncul di lebih dari satu topik atau sering ditemui pembaca di luar Devmecum. Perintah, kata kunci, dan nama berkas milik satu alat cukup di "Konsep kunci" halamannya.
+- Penjelasannya satu atau dua kalimat, diambil dari "Konsep kunci" halaman yang sudah lolos pemeriksaan fakta. Klaim baru harus diperiksa ke sumber resmi dulu.
+- `tech` menyebut teknologi yang menjelaskannya, paling relevan lebih dulu; warna titiknya mengikuti yang pertama.
+- Bila satu kata punya dua arti, beri keterangan di `term` ("Paket (jaringan)") atau jelaskan keduanya.

@@ -41,7 +41,7 @@ test('sidebar Python tidak memuat teknologi lain', async ({ page }) => {
     .first()
     .locator('a')
     .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-  expect(hrefs).toEqual(['/', '/roadmaps/', '/catalog/', '/languages/', '/languages/python/']);
+  expect(hrefs).toEqual(['/', '/roadmaps/', '/catalog/', '/glossary/', '/languages/', '/languages/python/']);
   expect(await page.content()).not.toContain('/foundations/uji-komponen/');
 });
 

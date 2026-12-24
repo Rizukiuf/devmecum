@@ -23,7 +23,7 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 
 ## Batas pekerjaan
 
-- Pekerjaan konten (`src/content/`, `src/data/tech/`, `src/data/roadmaps/`) tidak boleh mengubah kode aplikasi (`src/lib/`, `src/components/`, `src/overrides/`, `src/pages/`, `scripts/`, berkas konfigurasi) dalam PR yang sama, dan sebaliknya.
+- Pekerjaan konten (`src/content/`, `src/data/tech/`, `src/data/roadmaps/`, `src/data/glossary.yaml`) tidak boleh mengubah kode aplikasi (`src/lib/`, `src/components/`, `src/overrides/`, `src/pages/`, `scripts/`, berkas konfigurasi) dalam PR yang sama, dan sebaliknya.
 - `src/data/domains.yaml` dan `src/data/templates.yaml` adalah data struktur yang dikunci tes unit; keduanya diubah lewat PR aplikasi bersama tesnya.
 - `src/content/i18n/` (teks antarmuka) termasuk aplikasi, bukan konten.
 - `pnpm-lock.yaml` dan `src/data/metrics/` hanya diubah oleh alat, tidak diedit tangan.

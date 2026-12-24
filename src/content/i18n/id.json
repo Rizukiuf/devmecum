@@ -7,6 +7,7 @@
   "dm.nav.home": "Beranda",
   "dm.nav.roadmaps": "Roadmap",
   "dm.nav.catalog": "Katalog",
+  "dm.nav.glossary": "Glosarium",
   "dm.nav.domains": "Domain",
   "dm.nav.breadcrumb": "Remah roti",
 
@@ -98,6 +99,10 @@
   "dm.catalog.reset": "Atur ulang",
   "dm.catalog.compact": "Tampilan ringkas",
   "dm.catalog.empty": "Tidak ada teknologi yang cocok dengan filter ini.",
+
+  "dm.glossary.description": "Arti singkat istilah yang sering muncul di halaman Devmecum.",
+  "dm.glossary.letters": "Daftar huruf",
+  "dm.glossary.related": "Terkait:",
 
   "dm.domain.count": "{{total}} teknologi terdaftar",
   "dm.domain.openCatalog": "Lihat di katalog berfilter",

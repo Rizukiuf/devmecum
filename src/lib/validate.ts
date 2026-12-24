@@ -7,17 +7,20 @@ import { mapLimit } from './concurrency.ts';
 import { formatDate } from './freshness.ts';
 import { findCycle } from './graph.ts';
 import { parseFrontmatter } from './frontmatter.ts';
+import { extractTermIds } from './glossary.ts';
 import { extractLinks } from './links.ts';
 import { DEFAULT_LOCALE, splitLocale } from './locales.ts';
 import { learnedTechs, roadmapProblems } from './roadmap.ts';
 import { buildIdIndex, pageSlug, parseId, type IdIndex } from './ids.ts';
 import {
   domainSchema,
+  glossarySchema,
   materiSchema,
   roadmapSchema,
   techSchema,
   templateSchema,
   type Domain,
+  type GlossaryTerm,
   type PageMeta,
   type Roadmap,
   type Template,
@@ -32,6 +35,8 @@ type PageFile = {
   frontmatter?: Record<string, unknown> | null;
   /** Tautan eksternal di isi halaman. */
   links?: string[];
+  /** ID di `<Term id>`. */
+  terms?: string[];
   readError?: string;
   /** Tidak dibaca (validasi terfokus); hanya dipakai untuk indeks ID. */
   skipped?: true;
@@ -40,6 +45,7 @@ type PageFile = {
 export type Project = {
   domainsFile: RawFile;
   templatesFile: RawFile;
+  glossaryFile: RawFile;
   techFiles: RawFile[];
   roadmapFiles: RawFile[];
   pages: PageFile[];
@@ -95,7 +101,8 @@ export async function loadProject(root: string, options: LoadOptions = {}): Prom
     if (!selected(docsPath)) return { file, docsPath, skipped: true };
     try {
       const parsed = parseFrontmatter(await readFile(join(root, file), 'utf8'));
-      return { file, docsPath, frontmatter: parsed?.data ?? null, links: extractLinks(parsed?.body ?? '') };
+      const body = parsed?.body ?? '';
+      return { file, docsPath, frontmatter: parsed?.data ?? null, links: extractLinks(body), terms: extractTermIds(body) };
     } catch (error) {
       return { file, docsPath, readError: `Frontmatter tidak bisa dibaca: ${(error as Error).message.split('\n')[0]}` };
     }
@@ -104,6 +111,7 @@ export async function loadProject(root: string, options: LoadOptions = {}): Prom
   return {
     domainsFile: await readYaml(root, `${DATA_DIR}/domains.yaml`),
     templatesFile: await readYaml(root, `${DATA_DIR}/templates.yaml`),
+    glossaryFile: await readYaml(root, `${DATA_DIR}/glossary.yaml`),
     techFiles: await mapLimit(techNames, READ_LIMIT, (name) => readYaml(root, `${DATA_DIR}/tech/${name}`)),
     roadmapFiles: await mapLimit(roadmapNames, READ_LIMIT, (name) => readYaml(root, `${DATA_DIR}/roadmaps/${name}`)),
     pages,
@@ -377,6 +385,26 @@ export function validateProject(project: Project, now: Date): Problem[] {
       .map((slug) => fileBySlug.get(slug)!)
       .sort()[0]!;
     error(first, `requires membentuk lingkaran: ${cycle.join(' → ')}`);
+  }
+
+  // --- Glosarium ---
+  const terms = parseList<GlossaryTerm>(project.glossaryFile, glossarySchema, problems);
+  const termIds = new Set<string>();
+  const termNames = new Map<string, string>();
+  for (const { id, term, tech } of terms) {
+    if (termIds.has(id)) error(project.glossaryFile.file, `id "${id}" dipakai lebih dari sekali`);
+    termIds.add(id);
+    const name = term.trim().toLowerCase();
+    if (termNames.has(name)) error(project.glossaryFile.file, `Istilah "${term}" (${id}) sudah ada di id "${termNames.get(name)}"`);
+    else termNames.set(name, id);
+    for (const slug of tech) {
+      if (!techs.has(slug)) error(project.glossaryFile.file, `${id}: teknologi "${slug}" tidak terdaftar`);
+    }
+  }
+  for (const page of project.pages) {
+    for (const id of new Set(page.terms)) {
+      if (!termIds.has(id)) error(page.file, `<Term id="${id}">: istilah tidak ada di ${project.glossaryFile.file}`);
+    }
   }
 
   // --- Roadmap ---
