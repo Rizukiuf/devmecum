@@ -1,0 +1,186 @@
+---
+title: Claude API
+description: Pengenalan Claude API, layanan berbayar dari Anthropic untuk memakai model Claude di aplikasimu sendiri.
+tech: claude-api
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://platform.claude.com/docs/en/api/overview
+  - https://platform.claude.com/docs/en/get-started
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - https://platform.claude.com/docs/en/api/versioning
+  - https://platform.claude.com/docs/en/build-with-claude/overview
+  - https://platform.claude.com/docs/en/build-with-claude/working-with-messages
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+  - https://platform.claude.com/docs/en/build-with-claude/batch-processing
+  - https://platform.claude.com/docs/en/build-with-claude/vision
+  - https://platform.claude.com/docs/en/build-with-claude/embeddings
+  - https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+  - https://platform.claude.com/docs/en/cli-sdks-libraries/overview
+  - https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python
+  - https://platform.claude.com/docs/en/manage-claude/api-keys
+  - https://claude.com/platform/api
+  - https://www.anthropic.com/news/introducing-claude
+  - https://developers.openai.com/api/docs/models
+  - https://aistudio.google.com/docs
+  - https://aistudio.google.com/docs/pricing
+  - https://survey.stackoverflow.co/2026/technology/data/llm
+codeTested: false
+tags: [llm, api, anthropic, claude]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Ingin aplikasimu bisa merangkum dokumen atau menjawab pertanyaan pelanggan? Claude API memberi akses ke model Claude buatan Anthropic lewat permintaan HTTP. Kamu mengirim pesan, model membalas, dan aplikasimu yang menentukan jawabannya dipakai untuk apa.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Percakapan dan teks:** menjawab, merangkum, dan menulis lewat Messages API.
+- **Dokumen dan gambar:** membaca PDF, termasuk grafik dan tabel di dalamnya.
+- **Agen:** Claude memilih kapan sebuah alat dipakai, lalu melanjutkan dari hasilnya.
+- **Pekerjaan massal:** banyak permintaan dikirim sekaligus lewat Message Batches API.
+
+Anthropic menampilkan GitLab, Notion, dan Slack di antara pemakainya.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** 74,6% dari 11.895 penjawab memakai model Anthropic untuk pekerjaan. Yang ditanyakan modelnya, bukan pemakaian API secara langsung.
+- **Masih aktif dikembangkan?** Ya. Catatan rilis terakhir bertanggal 22 Desember 2026.
+- **Asal:** Claude diumumkan pada 14 Maret 2023, dengan akses awal lewat permintaan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Model terkininya menampung sampai 1 juta token dalam satu permintaan.
+- Pencarian web dan eksekusi kode bisa dijalankan di sisi Anthropic, tanpa kode tambahan di aplikasimu.
+- Pekerjaan yang boleh ditunggu mendapat potongan harga 50% lewat batch.
+- SDK resminya tersedia untuk banyak bahasa, antara lain Python, TypeScript, Java, Go, dan PHP.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak ada tingkat gratis, dan pembelian kredit minimal US$5. Gemini API punya tingkat gratis untuk sebagian model.
+- Tidak bisa membuat gambar, hanya memahaminya.
+- Tidak menyediakan model embedding sendiri, jadi pencarian berbasis makna butuh penyedia lain.
+- Jawabannya bisa salah. Informasi penting tetap harus diperiksa.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Claude API cocok untuk:
+
+- Aplikasi yang mengolah teks, dokumen, atau isi gambar.
+- Agen yang perlu memakai alat di aplikasimu.
+- Pekerjaan besar yang tidak menuntut jawaban saat itu juga.
+
+Pertimbangkan yang lain kalau:
+
+- Keluaran yang kamu butuhkan berupa gambar.
+- Tagihan atau aturan kepatuhanmu terikat ke satu cloud. Claude juga tersedia lewat AWS, Google Cloud, dan Microsoft Foundry.
+
+## Contoh minimal
+
+:::caution
+Contoh ini memakai akun dan API key, dan setiap panggilan menimbulkan biaya.
+:::
+
+Pasang SDK-nya dengan `pip install anthropic`, simpan API key di environment variable `ANTHROPIC_API_KEY`, lalu simpan kode ini sebagai `tanya.py`:
+
+```python title="tanya.py"
+import anthropic
+
+client = anthropic.Anthropic()
+
+pesan = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=1000,
+    messages=[
+        {"role": "user", "content": "Jelaskan apa itu API dalam satu kalimat."}
+    ],
+)
+
+for blok in pesan.content:
+    if blok.type == "text":
+        print(blok.text)
+
+print(pesan.usage.input_tokens, pesan.usage.output_tokens)
+```
+
+Jalankan dengan `python tanya.py`. Isi jawabannya bisa berbeda setiap kali. Baris terakhir menampilkan jumlah token yang dipakai.
+
+Dari dua angka itu, biayanya bisa dihitung. Misalnya 21 token masuk dan 305 token keluar, dengan tarif Opus 5.6 per 25 Desember 2026 sebesar US$4 dan US$20 per 1 juta token:
+
+```text
+masuk : 21  × 4  / 1.000.000 = US$0,000084
+keluar: 305 × 20 / 1.000.000 = US$0,0061
+total                        = US$0,006184
+```
+
+## Konsep kunci
+
+- **Messages API:** alamat utama untuk mengirim pesan dan menerima jawaban.
+- **Token:** potongan teks yang diproses model dan menjadi dasar tagihan.
+- **System prompt:** instruksi umum untuk model, ditulis terpisah dari pesan pengguna.
+- **`max_tokens`:** batas panjang jawaban.
+- **`stop_reason`:** alasan jawaban berhenti, misalnya selesai atau kena batas.
+- **Tool use:** kemampuan Claude memakai alat. Alat buatanmu tetap berjalan di aplikasimu sendiri.
+- **Streaming:** jawaban diterima sedikit demi sedikit.
+- **Prompt caching:** bagian awal prompt yang sama dipakai ulang supaya lebih murah dan cepat.
+- **Stateless:** aplikasimu yang bertugas membawa riwayat percakapan, karena bawaannya Messages API tidak mengingatnya.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [cara kerja LLM](/genai/how-llms-work/), terutama token dan <Term id="context-window">context window</Term>. Kamu juga perlu mengenal [REST API](/web-backend/rest-api-design/).
+
+Sesudah panggilan pertama, buat percakapan beberapa giliran dan tambahkan system prompt. Lalu coba tool use, yang menjadi dasar [agen AI](/genai/ai-agents/).
+
+:::tip
+Menemukan kode lama yang mengirim `temperature`? Parameter itu dihapus di versi API `2026-10-21`, dan mengirimnya ke versi tersebut menghasilkan galat 400.
+:::
+
+## Alternatif
+
+- **[OpenAI API](/genai/openai-api/):** selain teks, ada model untuk membuat gambar dan mengolah suara.
+- **[Gemini API](/genai/gemini-api/):** menerima audio dan video. Sebagian modelnya punya tingkat gratis.
+
+## Sumber resmi
+
+- [Gambaran umum API](https://platform.claude.com/docs/en/api/overview)
+- [Mulai cepat](https://platform.claude.com/docs/en/get-started)
+- [Daftar model](https://platform.claude.com/docs/en/models/overview)
+- [Harga](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Catatan rilis](https://platform.claude.com/docs/en/release-notes/overview)
+- [Versi API](https://platform.claude.com/docs/en/api/versioning)
+- [Daftar kemampuan](https://platform.claude.com/docs/en/build-with-claude/overview)
+- [Bekerja dengan Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+- [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
+- [Gambar](https://platform.claude.com/docs/en/build-with-claude/vision)
+- [Embedding](https://platform.claude.com/docs/en/build-with-claude/embeddings)
+- [Mengurangi halusinasi](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [Daftar SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview)
+- [SDK Python](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python)
+- [Mengelola API key](https://platform.claude.com/docs/en/manage-claude/api-keys)
+- [Pemakai menurut Anthropic](https://claude.com/platform/api)
+- [Pengumuman Claude](https://www.anthropic.com/news/introducing-claude)
+- [Model OpenAI](https://developers.openai.com/api/docs/models)
+- [Dokumentasi Gemini API](https://aistudio.google.com/docs)
+- [Harga Gemini API](https://aistudio.google.com/docs/pricing)
+- [Stack Overflow Developer Survey 2026: model AI](https://survey.stackoverflow.co/2026/technology/data/llm)

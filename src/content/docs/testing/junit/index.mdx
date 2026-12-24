@@ -1,0 +1,214 @@
+---
+title: JUnit
+description: Pengenalan JUnit, framework tes untuk Java dan Kotlin.
+tech: junit
+chapter: 1
+level: umum
+status: terbit
+techVersion: "6.1"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://junit.org/
+  - https://docs.junit.org/current/overview.html
+  - https://docs.junit.org/5.14.5/overview.html
+  - https://docs.junit.org/current/release-notes.html
+  - https://docs.junit.org/6.0.0/release-notes.html
+  - https://docs.junit.org/current/writing-tests/annotations.html
+  - https://docs.junit.org/current/writing-tests/test-classes-and-methods.html
+  - https://docs.junit.org/current/writing-tests/display-names.html
+  - https://docs.junit.org/current/writing-tests/assertions.html
+  - https://docs.junit.org/current/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html
+  - https://docs.junit.org/current/writing-tests/exception-handling.html
+  - https://docs.junit.org/current/writing-tests/test-instance-lifecycle.html
+  - https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html
+  - https://docs.junit.org/current/writing-tests/parallel-execution.html
+  - https://docs.junit.org/current/running-tests/ide-support.html
+  - https://docs.junit.org/current/running-tests/build-support.html
+  - https://docs.junit.org/current/running-tests/console-launcher.html
+  - https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar
+  - https://docs.junit.org/current/migrating-from-junit4.html
+  - https://github.com/junit-team/junit-framework/blob/main/SECURITY.md
+  - https://github.com/junit-team/junit-examples
+  - https://github.com/junit-team/junit4/blob/main/README.md
+  - https://junit.org/junit4/faq.html
+  - https://docs.spring.io/spring-boot/reference/testing/index.html
+  - https://testng.org/
+  - https://spockframework.org/spock/docs/2.0/release_notes.html
+  - https://spockframework.org/spock/docs/2.4/all_in_one.html
+  - https://kotest.io/docs/framework/framework.html
+  - https://kotest.io/docs/framework/project-setup.html
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+codeTested: true
+tags: [java, unit-test, jvm]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Tulis satu method, beri tanda `@Test`, lalu jalankan. Itulah tes paling dasar di JUnit, framework pengujian untuk Java dan bahasa lain di JVM seperti Kotlin.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menulis tes unit untuk kode Java dan Kotlin.
+- Menjalankan tes lewat Maven, Gradle, atau langsung dari IDE.
+- Menguji aplikasi Spring Boot. JUnit sudah ikut di `spring-boot-starter-test`.
+
+IntelliJ IDEA, Eclipse, NetBeans, dan Visual Studio Code bisa menjalankan tesnya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 21,4% responden pertanyaan alat pengujian dan mutu kode di Stack Overflow Developer Survey 2026.
+- **Asal:** awalnya ditulis oleh Erich Gamma dan Kent Beck.
+- **Versi:** JUnit 6 terbit pada 30 September 2025. Rilis stabil 6.1.3 terbit pada 7 Agustus 2026.
+- **Versi lama:** JUnit 4 hanya menerima perbaikan untuk bug kritis dan masalah keamanan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Didukung langsung oleh Maven, Gradle, dan IDE Java yang umum.
+- Setiap method tes mendapat objek baru, jadi isi field tidak terbawa ke tes berikutnya.
+- Satu tes bisa dijalankan dengan banyak masukan lewat `@ParameterizedTest`.
+- Tes JUnit 4 dan yang baru bisa berdampingan selama masa pindah.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- JUnit 6 butuh Java 17 ke atas.
+- Pindah dari JUnit 4 tidak cukup mengganti versi. Rules dan Runners harus diganti.
+- Tes berjalan berurutan. Mode paralel perlu kamu aktifkan sendiri.
+- Untuk pemeriksaan yang lebih kaya, tim JUnit menyarankan pustaka lain seperti AssertJ.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+JUnit cocok untuk proyek Java atau Kotlin yang berjalan di Java 17 ke atas, termasuk Spring Boot.
+
+Pertimbangkan yang lain kalau:
+
+- Proyekmu berjalan di Java 8 sampai 16. JUnit 5.14 hanya butuh Java 8 ke atas, dan masih didukung.
+- Kode Kotlin-mu juga ditujukan untuk JavaScript atau Native. Kotest mendukung target itu.
+
+## Contoh minimal
+
+Contoh ini tidak butuh Maven atau Gradle. Unduh [junit-platform-console-standalone-6.1.3.jar](https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar) ke folder kosong.
+
+Buat class yang akan diuji, lalu tesnya:
+
+```java title="Ongkir.java"
+class Ongkir {
+    static int hitung(int beratKg) {
+        if (beratKg <= 0) {
+            throw new IllegalArgumentException("Berat harus lebih dari 0 kg");
+        }
+        return beratKg * 9000;
+    }
+}
+```
+
+```java title="OngkirTest.java"
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
+class OngkirTest {
+    @Test
+    void menghitungOngkirPerKilogram() {
+        assertEquals(27000, Ongkir.hitung(3));
+    }
+
+    @Test
+    void menolakBeratNol() {
+        assertThrows(IllegalArgumentException.class, () -> Ongkir.hitung(0));
+    }
+}
+```
+
+Kompilasi, lalu jalankan:
+
+```sh
+javac -cp junit-platform-console-standalone-6.1.3.jar -d out Ongkir.java OngkirTest.java
+java -jar junit-platform-console-standalone-6.1.3.jar execute --class-path out --scan-class-path
+```
+
+Di ringkasannya ada baris ini:
+
+```text
+[         2 tests successful      ]
+[         0 tests failed          ]
+```
+
+Coba ganti `9000` menjadi `8000`, kompilasi lagi, lalu jalankan. Tes pertama gagal dengan pesan:
+
+```text
+expected: <27000> but was: <24000>
+```
+
+## Konsep kunci
+
+- **`@Test`:** menandai sebuah method sebagai tes.
+- **Assertion:** pemeriksaan hasil, misalnya `assertEquals`. Nilai yang diharapkan ditulis lebih dulu.
+- **`assertThrows`:** memastikan kode melempar exception tertentu.
+- **`@BeforeEach` dan `@AfterEach`:** dijalankan sebelum dan sesudah setiap tes.
+- **`@BeforeAll` dan `@AfterAll`:** dijalankan sekali untuk satu class.
+- **`@ParameterizedTest`:** menjalankan satu tes dengan beberapa masukan.
+- **`@DisplayName`:** nama tes yang tampil di laporan.
+- **Jupiter:** bagian JUnit yang kamu pakai untuk menulis tes.
+- **JUnit Platform:** bagian yang menjalankan tes. Framework lain juga bisa menumpang di atasnya.
+- **Vintage:** penghubung untuk menjalankan tes JUnit 3 dan 4 selama masa pindah.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [Java](/languages/java/), terutama class dan method. Baca juga [testing pyramid](/testing/testing-pyramid/) untuk memilih jenis tes.
+
+Sesudah itu, coba JUnit di proyek Maven atau Gradle. Ada [contoh proyek resmi](https://github.com/junit-team/junit-examples) yang bisa langsung disalin. Lanjutkan dengan `@ParameterizedTest`.
+
+## Alternatif
+
+- **TestNG:** framework tes Java yang mendukung ketergantungan antar-method tes.
+- **Spock:** tesnya ditulis dengan Groovy, dan berjalan di atas JUnit Platform.
+- **Kotest:** bisa dipakai di proyek Kotlin Multiplatform, dengan beberapa gaya penulisan tes.
+
+## Sumber resmi
+
+- [Situs JUnit](https://junit.org/)
+- [Gambaran umum](https://docs.junit.org/current/overview.html)
+- [Gambaran umum JUnit 5.14](https://docs.junit.org/5.14.5/overview.html)
+- [Catatan rilis](https://docs.junit.org/current/release-notes.html)
+- [Catatan rilis 6.0.0](https://docs.junit.org/6.0.0/release-notes.html)
+- [Annotation](https://docs.junit.org/current/writing-tests/annotations.html)
+- [Class dan method tes](https://docs.junit.org/current/writing-tests/test-classes-and-methods.html)
+- [Nama tampilan tes](https://docs.junit.org/current/writing-tests/display-names.html)
+- [Assertion](https://docs.junit.org/current/writing-tests/assertions.html)
+- [API Assertions](https://docs.junit.org/current/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html)
+- [Memeriksa exception](https://docs.junit.org/current/writing-tests/exception-handling.html)
+- [Umur objek tes](https://docs.junit.org/current/writing-tests/test-instance-lifecycle.html)
+- [Tes berparameter](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html)
+- [Menjalankan paralel](https://docs.junit.org/current/writing-tests/parallel-execution.html)
+- [Dukungan IDE](https://docs.junit.org/current/running-tests/ide-support.html)
+- [Dukungan alat build](https://docs.junit.org/current/running-tests/build-support.html)
+- [Console Launcher](https://docs.junit.org/current/running-tests/console-launcher.html)
+- [Berkas JAR 6.1.3](https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar)
+- [Pindah dari JUnit 4](https://docs.junit.org/current/migrating-from-junit4.html)
+- [Versi yang didukung](https://github.com/junit-team/junit-framework/blob/main/SECURITY.md)
+- [Contoh proyek resmi](https://github.com/junit-team/junit-examples)
+- [Status JUnit 4](https://github.com/junit-team/junit4/blob/main/README.md)
+- [Tanya jawab JUnit 4](https://junit.org/junit4/faq.html)
+- [Pengujian di Spring Boot](https://docs.spring.io/spring-boot/reference/testing/index.html)
+- [TestNG](https://testng.org/)
+- [Rilis Spock 2.0](https://spockframework.org/spock/docs/2.0/release_notes.html)
+- [Dokumentasi Spock](https://spockframework.org/spock/docs/2.4/all_in_one.html)
+- [Framework Kotest](https://kotest.io/docs/framework/framework.html)
+- [Pengaturan proyek Kotest](https://kotest.io/docs/framework/project-setup.html)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/code-test)

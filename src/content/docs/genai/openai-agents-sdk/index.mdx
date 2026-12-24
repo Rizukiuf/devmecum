@@ -1,0 +1,193 @@
+---
+title: OpenAI Agents SDK
+description: Pengenalan OpenAI Agents SDK, pustaka Python untuk membuat agen AI yang memakai alat dan saling menyerahkan tugas.
+tech: openai-agents-sdk
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.30"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://openai.github.io/openai-agents-python/
+  - https://openai.github.io/openai-agents-python/quickstart/
+  - https://openai.github.io/openai-agents-python/agents/
+  - https://openai.github.io/openai-agents-python/running_agents/
+  - https://openai.github.io/openai-agents-python/tools/
+  - https://openai.github.io/openai-agents-python/handoffs/
+  - https://openai.github.io/openai-agents-python/guardrails/
+  - https://openai.github.io/openai-agents-python/sessions/
+  - https://openai.github.io/openai-agents-python/tracing/
+  - https://openai.github.io/openai-agents-python/human_in_the_loop/
+  - https://openai.github.io/openai-agents-python/models/
+  - https://openai.github.io/openai-agents-python/release/
+  - https://github.com/openai/openai-agents-python
+  - https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3
+  - https://pypi.org/project/openai-agents/
+  - https://github.com/openai/openai-agents-js
+  - https://openai.com/index/new-tools-for-building-agents/
+  - https://docs.langchain.com/oss/python/langgraph/overview
+  - https://code.claude.com/docs/en/agent-sdk/overview
+  - https://pydantic.dev/docs/ai/overview/
+  - https://survey.stackoverflow.co/2026/ai/data/ai-orch
+codeTested: false
+tags: [python, typescript, agen, openai]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Agen AI bekerja berulang: model berpikir, memakai alat, melihat hasilnya, lalu berpikir lagi. Kamu bisa menulis perulangan itu sendiri, atau menyerahkannya ke OpenAI Agents SDK. Pustaka ini mengurus gilirannya, sementara kamu cukup menulis instruksi dan alatnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Layanan pelanggan:** agen terpisah untuk status pesanan, refund, dan pertanyaan umum.
+- **Riset:** penelitian yang butuh beberapa langkah.
+- **Agen suara:** percakapan langsung lewat suara.
+
+Saat diluncurkan pada Maret 2025, OpenAI menyebut Coinbase dan Box sebagai pemakai awalnya. Selain Python, ada versi untuk JavaScript dan TypeScript.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** 23,8% dari 4.400 penjawab pertanyaan orkestrasi agen memakainya, peringkat 2.
+- **Masih aktif dikembangkan?** Ya. Versi 0.30.0 terbit pada 24 Desember 2026.
+- **Menuju 1.0:** versi alfanya sudah ada, dengan cara impor yang berbeda. Halaman ini membahas seri 0.x.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Function Python biasa bisa langsung dijadikan alat. Nama, penjelasan, dan bentuk masukannya diambil dari kodenya.
+- Jalannya agen direkam otomatis, jadi langkahnya bisa ditelusuri di dasbor OpenAI.
+- Alat tertentu bisa dibuat menunggu persetujuan manusia.
+- Bisa dipakai dengan model dari penyedia lain, tidak hanya OpenAI.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Masih 0.x, dan versi minor boleh membawa perubahan yang merusak kompatibilitas.
+- Rekaman itu dikirim ke OpenAI secara bawaan, termasuk isi masukan dan jawaban. Matikan kalau datanya sensitif.
+- Dukungan untuk model lain tidak setara. Sebagian penghubungnya masih beta.
+- Secara bawaan, pemeriksa masukan berjalan bersamaan dengan agen, jadi token bisa sudah terpakai sebelum agen dihentikan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+SDK ini cocok kalau:
+
+- Kamu ingin perulangan agen, alat, dan riwayat percakapan diurus pustaka.
+- Beberapa agen perlu saling menyerahkan tugas.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu hanya butuh satu jawaban singkat dari model. Panggil [OpenAI API](/genai/openai-api/) langsung.
+- Kamu ingin mengendalikan sendiri setiap langkah dan datanya. Itu wilayah [LangGraph](/genai/langgraph/).
+
+## Contoh minimal
+
+Pasang dengan `pip install openai-agents`. Bagian pertama ini belum memanggil model, jadi belum butuh API key. Simpan sebagai `agen.py`:
+
+```python title="agen.py"
+import json
+from agents import Agent, function_tool
+
+
+@function_tool
+def cek_stok(menu: str) -> str:
+    """Cek sisa stok sebuah menu di kedai."""
+    stok = {"kopi": 12, "teh": 0}
+    return f"Sisa {menu}: {stok.get(menu.lower(), 0)}"
+
+
+agen = Agent(
+    name="Kasir",
+    instructions="Jawab pertanyaan tentang stok kedai. Cek stoknya dulu.",
+    tools=[cek_stok],
+)
+
+if __name__ == "__main__":
+    alat = agen.tools[0]
+    print(alat.name)
+    print(alat.description)
+    print(json.dumps(alat.params_json_schema["properties"]))
+```
+
+Jalankan dengan `python agen.py`:
+
+```text
+cek_stok
+Cek sisa stok sebuah menu di kedai.
+{"menu": {"title": "Menu", "type": "string"}}
+```
+
+Itulah keterangan yang dilihat model. SDK menyusunnya dari nama function, docstring, dan tipe parameternya.
+
+Untuk menjalankan agennya, simpan API key di environment variable `OPENAI_API_KEY`, lalu buat `tanya.py`:
+
+```python title="tanya.py"
+from agents import Runner
+from agen import agen
+
+hasil = Runner.run_sync(agen, "Kopi masih ada?")
+print(hasil.final_output)
+```
+
+:::caution
+Menjalankan `tanya.py` memanggil OpenAI API dan menimbulkan biaya. Satu pertanyaan bisa menjadi beberapa panggilan, karena hasil alat dikirim kembali ke model.
+:::
+
+## Konsep kunci
+
+- **Agent:** model yang diberi instruksi dan alat.
+- **Runner:** yang menjalankan agen sampai selesai.
+- **Tool:** function yang bisa dipanggil agen.
+- **Handoff:** menyerahkan percakapan ke agen lain yang lebih cocok.
+- **Guardrail:** pemeriksaan masukan atau keluaran yang bisa menghentikan agen.
+- **Session:** penyimpan riwayat percakapan antarpemanggilan.
+- **Tracing:** rekaman langkah agen untuk ditelusuri.
+- **`max_turns`:** batas jumlah giliran, supaya agen tidak berputar terus.
+
+## Prasyarat dan langkah berikutnya
+
+Kenali dulu [OpenAI API](/genai/openai-api/) dan cara kerja [agen AI](/genai/ai-agents/). Dasar [Python](/languages/python/) juga dibutuhkan untuk mengikuti contohnya.
+
+Sesudah contoh ini, tambahkan agen kedua dan hubungkan lewat handoff. Lalu pelajari guardrail dan persetujuan manusia sebelum memberi agen alat yang bisa mengubah data.
+
+## Alternatif
+
+- **[LangGraph](/genai/langgraph/):** alurnya disusun sebagai graf, dan kamu yang memegang kendali tiap langkah.
+- **Claude Agent SDK:** membawa alat bawaan dari Claude Code, misalnya untuk membaca file dan menjalankan perintah.
+- **Pydantic AI:** SDK Python yang menekankan tipe data, dengan model dari banyak penyedia.
+
+## Sumber resmi
+
+- [Dokumentasi OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
+- [Mulai cepat](https://openai.github.io/openai-agents-python/quickstart/)
+- [Agen](https://openai.github.io/openai-agents-python/agents/)
+- [Menjalankan agen](https://openai.github.io/openai-agents-python/running_agents/)
+- [Alat](https://openai.github.io/openai-agents-python/tools/)
+- [Handoff](https://openai.github.io/openai-agents-python/handoffs/)
+- [Guardrail](https://openai.github.io/openai-agents-python/guardrails/)
+- [Session](https://openai.github.io/openai-agents-python/sessions/)
+- [Tracing](https://openai.github.io/openai-agents-python/tracing/)
+- [Persetujuan manusia](https://openai.github.io/openai-agents-python/human_in_the_loop/)
+- [Model](https://openai.github.io/openai-agents-python/models/)
+- [Aturan versi](https://openai.github.io/openai-agents-python/release/)
+- [README](https://github.com/openai/openai-agents-python)
+- [Alfa versi 1.0](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3)
+- [Paket di PyPI](https://pypi.org/project/openai-agents/)
+- [Versi JavaScript dan TypeScript](https://github.com/openai/openai-agents-js)
+- [Pengumuman peluncuran](https://openai.com/index/new-tools-for-building-agents/)
+- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
+- [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview)
+- [Pydantic AI](https://pydantic.dev/docs/ai/overview/)
+- [Stack Overflow Developer Survey 2026: orkestrasi agen](https://survey.stackoverflow.co/2026/ai/data/ai-orch)

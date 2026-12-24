@@ -1,0 +1,179 @@
+---
+title: Matplotlib
+description: Pengenalan Matplotlib, pustaka Python untuk membuat grafik yang bisa disimpan sebagai gambar atau ditampilkan di notebook.
+tech: matplotlib
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.11"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://matplotlib.org/
+  - https://matplotlib.org/stable/users/explain/quick_start.html
+  - https://matplotlib.org/stable/install/index.html
+  - https://matplotlib.org/stable/plot_types/index.html
+  - https://matplotlib.org/stable/users/explain/figure/api_interfaces.html
+  - https://matplotlib.org/stable/users/explain/figure/figure_intro.html
+  - https://matplotlib.org/stable/users/explain/figure/backends.html
+  - https://matplotlib.org/stable/users/explain/figure/interactive.html
+  - https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html
+  - https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html
+  - https://matplotlib.org/stable/api/toolkits/mplot3d/faq.html
+  - https://matplotlib.org/stable/users/faq.html
+  - https://matplotlib.org/stable/project/mission.html
+  - https://matplotlib.org/stable/project/history.html
+  - https://mail.python.org/pipermail/python-announce-list/2003-April/002210.html
+  - https://pypi.org/project/matplotlib/
+  - https://api.github.com/repos/matplotlib/matplotlib/releases?per_page=6
+  - https://pypistats.org/packages/matplotlib
+  - https://pandas.pydata.org/docs/user_guide/visualization.html
+  - https://seaborn.pydata.org/
+  - https://seaborn.pydata.org/tutorial/introduction.html
+  - https://plotly.com/python/getting-started/
+  - https://plotly.com/python/interactive-html-export/
+codeTested: true
+tags: [python, grafik, visualisasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BestPractice from '@components/BestPractice.astro';
+
+## Sekilas
+
+Sederet angka penjualan sulit dibaca, tetapi satu grafik batang langsung bercerita. Matplotlib adalah pustaka Python untuk membuat grafik seperti itu. Hasilnya bisa berupa gambar diam, animasi, atau jendela interaktif.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Grafik umum:** garis, batang, titik, dan histogram.
+- **Gambar untuk laporan dan jurnal:** disimpan sebagai PNG, PDF, atau SVG.
+- **Menjelajah data:** grafiknya tampil langsung di JupyterLab.
+
+Pustaka lain juga memakainya. Grafik bawaan pandas dibuat lewat Matplotlib, dan seaborn dibangun di atasnya.
+
+## Popularitas dan status
+
+- **Unduhan PyPI:** sekitar 208 juta dalam sebulan, per 25 Desember 2026. Itu jumlah unduhan, bukan jumlah pemakai.
+- **Masih aktif dikembangkan?** Ya. Versi 3.11.0 terbit pada Juni 2026, dan 3.11.2 menyusul pada 11 September 2026.
+- **Asal:** dibuat John D. Hunter, yang mengumumkan versi 0.1 pada April 2003.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa menyimpan ke gambar piksel seperti PNG maupun vektor seperti PDF dan SVG.
+- Membuat file gambar tidak butuh browser. Ekspor gambar diam di Plotly membutuhkan Chrome atau Chromium.
+- Tiap bagian gambar adalah objek yang bisa diubah setelah dibuat.
+- Ilmunya terpakai lagi di seaborn, karena penyesuaian lanjut di sana memakai Matplotlib.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Ada dua gaya penulisan, dan contoh di internet kadang mencampurnya. Dokumentasinya mengakui ini bisa membingungkan.
+- Di notebook, gambarnya diam secara bawaan. Versi yang bisa digeser dan diperbesar butuh `ipympl`.
+- Dukungan 3D-nya terbatas. Dari sudut tertentu, objek di belakang bisa tergambar di depan.
+- Gambar yang dibuat lewat pyplot tetap tersimpan di memori sampai ditutup dengan `plt.close()`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Matplotlib cocok untuk:
+
+- Gambar untuk laporan atau publikasi.
+- Grafik yang tiap elemennya ingin kamu atur sendiri.
+- Skrip di server tanpa layar yang cukup menghasilkan file.
+
+Pertimbangkan yang lain kalau:
+
+- Grafiknya harus interaktif di halaman web. Plotly mendukungnya langsung.
+- Kamu butuh grafik statistik dengan kode lebih ringkas. Coba [seaborn](/data/seaborn/).
+
+## Contoh minimal
+
+Pasang dengan `pip install matplotlib`, lalu simpan kode ini sebagai `grafik.py`:
+
+```python title="grafik.py"
+import matplotlib.pyplot as plt
+
+hari = ["Senin", "Selasa", "Rabu", "Kamis"]
+gelas = [32, 28, 45, 39]
+
+fig, ax = plt.subplots()
+batang = ax.bar(hari, gelas)
+ax.bar_label(batang)
+ax.set_title("Kopi terjual")
+ax.set_ylabel("Gelas")
+
+fig.savefig("kopi.png")
+print("Tersimpan di kopi.png")
+```
+
+Jalankan dengan `python grafik.py`:
+
+```text
+Tersimpan di kopi.png
+```
+
+Buka `kopi.png`. Isinya empat batang dengan angka di atasnya, judul, dan label di sisi kiri. Mau langsung muncul di jendela? Ganti baris `savefig` dengan `plt.show()`.
+
+<BestPractice>Mulai dari `fig, ax = plt.subplots()`, lalu atur semuanya lewat `ax`. Gaya ini disarankan dokumentasinya untuk grafik yang rumit dan kode yang dipakai ulang.</BestPractice>
+
+## Konsep kunci
+
+- **Figure:** seluruh gambar, wadah semua grafik di dalamnya.
+- **Axes:** satu area grafik di dalam Figure. Satu Figure boleh berisi beberapa Axes.
+- **Axis:** sumbu, yang mengatur skala dan angka di sisinya. Mirip namanya, beda dari Axes.
+- **Artist:** sebutan untuk hampir semua yang terlihat di gambar, dari garis sampai teks.
+- **pyplot:** cara cepat menggambar lewat `plt`, yang mengingat grafik terakhir.
+- **Subplot:** beberapa grafik yang disusun dalam baris dan kolom.
+- **Backend:** bagian yang menggambar hasilnya ke jendela atau ke file.
+- **rcParams:** pengaturan bawaan, misalnya ukuran gambar.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu dasar [Python](/languages/python/). [NumPy](/data/numpy/) ikut terpasang dan menjadi bentuk data yang diharapkan fungsi-fungsinya.
+
+Sesudah grafik pertama, lihat [galeri jenis grafik](https://matplotlib.org/stable/plot_types/index.html) dan tiru yang paling dekat dengan datamu. Kalau datamu berupa tabel, lanjutkan ke [pandas](/data/pandas/).
+
+:::caution
+Hindari contoh lama yang memakai `from pylab import *`. Cara itu sudah tidak dianjurkan.
+:::
+
+## Alternatif
+
+- **seaborn:** dibangun di atas Matplotlib dan fokus ke grafik statistik.
+- **Plotly:** grafiknya interaktif dan bisa disimpan sebagai file HTML.
+
+## Sumber resmi
+
+- [Situs Matplotlib](https://matplotlib.org/)
+- [Panduan cepat](https://matplotlib.org/stable/users/explain/quick_start.html)
+- [Memasang Matplotlib](https://matplotlib.org/stable/install/index.html)
+- [Galeri jenis grafik](https://matplotlib.org/stable/plot_types/index.html)
+- [Dua gaya API](https://matplotlib.org/stable/users/explain/figure/api_interfaces.html)
+- [Pengenalan Figure](https://matplotlib.org/stable/users/explain/figure/figure_intro.html)
+- [Backend](https://matplotlib.org/stable/users/explain/figure/backends.html)
+- [Grafik interaktif](https://matplotlib.org/stable/users/explain/figure/interactive.html)
+- [`plt.subplots`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html)
+- [`plt.figure`](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html)
+- [Tanya jawab 3D](https://matplotlib.org/stable/api/toolkits/mplot3d/faq.html)
+- [Tanya jawab umum](https://matplotlib.org/stable/users/faq.html)
+- [Misi proyek](https://matplotlib.org/stable/project/mission.html)
+- [Sejarah](https://matplotlib.org/stable/project/history.html)
+- [Pengumuman versi 0.1](https://mail.python.org/pipermail/python-announce-list/2003-April/002210.html)
+- [Matplotlib di PyPI](https://pypi.org/project/matplotlib/)
+- [Data rilis di GitHub](https://api.github.com/repos/matplotlib/matplotlib/releases?per_page=6)
+- [Statistik unduhan](https://pypistats.org/packages/matplotlib)
+- [Grafik di pandas](https://pandas.pydata.org/docs/user_guide/visualization.html)
+- [seaborn](https://seaborn.pydata.org/)
+- [Pengantar seaborn](https://seaborn.pydata.org/tutorial/introduction.html)
+- [Mulai memakai Plotly](https://plotly.com/python/getting-started/)
+- [Ekspor HTML di Plotly](https://plotly.com/python/interactive-html-export/)

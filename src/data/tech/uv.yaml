@@ -12,7 +12,7 @@ requires: [python, package-manager]
 alternatives: [pip]
 tags: [python, rust, dependensi]
 adoption: arus-utama # SO Survey 2026 (manajer paket dan alat build): 23,3% responden, peringkat 5; https://survey.stackoverflow.co/2026/technology/data/cloud-plat
-trend: naik # SO 9,5% (2025) -> 23,3% (2026); https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+trend: naik # angka SO 2025 dan 2026 berasal dari pertanyaan berbeda sehingga tidak sebanding; unduhan PyPI uv x2,79 (Nov 2025 74.508.027 -> Nov 2026 208.136.387), lebih dari 25% di atas pembanding django x1,5; https://clickpy.clickhouse.com/dashboard/uv
 metrics:
   github: { repo: astral-sh/uv }
   downloads: { registry: pypi, name: uv }

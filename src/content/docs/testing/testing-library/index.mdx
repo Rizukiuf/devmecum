@@ -1,0 +1,205 @@
+---
+title: Testing Library
+description: Pengenalan Testing Library, pustaka untuk menguji tampilan dari sudut pandang pengguna.
+tech: testing-library
+chapter: 1
+level: umum
+status: terbit
+techVersion: "10.4"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://testing-library.com/docs/
+  - https://testing-library.com/docs/guiding-principles
+  - https://testing-library.com/docs/dom-testing-library/intro
+  - https://testing-library.com/docs/dom-testing-library/install
+  - https://testing-library.com/docs/dom-testing-library/setup
+  - https://testing-library.com/docs/dom-testing-library/api-debugging
+  - https://testing-library.com/docs/queries/about
+  - https://testing-library.com/docs/queries/byrole
+  - https://testing-library.com/docs/queries/bytestid
+  - https://testing-library.com/docs/guide-disappearance
+  - https://testing-library.com/docs/user-event/intro
+  - https://testing-library.com/docs/ecosystem-jest-dom
+  - https://testing-library.com/docs/react-testing-library/faq
+  - https://registry.npmjs.org/react-testing-library
+  - https://registry.npmjs.org/@testing-library/dom/latest
+  - https://github.com/testing-library/dom-testing-library/releases/tag/v10.4.2
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@testing-library/dom
+  - https://react.dev/warnings/react-test-renderer
+  - https://raw.githubusercontent.com/jsdom/jsdom/main/README.md
+  - https://nextjs.org/docs/app/guides/testing/vitest
+  - https://vuejs.org/guide/scaling-up/testing.html
+  - https://vitest.dev/guide/browser/component-testing
+  - https://docs.cypress.io/app/component-testing/get-started
+codeTested: true
+tags: [frontend, komponen, aksesibilitas]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pengguna tidak tahu nama variabel di komponenmu. Mereka melihat tombol, membaca teksnya, lalu mengeklik. Testing Library membantu menulis tes dengan cara yang sama: cari elemen lewat teks atau labelnya, lalu periksa apa yang muncul.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menguji komponen lewat tampilannya, bukan lewat isi kodenya.
+- Menguji komponen React, Vue, Angular, atau Svelte lewat paketnya masing-masing.
+- Menguji halaman tanpa framework lewat `@testing-library/dom`.
+
+Dokumentasi React mengarahkan pemakai `react-test-renderer`, yang sudah deprecated, untuk pindah ke `@testing-library/react`.
+
+## Popularitas dan status
+
+- **Unduhan:** `@testing-library/dom` diunduh sekitar 505 juta kali dari npm pada November 2026.
+- **Asal:** dibuat Kent C. Dodds. Paket `react-testing-library` terbit di npm pada Maret 2018.
+- **Versi:** `@testing-library/dom` 10.4.2 terbit pada 13 September 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kode komponen boleh dirombak tanpa mengubah tes, selama perilakunya tetap sama.
+- Mencari elemen lewat role dan label mendorongmu menulis HTML yang aksesibel.
+- Cara mencari elemennya sama di berbagai framework.
+- Kalau elemennya tidak ketemu, pesan gagalnya memuat isi halaman saat itu.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak bisa menjalankan tes sendiri. Kamu tetap perlu alat seperti Jest atau Vitest.
+- Di luar browser, tes butuh tiruan DOM seperti jsdom, yang tidak menghitung tata letak.
+- `getByRole` bisa lambat di halaman yang elemennya banyak.
+- Simulasi klik dan ketik yang lengkap ada di paket terpisah, `@testing-library/user-event`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Testing Library cocok untuk menguji komponen dan gabungan beberapa komponen, terutama yang perilakunya terlihat oleh pengguna.
+
+Pertimbangkan yang lain kalau:
+
+- Yang diuji bergantung pada CSS atau tata letak. Jalankan di browser sungguhan.
+- Kamu ingin menguji alur antarhalaman. [Playwright](/testing/playwright/) lebih tepat.
+- Aplikasimu memakai Vue. Dokumentasi Vue lebih menyarankan `@vue/test-utils`.
+
+## Contoh minimal
+
+Contoh ini memakai [Jest](/testing/jest/) dan halaman tanpa framework:
+
+```sh
+npm install --save-dev jest jest-environment-jsdom @testing-library/dom @testing-library/user-event
+```
+
+Buat tampilan kecil dengan satu tombol:
+
+```js title="keranjang.js"
+function buatKeranjang() {
+  const kotak = document.createElement('div');
+  kotak.innerHTML = `
+    <button>Tambah ke keranjang</button>
+    <p role="status">0 barang</p>
+  `;
+
+  let jumlah = 0;
+  kotak.querySelector('button').addEventListener('click', () => {
+    jumlah += 1;
+    kotak.querySelector('p').textContent = `${jumlah} barang`;
+  });
+  return kotak;
+}
+
+module.exports = { buatKeranjang };
+```
+
+Lalu tesnya:
+
+```js title="keranjang.test.js" {10,12}
+/** @jest-environment jsdom */
+const { screen } = require('@testing-library/dom');
+const { userEvent } = require('@testing-library/user-event');
+const { buatKeranjang } = require('./keranjang');
+
+test('klik tombol menambah isi keranjang', async () => {
+  document.body.append(buatKeranjang());
+  const user = userEvent.setup();
+
+  await user.click(screen.getByRole('button', { name: 'Tambah ke keranjang' }));
+
+  expect(screen.getByRole('status').textContent).toBe('1 barang');
+});
+```
+
+Jalankan `npx jest`. Di ringkasannya ada dua baris ini:
+
+```text
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+```
+
+Tesnya tidak menyebut `jumlah` atau `addEventListener`. Yang diperiksa hanya tombol dan teks yang terlihat.
+
+Coba ganti nama tombol di tes menjadi `'Beli'`. Tesnya gagal dengan pesan ini:
+
+```text
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Beli"
+```
+
+## Konsep kunci
+
+- **Query:** fungsi untuk mencari elemen, misalnya `getByRole` atau `getByText`.
+- **`getBy`:** dipakai untuk elemen yang harus ada. Kalau tidak ketemu, tesnya gagal.
+- **`queryBy`:** mengembalikan `null` kalau tidak ketemu. Cocok untuk memastikan sesuatu tidak muncul.
+- **`findBy`:** menunggu elemen yang baru muncul belakangan.
+- **`screen`:** pintu masuk ke semua query untuk seluruh halaman.
+- **Role:** peran elemen bagi alat bantu seperti pembaca layar, misalnya `button`.
+- **`data-testid`:** atribut khusus tes. Pakai kalau role dan teks tidak bisa.
+- **`user-event`:** paket yang meniru interaksi pengguna secara utuh.
+- **`jest-dom`:** paket matcher tambahan, misalnya `toBeInTheDocument`.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [HTML](/web-frontend/html/) dan [JavaScript](/languages/javascript/), serta satu alat penjalan tes seperti [Jest](/testing/jest/) atau [Vitest](/testing/vitest/).
+
+Sesudah itu, pakai paket untuk framework-mu, misalnya `@testing-library/react`. Pelajari juga urutan query yang disarankan, supaya `data-testid` tidak jadi pilihan pertama.
+
+## Alternatif
+
+- **Vitest Browser Mode:** menjalankan tes komponen di browser. Nama query-nya mirip Testing Library.
+- **Cypress Component Testing:** memasang komponen langsung di browser.
+- **Vue Test Utils:** pustaka resmi untuk Vue, dengan akses ke API khusus Vue.
+
+## Sumber resmi
+
+- [Dokumentasi Testing Library](https://testing-library.com/docs/)
+- [Prinsip utama](https://testing-library.com/docs/guiding-principles)
+- [DOM Testing Library](https://testing-library.com/docs/dom-testing-library/intro)
+- [Paket untuk framework](https://testing-library.com/docs/dom-testing-library/install)
+- [Pengaturan DOM](https://testing-library.com/docs/dom-testing-library/setup)
+- [Debugging](https://testing-library.com/docs/dom-testing-library/api-debugging)
+- [Tentang query](https://testing-library.com/docs/queries/about)
+- [ByRole](https://testing-library.com/docs/queries/byrole)
+- [ByTestId](https://testing-library.com/docs/queries/bytestid)
+- [Memeriksa elemen yang hilang](https://testing-library.com/docs/guide-disappearance)
+- [user-event](https://testing-library.com/docs/user-event/intro)
+- [jest-dom](https://testing-library.com/docs/ecosystem-jest-dom)
+- [Tanya jawab React Testing Library](https://testing-library.com/docs/react-testing-library/faq)
+- [Data paket react-testing-library](https://registry.npmjs.org/react-testing-library)
+- [Data paket @testing-library/dom](https://registry.npmjs.org/@testing-library/dom/latest)
+- [Rilis 10.4.2](https://github.com/testing-library/dom-testing-library/releases/tag/v10.4.2)
+- [Unduhan npm November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@testing-library/dom)
+- [Peringatan react-test-renderer](https://react.dev/warnings/react-test-renderer)
+- [README jsdom](https://raw.githubusercontent.com/jsdom/jsdom/main/README.md)
+- [Pengujian di Next.js](https://nextjs.org/docs/app/guides/testing/vitest)
+- [Pengujian di Vue](https://vuejs.org/guide/scaling-up/testing.html)
+- [Tes komponen di Vitest](https://vitest.dev/guide/browser/component-testing)
+- [Tes komponen di Cypress](https://docs.cypress.io/app/component-testing/get-started)

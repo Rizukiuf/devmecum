@@ -1,0 +1,160 @@
+---
+title: seaborn
+description: Pengenalan seaborn, pustaka Python untuk membuat grafik statistik dari tabel data dengan kode singkat.
+tech: seaborn
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.13"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://seaborn.pydata.org/
+  - https://seaborn.pydata.org/tutorial/introduction.html
+  - https://seaborn.pydata.org/tutorial/function_overview.html
+  - https://seaborn.pydata.org/tutorial/data_structure.html
+  - https://seaborn.pydata.org/tutorial/error_bars.html
+  - https://seaborn.pydata.org/tutorial/regression.html
+  - https://seaborn.pydata.org/tutorial/axis_grids.html
+  - https://seaborn.pydata.org/tutorial/objects_interface.html
+  - https://seaborn.pydata.org/generated/seaborn.barplot.html
+  - https://seaborn.pydata.org/faq.html
+  - https://seaborn.pydata.org/installing.html
+  - https://seaborn.pydata.org/citing.html
+  - https://pypi.org/pypi/seaborn/json
+  - https://api.github.com/repos/mwaskom/seaborn/commits?per_page=10
+  - https://pypistats.org/api/packages/seaborn/recent
+  - https://plotly.com/python/getting-started/
+  - https://plotly.com/python/statistical-charts/
+codeTested: true
+tags: [python, grafik, statistik, visualisasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu punya tabel penjualan dan ingin membandingkan rata-rata tiap hari. Dengan seaborn, cukup sebutkan kolom mana yang jadi sumbu, lalu pustaka ini menghitung rata-ratanya dan menggambar grafiknya. seaborn dibangun di atas Matplotlib dan akrab dengan tabel pandas.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Melihat sebaran data:** misalnya dengan `histplot()`.
+- **Mencari hubungan:** `relplot()` untuk dua kolom, atau `pairplot()` untuk semua pasangan kolom sekaligus.
+- **Membandingkan kelompok:** `barplot()` dan `catplot()`.
+- **Melihat kecenderungan:** `lmplot()` menambahkan garis regresi.
+
+Metadata paketnya menyebut sains dan riset sebagai sasaran pemakainya.
+
+## Popularitas dan status
+
+- **Unduhan PyPI:** sekitar 31 juta dalam sebulan, per 25 Desember 2026. Itu jumlah unduhan, bukan jumlah pemakai.
+- **Masih aktif dikembangkan?** Kodenya masih dikerjakan, tetapi belum ada rilis baru sejak lama. Versi terakhir, 0.13.2, terbit pada 25 Januari 2024. Perubahan pada Oktober 2026 menambahkan dukungan Python 3.15.
+- **Pembuat:** Michael Waskom, dengan rilis pertama di PyPI pada Oktober 2013.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Rata-rata dan rentang ketidakpastiannya dihitung otomatis, misalnya di `barplot()`.
+- Warna, ukuran, dan gaya bisa langsung mewakili kolom data.
+- Grafik mudah dipecah menjadi beberapa panel menurut isi sebuah kolom.
+- Hasilnya objek Matplotlib, jadi masih bisa dipoles lebih lanjut.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Penyesuaian penuh tetap menuntut pengetahuan Matplotlib.
+- Angka statistik yang dihitungnya tidak disediakan untuk diambil. Itu di luar cakupan proyeknya.
+- Menghitung rentang ketidakpastian bisa berat untuk data besar.
+- Antarmuka baru `seaborn.objects` masih eksperimental dan belum lengkap.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+seaborn cocok untuk:
+
+- Menjelajah data yang sudah rapi di DataFrame, satu kolom untuk satu variabel.
+- Grafik yang menampilkan rata-rata beserta ketidakpastiannya.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh angka hasil analisis regresi. Dokumentasinya menyarankan statsmodels.
+- Kamu butuh grafik interaktif di halaman web. Plotly menyediakannya.
+
+## Contoh minimal
+
+Pasang dengan `pip install seaborn`, lalu simpan kode ini sebagai `rata_rata.py`. Tiap hari punya dua catatan penjualan:
+
+```python title="rata_rata.py" {9}
+import pandas as pd
+import seaborn as sns
+
+df = pd.DataFrame({
+    "hari": ["Senin", "Senin", "Selasa", "Selasa"],
+    "gelas": [30, 34, 40, 52],
+})
+
+ax = sns.barplot(data=df, x="hari", y="gelas", errorbar=None)
+for batang in ax.patches:
+    print(batang.get_height())
+
+ax.figure.savefig("rata_rata.png")
+```
+
+Jalankan dengan `python rata_rata.py`:
+
+```text
+32.0
+46.0
+```
+
+Kamu tidak menulis perhitungan apa pun, tetapi tinggi batangnya sudah berupa rata-rata tiap hari. Hapus `errorbar=None` kalau ingin garis ketidakpastiannya ikut tampil.
+
+## Konsep kunci
+
+- **Long-form:** susunan tabel dengan satu kolom per variabel dan satu baris per pengamatan.
+- **`hue`:** kolom yang dibedakan lewat warna.
+- **Axes-level:** fungsi yang menggambar satu area grafik, misalnya `histplot()`.
+- **Figure-level:** fungsi yang mengatur seluruh gambar dan bisa membuat banyak panel, misalnya `catplot()`.
+- **Facet:** grafik sejenis yang diulang untuk tiap bagian data.
+- **Error bar:** garis penanda sebaran atau ketidakpastian sebuah nilai.
+- **`sns`:** nama singkat yang dipakai saat mengimpor seaborn.
+
+## Prasyarat dan langkah berikutnya
+
+Kenali dulu [pandas](/data/pandas/), karena sebagian fungsi seperti `catplot()` hanya menerima DataFrame. Dasar [Matplotlib](/data/matplotlib/) juga berguna untuk memoles hasil akhirnya.
+
+Sesudah contoh ini, tambahkan satu kolom lagi dan pakai sebagai `hue`. Lalu baca [ikhtisar fungsinya](https://seaborn.pydata.org/tutorial/function_overview.html) supaya tahu kapan memakai axes-level dan figure-level.
+
+## Alternatif
+
+- **Matplotlib:** fondasi seaborn. Pakai langsung kalau kamu ingin mengatur setiap elemen sendiri.
+- **Plotly:** punya grafik statistik juga, dan hasilnya interaktif di browser.
+
+## Sumber resmi
+
+- [Situs seaborn](https://seaborn.pydata.org/)
+- [Pengantar](https://seaborn.pydata.org/tutorial/introduction.html)
+- [Ikhtisar fungsi](https://seaborn.pydata.org/tutorial/function_overview.html)
+- [Susunan data](https://seaborn.pydata.org/tutorial/data_structure.html)
+- [Error bar](https://seaborn.pydata.org/tutorial/error_bars.html)
+- [Grafik regresi](https://seaborn.pydata.org/tutorial/regression.html)
+- [Grafik banyak panel](https://seaborn.pydata.org/tutorial/axis_grids.html)
+- [Antarmuka objects](https://seaborn.pydata.org/tutorial/objects_interface.html)
+- [`barplot()`](https://seaborn.pydata.org/generated/seaborn.barplot.html)
+- [Tanya jawab](https://seaborn.pydata.org/faq.html)
+- [Memasang seaborn](https://seaborn.pydata.org/installing.html)
+- [Cara mengutip seaborn](https://seaborn.pydata.org/citing.html)
+- [Data paket di PyPI](https://pypi.org/pypi/seaborn/json)
+- [Commit terbaru](https://api.github.com/repos/mwaskom/seaborn/commits?per_page=10)
+- [Statistik unduhan](https://pypistats.org/api/packages/seaborn/recent)
+- [Mulai memakai Plotly](https://plotly.com/python/getting-started/)
+- [Grafik statistik di Plotly](https://plotly.com/python/statistical-charts/)

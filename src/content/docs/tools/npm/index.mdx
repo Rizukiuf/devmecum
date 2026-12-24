@@ -1,0 +1,203 @@
+---
+title: npm
+description: Pengenalan npm, manajer paket bawaan Node.js untuk memasang pustaka dan menjalankan skrip.
+tech: npm
+chapter: 1
+level: umum
+status: terbit
+techVersion: "12.2"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://docs.npmjs.com/about-npm
+  - https://docs.npmjs.com/cli/v12/commands/npm
+  - https://docs.npmjs.com/cli/v12/commands/npm-install
+  - https://docs.npmjs.com/cli/v12/commands/npm-ci
+  - https://docs.npmjs.com/cli/v12/commands/npm-audit
+  - https://docs.npmjs.com/cli/v12/commands/npx
+  - https://docs.npmjs.com/cli/v12/using-npm/scripts
+  - https://docs.npmjs.com/cli/v12/using-npm/workspaces
+  - https://docs.npmjs.com/cli/v12/using-npm/config
+  - https://docs.npmjs.com/cli/v12/configuring-npm/package-json
+  - https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json
+  - https://docs.npmjs.com/cli/v12/configuring-npm/folders
+  - https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file
+  - https://docs.npmjs.com/about-semantic-versioning
+  - https://docs.npmjs.com/about-scopes
+  - https://docs.npmjs.com/about-private-packages
+  - https://docs.npmjs.com/threats-and-mitigations
+  - https://raw.githubusercontent.com/npm/cli/latest/README.md
+  - https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md
+  - https://github.com/npm/cli/releases/tag/v12.0.0
+  - https://github.com/npm/cli/releases/tag/v12.2.3
+  - https://nodejs.org/dist/index.json
+  - https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager
+  - https://blog.npmjs.org/post/97261727560/npm-inc-and-scalenpm.html
+  - https://blog.github.com/news-insights/company-news/npm-has-joined-github/
+  - https://blog.github.com/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/
+  - https://pnpm.io/motivation
+  - https://yarnpkg.com/concepts/pnp
+  - https://bun.com/docs/pm/cli/install
+  - https://day.js.org/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [javascript, nodejs, registri]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Begitu Node.js terpasang, perintah `npm` ikut tersedia. Dengan npm, kamu mengunduh pustaka JavaScript, mencatat versinya, dan menjalankan skrip proyek. Nama yang sama juga dipakai untuk <Term id="registri">registri</Term> tempat paketnya disimpan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memasang pustaka untuk proyek Node.js maupun frontend.
+- Menjalankan perintah proyek seperti `npm start` dan `npm test`.
+- Menerbitkan paket buatanmu sendiri.
+- Mengelola beberapa paket lokal dari satu folder utama lewat workspaces.
+
+## Popularitas dan status
+
+- **Pemakaian:** 54,6% responden di Stack Overflow Developer Survey 2026. Di tabel yang sama, pnpm 19,0% dan Yarn 16,7%.
+- **Asal:** dibuat pada 2009 oleh Isaac Z. Schlueter. Sejak 2020 dimiliki GitHub.
+- **Versi:** npm 12 terbit pada 8 Juli 2026, dan 12.2.3 pada 18 November 2026. Node.js 26 dan 24 masih membawa npm 11.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Sudah ikut bersama Node.js, jadi tidak perlu dipasang sendiri.
+- `package-lock.json` mencatat versi persis semua paket, supaya satu tim memasang yang sama.
+- `npm audit` memeriksa apakah paketmu punya celah keamanan yang sudah diketahui.
+- Mulai npm 12, skrip pemasangan milik paket lain tidak dijalankan sebelum kamu izinkan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Registrinya pernah jadi sasaran serangan. Pada September 2025, lebih dari 500 paket yang disusupi harus dihapus.
+- Setiap proyek menyimpan salinan paketnya sendiri. pnpm berbagi satu tempat penyimpanan.
+- Naik ke npm 12 bisa mengganggu proyek lama, karena beberapa perintah dihapus dan aturannya lebih ketat.
+- Paket privat di registri npm butuh akun berbayar.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+npm cocok untuk proyek JavaScript yang ingin memakai alat bawaan, dan untuk menerbitkan paket ke registri npm.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu punya banyak proyek dengan paket yang sama dan ingin menghemat disk. Lihat pnpm.
+- Kamu ingin mencegah kode mengimpor paket yang tidak tercatat di `package.json`. pnpm juga menangani ini.
+
+## Contoh minimal
+
+Buat folder baru, lalu jalankan dua perintah ini di dalamnya:
+
+```sh
+npm init -y
+npm install dayjs
+```
+
+Perintah pertama membuat `package.json`. Perintah kedua memasang dayjs, pustaka untuk mengolah tanggal, dan mencatatnya di sana:
+
+```json
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  }
+```
+
+Sekarang pakai pustakanya:
+
+```js title="jatuh-tempo.js"
+const dayjs = require('dayjs');
+
+const pesan = dayjs('2026-12-25');
+console.log(pesan.add(7, 'day').format('DD/MM/YYYY'));
+```
+
+Daftarkan sebagai skrip `start`, lalu jalankan:
+
+```sh
+npm pkg set scripts.start="node jatuh-tempo.js"
+npm start
+```
+
+Sesudah nama skripnya, muncul hasilnya:
+
+```text
+01/01/2027
+```
+
+Di folder itu sekarang juga ada `node_modules` dan `package-lock.json`. Simpan `package-lock.json` di Git, tetapi jangan `node_modules`.
+
+:::tip
+Di CI, pakai `npm ci`. Perintah ini memasang persis sesuai lockfile, dan gagal kalau isinya tidak cocok dengan `package.json`.
+:::
+
+## Konsep kunci
+
+- **`package.json`:** keterangan proyek, termasuk paket yang dibutuhkan dan skripnya.
+- **`package-lock.json`:** catatan versi persis semua paket yang terpasang.
+- **`node_modules`:** folder tempat paket disimpan.
+- **`dependencies` dan `devDependencies`:** paket yang dibutuhkan saat aplikasi berjalan, dan paket yang hanya dipakai saat mengembangkan.
+- **Semver:** aturan nomor versi mayor, minor, dan patch. Tanda `^` mengizinkan pembaruan minor.
+- **Script:** perintah yang disimpan di `package.json`, dijalankan dengan `npm run`.
+- **`npx`:** menjalankan perintah dari sebuah paket tanpa memasangnya permanen.
+- **Scope:** awalan nama paket milik satu akun atau organisasi, misalnya `@nama/paket`.
+- **`.npmrc`:** berkas pengaturan npm.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [Node.js](/web-backend/nodejs/) dan sedikit terbiasa dengan terminal. Baca juga [package manager](/tools/package-manager/) untuk memahami lockfile.
+
+Sesudah itu, pelajari penomoran versi, lalu `npm audit`. Kalau ingin menerbitkan paket, pelajari dulu cara mengamankan akunmu dengan 2FA.
+
+## Alternatif
+
+- **pnpm:** menyimpan paket di satu tempat, lalu menautkannya ke tiap proyek.
+- **Yarn:** versi barunya secara bawaan berjalan tanpa folder `node_modules`.
+- **Bun:** punya `bun install`, yang bisa dipakai di proyek Node.js.
+
+## Sumber resmi
+
+- [Tentang npm](https://docs.npmjs.com/about-npm)
+- [Perintah npm](https://docs.npmjs.com/cli/v12/commands/npm)
+- [npm install](https://docs.npmjs.com/cli/v12/commands/npm-install)
+- [npm ci](https://docs.npmjs.com/cli/v12/commands/npm-ci)
+- [npm audit](https://docs.npmjs.com/cli/v12/commands/npm-audit)
+- [npx](https://docs.npmjs.com/cli/v12/commands/npx)
+- [Skrip](https://docs.npmjs.com/cli/v12/using-npm/scripts)
+- [Workspaces](https://docs.npmjs.com/cli/v12/using-npm/workspaces)
+- [Pengaturan](https://docs.npmjs.com/cli/v12/using-npm/config)
+- [package.json](https://docs.npmjs.com/cli/v12/configuring-npm/package-json)
+- [package-lock.json](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json)
+- [Folder node_modules](https://docs.npmjs.com/cli/v12/configuring-npm/folders)
+- [Jenis dependensi](https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file)
+- [Semantic versioning](https://docs.npmjs.com/about-semantic-versioning)
+- [Scope](https://docs.npmjs.com/about-scopes)
+- [Paket privat](https://docs.npmjs.com/about-private-packages)
+- [Ancaman dan pencegahannya](https://docs.npmjs.com/threats-and-mitigations)
+- [README npm](https://raw.githubusercontent.com/npm/cli/latest/README.md)
+- [Changelog](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md)
+- [Rilis 12.0.0](https://github.com/npm/cli/releases/tag/v12.0.0)
+- [Rilis 12.2.3](https://github.com/npm/cli/releases/tag/v12.2.3)
+- [Versi npm di tiap rilis Node.js](https://nodejs.org/dist/index.json)
+- [Pengenalan npm dari Node.js](https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager)
+- [Sejarah npm](https://blog.npmjs.org/post/97261727560/npm-inc-and-scalenpm.html)
+- [npm bergabung dengan GitHub](https://blog.github.com/news-insights/company-news/npm-has-joined-github/)
+- [Rencana keamanan npm](https://blog.github.com/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/)
+- [Alasan memakai pnpm](https://pnpm.io/motivation)
+- [Plug'n'Play di Yarn](https://yarnpkg.com/concepts/pnp)
+- [bun install](https://bun.com/docs/pm/cli/install)
+- [Day.js](https://day.js.org/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
