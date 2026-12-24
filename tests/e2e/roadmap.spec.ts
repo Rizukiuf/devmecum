@@ -14,7 +14,7 @@ test('satu roadmap: tahap berurutan, tanda opsional, pilihan, dan lanjutan', asy
   await page.goto('/roadmaps/uji-rute/');
   const stages = page.locator('.dm-route-stage');
   await expect(stages.locator('h2')).toHaveText([/Tahap pertama/, /Tahap kedua/]);
-  await expect(stages.first().locator('.dm-route-optional')).toHaveCount(1);
+  await expect(stages.nth(1).locator('.dm-route-optional')).toHaveCount(1);
   await expect(stages.nth(1).locator('.dm-route-choice')).toContainText('Pilih salah satu');
   await expect(stages.nth(1).locator('.dm-route-choice a')).toHaveText(['Python', 'Uji Komponen']);
   const next = page.getByRole('navigation', { name: 'Lanjut ke' });

@@ -1,0 +1,10 @@
+---
+// Isi halaman bawaan Starlight, ditambah "Lanjut ke" di akhir halaman Ringkasan.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import NextTopics from '../components/NextTopics.astro';
+
+const { tech, chapter } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default><slot /></Default>
+{tech !== undefined && chapter === 1 && <NextTopics tech={tech} />}

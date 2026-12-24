@@ -338,7 +338,7 @@ devmecum/
 2. **Pisahkan yang stabil dari yang cepat berubah**: konsep ditulis netral terhadap versi; detail versi dibungkus komponen `VersionNote` agar mudah dicari.
 3. **Satu sumber versi**: `latestVersion` di file data.
 4. **Pemantau versi mingguan**: membaca npm, PyPI, crates.io, Maven Central, dan GitHub Releases, lalu membuka issue bila data tertinggal.
-5. **Batas kedaluwarsa**: 6 bulan secara umum; 3 bulan untuk Generative AI, cloud, dan framework frontend. Lewat batas, halaman mendapat lencana "perlu ditinjau".
+5. **Batas kedaluwarsa**: 6 bulan secara umum; 3 bulan untuk Generative AI, cloud, dan framework frontend. Halaman Ringkasan mendapat dua kalinya, 12 dan 6 bulan (rencana M3, K4). Lewat batas, halaman mendapat lencana "perlu ditinjau".
 6. **Sumber resmi didahulukan**: dokumentasi resmi, catatan rilis, dan dokumen standar.
 7. **Sesi pembaruan**: pemilik meminta Claude Code mengerjakan issue versi yang terbuka; bisa dijadwalkan bulanan.
 

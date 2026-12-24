@@ -89,6 +89,9 @@
   "dm.roadmap.docs": "Dokumentasi resmi",
   "dm.roadmap.legend": "Titik penuh wajib dipelajari, titik kosong opsional, dan kotak berarti cukup pilih salah satu.",
 
+  "dm.next.title": "Lanjut ke",
+  "dm.next.more": "{{total}} topik lainnya",
+
   "dm.catalog.description": "Semua teknologi di Devmecum, bisa disaring menurut domain, jenis, kematangan, adopsi, dan tren.",
   "dm.catalog.list": "Daftar teknologi",
   "dm.catalog.filter": "Filter katalog",

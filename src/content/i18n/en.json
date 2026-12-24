@@ -89,6 +89,9 @@
   "dm.roadmap.docs": "Official documentation",
   "dm.roadmap.legend": "Filled stops are required, open stops are optional, and a box means one of them is enough.",
 
+  "dm.next.title": "Where to go next",
+  "dm.next.more": "More topics: {{total}}",
+
   "dm.catalog.description": "Every technology in Devmecum. Filter by field, type, coverage, adoption, and trend.",
   "dm.catalog.list": "Technologies",
   "dm.catalog.filter": "Catalog filters",

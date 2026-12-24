@@ -50,7 +50,7 @@ Halaman `index.mdx` setiap teknologi. Mulai dari `templates/ringkasan.mdx`. **Ur
 | Kapan dipakai, kapan tidak | Dua daftar pendek |
 | Contoh minimal | Kode atau perintah utuh beserta keluaran persis; lebih dari satu boleh bila perlu |
 | Konsep kunci | Istilah yang perlu dikenal pemula, satu kalimat masing-masing |
-| Prasyarat dan langkah berikutnya | Yang perlu dikuasai dulu, dan ke mana sesudahnya |
+| Prasyarat dan langkah berikutnya | Yang perlu dikuasai dulu, dan ke mana sesudahnya. Daftar "Lanjut ke" di akhir halaman muncul sendiri dari `requires` topik lain, jadi jangan disalin; tulis saran urutan dan alasannya |
 | Alternatif | Alternatif yang relevan dan beda utamanya |
 | Sumber resmi | Tautan sama dengan `sources` di frontmatter |
 

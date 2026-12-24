@@ -25,7 +25,7 @@ test('navigasi tetap di dalam bahasa yang sama', async ({ page }) => {
   for (const url of ['/en/catalog/', '/en/glossary/', '/en/foundations/', '/en/roadmaps/', '/en/roadmaps/uji-lanjutan/', TECH]) {
     await page.goto(url);
     const hrefs = await page
-      .locator('nav.sidebar a, .dm-breadcrumb a, .dm-domain-summary a, .dm-catalog-card h3 a, .dm-lines a, .dm-term, .dm-glossary-related a, .dm-route-next a')
+      .locator('nav.sidebar a, .dm-breadcrumb a, .dm-domain-summary a, .dm-catalog-card h3 a, .dm-lines a, .dm-term, .dm-glossary-related a, .dm-route-next a, .dm-next a:not(.dm-route-external)')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
     expect(hrefs.length, url).toBeGreaterThan(0);
     expect(hrefs.filter((href) => !href.startsWith('/en/')), url).toEqual([]);

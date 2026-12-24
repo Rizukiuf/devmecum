@@ -103,7 +103,7 @@ Setiap task satu PR beserta tesnya. Semua teks lewat `useI18n`, alamat berbahasa
 - [x] `src/data/glossary.yaml`: `id`, istilah, penjelasan satu–dua kalimat, teknologi terkait, `translations`.
 - [x] Halaman `/glossary/` dan komponen `<Term id>` yang menautkan ke sana.
 - [x] `pnpm validate` menolak `id` yang tidak dikenal atau ganda.
-- [ ] Isi awal dari gelombang 0 dan 1, lewat PR konten.
+- [x] Isi awal dari gelombang 0 dan 1, lewat PR konten.
 
 ### Task 7: Roadmap dan "Mulai dari sini"
 
@@ -111,13 +111,13 @@ Setiap task satu PR beserta tesnya. Semua teks lewat `useI18n`, alamat berbahasa
 - [x] `/roadmaps/` untuk memilih tujuan, `/roadmaps/<peran>/` untuk jalurnya, memakai gaya "Peta jalur".
 - [x] Topik tanpa Ringkasan tampil dengan tautan ke dokumentasi resminya, jadi roadmap berguna sejak awal.
 - [x] `pnpm validate` menolak ID yang tidak terdaftar dan urutan yang melanggar `requires`.
-- [ ] Isi lewat PR konten. Lima peran pertama: pemula, frontend, backend, data analyst, AI/LLM engineer. Sebelas peran lain di rancangan §6 menyusul sesudah gelombang 2.
-- [ ] Beranda menautkan `/roadmaps/` sebagai pintu masuk utama.
+- [x] Isi lewat PR konten. Lima peran pertama: pemula, frontend, backend, data analyst, AI/LLM engineer. Sebelas peran lain di rancangan §6 menyusul sesudah gelombang 2.
+- [x] Beranda menautkan `/roadmaps/` sebagai pintu masuk utama.
 
 ### Task 8: Prasyarat dua arah dan batas tinjauan
 
-- [ ] Halaman Ringkasan menampilkan "Lanjut ke", dihitung dari kebalikan `requires`.
-- [ ] Batas "perlu ditinjau" sesuai K4, dengan rancangan §9 diperbarui.
+- [x] Halaman Ringkasan menampilkan "Lanjut ke", dihitung dari kebalikan `requires`.
+- [x] Batas "perlu ditinjau" sesuai K4, dengan rancangan §9 diperbarui.
 
 ### Task 9: Ramah AI
 

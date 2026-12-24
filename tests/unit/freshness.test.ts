@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { addMonths, formatDate, isStale, today } from '../../src/lib/freshness.ts';
+import { addMonths, formatDate, isStale, reviewMonths, today } from '../../src/lib/freshness.ts';
 
 const d = (s: string) => new Date(s + 'T00:00:00Z');
 
@@ -24,6 +24,11 @@ test('tepat di batas belum usang, sehari sesudahnya usang', () => {
   expect(isStale(d('2026-05-14'), 6, d('2026-11-15'))).toBe(true);
   expect(isStale(d('2026-08-14'), 3, d('2026-11-15'))).toBe(true);
   expect(isStale(d('2026-08-15'), 3, d('2026-11-15'))).toBe(false);
+});
+
+test('Ringkasan mendapat dua kali batas domainnya, bab mendalam tidak', () => {
+  expect([reviewMonths(6, 1), reviewMonths(3, 1)]).toEqual([12, 6]);
+  expect([reviewMonths(6, 4), reviewMonths(3, 4)]).toEqual([6, 3]);
 });
 
 test('tanggal tampil sama dengan frontmatter di zona waktu mana pun', () => {

@@ -1,8 +1,8 @@
 # Delapan belas domain Devmecum (rancangan §5.2).
 # description: satu kalimat tentang cakupan domain, ditampilkan di halaman domain.
 # line: jalur domain di peta beranda, sekaligus warnanya.
-# freshnessMonths: batas kedaluwarsa verifikasi halaman. 3 bulan untuk bidang
-# yang bergerak cepat, 6 bulan untuk lainnya (rancangan §9).
+# freshnessMonths: batas kedaluwarsa verifikasi bab mendalam. 3 bulan untuk bidang
+# yang bergerak cepat, 6 bulan untuk lainnya; Ringkasan dua kalinya (rancangan §9).
 - id: foundations
   name: Fondasi
   description: "Konsep dasar yang dipakai di semua bidang: cara kerja komputer, algoritma, struktur data, jaringan, dan terminal."
