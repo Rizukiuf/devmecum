@@ -1,0 +1,200 @@
+---
+title: Swift
+description: Pengenalan Swift, bahasa bertipe statis untuk aplikasi iOS dan platform Apple, layanan server, command-line tool, dan firmware.
+tech: swift
+chapter: 1
+level: umum
+status: terbit
+techVersion: "6.4"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://www.swift.org
+  - https://www.swift.org/about/
+  - https://www.swift.org/getting-started/
+  - https://www.swift.org/getting-started/cli-swiftpm/
+  - https://www.swift.org/install/
+  - https://www.swift.org/install/windows/
+  - https://www.swift.org/platform-support/
+  - https://www.swift.org/blog/swift-6.4-released/
+  - https://www.swift.org/blog/announcing-swift-6/
+  - https://www.swift.org/blog/swift-at-apple-migrating-the-password-monitoring-service-from-java/
+  - https://www.swift.org/blog/how-swifts-server-support-powers-things-cloud/
+  - https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/GuidedTour/AboutSwift.md
+  - https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/TheBasics.md
+  - https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/ClassesAndStructures.md
+  - https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/Protocols.md
+  - https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/AutomaticReferenceCounting.md
+  - https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/Concurrency.md
+  - https://github.com/swiftlang/swift-corelibs-foundation
+  - https://github.com/swiftlang/swift-package-manager/blob/main/Sources/Workspace/InitPackage.swift
+  - https://developer.apple.com/swift/
+  - https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/
+  - https://kotlinlang.org/docs/null-safety.html
+  - https://kotlinlang.org/docs/multiplatform/kmp-overview.html
+  - https://dart.dev/overview
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: false
+tags: [apple, ios, tipe-statis, aman-memori]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kalau kamu ingin membuat aplikasi iPhone, kemungkinan besar kamu akan bertemu Swift. Bahasa dari Apple ini bertipe statis dan dikompilasi menjadi kode mesin. Pemakaiannya tidak berhenti di perangkat Apple: Swift juga jalan di Linux dan Windows, untuk server maupun command-line tool.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi platform Apple:** iOS, macOS, watchOS, tvOS, dan visionOS.
+- **Layanan server:** Apple memindahkan layanan Password Monitoring dari Java ke Swift. Cultured Code, pembuat aplikasi Things, memakainya untuk layanan cloud mereka.
+- **Command-line tool dan firmware:** lewat Embedded Swift, bahasa ini bisa berjalan di mikrokontroler.
+
+## Popularitas dan status
+
+- **Pemakaian:** 5,9% responden Stack Overflow Developer Survey 2026, peringkat ke-18.
+- **Versi terbaru:** seri 6.4, diumumkan pada 15 September 2026. Rilis perbaikannya sudah sampai 6.4.4.
+- **Lisensi:** open source sejak 3 Desember 2015.
+
+Apple memperkenalkan Swift pada Juni 2014.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Nilai yang mungkin kosong harus ditangani dengan jelas lewat optional, jadi `nil` tidak muncul diam-diam.
+- Memori dikelola otomatis, dan akses di luar batas array diperiksa.
+- Mode bahasa Swift 6 melaporkan potensi data race, yaitu dua bagian program berebut data yang sama, sejak kompilasi.
+- Bisa dipakai bersama Objective-C dan C++ dalam satu proyek, jadi kode lama tidak harus ditulis ulang sekaligus.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Membuat aplikasi iOS dan macOS dengan SwiftUI butuh Mac dan Xcode, menurut panduan resminya.
+- Di luar platform Apple, sebagian API lama di pustaka Foundation, seperti `NSObject`, adalah implementasi terpisah. Perilakunya belum tentu sama.
+- Dua objek yang saling menunjuk bisa membuat memori bocor. Kamu harus memutusnya sendiri dengan `weak` atau `unowned`.
+- Di Windows, komponen Visual Studio harus dipasang lebih dulu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi untuk iPhone, iPad, Mac, dan perangkat Apple lain.
+- **Cocok:** menambah fitur ke proyek Objective-C sedikit demi sedikit.
+- **Pertimbangkan Kotlin Multiplatform atau Flutter:** kalau satu basis kode harus melayani Android dan iOS.
+- **Pikirkan lagi:** kalau targetmu iOS, tetapi kamu tidak punya akses ke Mac.
+
+## Contoh minimal
+
+Pasang Swift dari situs resminya, lalu buat proyek baru:
+
+```sh
+mkdir warung
+cd warung
+swift package init --type executable
+```
+
+Ganti isi berkas `.swift` di dalam folder `Sources` dengan kode ini:
+
+```swift title="Sources/warung/warung.swift" {4,20}
+struct Menu {
+    let nama: String
+    let harga: Int
+    var catatan: String? = nil
+}
+
+@main
+struct Warung {
+    static func main() {
+        let pesanan = [
+            Menu(nama: "Soto ayam", harga: 15000, catatan: "tanpa seledri"),
+            Menu(nama: "Es teh", harga: 4000),
+        ]
+        var total = 0
+
+        for menu in pesanan {
+            total += menu.harga
+
+            // Pakai catatannya, atau teks cadangan kalau nil
+            let catatan = menu.catatan ?? "tanpa catatan"
+            print("\(menu.nama): Rp\(menu.harga) (\(catatan))")
+        }
+
+        print("Total: Rp\(total)")
+    }
+}
+```
+
+Jalankan:
+
+```sh
+swift run
+```
+
+Sesudah pesan proses build, programnya mencetak:
+
+```text
+Soto ayam: Rp15000 (tanpa seledri)
+Es teh: Rp4000 (tanpa catatan)
+Total: Rp19000
+```
+
+Tanda `?` pada `String?` berarti catatan boleh kosong. Operator `??` memberi nilai cadangan saat isinya `nil`.
+
+## Konsep kunci
+
+- **`let` dan `var`:** `let` untuk nilai yang tetap, `var` untuk nilai yang bisa berubah.
+- **Optional:** tipe yang berisi sebuah nilai atau `nil`.
+- **Struct:** tipe yang disalin saat diberikan ke variabel atau fungsi lain. Panduan resminya menyarankan ini sebagai pilihan awal.
+- **Class:** tipe yang dirujuk bersama. Beberapa variabel bisa menunjuk ke objek yang sama.
+- **Protocol:** daftar kemampuan yang wajib dipenuhi sebuah tipe.
+- **ARC:** cara Swift mengelola memori. Objek dihapus saat tidak ada lagi yang memegangnya.
+- **`async` dan `await`:** penanda fungsi yang bisa berhenti sejenak dan tempat berhentinya.
+- **Actor:** tipe yang hanya mengizinkan satu tugas mengakses datanya pada satu waktu.
+- **Swift Package Manager:** alat untuk membuat proyek dan mengurus paket, sudah termasuk saat memasang Swift.
+
+## Prasyarat dan langkah berikutnya
+
+Kalau sudah kenal variabel, fungsi, dan [OOP](/foundations/oop/), kamu akan lebih cepat paham. Mulailah dari A Swift Tour di buku resminya.
+
+Sesudah itu pilih jalurmu. Aplikasi iOS dengan SwiftUI butuh Mac dan Xcode. Command-line tool bisa kamu buat di sistem operasi lain.
+
+## Alternatif
+
+- **[Kotlin](/languages/kotlin/):** juga membedakan tipe yang boleh kosong dan yang tidak. Lewat Kotlin Multiplatform, kodenya bisa dibagi antara Android dan iOS.
+- **[Dart](/languages/dart/):** bahasa di balik Flutter. Memorinya dikelola garbage collector, bukan ARC.
+
+## Sumber resmi
+
+- [Situs Swift](https://www.swift.org)
+- [Tentang Swift](https://www.swift.org/about/)
+- [Mulai dengan Swift](https://www.swift.org/getting-started/)
+- [Membuat command-line tool](https://www.swift.org/getting-started/cli-swiftpm/)
+- [Memasang Swift](https://www.swift.org/install/)
+- [Memasang Swift di Windows](https://www.swift.org/install/windows/)
+- [Platform yang didukung](https://www.swift.org/platform-support/)
+- [Rilis Swift 6.4](https://www.swift.org/blog/swift-6.4-released/)
+- [Pengumuman Swift 6](https://www.swift.org/blog/announcing-swift-6/)
+- [Password Monitoring: dari Java ke Swift](https://www.swift.org/blog/swift-at-apple-migrating-the-password-monitoring-service-from-java/)
+- [Swift di layanan Things Cloud](https://www.swift.org/blog/how-swifts-server-support-powers-things-cloud/)
+- [Buku Swift: tentang Swift](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/GuidedTour/AboutSwift.md)
+- [Buku Swift: dasar-dasar](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/TheBasics.md)
+- [Buku Swift: struct dan class](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/ClassesAndStructures.md)
+- [Buku Swift: protocol](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/Protocols.md)
+- [Buku Swift: ARC](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/AutomaticReferenceCounting.md)
+- [Buku Swift: concurrency](https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/Concurrency.md)
+- [Foundation untuk platform non-Apple](https://github.com/swiftlang/swift-corelibs-foundation)
+- [Isi proyek baru dari `swift package init`](https://github.com/swiftlang/swift-package-manager/blob/main/Sources/Workspace/InitPackage.swift)
+- [Swift di situs Apple Developer](https://developer.apple.com/swift/)
+- [Siaran pers Apple, Juni 2014](https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/)
+- [Kotlin: null safety](https://kotlinlang.org/docs/null-safety.html)
+- [Ikhtisar Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)
+- [Ikhtisar Dart](https://dart.dev/overview)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
