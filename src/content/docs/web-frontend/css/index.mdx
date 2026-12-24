@@ -1,0 +1,169 @@
+---
+title: CSS
+description: Pengenalan CSS, bahasa untuk mengatur tampilan halaman web, dari warna dan huruf sampai tata letak yang menyesuaikan layar.
+tech: css
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.w3.org/TR/CSS/
+  - https://www.w3.org/TR/CSS1/
+  - https://www.w3.org/TR/CSS2/syndata.html
+  - https://www.w3.org/standards/history/CSS1/
+  - https://www.w3.org/Style/CSS/
+  - https://developer.mozilla.org/en-US/docs/Web/CSS
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Debugging_CSS
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript
+  - https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties
+  - https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using
+  - https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility
+  - https://sass-lang.com/documentation/
+  - https://tailwindcss.com/docs/styling-with-utility-classes
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+  - https://w3techs.com/technologies/details/ce-css
+codeTested: true
+tags: [gaya, tata-letak, responsif, browser]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+HTML menentukan apa isi halaman, CSS menentukan seperti apa rupanya. Warna, huruf, jarak, sampai letak kolom diatur di sini. CSS adalah singkatan dari Cascading Style Sheets.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Gaya:** warna, ukuran huruf, garis tepi, dan jarak.
+- **Tata letak:** menyusun isi dalam baris, kolom, atau kisi.
+- **Tampilan responsif:** halaman yang sama bisa disusun berbeda di ponsel dan di layar lebar.
+- **Animasi:** gerakan dasar bisa dibuat tanpa JavaScript.
+
+## Popularitas dan status
+
+- **Di web:** 99,7% situs memakai CSS, menurut W3Techs per 24 Desember 2026.
+- **Di kalangan developer:** Stack Overflow Developer Survey 2026 menggabungkannya dengan HTML. Hasilnya 58,2% responden.
+- **Versi:** CSS tidak punya satu nomor versi. Isinya terbagi menjadi modul yang berkembang sendiri-sendiri, dan W3C merangkum keadaannya dalam CSS Snapshot. Yang terbaru terbit pada 22 Juni 2026.
+
+CSS1, spesifikasi pertamanya, menjadi rekomendasi W3C pada 17 Desember 1996.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu berkas CSS bisa dipakai banyak halaman. Ubah sekali, semuanya ikut berubah.
+- Properti yang belum dikenal browser dilewati saja, jadi aturan lain tetap berlaku.
+- Nilai yang dipakai berulang, seperti warna utama, bisa disimpan dalam custom property.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Beberapa aturan bisa berebut elemen yang sama. Menebak siapa yang menang tidak selalu mudah.
+- Tidak ada pesan galat di halaman. Aturan yang salah tulis hanya diam dan tidak diterapkan. Validator dan DevTools bisa membantu menemukannya.
+- Fitur yang masih baru mungkin belum jalan di browser atau perangkat lama.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** segala urusan tampilan, termasuk gambar yang hanya hiasan.
+- **Pakai HTML:** untuk gambar yang punya makna. Gambar latar dari CSS tidak punya teks alternatif, jadi tidak terbaca screen reader.
+- **Pakai JavaScript:** untuk isi halaman yang berubah-ubah saat dipakai.
+
+## Contoh minimal
+
+Simpan sebagai `gaya.html`, lalu buka di browser:
+
+```html title="gaya.html"
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Belajar CSS</title>
+    <style>
+      .penting {
+        color: crimson;
+      }
+
+      p {
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Toko buka pukul 08.00.</p>
+    <p class="penting">Hari Minggu tutup.</p>
+  </body>
+</html>
+```
+
+Hasilnya, kalimat pertama berwarna abu-abu dan kalimat kedua merah.
+
+Kalimat kedua sebenarnya terkena dua aturan. Yang menang `.penting`, meskipun ditulis lebih dulu, karena selector class lebih spesifik daripada selector elemen seperti `p`.
+
+## Konsep kunci
+
+- **Selector:** bagian yang memilih elemen mana yang diberi gaya, misalnya `p` atau `.penting`.
+- **Deklarasi:** pasangan properti dan nilai, misalnya `color: gray`.
+- **Cascade:** aturan untuk menentukan pemenang. Kalau sama kuat, yang ditulis terakhir yang dipakai.
+- **Specificity:** kekuatan sebuah selector. ID mengalahkan class, class mengalahkan elemen.
+- **Inheritance:** sebagian nilai, seperti `color`, turun dari elemen induk ke anaknya.
+- **Box model:** tiap elemen adalah kotak berlapis: isi, padding, border, lalu margin.
+- **Flexbox:** tata letak satu arah, baris atau kolom.
+- **Grid:** tata letak dua arah, baris dan kolom sekaligus.
+- **Media query:** aturan yang hanya berlaku pada kondisi tertentu, misalnya lebar layar.
+
+## Prasyarat dan langkah berikutnya
+
+Kenali [HTML](/web-frontend/html/) lebih dulu, karena CSS bekerja pada elemen HTML.
+
+Sesudah paham selector dan box model, lanjut ke Flexbox, Grid, dan desain responsif. Setelah itu, [JavaScript](/languages/javascript/).
+
+## Alternatif
+
+Keduanya tetap menghasilkan CSS:
+
+- **Sass:** bahasa stylesheet yang dikompilasi menjadi CSS, dengan tambahan seperti mixin dan fungsi.
+- **Tailwind CSS:** gaya ditulis langsung di HTML lewat class kecil yang sudah disediakan.
+
+## Sumber resmi
+
+- [CSS Snapshot](https://www.w3.org/TR/CSS/)
+- [Spesifikasi CSS1](https://www.w3.org/TR/CSS1/)
+- [CSS2: sintaks dan tipe data](https://www.w3.org/TR/CSS2/syndata.html)
+- [Riwayat CSS1 di W3C](https://www.w3.org/standards/history/CSS1/)
+- [Halaman CSS di W3C](https://www.w3.org/Style/CSS/)
+- [MDN: CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
+- [MDN: apa itu CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS)
+- [MDN: memulai CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started)
+- [MDN: menangani konflik](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts)
+- [MDN: box model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model)
+- [MDN: mencari kesalahan CSS](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Debugging_CSS)
+- [MDN: Flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox)
+- [MDN: Grid](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids)
+- [MDN: desain responsif](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
+- [MDN: gambar di HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images)
+- [MDN: apa itu JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript)
+- [MDN: custom property](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
+- [MDN: animasi CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using)
+- [MDN: Baseline](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility)
+- [Dokumentasi Sass](https://sass-lang.com/documentation/)
+- [Tailwind CSS: utility class](https://tailwindcss.com/docs/styling-with-utility-classes)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
+- [W3Techs: CSS](https://w3techs.com/technologies/details/ce-css)
