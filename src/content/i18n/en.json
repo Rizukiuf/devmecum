@@ -7,6 +7,7 @@
   "dm.nav.home": "Home",
   "dm.nav.roadmaps": "Roadmaps",
   "dm.nav.catalog": "Catalog",
+  "dm.nav.glossary": "Glossary",
   "dm.nav.domains": "Fields",
   "dm.nav.breadcrumb": "Breadcrumbs",
 
@@ -98,6 +99,10 @@
   "dm.catalog.reset": "Reset",
   "dm.catalog.compact": "Compact view",
   "dm.catalog.empty": "No technology matches these filters.",
+
+  "dm.glossary.description": "Short meanings of the terms that come up often in Devmecum.",
+  "dm.glossary.letters": "List of letters",
+  "dm.glossary.related": "Related:",
 
   "dm.domain.count": "Technologies listed: {{total}}",
   "dm.domain.openCatalog": "Open in the filtered catalog",

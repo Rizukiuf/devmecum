@@ -22,10 +22,10 @@ test('halaman terjemahan: bahasa, tanggal, angka, dan kartu data', async ({ page
 });
 
 test('navigasi tetap di dalam bahasa yang sama', async ({ page }) => {
-  for (const url of ['/en/catalog/', '/en/foundations/', '/en/roadmaps/', '/en/roadmaps/uji-lanjutan/', TECH]) {
+  for (const url of ['/en/catalog/', '/en/glossary/', '/en/foundations/', '/en/roadmaps/', '/en/roadmaps/uji-lanjutan/', TECH]) {
     await page.goto(url);
     const hrefs = await page
-      .locator('nav.sidebar a, .dm-breadcrumb a, .dm-domain-summary a, .dm-catalog-card h3 a, .dm-lines a, .dm-route-next a')
+      .locator('nav.sidebar a, .dm-breadcrumb a, .dm-domain-summary a, .dm-catalog-card h3 a, .dm-lines a, .dm-term, .dm-glossary-related a, .dm-route-next a')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
     expect(hrefs.length, url).toBeGreaterThan(0);
     expect(hrefs.filter((href) => !href.startsWith('/en/')), url).toEqual([]);
@@ -74,7 +74,7 @@ test('gambar pratinjau tersedia per bahasa', async ({ page, request }) => {
 
 test('halaman bahasa kedua lolos WCAG 2 A/AA', async ({ page }) => {
   test.setTimeout(60_000);
-  for (const url of ['/en/', '/en/foundations/', '/en/roadmaps/uji-rute/', TECH]) {
+  for (const url of ['/en/', '/en/foundations/', '/en/glossary/', '/en/roadmaps/uji-rute/', TECH]) {
     await page.goto(url);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`), url).toEqual([]);

@@ -9,6 +9,7 @@ const PAGES = [
   '/foundations/uji-komponen/03-konsep-inti-dan-teori/halaman-diagram/',
   '/foundations/',
   '/languages/python/',
+  '/glossary/',
   '/roadmaps/',
   '/roadmaps/uji-rute/',
   '/',

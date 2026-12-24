@@ -8,6 +8,7 @@ import { activeLocales, LOCALES } from './lib/locales.ts';
 import {
   deriveDraft,
   domainSchema,
+  glossarySchema,
   pageExtension,
   refinePage,
   roadmapSchema,
@@ -50,5 +51,6 @@ export const collections = {
     schema: roadmapSchema,
   }),
   domains: defineCollection({ loader: file('src/data/domains.yaml'), schema: domainSchema }),
+  glossary: defineCollection({ loader: file('src/data/glossary.yaml'), schema: glossarySchema }),
   templates: defineCollection({ loader: file('src/data/templates.yaml'), schema: templateSchema }),
 };

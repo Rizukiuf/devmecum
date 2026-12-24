@@ -100,9 +100,9 @@ Setiap task satu PR beserta tesnya. Semua teks lewat `useI18n`, alamat berbahasa
 
 ### Task 6: Glosarium
 
-- [ ] `src/data/glossary.yaml`: `id`, istilah, penjelasan satu–dua kalimat, teknologi terkait, `translations`.
-- [ ] Halaman `/glossary/` dan komponen `<Term id>` yang menautkan ke sana.
-- [ ] `pnpm validate` menolak `id` yang tidak dikenal atau ganda.
+- [x] `src/data/glossary.yaml`: `id`, istilah, penjelasan satu–dua kalimat, teknologi terkait, `translations`.
+- [x] Halaman `/glossary/` dan komponen `<Term id>` yang menautkan ke sana.
+- [x] `pnpm validate` menolak `id` yang tidak dikenal atau ganda.
 - [ ] Isi awal dari gelombang 0 dan 1, lewat PR konten.
 
 ### Task 7: Roadmap dan "Mulai dari sini"

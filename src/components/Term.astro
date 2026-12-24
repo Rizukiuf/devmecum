@@ -1,0 +1,17 @@
+---
+// Istilah di dalam teks yang menautkan penjelasannya di glosarium.
+// Tanpa isi, yang tampil adalah nama istilahnya.
+import { getGlossary } from '../lib/data.ts';
+import { useI18n } from '../lib/i18n.ts';
+
+interface Props {
+  /** ID di src/data/glossary.yaml. */
+  id: string;
+}
+const { id } = Astro.props;
+const { locale, path } = useI18n(Astro);
+const entry = (await getGlossary(locale)).find((item) => item.id === id);
+if (entry === undefined) throw new Error(`<Term id="${id}">: istilah tidak ada di src/data/glossary.yaml`);
+---
+
+<a class="dm-term" href={path(`/glossary/#${id}`)}><slot>{entry.term}</slot></a>

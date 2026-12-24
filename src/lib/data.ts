@@ -12,7 +12,7 @@ import { DEFAULT_LOCALE, localized, localizePath, splitLocale } from './locales.
 import { readMetricsFile, type TechMetrics } from './metrics.ts';
 import type { Line } from './enums.ts';
 import { itemTechs } from './roadmap.ts';
-import { isFixtureTech, type Domain, type Roadmap, type Tech, type Template } from './schemas.ts';
+import { isFixtureTech, type Domain, type GlossaryTerm, type Roadmap, type Tech, type Template } from './schemas.ts';
 
 export type TechPage = {
   /** ID entri Starlight, mis. `languages/python/04-sintaks-dasar/variabel`. */
@@ -212,6 +212,34 @@ export function getRoadmaps(locale = DEFAULT_LOCALE): Promise<RoadmapView[]> {
         };
       }),
     }));
+  });
+}
+
+export type GlossaryEntry = {
+  id: string;
+  term: string;
+  description: string;
+  /** Warna jalur teknologi terkait yang pertama. */
+  line: Line;
+  related: { label: string; href?: string }[];
+};
+
+/** Semua istilah glosarium. Istilah uji hanya ikut bila DEVMECUM_FIXTURES=1. */
+export function getGlossary(locale = DEFAULT_LOCALE): Promise<GlossaryEntry[]> {
+  return cached(`glossary:${locale}`, async () => {
+    const lines = new Map((await getCatalog(locale)).map((entry) => [entry.slug, entry.line]));
+    const terms = (await getCollection('glossary'))
+      .map((entry) => localized(entry.data as GlossaryTerm, locale))
+      .filter((term) => fixturesEnabled() || !isFixtureTech(term.id));
+    return Promise.all(
+      terms.map(async ({ id, term, description, tech }) => ({
+        id,
+        term,
+        description,
+        line: lines.get(tech[0]!) ?? 'core',
+        related: await Promise.all(tech.map((slug) => getTechRef(slug, locale))),
+      })),
+    );
   });
 }
 

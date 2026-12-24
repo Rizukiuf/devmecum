@@ -12,7 +12,7 @@ export const TEMPLATE_IDS = ['A', 'B', 'C', 'D', 'E'] as const;
 export const VERSION_SOURCE_KINDS = ['npm', 'pypi', 'crates', 'maven', 'github'] as const;
 export const DOWNLOAD_REGISTRIES = ['npm', 'pypi', 'crates'] as const;
 
-/** Teknologi atau roadmap uji (slug berawalan `uji-`): hanya ikut dibangun bila DEVMECUM_FIXTURES=1. */
+/** Teknologi, roadmap, atau istilah uji (slug berawalan `uji-`): hanya ikut dibangun bila DEVMECUM_FIXTURES=1. */
 export const isFixtureTech = (slug: string): boolean => slug.startsWith('uji-');
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -196,6 +196,15 @@ export const roadmapSchema = z.strictObject({
   translations: translations({ name: z.string().min(1), description: z.string().min(1).max(200) }),
 });
 
+/** Satu istilah glosarium. `id` menjadi jangkar di /glossary/ dan nilai `<Term id>`. */
+export const glossarySchema = z.strictObject({
+  id: slug,
+  term: z.string().min(1),
+  description: z.string().min(1).max(300),
+  tech: z.array(slug).min(1),
+  translations: translations({ term: z.string().min(1), description: z.string().min(1).max(300) }),
+});
+
 /** Kolom frontmatter Devmecum di atas kolom bawaan Starlight (rancangan §5.8). */
 export const pageExtension = z.object({
   description: z.string({ error: 'description wajib diisi' }).min(1, 'description wajib diisi'),
@@ -280,4 +289,5 @@ export type Tech = z.infer<typeof techSchema>;
 export type Domain = z.infer<typeof domainSchema>;
 export type Template = z.infer<typeof templateSchema>;
 export type Roadmap = z.infer<typeof roadmapSchema>;
+export type GlossaryTerm = z.infer<typeof glossarySchema>;
 export type PageMeta = z.infer<typeof materiSchema>;

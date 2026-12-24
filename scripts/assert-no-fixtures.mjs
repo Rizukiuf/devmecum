@@ -1,4 +1,4 @@
-// Memastikan build produksi tidak memuat konten uji (teknologi dan roadmap `uji-*`).
+// Memastikan build produksi tidak memuat konten uji (teknologi, roadmap, dan istilah `uji-*`).
 // Dijalankan di alur deploy sebelum mengunggah dist/.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +32,7 @@ if (existsSync(ogDir)) {
 }
 
 // Halaman daftar dan peta situs tidak boleh menyebut teknologi uji.
-const scanned = ['catalog/index.html', 'foundations/index.html', 'roadmaps/index.html'];
+const scanned = ['catalog/index.html', 'foundations/index.html', 'roadmaps/index.html', 'glossary/index.html'];
 for (const name of readdirSync(dist)) {
   if (/^sitemap.*\.xml$/.test(name)) scanned.push(name);
 }
