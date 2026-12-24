@@ -1,0 +1,196 @@
+---
+title: Zod
+description: Pengenalan Zod, pustaka TypeScript untuk memeriksa bentuk data saat program berjalan.
+tech: zod
+chapter: 1
+level: umum
+status: terbit
+techVersion: "4.6"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://zod.dev/
+  - https://zod.dev/basics
+  - https://zod.dev/api
+  - https://zod.dev/v4
+  - https://zod.dev/v4/changelog
+  - https://zod.dev/v4/versioning
+  - https://zod.dev/packages/mini
+  - https://zod.dev/json-schema
+  - https://zod.dev/error-formatting
+  - https://zod.dev/error-customization
+  - https://zod.dev/library-authors
+  - https://registry.npmjs.org/zod/latest
+  - https://api.github.com/repos/colinhacks/zod
+  - https://api.github.com/repos/colinhacks/zod/releases/tags/v4.6.7
+  - https://www.typescriptlang.org/docs/handbook/2/basic-types.html
+  - https://nodejs.org/api/typescript.html
+  - https://docs.astro.build/en/guides/content-collections/
+  - https://trpc.io/docs/server/validators
+  - https://ai-sdk.dev/docs/foundations/tools
+  - https://env.t3.gg/docs/introduction
+  - https://valibot.dev/guides/comparison/
+  - https://ajv.js.org/guide/why-ajv.html
+  - https://raw.githubusercontent.com/jquense/yup/master/README.md
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zod
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/ajv
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/valibot
+codeTested: true
+tags: [typescript, validasi, skema]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+TypeScript memeriksa kodemu, tetapi tidak memeriksa data yang datang dari formulir atau API saat program berjalan. Zod mengisi celah itu. Kamu menulis bentuk data yang diharapkan, lalu Zod menolak yang tidak cocok.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memeriksa data formulir dan permintaan API.
+- Memeriksa variabel lingkungan.
+- Menjelaskan bentuk data ke model AI, misalnya untuk masukan tool.
+
+Astro memakainya untuk memeriksa konten. tRPC dan Vercel AI SDK juga menerima skema Zod.
+
+## Popularitas dan status
+
+- **Unduhan:** sekitar 1,9 miliar kali dari npm pada November 2026. Ajv sekitar 2,2 miliar, dan Valibot sekitar 143 juta.
+- **Asal:** dibuat Colin McDonnell. Repositorinya ada sejak Maret 2020.
+- **Versi:** Zod 4 menjadi isi utama paket `zod` sejak 8 Juli 2025. Rilis 4.6.7 terbit pada 12 Oktober 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tipe TypeScript diambil dari skema, jadi bentuk datanya cukup ditulis sekali.
+- Pesan kesalahannya menyebut bagian data yang salah.
+- Tidak punya dependensi, dan berjalan di Node.js maupun browser modern.
+- Skema bisa diubah menjadi JSON Schema lewat `z.toJSONSchema()`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Ukurannya lebih besar dari Zod Mini. Untuk skema objek kecil, 13,1 kB dibanding 4,0 kB setelah gzip.
+- Zod 4 mengubah banyak bagian API, jadi kode Zod 3 mungkin perlu disesuaikan.
+- Tidak semua skema bisa menjadi JSON Schema. `z.date()`, misalnya, memunculkan error.
+- Beberapa skema yang merujuk dirinya sendiri perlu anotasi tipe tambahan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Zod cocok untuk proyek TypeScript yang menerima data dari luar, misalnya dari pengguna atau layanan lain.
+
+Pertimbangkan yang lain kalau:
+
+- Ukuran kode di browser harus sekecil mungkin. Coba Zod Mini.
+- Aturan datamu sudah berbentuk JSON Schema. Ajv bisa memakainya langsung.
+- Kamu membuat pustaka yang menerima skema dari pemakainya. Dokumentasi Zod menyarankan Standard Schema dulu.
+
+## Contoh minimal
+
+Pasang Zod di folder proyek:
+
+```sh
+npm install zod
+```
+
+Contoh ini memeriksa data pendaftar:
+
+```ts title="daftar.mts" {3-7,15}
+import * as z from 'zod';
+
+const Pendaftar = z.object({
+  nama: z.string().min(1),
+  email: z.email(),
+  umur: z.number().min(17),
+});
+
+type Pendaftar = z.infer<typeof Pendaftar>;
+
+const sari: Pendaftar = Pendaftar.parse({ nama: 'Sari', email: 'sari@example.com', umur: 20 });
+console.log(sari.nama);
+
+const hasil = Pendaftar.safeParse({ nama: 'Budi', email: 'budi', umur: 15 });
+if (!hasil.success) {
+  console.log(z.prettifyError(hasil.error));
+}
+```
+
+Node.js versi baru bisa menjalankan berkas TypeScript ini langsung:
+
+```sh
+node daftar.mts
+```
+
+```text
+Sari
+✖ Invalid email address
+  → at email
+✖ Too small: expected number to be >=17
+  → at umur
+```
+
+Data Sari lolos. Data Budi ditolak, lengkap dengan bagian yang harus diperbaiki.
+
+## Konsep kunci
+
+- **Skema:** gambaran bentuk data yang diharapkan.
+- **`parse`:** mengembalikan data kalau cocok, dan melempar error kalau tidak.
+- **`safeParse`:** mengembalikan objek berisi hasil atau error, jadi tidak perlu `try/catch`.
+- **`z.infer`:** mengambil tipe TypeScript dari skema.
+- **`ZodError`:** error berisi daftar masalah beserta letaknya.
+- **Refinement:** aturan tambahan buatanmu sendiri, ditulis dengan `.refine()`.
+- **Transform:** mengubah data sesudah diperiksa.
+- **Coercion:** mencoba mengubah tipe masukan dulu, misalnya teks menjadi angka dengan `z.coerce.number()`.
+- **Properti asing:** `z.object` membuang properti yang tidak ada di skema. `z.strictObject` menolaknya.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [TypeScript](/languages/typescript/), terutama tipe objek, supaya contoh di atas mudah diikuti. Di proyek TypeScript, aktifkan mode `strict` di `tsconfig.json`, karena Zod membutuhkannya.
+
+Sesudah itu, coba Zod di satu endpoint API atau satu formulir. Lalu pelajari cara mengatur pesan kesalahannya. Terjemahan bahasa Indonesia sudah tersedia.
+
+## Alternatif
+
+- **Zod Mini:** versi Zod yang lebih kecil, dengan fungsi terpisah sebagai pengganti method berantai.
+- **Valibot:** tersusun dari fungsi-fungsi kecil supaya ukuran akhirnya kecil.
+- **Ajv:** memeriksa data berdasarkan JSON Schema.
+- **Yup:** juga memakai skema, dan bisa menurunkan tipe TypeScript.
+
+## Sumber resmi
+
+- [Dokumentasi Zod](https://zod.dev/)
+- [Dasar pemakaian](https://zod.dev/basics)
+- [Daftar skema](https://zod.dev/api)
+- [Zod 4](https://zod.dev/v4)
+- [Panduan pindah ke Zod 4](https://zod.dev/v4/changelog)
+- [Penomoran versi Zod 4](https://zod.dev/v4/versioning)
+- [Zod Mini](https://zod.dev/packages/mini)
+- [JSON Schema](https://zod.dev/json-schema)
+- [Format error](https://zod.dev/error-formatting)
+- [Pesan error](https://zod.dev/error-customization)
+- [Untuk pembuat pustaka](https://zod.dev/library-authors)
+- [Data paket di npm](https://registry.npmjs.org/zod/latest)
+- [Repositori Zod](https://api.github.com/repos/colinhacks/zod)
+- [Rilis 4.6.7](https://api.github.com/repos/colinhacks/zod/releases/tags/v4.6.7)
+- [Dasar TypeScript](https://www.typescriptlang.org/docs/handbook/2/basic-types.html)
+- [TypeScript di Node.js](https://nodejs.org/api/typescript.html)
+- [Koleksi konten Astro](https://docs.astro.build/en/guides/content-collections/)
+- [Validator di tRPC](https://trpc.io/docs/server/validators)
+- [Tool di Vercel AI SDK](https://ai-sdk.dev/docs/foundations/tools)
+- [T3 Env](https://env.t3.gg/docs/introduction)
+- [Perbandingan dari Valibot](https://valibot.dev/guides/comparison/)
+- [Alasan memakai Ajv](https://ajv.js.org/guide/why-ajv.html)
+- [README Yup](https://raw.githubusercontent.com/jquense/yup/master/README.md)
+- [Unduhan zod](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zod)
+- [Unduhan ajv](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/ajv)
+- [Unduhan valibot](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/valibot)
