@@ -1,0 +1,197 @@
+---
+title: Pytest
+description: Pengenalan pytest, framework tes Python yang memakai assert biasa.
+tech: pytest
+chapter: 1
+level: umum
+status: terbit
+techVersion: "9.2"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://docs.pytest.org/en/stable/
+  - https://docs.pytest.org/en/stable/getting-started.html
+  - https://docs.pytest.org/en/stable/changelog.html
+  - https://docs.pytest.org/en/stable/history.html
+  - https://docs.pytest.org/en/stable/explanation/fixtures.html
+  - https://docs.pytest.org/en/stable/how-to/fixtures.html
+  - https://docs.pytest.org/en/stable/reference/fixtures.html
+  - https://docs.pytest.org/en/stable/how-to/parametrize.html
+  - https://docs.pytest.org/en/stable/how-to/mark.html
+  - https://docs.pytest.org/en/stable/how-to/skipping.html
+  - https://docs.pytest.org/en/stable/how-to/unittest.html
+  - https://docs.pytest.org/en/stable/how-to/cache.html
+  - https://docs.pytest.org/en/stable/explanation/goodpractices.html
+  - https://docs.pytest.org/en/stable/explanation/flaky.html
+  - https://pypi.org/project/pytest/
+  - https://pytest-xdist.readthedocs.io/en/stable/
+  - https://pytest-cov.readthedocs.io/en/latest/readme.html
+  - https://numpy.org/doc/stable/reference/testing.html
+  - https://pandas.pydata.org/docs/development/contributing_codebase.html
+  - https://flask.palletsprojects.com/en/stable/testing/
+  - https://fastapi.tiangolo.com/tutorial/testing/
+  - https://docs.python.org/3/library/unittest.html
+  - https://docs.python.org/3/library/doctest.html
+  - https://docs.nose2.io/en/latest/
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+codeTested: true
+tags: [python, unit-test, fixture]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Menguji kode Python bisa sesederhana menulis fungsi berisi `assert`. pytest mencari fungsi seperti itu, menjalankannya, lalu menampilkan nilai yang tidak cocok kalau ada yang gagal.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menulis tes unit untuk fungsi dan modul Python.
+- Menguji aplikasi, misalnya layanan web, dari luar.
+- Menjalankan satu tes dengan banyak masukan.
+
+NumPy dan pandas memakainya untuk menguji pustaka mereka. Tutorial pengujian Flask dan FastAPI juga memakai pytest.
+
+## Popularitas dan status
+
+- **Pemakaian:** 28,0% responden pertanyaan alat pengujian dan mutu kode di Stack Overflow Developer Survey 2026, peringkat ketiga di daftar itu.
+- **Asal:** berawal dari perkakas tes proyek PyPy. Paket pytest 2.0.0 terbit pada November 2010.
+- **Versi:** 9.2.0 terbit pada 27 Oktober 2026 dan butuh Python 3.10 ke atas.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Cukup `assert` biasa. Di `unittest`, kamu memakai metode khusus seperti `assertEqual` di dalam sebuah class.
+- Persiapan tes bisa dipakai ulang lewat fixture.
+- Tes `unittest` yang sudah ada tetap bisa dijalankan, jadi pindahnya boleh bertahap.
+- Bisa diperluas dengan plugin. Dokumentasinya menyebut lebih dari 1.300 plugin.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Harus dipasang dulu, sedangkan `unittest` sudah ada di Python.
+- Tes berjalan satu per satu. Supaya paralel, kamu perlu plugin pytest-xdist.
+- Opsi `--cov` untuk laporan coverage baru ada sesudah kamu memasang plugin pytest-cov.
+- Fungsi tes `async` gagal kalau belum ada plugin yang menanganinya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+pytest cocok untuk proyek Python yang butuh tes unit sampai tes aplikasi, termasuk proyek lama yang masih memakai `unittest`.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu tidak ingin menambah dependensi. Pakai `unittest`.
+- Kamu cuma ingin memastikan contoh di docstring masih benar. Pakai `doctest`, yang juga bawaan Python.
+
+## Contoh minimal
+
+Pasang pytest di <Term id="virtual-environment">virtual environment</Term>:
+
+```sh
+python -m pip install pytest
+```
+
+Buat fungsi yang akan diuji, lalu berkas tesnya di folder yang sama:
+
+```python title="ongkir.py"
+def hitung_ongkir(berat_kg):
+    if berat_kg <= 0:
+        raise ValueError("Berat harus lebih dari 0 kg")
+    return berat_kg * 9000
+```
+
+```python title="test_ongkir.py"
+import pytest
+
+from ongkir import hitung_ongkir
+
+
+@pytest.mark.parametrize("berat, biaya", [(1, 9000), (3, 27000)])
+def test_ongkir_per_kilogram(berat, biaya):
+    assert hitung_ongkir(berat) == biaya
+
+
+def test_menolak_berat_nol():
+    with pytest.raises(ValueError):
+        hitung_ongkir(0)
+```
+
+Jalankan `pytest`. Baris hasilnya:
+
+```text
+collected 3 items
+
+test_ongkir.py ...                                                       [100%]
+```
+
+Satu titik berarti satu tes lulus. Ada tiga karena tes pertama dijalankan dua kali dengan masukan berbeda.
+
+Sekarang ganti `9000` di `ongkir.py` menjadi `8000`, lalu jalankan lagi. pytest menunjukkan nilai yang meleset:
+
+```text
+>       assert hitung_ongkir(berat) == biaya
+E       assert 8000 == 9000
+E        +  where 8000 = hitung_ongkir(1)
+```
+
+## Konsep kunci
+
+- **Test discovery:** pytest mencari berkas `test_*.py` atau `*_test.py`, lalu fungsi yang namanya diawali `test`.
+- **Fixture:** fungsi yang menyiapkan kebutuhan tes. Tes memintanya dengan menulis namanya sebagai parameter.
+- **Scope:** seberapa lama satu fixture dipakai, misalnya per fungsi atau untuk seluruh sesi.
+- **`conftest.py`:** berkas untuk fixture yang dipakai bersama di satu folder dan subfoldernya.
+- **Parametrize:** menjalankan satu tes dengan beberapa pasang masukan.
+- **Mark:** label pada tes, misalnya untuk melewati atau memilih tes tertentu.
+- **`pytest.raises`:** memastikan kode memunculkan exception yang diharapkan.
+- **`tmp_path`:** fixture bawaan yang memberi folder sementara untuk tiap tes.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu dasar [Python](/languages/python/), terutama fungsi dan modul. Baca juga [testing pyramid](/testing/testing-pyramid/) untuk memilih jenis tes.
+
+Sesudah contoh ini, pelajari fixture. Lalu coba `pytest --lf`, yang hanya mengulang tes yang gagal di putaran sebelumnya.
+
+## Alternatif
+
+- **`unittest`:** bawaan Python. Tesnya ditulis sebagai class.
+- **`doctest`:** bawaan Python, menjalankan contoh kode di docstring.
+- **nose2:** pengembangan dari `unittest`. Dokumentasinya sendiri menyarankan proyek baru mempertimbangkan pytest.
+
+## Sumber resmi
+
+- [Dokumentasi pytest](https://docs.pytest.org/en/stable/)
+- [Memulai](https://docs.pytest.org/en/stable/getting-started.html)
+- [Changelog](https://docs.pytest.org/en/stable/changelog.html)
+- [Sejarah](https://docs.pytest.org/en/stable/history.html)
+- [Tentang fixture](https://docs.pytest.org/en/stable/explanation/fixtures.html)
+- [Memakai fixture](https://docs.pytest.org/en/stable/how-to/fixtures.html)
+- [Daftar fixture](https://docs.pytest.org/en/stable/reference/fixtures.html)
+- [Parametrize](https://docs.pytest.org/en/stable/how-to/parametrize.html)
+- [Mark](https://docs.pytest.org/en/stable/how-to/mark.html)
+- [Skip dan xfail](https://docs.pytest.org/en/stable/how-to/skipping.html)
+- [Menjalankan tes unittest](https://docs.pytest.org/en/stable/how-to/unittest.html)
+- [Mengulang tes yang gagal](https://docs.pytest.org/en/stable/how-to/cache.html)
+- [Praktik yang disarankan](https://docs.pytest.org/en/stable/explanation/goodpractices.html)
+- [Tes yang tidak stabil](https://docs.pytest.org/en/stable/explanation/flaky.html)
+- [Riwayat rilis di PyPI](https://pypi.org/project/pytest/)
+- [pytest-xdist](https://pytest-xdist.readthedocs.io/en/stable/)
+- [pytest-cov](https://pytest-cov.readthedocs.io/en/latest/readme.html)
+- [Pengujian di NumPy](https://numpy.org/doc/stable/reference/testing.html)
+- [Pengujian di pandas](https://pandas.pydata.org/docs/development/contributing_codebase.html)
+- [Pengujian di Flask](https://flask.palletsprojects.com/en/stable/testing/)
+- [Pengujian di FastAPI](https://fastapi.tiangolo.com/tutorial/testing/)
+- [unittest](https://docs.python.org/3/library/unittest.html)
+- [doctest](https://docs.python.org/3/library/doctest.html)
+- [nose2](https://docs.nose2.io/en/latest/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/code-test)
