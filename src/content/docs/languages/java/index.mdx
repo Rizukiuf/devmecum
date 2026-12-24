@@ -1,0 +1,178 @@
+---
+title: Java
+description: Pengenalan Java, bahasa bertipe statis yang berjalan di atas JVM dan dipakai untuk backend, pengolahan data, dan Android.
+tech: java
+chapter: 1
+level: umum
+status: terbit
+techVersion: "27"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-1.html
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html
+  - https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html
+  - https://docs.oracle.com/en/java/javase/25/language/java-language-changes-release.html
+  - https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html
+  - https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html
+  - https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html
+  - https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html
+  - https://docs.oracle.com/en/java/javase/25/gctuning/introduction-garbage-collection-tuning.html
+  - https://docs.oracle.com/en/java/javase/25/jshell/introduction-jshell.html
+  - https://docs.oracle.com/en/java/javase/27/install/version-string-format.html
+  - https://inside.java/2025/07/02/feature-faceoff-2025/
+  - https://inside.java/2026/09/15/jdk-27-available/
+  - https://adoptium.net/temurin/releases
+  - https://docs.spring.io/spring-boot/system-requirements.html
+  - https://spark.apache.org/docs/latest/
+  - https://maven.apache.org/what-is-maven.html
+  - https://developer.android.com/build/jdks
+  - https://developer.android.com/kotlin/first
+  - https://kotlinlang.org/docs/comparison-to-java.html
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tips-for-java-developers
+  - https://go.dev/doc/faq
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [jvm, oop, tipe-statis, backend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Program Java tidak langsung menjadi kode mesin. Ia diubah dulu menjadi bytecode, lalu dijalankan oleh JVM (Java Virtual Machine). Karena itu, hasil kompilasi yang sama bisa berjalan di sistem operasi yang berbeda, asalkan ada JVM-nya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Backend web:** misalnya dengan Spring Boot.
+- **Pengolahan data:** Apache Spark berjalan di atas Java.
+- **Android:** aplikasi bisa ditulis dengan Java, Kotlin, atau keduanya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 27,6% responden Stack Overflow Developer Survey 2026, peringkat ketujuh.
+- **Versi terbaru:** JDK 27, terbit pada 15 September 2026. Oracle memberinya pembaruan sampai Maret 2027.
+- **Versi LTS:** 8, 11, 17, 21, dan 25, menurut Eclipse Temurin.
+
+JDK baru keluar tiap enam bulan. Java diperkenalkan pada 1995 oleh tim James Gosling di Sun Microsystems.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak terikat pada satu sistem operasi atau jenis perangkat keras.
+- Banyak kesalahan tipe ketahuan saat kompilasi, sebelum program dijalankan.
+- Memori yang tidak dipakai dibersihkan otomatis oleh garbage collector.
+- Virtual thread membantu server melayani banyak permintaan sekaligus dengan kode yang tetap sederhana.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Program mulai dengan mode interpreter. Bagian yang paling menentukan kinerja baru dikompilasi sambil berjalan.
+- Variabel objek apa pun boleh berisi `null`. Sistem tipenya tidak menjaga hal ini seperti di Kotlin.
+- Checked exception wajib ditangani atau dideklarasikan, jadi ada tambahan kode yang harus ditulis.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** backend dengan framework seperti Spring Boot, terutama yang banyak menunggu database atau jaringan.
+- **Pertimbangkan Kotlin:** untuk aplikasi Android baru. Google menyarankannya, dan Jetpack Compose tidak mendukung Java.
+- **Pertimbangkan Go:** kalau hasil akhirnya harus berupa satu berkas program tanpa mesin virtual.
+
+## Contoh minimal
+
+Pasang JDK, lalu simpan ini sebagai `Warung.java`:
+
+```java title="Warung.java"
+import java.util.List;
+
+public class Warung {
+    record Menu(String nama, int harga) {}
+
+    public static void main(String[] args) {
+        var pesanan = List.of(new Menu("Soto ayam", 15000), new Menu("Es teh", 4000));
+        int total = 0;
+
+        for (var menu : pesanan) {
+            System.out.println(menu.nama() + ": Rp" + menu.harga());
+            total += menu.harga();
+        }
+
+        System.out.println("Total: Rp" + total);
+    }
+}
+```
+
+Jalankan:
+
+```sh
+java Warung.java
+```
+
+```text
+Soto ayam: Rp15000
+Es teh: Rp4000
+Total: Rp19000
+```
+
+Perintah itu mengompilasi dan menjalankan sekaligus. `record` membuat class kecil untuk menyimpan data, sedangkan `var` membiarkan kompilator menentukan tipenya.
+
+## Konsep kunci
+
+- **JDK:** paket untuk membuat program Java. Isinya kompilator, pustaka, dan JVM.
+- **JVM:** mesin virtual yang menjalankan bytecode.
+- **Bytecode:** hasil kompilasi Java, disimpan dalam berkas `.class`.
+- **`javac` dan `java`:** yang pertama mengompilasi, yang kedua menjalankan.
+- **Package:** pengelompokan class yang mengikuti susunan folder.
+- **Primitive dan reference:** `int` menyimpan nilainya langsung, sedangkan variabel objek menunjuk ke objeknya.
+- **Checked exception:** kesalahan yang penanganannya diperiksa kompilator.
+- **Virtual thread:** thread ringan yang diatur Java, bukan sistem operasi.
+- **Maven:** alat untuk membangun proyek dan mengurus dependensi.
+
+## Prasyarat dan langkah berikutnya
+
+Pemahaman dasar [OOP](/foundations/oop/) akan membantu, karena kode Java disusun dalam class.
+
+Coba potongan kode kecil di JShell, yang sudah termasuk di JDK. Sesudah itu, pelajari Maven dan Spring Boot.
+
+## Alternatif
+
+- **Kotlin:** bisa dipakai berdampingan dengan kode Java, dan sistem tipenya menjaga dari `null`.
+- **C#:** sintaksnya mirip dan sama-sama memakai garbage collector, tetapi tidak punya checked exception.
+- **Go:** dikompilasi langsung menjadi kode mesin, tanpa mesin virtual.
+
+## Sumber resmi
+
+- [Spesifikasi bahasa Java: pengantar](https://docs.oracle.com/javase/specs/jls/se25/html/jls-1.html)
+- [Spesifikasi bahasa Java: tipe dan nilai](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html)
+- [Spesifikasi bahasa Java: exception](https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html)
+- [Spesifikasi JVM: pengantar](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html)
+- [Fitur bahasa per rilis](https://docs.oracle.com/en/java/javase/25/language/java-language-changes-release.html)
+- [Perintah `java`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html)
+- [Perintah `javac`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html)
+- [Virtual thread](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html)
+- [Ikhtisar teknologi JVM](https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html)
+- [Pengantar garbage collector](https://docs.oracle.com/en/java/javase/25/gctuning/introduction-garbage-collection-tuning.html)
+- [Pengantar JShell](https://docs.oracle.com/en/java/javase/25/jshell/introduction-jshell.html)
+- [Format nomor versi dan jadwal rilis](https://docs.oracle.com/en/java/javase/27/install/version-string-format.html)
+- [Inside Java: perjalanan fitur Java](https://inside.java/2025/07/02/feature-faceoff-2025/)
+- [Inside Java: JDK 27 tersedia](https://inside.java/2026/09/15/jdk-27-available/)
+- [Rilis Eclipse Temurin](https://adoptium.net/temurin/releases)
+- [Spring Boot: kebutuhan sistem](https://docs.spring.io/spring-boot/system-requirements.html)
+- [Dokumentasi Apache Spark](https://spark.apache.org/docs/latest/)
+- [Apa itu Maven](https://maven.apache.org/what-is-maven.html)
+- [Android: Java dan JDK](https://developer.android.com/build/jdks)
+- [Android: Kotlin lebih dulu](https://developer.android.com/kotlin/first)
+- [Kotlin: perbandingan dengan Java](https://kotlinlang.org/docs/comparison-to-java.html)
+- [C# untuk developer Java](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tips-for-java-developers)
+- [Tanya jawab Go](https://go.dev/doc/faq)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
