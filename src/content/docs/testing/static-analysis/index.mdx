@@ -1,0 +1,162 @@
+---
+title: Analisis statis
+description: Pengenalan analisis statis, cara memeriksa kode tanpa menjalankannya.
+tech: static-analysis
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://community.owasp.org/Source_Code_Analysis_Tools
+  - https://community.owasp.org/controls/Static_Code_Analysis
+  - https://community.owasp.org/Vulnerability_Scanning_Tools
+  - https://pages.nist.gov/nccoe-devsecops/example-implementation-1-2/appendix-c.html
+  - https://www.nist.gov/itl/executive-order-improving-nations-cybersecurity/recommended-minimum-standard-vendor-or-developer
+  - https://www.nist.gov/itl/csd/secure-systems-and-applications/samate
+  - https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
+  - https://eslint.org/docs/latest/use/core-concepts/glossary
+  - https://eslint.org/docs/latest/use/core-concepts/
+  - https://docs.astral.sh/ruff/linter/
+  - https://docs.astral.sh/ruff/rules/undefined-name/
+  - https://mypy.readthedocs.io/en/stable/getting_started.html
+  - https://mypy.readthedocs.io/en/stable/existing_code.html
+  - https://git-scm.com/docs/githooks
+codeTested: true
+tags: [linter, sast, mutu-kode]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Garis merah di editor muncul bahkan sebelum programmu dijalankan. Di baliknya ada analisis statis: alat yang membaca kode sumber dan mencari masalah tanpa mengeksekusinya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menemukan kemungkinan bug, misalnya nama variabel yang salah ketik.
+- Menjaga aturan penulisan kode dalam satu tim.
+- Memeriksa tipe data sebelum program berjalan.
+- Mencari celah keamanan di kode.
+
+Pemakainya developer, lewat editor saat menulis kode atau lewat pipeline yang memeriksa setiap perubahan.
+
+## Popularitas dan status
+
+Lembaga standar Amerika Serikat, NIST, memasukkan analisis statis ke pedoman minimum pengujian perangkat lunak. NIST juga punya program SAMATE yang menguji seberapa efektif alat-alatnya. Hasil pemeriksaan punya format standar bernama SARIF, yang disahkan OASIS pada 2020.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kode bisa diperiksa tanpa dijalankan.
+- Lebih cepat dari memeriksa kode satu per satu dengan mata, terutama kalau kodenya banyak.
+- Bisa diulang otomatis di CI.
+- Temuannya menunjuk berkas dan nomor baris.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Bisa salah lapor. Kode yang sebenarnya aman kadang tetap ditandai.
+- Bisa melewatkan masalah nyata, misalnya yang bergantung pada pengaturan saat program berjalan.
+- Kesalahan pada pengaturan hak akses sulit ditemukan secara otomatis.
+- Alat hanya menemukan jenis masalah yang memang ia cari.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Pakai analisis statis untuk pemeriksaan yang diulang terus, misalnya saat menulis kode, sebelum commit, dan di CI. Untuk proyek lama, mulai dari sebagian kecil kode dulu.
+
+Analisis statis saja tidak cukup untuk:
+
+- **Memastikan program berperilaku benar.** Kamu tetap perlu tes yang menjalankan kodenya. Lihat [testing pyramid](/testing/testing-pyramid/).
+- **Menggantikan review.** Manusia bisa mengenali jenis masalah yang lebih beragam.
+
+## Contoh minimal
+
+Program ini punya bug, tetapi tidak kelihatan saat dijalankan:
+
+```python title="kasir.py" {3}
+def total(harga, jumlah):
+    if jumlah > 100:
+        return harga * jumlah * (1 - diskon)
+    return harga * jumlah
+
+
+print(total(15000, 2))
+```
+
+```sh
+python kasir.py
+```
+
+```text
+30000
+```
+
+Hasilnya benar, karena baris ketiga belum pernah dilewati. Sekarang periksa dengan [Ruff](/testing/ruff/), salah satu linter Python:
+
+```sh
+python -m pip install ruff
+ruff check --output-format concise kasir.py
+```
+
+```text
+kasir.py:3:38: F821 Undefined name `diskon`
+Found 1 error.
+```
+
+`diskon` tidak pernah dibuat. Tanpa pemeriksaan ini, kesalahannya baru muncul saat ada yang membeli lebih dari 100 barang.
+
+## Konsep kunci
+
+- **Linter:** alat yang memeriksa kode dengan sekumpulan aturan.
+- **Rule:** satu aturan di dalam linter.
+- **Type checker:** alat yang memeriksa apakah tipe data dipakai dengan benar, misalnya mypy.
+- **Formatter:** alat yang merapikan tampilan kode tanpa mengubah logikanya.
+- **AST (abstract syntax tree):** susunan kode dalam bentuk pohon.
+- **SAST (static application security testing):** analisis statis yang khusus mencari celah keamanan.
+- **False positive:** laporan tentang masalah yang ternyata tidak ada.
+- **False negative:** masalah nyata yang tidak dilaporkan.
+- **Taint analysis:** melacak masukan pengguna sampai ke bagian kode yang rawan.
+- **SARIF:** format standar untuk menyimpan hasil pemeriksaan.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu dasar satu bahasa pemrograman, lalu baca [clean code](/foundations/clean-code/).
+
+Sesudah itu, pasang satu linter di editormu, misalnya [ESLint](/testing/eslint/) untuk JavaScript atau [Ruff](/testing/ruff/) untuk Python. Kalau sudah terbiasa, jalankan juga di <Term id="pipeline">pipeline</Term> CI.
+
+## Alternatif
+
+Cara berikut melengkapi analisis statis, bukan menggantikannya:
+
+- **Analisis dinamis:** memeriksa program selagi berjalan. Tes unit termasuk di sini.
+- **DAST (dynamic application security testing):** menguji keamanan aplikasi web yang sedang berjalan, biasanya dari luar.
+- **Code review:** orang lain membaca perubahanmu. Lebih lambat, tetapi jangkauannya lebih luas.
+
+## Sumber resmi
+
+- [Alat analisis kode sumber (OWASP)](https://community.owasp.org/Source_Code_Analysis_Tools)
+- [Analisis kode statis (OWASP)](https://community.owasp.org/controls/Static_Code_Analysis)
+- [Alat pemindai aplikasi web (OWASP)](https://community.owasp.org/Vulnerability_Scanning_Tools)
+- [Praktik DevSecOps (NIST NCCoE)](https://pages.nist.gov/nccoe-devsecops/example-implementation-1-2/appendix-c.html)
+- [Pedoman minimum pengujian (NIST)](https://www.nist.gov/itl/executive-order-improving-nations-cybersecurity/recommended-minimum-standard-vendor-or-developer)
+- [Program SAMATE (NIST)](https://www.nist.gov/itl/csd/secure-systems-and-applications/samate)
+- [Spesifikasi SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
+- [Istilah dari ESLint](https://eslint.org/docs/latest/use/core-concepts/glossary)
+- [Konsep inti ESLint](https://eslint.org/docs/latest/use/core-concepts/)
+- [Linter Ruff](https://docs.astral.sh/ruff/linter/)
+- [Aturan F821 di Ruff](https://docs.astral.sh/ruff/rules/undefined-name/)
+- [Memulai mypy](https://mypy.readthedocs.io/en/stable/getting_started.html)
+- [mypy di proyek lama](https://mypy.readthedocs.io/en/stable/existing_code.html)
+- [Git hooks](https://git-scm.com/docs/githooks)
