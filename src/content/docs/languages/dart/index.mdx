@@ -1,0 +1,197 @@
+---
+title: Dart
+description: Pengenalan Dart, bahasa di balik Flutter untuk membuat aplikasi mobile, desktop, web, dan command-line dari satu bahasa.
+tech: dart
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.14"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://dart.dev/
+  - https://dart.dev/overview
+  - https://dart.dev/get-dart
+  - https://dart.dev/language
+  - https://dart.dev/language/type-system
+  - https://dart.dev/language/operators
+  - https://dart.dev/language/concurrency
+  - https://dart.dev/language/records
+  - https://dart.dev/language/mixins
+  - https://dart.dev/null-safety
+  - https://dart.dev/multiplatform-apps
+  - https://dart.dev/server
+  - https://dart.dev/tools/dart-tool
+  - https://dart.dev/tools/dart-run
+  - https://dart.dev/tools/dart-compile
+  - https://dart.dev/tools/dartpad
+  - https://dart.dev/tools/pub/packages
+  - https://dart.dev/resources/language/number-representation
+  - https://dart.dev/community/who-uses-dart
+  - https://dart.dev/learn/tutorial
+  - https://dart.dev/blog/announcing-dart-3-14
+  - https://developers.googleblog.com/dart-a-language-for-structured-web-programming/
+  - https://docs.flutter.dev/platform-integration/web/faq
+  - https://docs.flutter.dev/tools/hot-reload
+  - https://pub.dev/packages
+  - https://kotlinlang.org/docs/multiplatform/kmp-overview.html
+  - https://www.swift.org/about/
+  - https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [tipe-statis, multiplatform, flutter, kompilasi-ke-native]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau membuat aplikasi dengan Flutter? Dart adalah bahasa yang akan kamu tulis. Dart bertipe statis dan bisa dikompilasi menjadi kode mesin, JavaScript, atau WebAssembly. Pengembangannya didukung Google.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi lintas platform:** lewat Flutter, untuk Android, iOS, Windows, macOS, Linux, dan web.
+- **Command-line tool dan server:** misalnya dengan pustaka Shelf atau framework Serverpod.
+
+Google Play Console ditulis dengan Dart. BMW, Sonos, dan Alibaba juga ada di daftar pemakai di situs resminya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 4,9% responden Stack Overflow Developer Survey 2026.
+- **Paket:** pub.dev memuat sekitar 87 ribu paket untuk Dart dan Flutter, per 25 Desember 2026.
+- **Versi terbaru:** seri 3.14, dirilis pada 11 November 2026.
+
+Versi stabil baru keluar kira-kira tiga bulan sekali. Dart pertama kali diumumkan pada Oktober 2011.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Variabel tidak bisa berisi `null`, kecuali tipenya kamu tandai dengan `?`.
+- Punya dua cara kompilasi. Satu untuk mencoba perubahan dengan cepat saat mengembangkan, satu lagi menghasilkan kode mesin untuk dirilis.
+- `dart compile exe` menghasilkan satu berkas program. Pemakainya tidak perlu memasang Dart.
+- Satu perintah `dart` sudah mencakup format, analisis, tes, kompilasi, dan urusan paket.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Angka bisa berperilaku beda di web. `10.0` tampil sebagai `10.0` di program native, tetapi `10` di browser.
+- Isolate, cara Dart menjalankan pekerjaan paralel, tidak tersedia di web.
+- Dari Windows, kamu tidak bisa membuat berkas program untuk macOS, begitu juga sebaliknya. Kompilasi silang hanya menargetkan Linux.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi mobile, desktop, dan web dari satu basis kode dengan Flutter.
+- **Cocok:** command-line tool yang ingin dibagikan sebagai satu berkas.
+- **Kurang cocok:** situs yang isinya kebanyakan teks, seperti blog, dengan Flutter web. Dokumentasinya sendiri menyarankan HTML biasa atau Jaspr.
+
+## Contoh minimal
+
+Kalau sudah memasang Flutter, Dart ikut terpasang. Kalau belum, pasang Dart SDK dari situs resminya. Simpan ini sebagai `warung.dart`:
+
+```dart title="warung.dart" {4,17}
+class Menu {
+  final String nama;
+  final int harga;
+  final String? catatan;
+
+  Menu(this.nama, this.harga, {this.catatan});
+}
+
+void main() {
+  final pesanan = [
+    Menu('Soto ayam', 15000, catatan: 'tanpa seledri'),
+    Menu('Es teh', 4000),
+  ];
+  var total = 0;
+
+  for (final menu in pesanan) {
+    print('${menu.nama}: Rp${menu.harga} (${menu.catatan ?? 'tanpa catatan'})');
+    total += menu.harga;
+  }
+
+  print('Total: Rp$total');
+}
+```
+
+Jalankan:
+
+```sh
+dart run warung.dart
+```
+
+```text
+Soto ayam: Rp15000 (tanpa seledri)
+Es teh: Rp4000 (tanpa catatan)
+Total: Rp19000
+```
+
+Tanda `?` pada `String?` berarti catatan boleh kosong. Operator `??` memberi nilai cadangan saat isinya `null`.
+
+Mau mencoba tanpa memasang apa-apa? Tempel kodenya di DartPad, editor Dart yang berjalan di browser.
+
+## Konsep kunci
+
+- **`main()`:** fungsi tempat program mulai berjalan.
+- **Null safety:** aturan bahwa variabel hanya boleh `null` kalau tipenya bertanda `?`.
+- **Type inference:** Dart menebak tipe dari nilai awalnya, misalnya saat kamu menulis `var`.
+- **`Future`:** hasil yang baru akan tersedia nanti.
+- **`Stream`:** deretan hasil yang datang satu per satu.
+- **Isolate:** unit yang menjalankan kode dengan memorinya sendiri. Sesama isolate saling berkirim pesan.
+- **Record:** beberapa nilai yang dibungkus jadi satu, tanpa perlu membuat class.
+- **Mixin:** kode yang bisa dipakai ulang di beberapa class.
+- **`pubspec.yaml`:** berkas yang mencatat keterangan proyek dan paket yang dibutuhkan.
+- **Hot reload:** fitur Flutter untuk memasukkan perubahan kode ke aplikasi yang sedang berjalan.
+
+## Prasyarat dan langkah berikutnya
+
+Tutorial resminya menganggap kamu sudah kenal dasar pemrograman. Kalau belum, pelajari itu dulu.
+
+Sesudah lancar dengan class dan kode asinkron, lanjutkan ke Flutter.
+
+## Alternatif
+
+- **[Kotlin](/languages/kotlin/):** lewat Kotlin Multiplatform, logika aplikasi bisa dibagi, sedangkan tampilannya boleh tetap native.
+- **[Swift](/languages/swift/):** bisa dipakai untuk semua platform Apple, juga Linux dan Windows.
+- **[TypeScript](/languages/typescript/):** tipenya dihapus saat kompilasi, sedangkan Dart juga memeriksanya saat program berjalan.
+
+## Sumber resmi
+
+- [Situs Dart](https://dart.dev/)
+- [Ikhtisar Dart](https://dart.dev/overview)
+- [Memasang Dart](https://dart.dev/get-dart)
+- [Pengantar bahasa Dart](https://dart.dev/language)
+- [Sistem tipe](https://dart.dev/language/type-system)
+- [Operator](https://dart.dev/language/operators)
+- [Concurrency dan isolate](https://dart.dev/language/concurrency)
+- [Record](https://dart.dev/language/records)
+- [Mixin](https://dart.dev/language/mixins)
+- [Null safety](https://dart.dev/null-safety)
+- [Aplikasi multiplatform](https://dart.dev/multiplatform-apps)
+- [Dart untuk command-line dan server](https://dart.dev/server)
+- [Perintah `dart`](https://dart.dev/tools/dart-tool)
+- [Perintah `dart run`](https://dart.dev/tools/dart-run)
+- [Perintah `dart compile`](https://dart.dev/tools/dart-compile)
+- [DartPad](https://dart.dev/tools/dartpad)
+- [Paket dan pubspec](https://dart.dev/tools/pub/packages)
+- [Angka di native dan web](https://dart.dev/resources/language/number-representation)
+- [Siapa yang memakai Dart](https://dart.dev/community/who-uses-dart)
+- [Tutorial Dart](https://dart.dev/learn/tutorial)
+- [Rilis Dart 3.14](https://dart.dev/blog/announcing-dart-3-14)
+- [Pengumuman pertama Dart, 2011](https://developers.googleblog.com/dart-a-language-for-structured-web-programming/)
+- [Tanya jawab Flutter web](https://docs.flutter.dev/platform-integration/web/faq)
+- [Hot reload di Flutter](https://docs.flutter.dev/tools/hot-reload)
+- [Daftar paket pub.dev](https://pub.dev/packages)
+- [Ikhtisar Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)
+- [Tentang Swift](https://www.swift.org/about/)
+- [TypeScript untuk pemrogram baru](https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
