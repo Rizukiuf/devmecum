@@ -1,0 +1,171 @@
+---
+title: Visual Studio Code
+description: Pengenalan Visual Studio Code, editor kode gratis dari Microsoft yang kemampuannya bisa ditambah lewat ekstensi.
+tech: vs-code
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.151"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://code.visualstudio.com/docs/editor/whyvscode
+  - https://code.visualstudio.com/docs/supporting/faq
+  - https://code.visualstudio.com/docs/supporting/requirements
+  - https://code.visualstudio.com/docs/languages/overview
+  - https://code.visualstudio.com/docs/languages/python
+  - https://code.visualstudio.com/docs/debugtest/debugging
+  - https://code.visualstudio.com/docs/nodejs/nodejs-tutorial
+  - https://code.visualstudio.com/docs/editing/intellisense
+  - https://code.visualstudio.com/docs/getstarted/userinterface
+  - https://code.visualstudio.com/docs/getstarted/getting-started
+  - https://code.visualstudio.com/docs/configure/settings
+  - https://code.visualstudio.com/docs/configure/telemetry
+  - https://code.visualstudio.com/docs/configure/extensions/extension-marketplace
+  - https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security
+  - https://code.visualstudio.com/docs/editing/workspaces/workspace-trust
+  - https://code.visualstudio.com/docs/sourcecontrol/overview
+  - https://code.visualstudio.com/docs/remote/remote-overview
+  - https://code.visualstudio.com/docs/remote/vscode-web
+  - https://code.visualstudio.com/blogs/2016/04/14/vscode-1.0
+  - https://code.visualstudio.com/updates/v1_111
+  - https://code.visualstudio.com/updates/v1_151
+  - https://github.com/microsoft/vscode
+  - https://www.jetbrains.com/help/idea/discover-intellij-idea.html
+  - https://www.jetbrains.com/help/idea/installation-guide.html
+  - https://neovim.io/
+  - https://survey.stackoverflow.co/2026/technology/data/dev-ide
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [editor, microsoft, ekstensi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Menulis kode, menjalankannya, lalu mencari letak salahnya: Visual Studio Code (VS Code) menaruh ketiganya di satu jendela. Bawaannya ringkas, dan dukungan untuk bahasa atau alat lain ditambah lewat ekstensi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menulis kode dalam banyak bahasa. Sebagian didukung langsung, sisanya lewat ekstensi.
+- Debugging di editor. JavaScript dan TypeScript sudah didukung tanpa ekstensi.
+- Bekerja dengan kode yang ada di server, kontainer, atau WSL.
+- Mengubah berkas dari browser lewat vscode.dev, tanpa memasang apa pun.
+
+Di Stack Overflow Developer Survey 2025, 78% responden yang sedang belajar coding memakainya secara rutin.
+
+## Popularitas dan status
+
+- **Pemakaian:** 70,9% responden Stack Overflow Developer Survey 2026 yang menjawab pertanyaan soal editor dan IDE memakainya secara rutin. Itu peringkat pertama. Di survei 2025 angkanya 75,9%.
+- **Rilis pertama:** versi 1.0 diumumkan 14 April 2016, setelah versi pratinjaunya muncul pada 2015.
+- **Rilis terbaru:** seri 1.151, terbit 15 Desember 2026. Sejak Maret 2026, versi stabil terbit tiap minggu.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Gratis, termasuk untuk pekerjaan komersial.
+- Syarat memorinya kecil: disarankan RAM 1 GB, sedangkan IntelliJ IDEA meminta 8 GB.
+- Pelengkapan kode untuk JavaScript, TypeScript, HTML, dan CSS jalan tanpa ekstensi.
+- Pengaturan bisa disimpan per proyek di folder `.vscode`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Compiler dan runtime tidak ikut terpasang. Untuk Python, kamu perlu memasang ekstensi dan interpreternya sendiri.
+- Ekstensi berjalan dengan izin yang sama dengan VS Code, jadi bisa membaca berkas dan mengakses jaringan. Pasang yang penerbitnya kamu percaya.
+- Data pemakaian dikirim ke Microsoft secara bawaan. Ini bisa dimatikan di pengaturan, tetapi telemetri milik ekstensi diatur terpisah.
+- Aplikasi yang kamu unduh memakai lisensi Microsoft. Yang berlisensi MIT adalah kode sumbernya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+VS Code cocok untuk proyek web dan cloud, dan untuk kamu yang bekerja dengan beberapa bahasa sekaligus.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh IDE yang lebih lengkap untuk alur kerja yang rumit. Microsoft sendiri mengarahkan ke Visual Studio.
+- Kamu hanya bisa memakai browser, tetapi perlu menjalankan kode. Terminal dan debugger tidak ada di vscode.dev.
+
+## Contoh minimal
+
+Coba debugging pertamamu. Kamu perlu [Node.js](/web-backend/nodejs/). Buat berkas `belanja.js` di VS Code:
+
+```js title="belanja.js" {5}
+const harga = [12000, 5000, 8000];
+let total = 0;
+
+for (const nilai of harga) {
+  total += nilai;
+}
+
+console.log(`Total: ${total}`);
+```
+
+Buka terminal di dalam VS Code, lalu jalankan `node belanja.js`:
+
+```text
+Total: 25000
+```
+
+Sekarang taruh kursor di baris 5, tekan F9, lalu F5. Program berhenti di baris itu, dan kamu bisa melihat isi `total` dan `nilai`.
+
+## Konsep kunci
+
+- **Command Palette:** kotak pencarian untuk semua perintah. Buka dengan Ctrl+Shift+P, atau Shift+Cmd+P di macOS.
+- **Extension:** tambahan bahasa, debugger, atau alat dari Marketplace.
+- **IntelliSense:** pelengkapan kode dan info parameter saat kamu mengetik.
+- **Workspace:** folder proyek yang sedang dibuka.
+- **Workspace settings:** pengaturan untuk satu proyek, yang menimpa pengaturan pribadimu.
+- **Breakpoint:** titik tempat program dijeda saat debugging.
+- **Workspace Trust:** izin yang menentukan apakah kode di sebuah folder boleh berjalan.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat. Pasang juga [Git](/devops/git/) kalau ingin memakai fitur version control, karena VS Code memakai Git yang ada di komputermu.
+
+Sesudah terbiasa, pelajari cara debugging untuk bahasamu, lalu coba bekerja di dalam kontainer atau WSL.
+
+## Alternatif
+
+- **IDE JetBrains:** misalnya IntelliJ IDEA untuk Java dan Kotlin. Fungsi intinya gratis, fitur lanjutannya berlangganan.
+- **Neovim:** editor teks yang mempertahankan cara mengedit Vim dan dikonfigurasi dengan Lua.
+
+## Sumber resmi
+
+- [Kenapa VS Code](https://code.visualstudio.com/docs/editor/whyvscode)
+- [Tanya jawab VS Code](https://code.visualstudio.com/docs/supporting/faq)
+- [Kebutuhan sistem](https://code.visualstudio.com/docs/supporting/requirements)
+- [Dukungan bahasa](https://code.visualstudio.com/docs/languages/overview)
+- [Python di VS Code](https://code.visualstudio.com/docs/languages/python)
+- [Debugging](https://code.visualstudio.com/docs/debugtest/debugging)
+- [Tutorial Node.js](https://code.visualstudio.com/docs/nodejs/nodejs-tutorial)
+- [IntelliSense](https://code.visualstudio.com/docs/editing/intellisense)
+- [Tampilan VS Code](https://code.visualstudio.com/docs/getstarted/userinterface)
+- [Memulai dengan VS Code](https://code.visualstudio.com/docs/getstarted/getting-started)
+- [Pengaturan](https://code.visualstudio.com/docs/configure/settings)
+- [Telemetri](https://code.visualstudio.com/docs/configure/telemetry)
+- [Marketplace ekstensi](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace)
+- [Keamanan ekstensi](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security)
+- [Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust)
+- [Version control](https://code.visualstudio.com/docs/sourcecontrol/overview)
+- [Remote Development](https://code.visualstudio.com/docs/remote/remote-overview)
+- [VS Code di browser](https://code.visualstudio.com/docs/remote/vscode-web)
+- [Pengumuman versi 1.0](https://code.visualstudio.com/blogs/2016/04/14/vscode-1.0)
+- [Catatan rilis 1.111](https://code.visualstudio.com/updates/v1_111)
+- [Catatan rilis 1.151](https://code.visualstudio.com/updates/v1_151)
+- [Repositori VS Code](https://github.com/microsoft/vscode)
+- [Mengenal IntelliJ IDEA](https://www.jetbrains.com/help/idea/discover-intellij-idea.html)
+- [Memasang IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)
+- [Neovim](https://neovim.io/)
+- [Stack Overflow Survey 2026: editor dan IDE](https://survey.stackoverflow.co/2026/technology/data/dev-ide)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
