@@ -1,0 +1,179 @@
+---
+title: Clean code
+description: Pengenalan clean code, kebiasaan menulis kode yang mudah dibaca dan dirawat, dari penamaan sampai refactoring.
+tech: clean-code
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.pearson.com/en-us/subject-catalog/p/clean-code/P200000009088/9780132350884
+  - https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239/9780135398548
+  - https://peps.python.org/pep-0008/
+  - https://docs.python.org/3/tutorial/controlflow.html
+  - https://google.github.io/eng-practices/review/reviewer/looking-for.html
+  - https://google.github.io/eng-practices/review/developer/small-cls.html
+  - https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions
+  - https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-values
+  - https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-cyclomatic-complexity
+  - https://eslint.org/docs/latest/rules/complexity
+  - https://docs.astral.sh/ruff/formatter/
+  - https://docs.astral.sh/ruff/rules/magic-value-comparison/
+  - https://refactoring.com/
+  - https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html
+  - https://martinfowler.com/bliki/CodeSmell.html
+  - https://martinfowler.com/bliki/DefinitionOfRefactoring.html
+  - https://martinfowler.com/articles/is-quality-worth-cost.html
+codeTested: true
+tags: [clean-code, keterbacaan, refactoring, kualitas-kode]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pernah membuka kode sendiri dari enam bulan lalu dan bingung maksudnya apa? Kode lebih sering dibaca daripada ditulis. Clean code adalah kebiasaan menulis kode dengan memikirkan pembacanya, termasuk dirimu nanti.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Pemula:** membiasakan nama yang jelas dan format yang rapi sejak program pertama.
+- **Tim:** memeriksa keterbacaan saat meninjau perubahan. Panduan code review Google, misalnya, meminta peninjau melihat kerumitan, penamaan, komentar, dan gaya.
+- **Proyek Python:** kebanyakan mengikuti PEP 8, panduan gaya yang dianjurkan tutorial resminya.
+
+## Popularitas dan status
+
+Clean code juga judul buku Robert C. Martin, yang edisi keduanya terbit pada September 2025. Isinya mencakup penamaan, fungsi, komentar, sampai unit test.
+
+Gagasan serupa ada di panduan gaya sehari-hari. PEP 8, misalnya, ada sejak Juli 2001 dan masih berstatus aktif.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Orang lain lebih gampang memahami kode yang ditulis dengan pedoman yang sudah dikenal.
+- Alur yang sederhana lebih mudah dites. Kode dengan banyak percabangan butuh lebih banyak tes.
+- Sebagian bisa diserahkan ke alat. Ruff merapikan format kode Python, dan ESLint bisa memperingatkan fungsi yang terlalu rumit.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak ada batas yang berlaku untuk semua. ESLint memperingatkan kerumitan di atas 20 secara bawaan, sedangkan aturan serupa di .NET pada 25.
+- Bisa kebablasan. Kode yang dibuat terlalu umum untuk kebutuhan yang belum ada malah menambah kerumitan.
+- Manfaatnya sulit diukur. Martin Fowler berpendapat produktivitas pengembang belum punya ukuran yang memadai.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Clean code berguna saat kode dikerjakan bersama orang lain. Menurut Martin Fowler, proyek kecil pun ikut diuntungkan.
+
+Jangan dipaksakan kalau:
+
+- Mengikuti pedoman malah membuat kodenya lebih sulit dibaca. PEP 8 sendiri membolehkan pengecualian ini.
+- Kode di sekitarnya konsisten memakai gaya lain.
+- Kamu sedang memperbaiki bug. Perapian besar lebih baik dikirim terpisah.
+
+## Contoh minimal
+
+Dua fungsi ini menghitung ongkos kirim dengan hasil yang sama. Mana yang lebih cepat kamu pahami? Simpan sebagai `ongkir.py`:
+
+```python title="ongkir.py"
+# Sebelum
+def f(b, a):
+    if b > 0:
+        if not a:
+            if b >= 10:
+                return b * 9000 * 80 // 100
+            else:
+                return b * 9000
+        else:
+            return 0
+    else:
+        raise ValueError("salah")
+
+
+# Sesudah
+TARIF_PER_KG = 9000
+BATAS_DISKON_KG = 10
+DISKON_PERSEN = 20
+
+
+def hitung_ongkir(berat_kg, anggota):
+    if berat_kg <= 0:
+        raise ValueError("Berat harus lebih dari 0 kg")
+    if anggota:
+        return 0
+
+    ongkir = berat_kg * TARIF_PER_KG
+    if berat_kg >= BATAS_DISKON_KG:
+        ongkir = ongkir * (100 - DISKON_PERSEN) // 100
+    return ongkir
+
+
+for berat, anggota in [(2, False), (12, False), (3, True)]:
+    print(f(berat, anggota), hitung_ongkir(berat, anggota))
+```
+
+Jalankan dengan `python ongkir.py`:
+
+```text
+18000 18000
+86400 86400
+0 0
+```
+
+Di versi kedua, nama menjelaskan isinya, angka punya nama, dan pesan galatnya jelas. Kasus khusus diselesaikan di awal supaya tidak bertingkat.
+
+## Konsep kunci
+
+- **Penamaan:** nama yang cukup panjang untuk menjelaskan isi atau tugasnya.
+- **Komentar:** paling berguna untuk menjelaskan alasan. Perbarui juga saat kodenya berubah.
+- **Style guide:** kesepakatan cara menulis kode dalam sebuah bahasa atau proyek.
+- **Magic value:** nilai yang muncul begitu saja di kode tanpa nama.
+- **Guard clause:** `return` lebih awal untuk kasus khusus, supaya percabangan tidak bersarang.
+- **Code smell:** tanda di permukaan yang mungkin menunjukkan masalah lebih dalam. Tidak selalu berarti salah.
+- **Refactoring:** merapikan struktur kode tanpa mengubah perilakunya.
+- **Cyclomatic complexity:** ukuran kerumitan yang dihitung dari banyaknya keputusan di dalam kode.
+- **Coupling:** seberapa bergantung satu bagian ke bagian lain.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu paham variabel, percabangan, dan fungsi di satu bahasa, misalnya [Python](/languages/python/).
+
+Sesudah ini, belajar menulis tes lewat [testing pyramid](/testing/testing-pyramid/). Dengan tes, kamu bisa merapikan kode sambil memastikan perilaku yang dites tidak berubah. Baru lanjut ke refactoring.
+
+## Alternatif
+
+Tiga hal ini berdekatan dengan clean code, tetapi tidak sama:
+
+- **Refactoring:** teknik mengubah kode yang sudah ada, sedikit demi sedikit.
+- **Style guide:** aturan konkret untuk satu bahasa atau proyek, seperti PEP 8.
+- **Formatter:** alat yang merapikan tata letak kode, misalnya tanda kutip dan indentasi.
+
+## Sumber resmi
+
+- [Buku Clean Code, edisi 1](https://www.pearson.com/en-us/subject-catalog/p/clean-code/P200000009088/9780132350884)
+- [Buku Clean Code, edisi 2](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239/9780135398548)
+- [PEP 8: panduan gaya Python](https://peps.python.org/pep-0008/)
+- [Tutorial Python: gaya penulisan](https://docs.python.org/3/tutorial/controlflow.html)
+- [Google: yang diperiksa saat code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
+- [Google: perubahan kecil](https://google.github.io/eng-practices/review/developer/small-cls.html)
+- [Microsoft: konvensi kode C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
+- [Microsoft: metrik kode](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-values)
+- [Microsoft: cyclomatic complexity](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-cyclomatic-complexity)
+- [ESLint: aturan complexity](https://eslint.org/docs/latest/rules/complexity)
+- [Ruff formatter](https://docs.astral.sh/ruff/formatter/)
+- [Ruff: magic value](https://docs.astral.sh/ruff/rules/magic-value-comparison/)
+- [Refactoring](https://refactoring.com/)
+- [Guard clause](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html)
+- [Martin Fowler: code smell](https://martinfowler.com/bliki/CodeSmell.html)
+- [Martin Fowler: definisi refactoring](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
+- [Martin Fowler: biaya kualitas](https://martinfowler.com/articles/is-quality-worth-cost.html)

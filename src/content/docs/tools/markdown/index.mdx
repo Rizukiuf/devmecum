@@ -1,0 +1,156 @@
+---
+title: Markdown
+description: Pengenalan Markdown, cara menulis dokumen terstruktur dengan teks biasa, dari README sampai isi situs web.
+tech: markdown
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://commonmark.org/
+  - https://commonmark.org/help/
+  - https://spec.commonmark.org/
+  - https://spec.commonmark.org/0.31.2/
+  - https://github.com/commonmark/commonmark-spec
+  - https://github.com/commonmark/commonmark.js
+  - https://github.github.com/gfm/
+  - https://www.rfc-editor.org/rfc/rfc7763.html
+  - https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  - https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+  - https://docs.astro.build/en/guides/markdown-content/
+  - https://code.visualstudio.com/docs/languages/markdown
+  - https://mdxjs.com/docs/what-is-mdx/
+  - https://docs.asciidoctor.org/asciidoc/latest/asciidoc-vs-markdown/
+  - https://docutils.sourceforge.io/rst.html
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [dokumentasi, teks, commonmark]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu ingin membuat judul, daftar, dan tautan tanpa membuka pengolah kata. Dengan Markdown, cukup teks biasa dan beberapa tanda: `#` untuk judul, `-` untuk daftar, `**` untuk huruf tebal. Berkasnya tetap enak dibaca walaupun belum diubah menjadi halaman web.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **README:** halaman perkenalan sebuah proyek. GitHub menampilkannya otomatis di halaman <Term id="repository">repositori</Term>.
+- **Isi situs statis:** misalnya di Astro, berkas Markdown di `src/pages/` langsung menjadi halaman.
+- **Tulisan panjang:** ada juga yang memakainya untuk buku dan artikel.
+
+Discourse, GitLab, Reddit, dan Stack Overflow termasuk yang mengadopsi CommonMark, spesifikasi Markdown yang dibakukan.
+
+## Popularitas dan status
+
+- **Pemakaian:** 34,8% responden Stack Overflow Developer Survey 2025 memilih berkas Markdown sebagai alat dokumentasi dan kolaborasi yang rutin mereka pakai.
+- **Asal:** John Gruber membuatnya pada 2004 dengan bantuan Aaron Swartz.
+- **Spesifikasi:** CommonMark terbaru bernomor 0.31.2, terbit 28 Januari 2024.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Mudah dibaca dalam bentuk mentahnya. Itu memang tujuan utama rancangannya.
+- Tidak ada galat sintaks. Teks apa pun tetap dokumen CommonMark yang sah.
+- VS Code bisa menampilkan pratinjaunya tanpa ekstensi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Aturan aslinya ambigu, jadi satu dokumen bisa tampil berbeda di aplikasi lain. CommonMark dibuat untuk membereskan ini.
+- Tabel dan daftar tugas bukan bagian CommonMark, melainkan tambahan dari GitHub.
+- HTML di dalamnya ikut diteruskan ke hasil. Kalau tulisannya dari orang lain, bersihkan dulu HTML hasilnya supaya tidak membawa skrip berbahaya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Markdown cocok untuk README, dokumentasi, dan isi situs statis.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh kotak peringatan atau potongan dokumen yang disisipkan dari berkas lain. AsciiDoc punya keduanya.
+- Kamu ingin menaruh komponen interaktif di tengah tulisan. MDX menggabungkan Markdown dengan JSX.
+
+## Contoh minimal
+
+Simpan sebagai `catatan.md`:
+
+```markdown title="catatan.md"
+# Catatan belajar
+
+Hari ini belajar **Markdown**. Panduannya ada di
+[CommonMark](https://commonmark.org/help/).
+
+- Judul diawali `#`
+- Daftar diawali `-`
+```
+
+Untuk melihat HTML-nya, pakai `commonmark`, program rujukan dari proyek CommonMark. Kamu perlu Node.js:
+
+```bash
+npm install commonmark
+npx commonmark catatan.md
+```
+
+```html
+<h1>Catatan belajar</h1>
+<p>Hari ini belajar <strong>Markdown</strong>. Panduannya ada di
+<a href="https://commonmark.org/help/">CommonMark</a>.</p>
+<ul>
+<li>Judul diawali <code>#</code></li>
+<li>Daftar diawali <code>-</code></li>
+</ul>
+```
+
+Perhatikan paragrafnya: ganti baris di berkas tidak menjadi baris baru di hasil. Untuk memulai paragraf lain, beri satu baris kosong.
+
+## Konsep kunci
+
+- **CommonMark:** spesifikasi Markdown yang dibuat supaya tidak ambigu, lengkap dengan contoh yang bisa dijadikan tes.
+- **GitHub Flavored Markdown (GFM):** CommonMark ditambah tabel, daftar tugas, dan coretan.
+- **Heading:** judul dengan satu sampai enam tanda `#`.
+- **Blok kode:** potongan kode di antara dua baris berisi tiga backtick. Nama bahasanya ditulis di baris pembuka.
+- **Hard line break:** ganti baris yang dipaksakan, dengan dua spasi atau garis miring terbalik di akhir baris.
+- **Frontmatter:** blok data di awal berkas, misalnya judul dan deskripsi. Ini fitur alat seperti Astro, bukan bagian CommonMark.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada. CommonMark punya tutorial interaktif sepuluh menit yang bisa kamu coba sekarang.
+
+Sesudah itu, tulis README untuk proyekmu, lalu pelajari tambahan khas GitHub seperti daftar tugas dan catatan kaki.
+
+## Alternatif
+
+- **AsciiDoc:** tabel dan kotak peringatan tersedia tanpa HTML atau varian tambahan.
+- **reStructuredText:** markup teks biasa yang antara lain dipakai untuk dokumentasi di dalam program, misalnya docstring Python.
+- **MDX:** Markdown yang bisa memuat komponen JSX. Tanda `<` dan `{` harus ditulis khusus di sana.
+
+## Sumber resmi
+
+- [CommonMark](https://commonmark.org/)
+- [Bantuan dan tutorial CommonMark](https://commonmark.org/help/)
+- [Daftar versi CommonMark](https://spec.commonmark.org/)
+- [Spesifikasi CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/)
+- [Repositori spesifikasi CommonMark](https://github.com/commonmark/commonmark-spec)
+- [commonmark.js](https://github.com/commonmark/commonmark.js)
+- [Spesifikasi GitHub Flavored Markdown](https://github.github.com/gfm/)
+- [RFC 7763: text/markdown](https://www.rfc-editor.org/rfc/rfc7763.html)
+- [GitHub: tentang README](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+- [GitHub: sintaks dasar](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+- [Markdown di Astro](https://docs.astro.build/en/guides/markdown-content/)
+- [Markdown di VS Code](https://code.visualstudio.com/docs/languages/markdown)
+- [Apa itu MDX](https://mdxjs.com/docs/what-is-mdx/)
+- [AsciiDoc dan Markdown](https://docs.asciidoctor.org/asciidoc/latest/asciidoc-vs-markdown/)
+- [reStructuredText](https://docutils.sourceforge.io/rst.html)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
