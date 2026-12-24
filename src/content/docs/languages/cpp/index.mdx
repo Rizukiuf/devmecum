@@ -1,0 +1,196 @@
+---
+title: C++
+description: Pengenalan C++, bahasa berstandar ISO untuk game, perangkat lunak sistem, dan program yang butuh kendali ketat atas memori.
+tech: cpp
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://isocpp.org/std/the-standard
+  - https://github.com/cplusplus/draft/blob/main/source/intro.tex
+  - https://isocpp.org/wiki/faq/big-picture
+  - https://isocpp.org/wiki/faq/how-to-learn-cpp
+  - https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
+  - https://www.stroustrup.com/bs_faq.html
+  - https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/n5069.pdf
+  - https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp
+  - https://learn.microsoft.com/en-us/cpp/cpp/object-lifetime-and-resource-management-modern-cpp
+  - https://learn.microsoft.com/en-us/cpp/cpp/header-files-cpp
+  - https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp
+  - https://learn.microsoft.com/en-us/cpp/cpp/references-cpp
+  - https://learn.microsoft.com/en-us/cpp/cpp/destructors-cpp
+  - https://learn.microsoft.com/en-us/cpp/cpp/templates-cpp
+  - https://code.visualstudio.com/docs/cpp/config-linux
+  - https://code.visualstudio.com/docs/cpp/config-clang-mac
+  - https://code.visualstudio.com/docs/cpp/config-mingw
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview
+  - https://gcc.gnu.org/projects/cxx-status.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Invoking-G_002b_002b.html
+  - https://clang.llvm.org/cxx_status.html
+  - https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine
+  - https://docs.godotengine.org/en/stable/about/faq.html
+  - https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md
+  - https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [sistem, berkinerja-tinggi, iso, game]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bagaimana kalau programmu harus cepat, hemat memori, tetapi kodenya tetap rapi? C++ memberi akses ke memori dan perangkat keras, sambil menyediakan class, pustaka siap pakai, dan fitur tingkat tinggi lain. Bahasanya berawal dari C dan diatur oleh standar ISO, bukan oleh satu perusahaan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Game:** logika permainan di Unreal Engine bisa ditulis dengan C++.
+- **Perangkat lunak sistem:** misalnya driver dan perangkat embedded.
+- **Proyek lain:** Chromium, misalnya, punya panduan gaya C++ sendiri.
+
+## Popularitas dan status
+
+- **Pemakaian:** 24,3% responden Stack Overflow Developer Survey 2026, peringkat kesepuluh.
+- **Standar terbaru yang sudah terbit:** C++23. Nama resminya ISO/IEC 14882:2024, karena baru terbit pada 2024 walau isinya selesai pada 2023.
+- **Berikutnya:** C++26, yang masih dalam proses pengesahan per November 2026.
+
+Bjarne Stroustrup memulainya pada 1979 dengan nama "C with Classes".
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Memori dan berkas dilepas otomatis begitu objek pemiliknya keluar dari cakupan. Ini terjadi tanpa garbage collector, di titik yang pasti.
+- Fitur yang tidak kamu pakai dirancang agar tidak membebani program.
+- Pustaka standarnya menyediakan struktur data dan algoritma siap pakai.
+- Hampir semua fitur C tetap ada di C++.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Akses di luar batas array tidak selalu diperiksa, dan akibatnya tidak bisa ditebak.
+- Bahasanya besar. FAQ resminya memperkirakan 6 sampai 12 bulan untuk mahir di banyak bagiannya.
+- Cara lama dari C, seperti pointer mentah, masih diizinkan dan bisa mengundang bug.
+- Dukungan standar baru berbeda antar kompilator. GCC masih menandai C++23 sebagai eksperimental, dan Clang baru mendukung sebagian.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** program yang harus cepat, hemat memori, atau dekat dengan perangkat keras.
+- **Cocok:** proyek yang engine-nya memakai C++, seperti Unreal Engine.
+- **Pertimbangkan C#:** kalau ingin memori diurus otomatis oleh runtime.
+- **Pertimbangkan Rust:** kalau ingin kompilator menolak kode yang melanggar aturan kepemilikan memori.
+
+## Contoh minimal
+
+Siapkan kompilatornya dulu:
+
+- **Ubuntu:** `sudo apt-get install build-essential`
+- **macOS:** `xcode-select --install`
+- **Windows:** pasang GCC lewat MSYS2
+
+Simpan ini sebagai `warung.cpp`:
+
+```cpp title="warung.cpp" {11,16}
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Menu {
+    std::string nama;
+    int harga;
+};
+
+int main() {
+    std::vector<Menu> pesanan{{"Soto ayam", 15000}, {"Es teh", 4000}};
+    pesanan.push_back({"Kerupuk", 2000});
+
+    int total = 0;
+
+    for (const auto& menu : pesanan) {
+        std::cout << menu.nama << ": Rp" << menu.harga << '\n';
+        total += menu.harga;
+    }
+
+    std::cout << "Total: Rp" << total << '\n';
+}
+```
+
+Kompilasi, lalu jalankan:
+
+```sh
+g++ -std=c++20 warung.cpp -o warung
+./warung
+```
+
+```text
+Soto ayam: Rp15000
+Es teh: Rp4000
+Kerupuk: Rp2000
+Total: Rp21000
+```
+
+`std::vector` adalah daftar yang ukurannya bisa bertambah, dan memorinya dilepas sendiri saat `main` selesai. Tanda `&` di perulangan membuat `menu` merujuk ke data aslinya, jadi tidak ada yang disalin.
+
+## Konsep kunci
+
+- **Header:** berkas berisi deklarasi, disisipkan ke berkas lain dengan `#include`.
+- **Kompilator dan linker:** tiap berkas `.cpp` dikompilasi terpisah, lalu linker menggabungkan hasilnya.
+- **Pointer:** variabel yang menyimpan alamat memori.
+- **Reference:** nama lain untuk objek yang sudah ada. Isinya tidak bisa kosong.
+- **Destructor:** fungsi yang dipanggil otomatis saat sebuah objek berakhir.
+- **RAII:** pola yang menitipkan memori, berkas, atau koneksi ke sebuah objek, lalu dilepas oleh destructor-nya.
+- **Smart pointer:** pembungkus pointer yang mengurus pelepasan memori, misalnya `std::unique_ptr`.
+- **Template:** cetakan untuk membuat fungsi atau class bagi berbagai tipe.
+- **Undefined behavior:** keadaan yang hasilnya tidak dijamin sama sekali oleh standar.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu tidak harus belajar C dulu. FAQ resminya menyarankan langsung ke C++, dan memakai pustaka standar sejak awal.
+
+Sesudah menguasai dasarnya, baca C++ Core Guidelines untuk kebiasaan menulis C++ modern. Lalu pilih bidangmu, misalnya game atau embedded.
+
+## Alternatif
+
+- **[C](/languages/c/):** asal-usul C++. Hampir semua isinya dipertahankan, lalu C++ menambahkan class dan generic programming.
+- **Rust:** juga tanpa garbage collector, tetapi aturan kepemilikan memorinya diperiksa kompilator.
+- **[C#](/languages/csharp/):** sintaksnya sekeluarga, sedangkan memorinya diurus otomatis oleh .NET.
+
+## Sumber resmi
+
+- [Standar C++](https://isocpp.org/std/the-standard)
+- [Draf standar C++: istilah](https://github.com/cplusplus/draft/blob/main/source/intro.tex)
+- [FAQ C++: gambaran besar](https://isocpp.org/wiki/faq/big-picture)
+- [FAQ C++: cara belajar](https://isocpp.org/wiki/faq/how-to-learn-cpp)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+- [Tanya jawab Bjarne Stroustrup](https://www.stroustrup.com/bs_faq.html)
+- [Laporan rapat komite C++, November 2026](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/n5069.pdf)
+- [Microsoft: C++ modern](https://learn.microsoft.com/en-us/cpp/cpp/welcome-back-to-cpp-modern-cpp)
+- [Microsoft: umur objek dan RAII](https://learn.microsoft.com/en-us/cpp/cpp/object-lifetime-and-resource-management-modern-cpp)
+- [Microsoft: header](https://learn.microsoft.com/en-us/cpp/cpp/header-files-cpp)
+- [Microsoft: pointer](https://learn.microsoft.com/en-us/cpp/cpp/pointers-cpp)
+- [Microsoft: reference](https://learn.microsoft.com/en-us/cpp/cpp/references-cpp)
+- [Microsoft: destructor](https://learn.microsoft.com/en-us/cpp/cpp/destructors-cpp)
+- [Microsoft: template](https://learn.microsoft.com/en-us/cpp/cpp/templates-cpp)
+- [VS Code: C dan C++ di Linux](https://code.visualstudio.com/docs/cpp/config-linux)
+- [VS Code: Clang di macOS](https://code.visualstudio.com/docs/cpp/config-clang-mac)
+- [VS Code: GCC lewat MSYS2](https://code.visualstudio.com/docs/cpp/config-mingw)
+- [Tur C#](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview)
+- [GCC: dukungan standar C++](https://gcc.gnu.org/projects/cxx-status.html)
+- [GCC: perintah `g++`](https://gcc.gnu.org/onlinedocs/gcc/Invoking-G_002b_002b.html)
+- [Clang: dukungan standar C++](https://clang.llvm.org/cxx_status.html)
+- [C++ di Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine)
+- [Tanya jawab Godot](https://docs.godotengine.org/en/stable/about/faq.html)
+- [Panduan gaya C++ Chromium](https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md)
+- [Buku Rust: ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
