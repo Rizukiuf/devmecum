@@ -6,7 +6,7 @@ template: B
 license: MIT
 website: https://openai.github.io/openai-agents-python/
 docs: https://openai.github.io/openai-agents-python/
-latestVersion: "0.29.0" # dari PyPI openai-agents per 24 Desember 2026
+latestVersion: "0.30.0" # dari PyPI openai-agents per 25 Desember 2026
 versionSource: { kind: pypi, name: openai-agents }
 requires: [openai-api, ai-agents]
 alternatives: [claude-agent-sdk, langgraph, pydantic-ai]
