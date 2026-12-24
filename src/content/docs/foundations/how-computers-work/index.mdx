@@ -1,0 +1,146 @@
+---
+title: Cara kerja komputer
+description: Pengenalan cara kerja komputer, dari CPU yang menjalankan instruksi sampai cache, RAM, dan penyimpanan, serta pengaruhnya pada kecepatan program.
+tech: how-computers-work
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.arm.com/glossary/cpu
+  - https://www.arm.com/glossary/isa
+  - https://learn.arm.com/learning-paths/cross-platform/memory-latency/what-is-latency/
+  - https://www.intel.com/content/www/us/en/tech-tips-and-tricks/computer-ram.html
+  - https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html
+  - https://www.intel.com/content/www/us/en/products/docs/processors/cpu-vs-gpu.html
+  - https://docs.kernel.org/admin-guide/mm/concepts.html
+  - https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html
+  - https://docs.python.org/3/library/functions.html
+  - https://docs.python.org/3/tutorial/floatingpoint.html
+  - https://www.computerhistory.org/timeline/1945/
+codeTested: true
+tags: [arsitektur, perangkat-keras, cpu, memori]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Apa yang terjadi sesudah kamu menekan tombol "Run"? Program dan datanya dimuat ke memori, lalu CPU mengerjakan instruksinya sedikit demi sedikit: ambil, kenali, jalankan, simpan hasilnya, ulangi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Kamu bisa menulis program tanpa tahu isi CPU. Pengetahuan ini mulai terasa gunanya saat ada yang janggal:
+
+- **Program lambat padahal rumusnya sederhana.** Bisa jadi waktunya habis menunggu data dari memori.
+- **Komputer melambat saat banyak aplikasi terbuka.** Kalau RAM kurang, data harus bolak-balik ke penyimpanan yang lebih lambat.
+- **`0.1 + 0.1 + 0.1 == 0.3` menghasilkan `False` di Python.** Kebanyakan pecahan desimal tidak bisa disimpan persis dalam biner.
+
+## Popularitas dan status
+
+Gagasan menyimpan instruksi program secara elektronik, sama seperti datanya, diuraikan John von Neumann pada 1945. Perangkat kerasnya sendiri terus berkembang. Sementara itu, ada juga set instruksi yang terbuka: RISC-V bebas dipakai kampus maupun industri.
+
+## Keunggulan dan kelemahan
+
+Yang dinilai di sini adalah model sederhana "CPU mengambil instruksi dari memori, lalu menjalankannya".
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Membantu menebak penyebab program lambat, karena cache jauh lebih cepat diakses daripada RAM.
+- Berlaku lintas chip. Prosesor dengan set instruksi yang sama bisa menjalankan program biner yang sama, walau rancangan dalamnya berbeda.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Terlalu sederhana untuk prosesor modern, yang bisa menyelesaikan lebih dari satu instruksi dalam satu cycle.
+- Angka kecepatannya cepat usang. Yang lebih awet adalah selisih besarnya: cache, lalu RAM, lalu SSD.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Pakai pengetahuan ini saat:
+
+- Mencari penyebab program yang lambat mengolah data besar.
+- Memilih prosesor. CPU punya core yang lebih sedikit tetapi kuat, sedangkan GPU punya banyak core kecil untuk pekerjaan paralel.
+
+Tidak perlu sejauh itu saat:
+
+- Mengatur alamat memori fisik. Sistem operasi sudah menyembunyikannya lewat virtual memory.
+- Membandingkan dua CPU hanya dari GHz. Chip baru dengan clock lebih rendah bisa mengalahkan chip lama yang clock-nya lebih tinggi.
+
+## Contoh minimal
+
+Program ini menunjukkan dua hal: huruf disimpan sebagai angka, dan jarak ke data sangat menentukan waktu tunggu. Angka waktunya contoh dari Arm, jadi anggap sebagai gambaran, bukan ukuran komputermu. Simpan sebagai `komputer.py`:
+
+```python title="komputer.py"
+# 1. Huruf adalah angka, dan angka adalah deretan bit
+for huruf in "Hai":
+    print(huruf, ord(huruf), format(ord(huruf), "08b"))
+
+# 2. Waktu akses dalam nanodetik, diperlambat dua miliar kali
+#    supaya satu akses cache L1 terasa seperti satu detik
+waktu_akses = {"Cache L1": 0.5, "RAM": 100, "SSD": 150_000}
+for tempat, nanodetik in waktu_akses.items():
+    detik = nanodetik / waktu_akses["Cache L1"]
+    print(f"{tempat}: {detik:.0f} detik ({detik / 86400:.1f} hari)")
+```
+
+Jalankan dengan `python komputer.py`:
+
+```text
+H 72 01001000
+a 97 01100001
+i 105 01101001
+Cache L1: 1 detik (0.0 hari)
+RAM: 200 detik (0.0 hari)
+SSD: 300000 detik (3.5 hari)
+```
+
+Kalau mengambil data dari cache terasa satu detik, mengambilnya dari RAM butuh tiga menit lebih, dan dari SSD tiga hari lebih.
+
+## Konsep kunci
+
+- **CPU:** bagian yang menjalankan instruksi program.
+- **Control unit:** bagian CPU yang membaca instruksi dan mengatur bagian lainnya.
+- **ALU:** bagian CPU yang mengerjakan hitungan dan operasi logika.
+- **Register:** tempat simpan sementara yang sangat cepat di dalam CPU.
+- **Cache:** memori di dekat CPU yang jauh lebih cepat diakses daripada RAM.
+- **RAM:** tempat data yang sedang dipakai. Isinya hilang saat komputer dimatikan.
+- **Penyimpanan:** SSD atau hard disk untuk data jangka panjang. Lebih lambat dari RAM, tetapi muatannya lebih besar.
+- **Clock:** sinyal yang menyelaraskan kerja CPU. Satu GHz berarti satu miliar cycle per detik.
+- **Instruction set architecture (ISA):** kesepakatan antara perangkat keras dan perangkat lunak tentang instruksi yang dikenal CPU.
+- **Virtual memory:** tiap program memakai alamat virtual, lalu CPU menerjemahkannya ke alamat fisik.
+
+## Prasyarat dan langkah berikutnya
+
+Topik ini bisa jadi titik awal belajarmu. Sesudah ini, lanjut ke sistem operasi.
+
+## Alternatif
+
+Bandingkan dua jenis prosesor ini:
+
+- **CPU:** serbaguna, dan cocok untuk tugas yang harus cepat ditanggapi.
+- **GPU:** cocok untuk pekerjaan yang bisa dipecah dan dikerjakan bersamaan.
+
+## Sumber resmi
+
+- [Arm: apa itu CPU](https://www.arm.com/glossary/cpu)
+- [Arm: apa itu ISA](https://www.arm.com/glossary/isa)
+- [Arm: apa itu latency](https://learn.arm.com/learning-paths/cross-platform/memory-latency/what-is-latency/)
+- [Intel: RAM](https://www.intel.com/content/www/us/en/tech-tips-and-tricks/computer-ram.html)
+- [Intel: clock CPU](https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html)
+- [Intel: CPU dan GPU](https://www.intel.com/content/www/us/en/products/docs/processors/cpu-vs-gpu.html)
+- [Kernel Linux: konsep memori](https://docs.kernel.org/admin-guide/mm/concepts.html)
+- [Pengantar ISA RISC-V](https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html)
+- [Python: fungsi bawaan](https://docs.python.org/3/library/functions.html)
+- [Python: bilangan pecahan](https://docs.python.org/3/tutorial/floatingpoint.html)
+- [Computer History Museum: 1945](https://www.computerhistory.org/timeline/1945/)
