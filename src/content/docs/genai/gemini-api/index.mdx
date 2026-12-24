@@ -1,0 +1,184 @@
+---
+title: Gemini API
+description: Pengenalan Gemini API, layanan Google untuk memakai model Gemini di aplikasimu sendiri.
+tech: gemini-api
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://docs.python.org/3/using/cmdline.html
+  - https://aistudio.google.com/docs
+  - https://aistudio.google.com/docs/get-started
+  - https://aistudio.google.com/docs/interactions-overview
+  - https://aistudio.google.com/docs/models
+  - https://aistudio.google.com/docs/models/gemini-helium
+  - https://aistudio.google.com/docs/choosing-a-model
+  - https://aistudio.google.com/docs/pricing
+  - https://aistudio.google.com/docs/changelog
+  - https://aistudio.google.com/docs/deprecations
+  - https://aistudio.google.com/docs/terms
+  - https://aistudio.google.com/docs/api-key
+  - https://aistudio.google.com/docs/rate-limits
+  - https://aistudio.google.com/docs/tokens
+  - https://aistudio.google.com/docs/libraries
+  - https://aistudio.google.com/docs/ai-studio
+  - https://aistudio.google.com/docs/video-understanding
+  - https://aistudio.google.com/docs/structured-output
+  - https://aistudio.google.com/docs/function-calling
+  - https://aistudio.google.com/docs/google-search
+  - https://aistudio.google.com/docs/migrate-to-cloud
+  - https://platform.claude.com/docs/en/models/overview
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://developers.openai.com/api/docs/models
+  - https://survey.stackoverflow.co/2026/technology/data/llm
+codeTested: false
+tags: [llm, api, google, gemini]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Punya rekaman rapat atau video yang ingin diringkas otomatis? Gemini API memberi aplikasimu akses ke model Gemini buatan Google, yang bisa menerima teks, gambar, audio, video, dan dokumen. Kamu mengirim permintaan lewat HTTP dan menerima jawabannya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Memahami media:** menjawab pertanyaan tentang isi video, audio, gambar, atau PDF.
+- **Mengambil data:** mengubah teks bebas menjadi JSON yang rapi.
+- **Menghubungkan ke sistem lain:** model meminta function di aplikasimu dijalankan, misalnya untuk menjadwalkan rapat.
+- **Membuat media:** gambar, video, dan musik lewat model khusus.
+
+Ketentuannya menyebut layanan ini untuk pemakaian profesional atau bisnis, dengan pengguna berusia minimal 18 tahun.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** 54,5% dari 11.895 penjawab memakai model Google untuk pekerjaan. Yang ditanyakan modelnya, bukan pemakaian API secara langsung.
+- **Masih aktif dikembangkan?** Ya. Model `gemini-helium` tersedia untuk umum sejak 18 Desember 2026.
+- **Asal:** catatan rilisnya dimulai pada 13 Desember 2023.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Ada tingkat gratis untuk sebagian model. Claude API tidak menyediakannya.
+- Satu model bisa menerima video dan audio langsung, selain teks dan gambar.
+- Bisa dicoba di browser lewat Google AI Studio, lalu prompt-nya diekspor menjadi kode.
+- Jawaban bisa didasarkan pada hasil Google Search, lengkap dengan sumbernya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Di tingkat gratis, isi yang kamu kirim dipakai Google untuk mengembangkan produknya dan bisa dibaca peninjau manusia.
+- Percakapan disimpan di server secara bawaan. Matikan dengan `store=false`.
+- Model bisa cepat berganti. `gemini-4-argon` dirilis Oktober 2026 dan sudah dinyatakan usang pada Desember 2026.
+- Jawabannya kadang tidak akurat, dan ketentuannya sendiri mengakui itu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Gemini API cocok untuk:
+
+- Aplikasi yang mengolah video, audio, atau dokumen panjang.
+- Mencoba ide tanpa memasang apa pun, lewat AI Studio.
+
+Pertimbangkan yang lain kalau:
+
+- Datanya rahasia dan kamu hanya memakai tingkat gratis.
+- Aplikasinya untuk pengguna di bawah 18 tahun atau untuk saran medis. Ketentuannya melarang itu.
+- Kamu butuh kontrol tingkat perusahaan. Google mengarahkannya ke Gemini di Google Cloud.
+
+## Contoh minimal
+
+:::caution
+Contoh ini butuh API key dari Google AI Studio. Model di bawah tersedia di tingkat gratis, tetapi proyek yang penagihannya aktif bisa dikenai biaya. Jangan mengirim data pribadi.
+:::
+
+Pasang SDK-nya dengan `pip install -U google-genai`, simpan API key di environment variable `GEMINI_API_KEY`, lalu simpan kode ini sebagai `tanya.py`:
+
+```python title="tanya.py"
+from google import genai
+
+client = genai.Client()
+
+interaksi = client.interactions.create(
+    model="gemini-helium",
+    input="Jelaskan apa itu API dalam satu kalimat.",
+)
+print(interaksi.output_text)
+```
+
+Jalankan dengan `python tanya.py`.
+
+Di tingkat berbayar, biayanya dihitung dari jumlah token. Misalnya 1.000 token masuk dan 500 token keluar, dengan tarif `gemini-helium` per 25 Desember 2026 sebesar US$1,50 dan US$7,50 per 1 juta token:
+
+```text
+masuk : 1.000 × 1,50 / 1.000.000 = US$0,0015
+keluar:   500 × 7,50 / 1.000.000 = US$0,00375
+total                            = US$0,00525
+```
+
+## Konsep kunci
+
+- **API key:** kunci yang menghubungkan permintaan ke proyekmu. Perlakukan seperti kata sandi.
+- **Token:** satuan yang diproses model dan menjadi dasar tagihan.
+- **Interactions API:** cara yang disarankan untuk proyek baru.
+- **`generateContent`:** cara lama yang masih didukung penuh.
+- **Interaction:** satu giliran lengkap dalam percakapan.
+- **Structured output:** jawaban mengikuti skema JSON yang kamu berikan.
+- **Function calling:** model memilih function dan argumennya, aplikasimu yang menjalankan.
+- **Grounding:** jawaban didasarkan pada hasil pencarian dan menyertakan sumbernya.
+- **Thinking level:** pengatur seberapa dalam model bernalar.
+- **Rate limit:** batas pemakaian, dihitung per proyek dan bukan per API key.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [cara kerja LLM](/genai/how-llms-work/), terutama token dan <Term id="context-window">context window</Term>. Kamu juga perlu mengenal [REST API](/web-backend/rest-api-design/).
+
+Sesudah panggilan pertama, coba kirim sebuah gambar atau PDF, lalu minta jawabannya dalam bentuk JSON. Sebelum aplikasimu dipakai orang, pindahkan API key ke tempat penyimpanan rahasia dan pasang peringatan tagihan.
+
+:::tip
+Menemukan contoh lama yang memakai pustaka `google-generativeai`? Pustaka itu sudah usang sejak 30 November 2025. Yang sekarang dipakai `google-genai`.
+:::
+
+## Alternatif
+
+- **[OpenAI API](/genai/openai-api/):** juga punya model gambar dan suara.
+- **[Claude API](/genai/claude-api/):** menerima teks dan gambar, dan keluarannya teks. Tidak ada tingkat gratis.
+
+## Sumber resmi
+
+- [Dokumentasi Gemini API](https://aistudio.google.com/docs)
+- [Mulai cepat](https://aistudio.google.com/docs/get-started)
+- [Interactions API](https://aistudio.google.com/docs/interactions-overview)
+- [Daftar model](https://aistudio.google.com/docs/models)
+- [Model gemini-helium](https://aistudio.google.com/docs/models/gemini-helium)
+- [Memilih model](https://aistudio.google.com/docs/choosing-a-model)
+- [Harga](https://aistudio.google.com/docs/pricing)
+- [Catatan rilis](https://aistudio.google.com/docs/changelog)
+- [Model yang dihentikan](https://aistudio.google.com/docs/deprecations)
+- [Ketentuan layanan](https://aistudio.google.com/docs/terms)
+- [API key](https://aistudio.google.com/docs/api-key)
+- [Rate limit](https://aistudio.google.com/docs/rate-limits)
+- [Token](https://aistudio.google.com/docs/tokens)
+- [Daftar pustaka](https://aistudio.google.com/docs/libraries)
+- [Google AI Studio](https://aistudio.google.com/docs/ai-studio)
+- [Memahami video](https://aistudio.google.com/docs/video-understanding)
+- [Structured output](https://aistudio.google.com/docs/structured-output)
+- [Function calling](https://aistudio.google.com/docs/function-calling)
+- [Grounding dengan Google Search](https://aistudio.google.com/docs/google-search)
+- [Pindah ke Google Cloud](https://aistudio.google.com/docs/migrate-to-cloud)
+- [Model Claude](https://platform.claude.com/docs/en/models/overview)
+- [Harga Claude API](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Model OpenAI](https://developers.openai.com/api/docs/models)
+- [Stack Overflow Developer Survey 2026: model AI](https://survey.stackoverflow.co/2026/technology/data/llm)
