@@ -1,0 +1,166 @@
+---
+title: Desain REST API
+description: Pengenalan desain REST API, cara menyusun API di atas HTTP dengan resource, metode, dan kode status yang mudah ditebak.
+tech: rest-api-design
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://ics.uci.edu/~fielding/pubs/dissertation/top.htm
+  - https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+  - https://www.rfc-editor.org/rfc/rfc9110.html
+  - https://www.rfc-editor.org/rfc/rfc9205.html
+  - https://www.rfc-editor.org/rfc/rfc9457.html
+  - https://www.rfc-editor.org/rfc/rfc5789.html
+  - https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api
+  - https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api
+  - https://docs.github.com/en/rest/about-the-rest-api/api-versions
+  - https://docs.github.com/en/rest/about-the-rest-api/comparing-githubs-rest-api-and-graphql-api
+  - https://docs.stripe.com/api
+  - https://graphql.org/learn/serving-over-http/
+  - https://graphql.org/learn/caching/
+  - https://grpc.io/docs/what-is-grpc/core-concepts/
+  - https://spec.openapis.org/oas/latest.html
+  - https://www.postman.com/state-of-api/2025/
+codeTested: true
+tags: [api, http, backend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Setiap benda di aplikasimu diberi alamat, misalnya `/menu/1`. Mau membaca, mengubah, atau menghapusnya, alamatnya tetap sama dan yang berganti hanya metode HTTP-nya. Itulah gagasan dasar sebuah REST API.
+
+REST adalah singkatan dari Representational State Transfer. Ia gaya arsitektur, bukan pustaka yang bisa dipasang.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+REST API menghubungkan dua program lewat HTTP, misalnya aplikasi ponsel dengan server.
+
+- **GitHub:** issue di sebuah repositori ada di `/repos/{owner}/{repo}/issues`.
+- **Stripe:** API-nya disusun dengan gaya REST dan menjawab dalam JSON.
+
+## Popularitas dan status
+
+- **Pemakaian:** 93% responden survei Postman 2025 memakai REST. Postman adalah pembuat alat API, dan satu responden bisa menyebut beberapa jenis API.
+- **Asal:** diperkenalkan Roy Fielding dalam disertasinya pada tahun 2000.
+- **Standar:** HTTP, protokol yang dipakainya, dijelaskan di RFC 9110.
+
+Istilahnya dipakai longgar. Menurut RFC 9205, API di atas HTTP kadang disebut "REST API", kadang "HTTP API".
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Memakai HTTP, jadi klien, server, dan alat yang sudah ada bisa langsung dimanfaatkan.
+- Jawaban bisa disimpan di cache berdasarkan alamatnya.
+- Server tidak perlu mengingat permintaan sebelumnya. Setiap permintaan sudah lengkap, sehingga server lebih mudah diperbanyak.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Jawaban bisa memuat lebih banyak data daripada yang kamu butuhkan.
+- Data yang saling berkaitan kadang perlu beberapa permintaan. Dalam contoh GitHub, data yang sama butuh satu permintaan GraphQL atau sebelas permintaan REST.
+- Mengubah API yang sudah dipakai orang perlu pengaturan versi supaya aplikasi mereka tidak rusak.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** API yang isinya berupa data untuk dibaca, dibuat, diubah, dan dihapus.
+- **Cocok:** API untuk banyak pihak, karena verb dan konsep HTTP sudah dikenal banyak developer.
+- **Pertimbangkan GraphQL:** kalau klien perlu memilih sendiri data yang diterimanya.
+- **Pertimbangkan gRPC:** kalau butuh aliran data dua arah.
+
+## Contoh minimal
+
+Contoh ini butuh Node.js. Simpan sebagai `menu.mjs`. Bagian atas adalah servernya, bagian bawah mencoba memanggilnya:
+
+```js title="menu.mjs"
+import { createServer } from 'node:http';
+
+const menu = new Map([['1', { id: 1, nama: 'Soto ayam' }]]);
+
+const server = createServer((permintaan, jawaban) => {
+  const [, koleksi, id] = permintaan.url.split('/');
+  const data = koleksi === 'menu' ? menu.get(id) : undefined;
+
+  if (data && permintaan.method === 'DELETE') {
+    menu.delete(id);
+    jawaban.writeHead(204).end();
+    return;
+  }
+
+  jawaban.writeHead(data ? 200 : 404, { 'Content-Type': 'application/json' });
+  jawaban.end(JSON.stringify(data ?? { pesan: 'Tidak ditemukan' }));
+});
+
+server.listen(3000, '127.0.0.1', async () => {
+  for (const method of ['GET', 'DELETE', 'GET']) {
+    const hasil = await fetch('http://127.0.0.1:3000/menu/1', { method });
+    console.log(method, hasil.status, await hasil.text());
+  }
+  server.close();
+});
+```
+
+Jalankan dengan `node menu.mjs`:
+
+```text
+GET 200 {"id":1,"nama":"Soto ayam"}
+DELETE 204 
+GET 404 {"pesan":"Tidak ditemukan"}
+```
+
+Ketiga permintaan memakai alamat yang sama. Metodenya menentukan apa yang dilakukan, dan kode statusnya memberi tahu hasilnya: 200 berhasil, 204 berhasil tanpa isi, 404 tidak ditemukan.
+
+## Konsep kunci
+
+- **Resource:** benda yang diberi alamat, misalnya satu menu atau daftar menu.
+- **Representation:** wujud data yang dikirim, misalnya JSON.
+- **Metode:** `GET` membaca, `POST` membuat, `PUT` mengganti seluruhnya, `PATCH` mengubah sebagian, `DELETE` menghapus.
+- **Stateless:** setiap permintaan membawa semua keterangan yang diperlukan server.
+- **Idempotent:** diulang berapa kali pun, efeknya di server sama. `PUT` dan `DELETE` termasuk, `POST` tidak.
+- **Kode status:** 2xx berhasil, 4xx kesalahan di sisi klien, 5xx kegagalan di server.
+- **Pagination:** hasil yang banyak dibagi menjadi beberapa halaman.
+- **HATEOAS:** jawaban menyertakan tautan ke langkah berikutnya. Ini bagian dari syarat REST yang asli.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [HTTP](/foundations/http/) dan [JSON](/foundations/json/).
+
+Sesudah ini, pelajari cara menangani autentikasi, format galat dari RFC 9457, dan OpenAPI untuk mendokumentasikan API-mu.
+
+## Alternatif
+
+- **GraphQL:** biasanya hanya satu alamat, dan klien menulis sendiri data apa yang diminta.
+- **gRPC:** klien memanggil fungsi di server, dengan format data Protocol Buffers secara bawaan.
+
+## Sumber resmi
+
+- [Disertasi Roy Fielding](https://ics.uci.edu/~fielding/pubs/dissertation/top.htm)
+- [Disertasi Fielding, bab 5: REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
+- [RFC 9110: semantik HTTP](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9205: membangun protokol dengan HTTP](https://www.rfc-editor.org/rfc/rfc9205.html)
+- [RFC 9457: format galat untuk API](https://www.rfc-editor.org/rfc/rfc9457.html)
+- [RFC 5789: metode PATCH](https://www.rfc-editor.org/rfc/rfc5789.html)
+- [GitHub: memulai REST API](https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api)
+- [GitHub: pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api)
+- [GitHub: versi API](https://docs.github.com/en/rest/about-the-rest-api/api-versions)
+- [GitHub: membandingkan REST dan GraphQL](https://docs.github.com/en/rest/about-the-rest-api/comparing-githubs-rest-api-and-graphql-api)
+- [Stripe: referensi API](https://docs.stripe.com/api)
+- [GraphQL lewat HTTP](https://graphql.org/learn/serving-over-http/)
+- [GraphQL: cache](https://graphql.org/learn/caching/)
+- [gRPC: konsep inti](https://grpc.io/docs/what-is-grpc/core-concepts/)
+- [Spesifikasi OpenAPI](https://spec.openapis.org/oas/latest.html)
+- [Postman: State of the API 2025](https://www.postman.com/state-of-api/2025/)
