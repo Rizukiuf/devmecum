@@ -1,0 +1,192 @@
+---
+title: uv
+description: Pengenalan uv, satu alat untuk mengelola paket, proyek, dan versi Python.
+tech: uv
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.14"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://docs.astral.sh/uv/
+  - https://docs.astral.sh/uv/getting-started/installation/
+  - https://docs.astral.sh/uv/getting-started/features/
+  - https://docs.astral.sh/uv/guides/projects/
+  - https://docs.astral.sh/uv/guides/scripts/
+  - https://docs.astral.sh/uv/guides/tools/
+  - https://docs.astral.sh/uv/guides/install-python/
+  - https://docs.astral.sh/uv/guides/migration/pip-to-project/
+  - https://docs.astral.sh/uv/concepts/projects/init/
+  - https://docs.astral.sh/uv/concepts/projects/layout/
+  - https://docs.astral.sh/uv/concepts/projects/dependencies/
+  - https://docs.astral.sh/uv/concepts/resolution/
+  - https://docs.astral.sh/uv/pip/
+  - https://docs.astral.sh/uv/pip/compatibility/
+  - https://docs.astral.sh/uv/reference/policies/versioning/
+  - https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md
+  - https://github.com/astral-sh/uv/releases/tag/0.14.0
+  - https://pypi.org/pypi/uv/0.14.0/json
+  - https://astral.sh/blog/openai
+  - https://openai.com/index/openai-to-acquire-astral/
+  - https://packaging.python.org/en/latest/guides/tool-recommendations/
+  - https://pip.pypa.io/en/stable/
+  - https://python-poetry.org/docs/
+  - https://docs.conda.io/projects/conda/en/stable/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [python, rust, dependensi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Memasang paket Python, membuat <Term id="virtual-environment">virtual environment</Term>, sampai memasang Python-nya sendiri bisa dikerjakan lewat satu alat: uv. Alat ini ditulis dengan Rust oleh Astral, pembuat Ruff.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Mengelola proyek:** menambah paket, mencatat versi persisnya, dan menjalankan kode.
+- **Menjalankan skrip:** paket yang dibutuhkan ditulis di dalam file skripnya.
+- **Mengatur versi Python:** uv mengunduh Python kalau belum ada.
+- **Menjalankan alat sesekali:** `uvx` menjalankan alat Python tanpa memasangnya permanen.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 23,3% responden. Di tabel yang sama, pip 42,1% dan Poetry 7,4%.
+- **Masih aktif dikembangkan?** Ya. Versi 0.14.0 terbit pada 17 Desember 2026.
+- **Pemilik:** pada Maret 2026, Astral mengumumkan kesepakatan bergabung dengan OpenAI. OpenAI menyatakan akan tetap mendukung alat open source-nya.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Astral mengklaim uv 10 sampai 100 kali lebih cepat dari pip. Hasilnya bergantung pada sistem operasi dan paketnya.
+- Satu file `uv.lock` berlaku untuk berbagai sistem operasi dan versi Python.
+- `uv run` menyiapkan environment sebelum menjalankan kode, jadi tidak perlu mengaktifkannya sendiri.
+- Bisa dipasang di komputer yang belum punya Python.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Versinya masih 0.x, dan kenaikan versi minor boleh membawa perubahan yang merusak kompatibilitas.
+- `uv.lock` hanya dibaca uv. Untuk alat lain, isinya perlu diekspor dulu.
+- `uv pip` bukan tiruan penuh pip. Opsi `--user`, misalnya, tidak didukung.
+- Versi paket yang dipilih bisa berbeda dari pilihan pip.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+uv cocok untuk:
+
+- Proyek yang harus terpasang sama di berbagai komputer.
+- Skrip satu file yang butuh paket luar.
+- Proyek lama berbasis pip yang ingin pindah bertahap lewat `uv pip`.
+
+Pertimbangkan yang lain kalau:
+
+- Alur kerjamu bergantung pada opsi atau konfigurasi khusus pip.
+- File kuncinya harus dibaca langsung oleh alat selain uv.
+
+## Contoh minimal
+
+Pasang uv dengan salah satu [cara resminya](https://docs.astral.sh/uv/getting-started/installation/), misalnya `pip install uv` atau `winget install --id=astral-sh.uv -e`. Lalu simpan skrip ini sebagai `ukuran.py`:
+
+```python title="ukuran.py" {1-4}
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["humanize"]
+# ///
+import humanize
+
+print(humanize.naturalsize(5_000_000))
+print(humanize.intcomma(1250000))
+```
+
+Jalankan tanpa memasang `humanize` lebih dulu:
+
+```sh
+uv run ukuran.py
+```
+
+```text
+5.0 MB
+1,250,000
+```
+
+Komentar di empat baris pertama memberi tahu uv paket apa yang dibutuhkan. Sebelum kedua baris itu, uv juga menampilkan catatan pemasangan paketnya.
+
+Untuk proyek sungguhan, perintahnya seperti ini:
+
+```sh
+uv init --no-package kedai
+cd kedai
+uv add humanize
+uv run main.py
+```
+
+```text
+Hello from kedai!
+```
+
+Sekarang folder itu berisi `pyproject.toml`, `uv.lock`, dan `.venv`.
+
+## Konsep kunci
+
+- **`pyproject.toml`:** file keterangan proyek beserta paket yang dibutuhkannya.
+- **`uv.lock`:** catatan versi persis semua paket. Ikutkan ke Git dan jangan diedit sendiri.
+- **`.venv`:** folder environment milik proyek. Tidak perlu masuk Git.
+- **Lock:** menentukan versi paket yang cocok satu sama lain, lalu mencatatnya.
+- **Sync:** menyamakan isi environment dengan `uv.lock`.
+- **`uvx`:** menjalankan alat di environment sementara.
+- **Inline script metadata:** komentar di awal skrip yang memuat kebutuhan paketnya.
+- **Dependency group:** paket khusus pengembangan, misalnya dari `uv add --dev pytest`.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dasar [Python](/languages/python/) dan cara kerja [package manager](/tools/package-manager/), terutama fungsi lockfile.
+
+Sesudah contoh ini, coba pindahkan satu proyek kecil. Ada [panduan resmi](https://docs.astral.sh/uv/guides/migration/pip-to-project/) untuk proyek yang memakai `requirements.txt`.
+
+## Alternatif
+
+- **pip:** alat standar untuk memasang paket dari PyPI. Virtual environment-nya kamu siapkan sendiri.
+- **Poetry:** juga mengelola dependensi dan punya lockfile, tetapi membutuhkan Python untuk berjalan.
+- **conda:** mengelola paket dan environment untuk bahasa apa pun, bukan cuma Python.
+
+## Sumber resmi
+
+- [Dokumentasi uv](https://docs.astral.sh/uv/)
+- [Memasang uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [Daftar fitur](https://docs.astral.sh/uv/getting-started/features/)
+- [Panduan proyek](https://docs.astral.sh/uv/guides/projects/)
+- [Panduan skrip](https://docs.astral.sh/uv/guides/scripts/)
+- [Panduan alat](https://docs.astral.sh/uv/guides/tools/)
+- [Memasang Python](https://docs.astral.sh/uv/guides/install-python/)
+- [Pindah dari pip](https://docs.astral.sh/uv/guides/migration/pip-to-project/)
+- [Membuat proyek](https://docs.astral.sh/uv/concepts/projects/init/)
+- [Susunan proyek](https://docs.astral.sh/uv/concepts/projects/layout/)
+- [Dependensi proyek](https://docs.astral.sh/uv/concepts/projects/dependencies/)
+- [Resolusi versi](https://docs.astral.sh/uv/concepts/resolution/)
+- [Antarmuka pip](https://docs.astral.sh/uv/pip/)
+- [Kecocokan dengan pip](https://docs.astral.sh/uv/pip/compatibility/)
+- [Kebijakan versi](https://docs.astral.sh/uv/reference/policies/versioning/)
+- [Catatan benchmark](https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md)
+- [Rilis 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0)
+- [Data paket di PyPI](https://pypi.org/pypi/uv/0.14.0/json)
+- [Astral bergabung dengan OpenAI](https://astral.sh/blog/openai)
+- [Pengumuman OpenAI](https://openai.com/index/openai-to-acquire-astral/)
+- [Rekomendasi alat dari PyPA](https://packaging.python.org/en/latest/guides/tool-recommendations/)
+- [Dokumentasi pip](https://pip.pypa.io/en/stable/)
+- [Dokumentasi Poetry](https://python-poetry.org/docs/)
+- [Dokumentasi conda](https://docs.conda.io/projects/conda/en/stable/)
+- [Stack Overflow Developer Survey 2026: cloud dan alat](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
