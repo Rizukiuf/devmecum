@@ -1,0 +1,189 @@
+---
+title: Jest
+description: Pengenalan Jest, framework tes JavaScript dengan mock, snapshot, dan coverage bawaan.
+tech: jest
+chapter: 1
+level: umum
+status: terbit
+techVersion: "30.5"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://jestjs.io/
+  - https://jestjs.io/docs/getting-started
+  - https://jestjs.io/docs/using-matchers
+  - https://jestjs.io/docs/asynchronous
+  - https://jestjs.io/docs/setup-teardown
+  - https://jestjs.io/docs/mock-functions
+  - https://jestjs.io/docs/snapshot-testing
+  - https://jestjs.io/docs/api
+  - https://jestjs.io/docs/cli
+  - https://jestjs.io/docs/configuration
+  - https://jestjs.io/docs/ecmascript-modules
+  - https://jestjs.io/docs/tutorial-jquery
+  - https://jestjs.io/blog/2025/06/04/jest-30
+  - https://jestjs.io/blog/2022/05/11/jest-joins-openjs
+  - https://engineering.fb.com/2022/05/11/open-source/jest-openjs-foundation/
+  - https://api.github.com/repos/jestjs/jest/releases/tags/v30.5.2
+  - https://reactnative.dev/docs/testing-overview
+  - https://nextjs.org/docs/app/guides/testing/jest
+  - https://vitest.dev/guide/comparisons
+  - https://vitest.dev/guide/migration/jest
+  - https://playwright.dev/
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+codeTested: true
+tags: [javascript, unit-test, snapshot]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu baru mengubah satu fungsi, dan ingin yakin yang lain tidak ikut rusak. Jest menjalankan tes JavaScript-mu lalu menunjukkan mana yang gagal. Mock, snapshot, dan coverage sudah ada di dalamnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menguji fungsi dan modul JavaScript satu per satu.
+- Menguji komponen React, misalnya dengan snapshot.
+- Mengukur bagian kode mana yang sudah tersentuh tes.
+
+Template bawaan React Native sudah menyertakan Jest. Next.js juga punya panduan resmi untuk memasangnya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 20,8% responden pertanyaan alat pengujian di Stack Overflow Developer Survey 2026. Vitest 19,4%.
+- **Asal:** mulai dibuat di Facebook pada 2011. Sejak Mei 2022 proyeknya berada di OpenJS Foundation.
+- **Versi:** Jest 30 diumumkan pada 4 Juni 2025. Rilis 30.5.2 terbit pada 18 September 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Mock, snapshot, dan coverage tidak perlu dipasang terpisah.
+- Dirancang supaya sebagian besar proyek JavaScript bisa memakainya tanpa konfigurasi.
+- Berkas tes berjalan paralel di proses masing-masing.
+- Tes yang gagal di putaran sebelumnya dijalankan lebih dulu.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Dukungan ES Modules (`import` dan `export`) masih eksperimental dan butuh flag khusus Node.js.
+- Proyek Vite tidak didukung secara resmi.
+- Lewat Babel, kode TypeScript cuma diubah menjadi JavaScript. Tipenya tidak diperiksa.
+- Untuk menguji kode yang menyentuh <Term id="dom">DOM</Term>, kamu perlu memasang `jest-environment-jsdom`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Jest cocok untuk:
+
+- Proyek React Native dari template bawaan, karena sudah terpasang.
+- Proyek Node.js yang ingin tes, mock, dan coverage dalam satu alat.
+
+Pertimbangkan yang lain kalau:
+
+- Proyekmu memakai Vite. Dokumentasi Jest sendiri mengarahkan ke [Vitest](/testing/vitest/).
+- Kamu ingin menguji Server Component `async` di Next.js. Panduan Next.js menyarankan tes end-to-end untuk itu.
+
+## Contoh minimal
+
+Pasang Jest di folder proyek:
+
+```sh
+npm install --save-dev jest
+```
+
+Buat fungsi yang akan diuji, lalu berkas tesnya:
+
+```js title="ongkir.js"
+function hitungOngkir(beratKg) {
+  if (beratKg <= 0) throw new Error('Berat harus lebih dari 0 kg');
+  return beratKg * 9000;
+}
+
+module.exports = { hitungOngkir };
+```
+
+```js title="ongkir.test.js"
+const { hitungOngkir } = require('./ongkir');
+
+test('menghitung ongkir per kilogram', () => {
+  expect(hitungOngkir(3)).toBe(27000);
+});
+
+test('menolak berat nol', () => {
+  expect(() => hitungOngkir(0)).toThrow('Berat harus lebih dari 0 kg');
+});
+```
+
+Jalankan `npx jest`. Di ringkasannya ada dua baris ini:
+
+```text
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+```
+
+Sekarang ganti `9000` menjadi `8000`, lalu jalankan lagi. Kali ini tes pertama gagal:
+
+```text
+    Expected: 27000
+    Received: 24000
+```
+
+## Konsep kunci
+
+- **`test`:** satu tes, berisi nama dan fungsi. Nama lainnya `it`.
+- **`describe`:** mengelompokkan tes yang berkaitan.
+- **Matcher:** syarat yang ditulis sesudah `expect(...)`, misalnya `toBe`. Tambahkan `.not` untuk membaliknya.
+- **`toBe` dan `toEqual`:** `toBe` untuk nilai sederhana seperti angka, `toEqual` untuk membandingkan isi objek dan array.
+- **Mock function:** fungsi tiruan dari `jest.fn()` yang mencatat setiap panggilan.
+- **`jest.mock`:** mengganti satu modul dengan tiruannya, misalnya supaya tes tidak memanggil API asli.
+- **Snapshot:** hasil yang disimpan di berkas `.snap`, lalu dibandingkan di putaran berikutnya. Berkasnya ikut di-commit.
+- **Setup dan teardown:** kode persiapan dan pembersihan, misalnya `beforeEach` dan `afterEach`.
+- **Test environment:** tempat tes berjalan. Bawaannya `node`, dan `jsdom` tersedia untuk meniru browser.
+- **Watch mode:** `--watch` mengulang tes yang terkait dengan berkas yang berubah.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [JavaScript](/languages/javascript/) dan [Node.js](/web-backend/nodejs/). Baca juga [testing pyramid](/testing/testing-pyramid/) supaya tahu mana yang cocok diuji dengan tes unit.
+
+Sesudah contoh ini, pelajari tes untuk kode async. Kalau lupa memakai `await` atau mengembalikan promise-nya, tes bisa lulus sebelum hasilnya diperiksa. Lanjutkan dengan mock.
+
+## Alternatif
+
+- **Vitest:** API-nya kompatibel dengan Jest dan konfigurasinya menyatu dengan Vite. Bedanya, `test` dan `expect` harus diimpor, kecuali kamu menyalakan setelan `globals`.
+- **Playwright:** untuk tes end-to-end di browser. Lihat [halaman Playwright](/testing/playwright/).
+
+## Sumber resmi
+
+- [Situs Jest](https://jestjs.io/)
+- [Memulai](https://jestjs.io/docs/getting-started)
+- [Matcher](https://jestjs.io/docs/using-matchers)
+- [Tes async](https://jestjs.io/docs/asynchronous)
+- [Setup dan teardown](https://jestjs.io/docs/setup-teardown)
+- [Mock function](https://jestjs.io/docs/mock-functions)
+- [Snapshot](https://jestjs.io/docs/snapshot-testing)
+- [API global](https://jestjs.io/docs/api)
+- [CLI](https://jestjs.io/docs/cli)
+- [Konfigurasi](https://jestjs.io/docs/configuration)
+- [ESM di Jest](https://jestjs.io/docs/ecmascript-modules)
+- [Menguji DOM](https://jestjs.io/docs/tutorial-jquery)
+- [Pengumuman Jest 30](https://jestjs.io/blog/2025/06/04/jest-30)
+- [Jest pindah ke OpenJS Foundation](https://jestjs.io/blog/2022/05/11/jest-joins-openjs)
+- [Sejarah Jest di Meta](https://engineering.fb.com/2022/05/11/open-source/jest-openjs-foundation/)
+- [Rilis 30.5.2](https://api.github.com/repos/jestjs/jest/releases/tags/v30.5.2)
+- [Pengujian di React Native](https://reactnative.dev/docs/testing-overview)
+- [Jest di Next.js](https://nextjs.org/docs/app/guides/testing/jest)
+- [Perbandingan dari Vitest](https://vitest.dev/guide/comparisons)
+- [Pindah dari Jest ke Vitest](https://vitest.dev/guide/migration/jest)
+- [Playwright](https://playwright.dev/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/code-test)
