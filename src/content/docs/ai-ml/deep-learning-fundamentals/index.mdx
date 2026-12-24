@@ -1,0 +1,145 @@
+---
+title: Dasar deep learning
+description: Pengenalan deep learning, machine learning dengan jaringan saraf berlapis untuk gambar, suara, dan teks.
+tech: deep-learning-fundamentals
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.deeplearningbook.org/
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-deep-learning-vs-machine-learning
+  - https://developers.google.com/machine-learning/crash-course/neural-networks
+  - https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers
+  - https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions
+  - https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation
+  - https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+  - https://developers.google.com/machine-learning/crash-course/llm/transformers
+  - https://developers.google.com/machine-learning/glossary/fundamentals
+  - https://developers.google.com/machine-learning/decision-forests
+  - https://developers.google.com/machine-learning/guides/rules-of-ml
+  - https://docs.pytorch.org/tutorials/beginner/basics/intro.html
+codeTested: true
+tags: [jaringan-saraf, backpropagation, pelatihan]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pengenalan wajah, pengenalan suara, dan terjemahan otomatis punya satu kesamaan: semuanya bisa dibangun dengan deep learning.
+
+Deep learning adalah bagian dari machine learning yang memakai jaringan saraf tiruan dengan banyak lapisan. Hasil satu lapisan menjadi masukan bagi lapisan sesudahnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Gambar dan video:** mengenali objek, misalnya untuk mobil swakemudi.
+- **Teks:** menerjemahkan dan menganalisis tulisan.
+- **LLM:** model bahasa besar juga jaringan saraf.
+
+## Popularitas dan status
+
+Salah satu buku rujukannya adalah *Deep Learning* karya Goodfellow, Bengio, dan Courville, terbitan MIT Press tahun 2016. Versi web-nya gratis dibaca.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Menemukan sendiri ciri penting dari data. Di machine learning klasik, ciri itu perlu kamu siapkan.
+- Bisa mempelajari pola nonlinear yang tidak tertangkap model linear.
+- Model yang sudah dilatih bisa dipakai ulang untuk masalah yang mirip. Ini disebut transfer learning.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Butuh data latih yang banyak, sedangkan machine learning klasik bisa memakai data yang lebih sedikit.
+- Pelatihannya biasanya lama dan mengandalkan perangkat keras yang kuat seperti GPU.
+- Pelatihannya bisa macet, misalnya karena gradien di lapisan awal menjadi terlalu kecil.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** data berupa gambar, suara, video, atau teks.
+- **Pertimbangkan decision forest:** kalau datanya berbentuk tabel. Pengaturannya lebih mudah.
+- **Mulai dari yang sederhana:** kalau ini model pertama untuk produkmu.
+
+## Contoh minimal
+
+Ini jaringan kecil dengan satu hidden layer berisi dua neuron. Tugasnya menghasilkan 1 hanya kalau kedua masukannya berbeda. Kodenya tidak butuh pustaka tambahan:
+
+```python title="jaringan.py"
+def relu(z):
+    return max(0, z)
+
+
+def jaringan(x1, x2):
+    # hidden layer: dua neuron
+    h1 = relu(1 * x1 + 1 * x2 + 0)
+    h2 = relu(1 * x1 + 1 * x2 - 1)
+    # output layer: satu neuron
+    return 1 * h1 - 2 * h2
+
+
+for x1, x2 in [(0, 0), (0, 1), (1, 0), (1, 1)]:
+    print(x1, x2, '->', jaringan(x1, x2))
+```
+
+Jalankan dengan `python jaringan.py`:
+
+```text
+0 0 -> 0
+0 1 -> 1
+1 0 -> 1
+1 1 -> 0
+```
+
+Setiap neuron mengalikan masukan dengan bobot, menjumlahkannya, lalu menambahkan bias. Fungsi `relu` mengubah hasil negatif menjadi nol.
+
+Bobot di contoh ini diisi dengan tangan, jadi belum ada proses belajar. Saat dilatih, jaringan mencari angka-angka itu sendiri dari data.
+
+## Konsep kunci
+
+- **Neuron:** unit kecil yang menghitung satu angka dari masukannya.
+- **Hidden layer:** lapisan di antara masukan dan keluaran.
+- **Weight dan bias:** angka yang disesuaikan selama pelatihan.
+- **Activation function:** fungsi nonlinear sesudah hitungan neuron, misalnya ReLU. Tanpanya, tumpukan lapisan tetap setara dengan model linear.
+- **Loss:** ukuran seberapa jauh tebakan dari jawaban yang benar.
+- **Backpropagation:** cara menentukan bobot mana yang perlu dinaikkan atau diturunkan supaya loss mengecil.
+- **Epoch:** satu putaran memakai seluruh data latih.
+- **Batch size:** jumlah contoh yang diproses sebelum bobot diperbarui.
+- **Hyperparameter:** pengaturan yang kamu tentukan sendiri, misalnya batch size.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [dasar machine learning](/ai-ml/machine-learning-fundamentals/).
+
+Sesudah ini, coba tutorial dasar PyTorch untuk melatih model pertamamu, atau lanjut ke [arsitektur Transformer](/ai-ml/transformer-architecture/).
+
+## Alternatif
+
+- **Machine learning klasik:** bisa berjalan di komputer biasa dan memakai data lebih sedikit, tetapi ciri datanya perlu disiapkan.
+- **Decision forest:** cocok untuk data tabel dan lebih sedikit pengaturannya.
+
+## Sumber resmi
+
+- [Buku Deep Learning](https://www.deeplearningbook.org/)
+- [Microsoft: deep learning dan machine learning](https://learn.microsoft.com/en-us/azure/machine-learning/concept-deep-learning-vs-machine-learning)
+- [Google: jaringan saraf](https://developers.google.com/machine-learning/crash-course/neural-networks)
+- [Google: neuron dan hidden layer](https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers)
+- [Google: activation function](https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions)
+- [Google: backpropagation](https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation)
+- [Google: hyperparameter](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters)
+- [Google: LLM dan Transformer](https://developers.google.com/machine-learning/crash-course/llm/transformers)
+- [Google: glosarium](https://developers.google.com/machine-learning/glossary/fundamentals)
+- [Google: decision forest](https://developers.google.com/machine-learning/decision-forests)
+- [Google: aturan machine learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+- [PyTorch: tutorial dasar](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)

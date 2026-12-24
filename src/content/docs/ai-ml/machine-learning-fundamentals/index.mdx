@@ -1,0 +1,143 @@
+---
+title: Dasar machine learning
+description: Pengenalan machine learning, cara membuat program belajar dari data untuk menebak nilai, kategori, atau kelompok.
+tech: machine-learning-fundamentals
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csed.acm.org/
+  - https://csed.acm.org/knowledge-areas/
+  - https://developers.google.com/machine-learning/intro-to-ml/what-is-ml
+  - https://developers.google.com/machine-learning/intro-to-ml/supervised
+  - https://developers.google.com/machine-learning/problem-framing/problem
+  - https://developers.google.com/machine-learning/guides/rules-of-ml
+  - https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  - https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+  - https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+  - https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring
+  - https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias
+  - https://scikit-learn.org/stable/testimonials/testimonials.html
+  - https://docs.python.org/3/library/statistics.html
+codeTested: true
+tags: [supervised, unsupervised, model]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Coba tulis aturan untuk mengenali foto kucing. Telinganya runcing? Anjing juga ada yang begitu. Daripada menulis aturannya satu per satu, kamu bisa memberi program banyak contoh dan membiarkannya mencari pola sendiri.
+
+Itulah machine learning: melatih sebuah model dari data, lalu memakainya untuk menebak hal baru.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Menebak angka:** misalnya harga rumah. Ini disebut regresi.
+- **Menebak kategori:** misalnya email ini spam atau bukan. Ini disebut klasifikasi.
+- **Mengelompokkan data:** mencari yang mirip tanpa kategori yang ditentukan lebih dulu. Ini disebut clustering.
+
+Di situs scikit-learn, pustaka machine learning untuk Python, Spotify bercerita memakainya untuk rekomendasi musik. Di halaman yang sama, Booking.com menyebut machine learning dipakai untuk merekomendasikan hotel dan mendeteksi reservasi palsu.
+
+## Popularitas dan status
+
+Artificial Intelligence adalah salah satu bidang di CS2023, panduan kurikulum ilmu komputer dari ACM, IEEE-CS, dan AAAI.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Polanya dipelajari dari data, jadi cocok saat aturan yang ditulis tangan sudah terlalu rumit untuk dirawat.
+- Tidak selalu butuh jawaban yang benar. Clustering bekerja pada data tanpa label.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Hasilnya bergantung pada data. Data yang keliru atau bias bisa terbawa ke tebakannya.
+- Bisa lebih mahal dijalankan dan dirawat dibanding solusi tanpa machine learning.
+- Kualitasnya bisa turun sesudah dirilis, karena keadaan nyata berubah.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kalau datanya banyak dan tepercaya, dan tebakannya bisa ditindaklanjuti.
+- **Tunda dulu:** kalau cara tanpa machine learning belum dicoba. Hasilnya juga berguna sebagai pembanding.
+
+## Contoh minimal
+
+Contoh ini belajar dari empat rumah, lalu menebak harga dua rumah yang belum pernah dilihatnya. Modul `statistics` sudah ada di Python, jadi tidak perlu memasang apa pun. Datanya karangan.
+
+```python title="rumah.py"
+from statistics import linear_regression
+
+# luas rumah (meter persegi) dan harganya (juta rupiah)
+latih = [(30, 310), (45, 440), (60, 615), (90, 890)]
+uji = [(50, 505), (75, 740)]
+
+luas = [x for x, _ in latih]
+harga = [y for _, y in latih]
+model = linear_regression(luas, harga)
+
+for x, sebenarnya in uji:
+    tebakan = model.slope * x + model.intercept
+    print(f'{x} m2: tebakan {tebakan:.0f}, sebenarnya {sebenarnya}')
+```
+
+Jalankan dengan `python rumah.py`:
+
+```text
+50 m2: tebakan 503, sebenarnya 505
+75 m2: tebakan 747, sebenarnya 740
+```
+
+Tebakannya dekat, tetapi tidak persis. Dua rumah terakhir sengaja disisihkan. Kalau model diuji dengan data yang sudah dipelajarinya, kamu tidak tahu apakah ia bisa menebak data baru.
+
+## Konsep kunci
+
+- **Model:** hasil pelatihan yang dipakai untuk menebak.
+- **Feature:** masukan untuk model, misalnya luas rumah.
+- **Label:** jawaban yang ingin ditebak, misalnya harga.
+- **Training:** proses menyesuaikan model dengan data.
+- **Loss:** ukuran seberapa jauh tebakan meleset.
+- **Supervised learning:** belajar dari data yang punya label.
+- **Unsupervised learning:** mencari pola di data tanpa label.
+- **Reinforcement learning:** belajar dari hadiah dan hukuman atas tindakannya.
+- **Overfitting:** model pas dengan data latih, tetapi buruk pada data baru.
+- **Test set:** data yang disisihkan untuk pemeriksaan akhir.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/) dan [matematika untuk ML](/ai-ml/math-for-ml/).
+
+Sesudah ini, coba scikit-learn untuk berlatih dengan data sungguhan, lalu lanjut ke [dasar deep learning](/ai-ml/deep-learning-fundamentals/).
+
+## Alternatif
+
+- **Aturan manual:** kamu menulis sendiri syaratnya, misalnya "tandai spam kalau pengirimnya ada di daftar hitam".
+- **Model fisika:** hubungannya dirumuskan dengan persamaan, misalnya untuk memperkirakan hujan.
+
+## Sumber resmi
+
+- [CS2023: panduan kurikulum](https://csed.acm.org/)
+- [CS2023: daftar bidang](https://csed.acm.org/knowledge-areas/)
+- [Google: apa itu machine learning](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml)
+- [Google: supervised learning](https://developers.google.com/machine-learning/intro-to-ml/supervised)
+- [Google: apakah masalahmu butuh ML](https://developers.google.com/machine-learning/problem-framing/problem)
+- [Google: aturan machine learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+- [Google: loss](https://developers.google.com/machine-learning/crash-course/linear-regression/loss)
+- [Google: overfitting](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting)
+- [Google: membagi data](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)
+- [Google: memantau model](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring)
+- [Google: jenis bias](https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias)
+- [scikit-learn: cerita pemakai](https://scikit-learn.org/stable/testimonials/testimonials.html)
+- [Python: modul statistics](https://docs.python.org/3/library/statistics.html)

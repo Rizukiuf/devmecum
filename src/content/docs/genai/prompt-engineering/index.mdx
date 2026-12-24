@@ -1,0 +1,146 @@
+---
+title: Prompt engineering
+description: Pengenalan prompt engineering, cara menulis instruksi untuk LLM supaya jawabannya lebih konsisten dan sesuai kebutuhan.
+tech: prompt-engineering
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://developers.openai.com/api/docs/guides/prompt-engineering
+  - https://developers.openai.com/api/docs/guides/model-optimization
+  - https://developers.openai.com/api/docs/guides/structured-outputs
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  - https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+  - https://platform.claude.com/docs/en/about-claude/glossary
+  - https://aistudio.google.com/docs/prompting-strategies
+  - https://docs.cloud.google.com/gemini/platform/models/prompts/introduction-prompt-design
+  - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  - https://arxiv.org/abs/2201.11903
+codeTested: tidak-berlaku
+tags: [llm, instruksi, contoh]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+"Buatkan ringkasan." Ringkasan sepanjang apa? Untuk siapa? Kalau kamu tidak bilang, model harus menebak sendiri.
+
+Prompt engineering adalah cara menyusun instruksi untuk LLM, mencobanya, lalu memperbaikinya sampai jawabannya sesuai kebutuhan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Jawaban yang lebih konsisten:** misalnya selalu memakai format yang sama.
+- **Klasifikasi:** misalnya memberi label positif atau negatif pada ulasan produk.
+- **Mengurangi jawaban yang salah:** misalnya dengan mengizinkan model menjawab "tidak tahu".
+
+Panduan resmi OpenAI dan Anthropic ditulis untuk developer yang membangun aplikasi di atas LLM.
+
+## Popularitas dan status
+
+OpenAI, Anthropic, dan Google masing-masing punya panduan resmi untuk modelnya.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Model tidak perlu dilatih ulang. Beberapa contoh di prompt sudah bisa mengarahkannya ke tugas baru.
+- Contoh di prompt membantu mengatur format dan gaya jawaban.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Hasilnya tetap tidak pasti. Prompt yang sama bisa menghasilkan jawaban berbeda.
+- Terikat pada modelnya. Perilakunya bisa berubah saat kamu mengganti versi model.
+- Tidak bisa menghapus hallucination sepenuhnya, jadi informasi penting tetap perlu diperiksa.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** tugas yang rumit, dan kamu sudah tahu seperti apa jawaban yang baik.
+- **Pertimbangkan ganti model:** kalau masalahnya kecepatan atau biaya.
+- **Pakai structured output:** kalau jawabannya harus mengikuti skema JSON tertentu.
+- **Jangan jadikan pengaman:** instruksi di prompt tidak cukup untuk mencegah prompt injection. Batasi juga hak akses aplikasimu.
+
+## Contoh minimal
+
+Misalnya kamu ingin memberi label pada ulasan pelanggan. Prompt pertama ini terlalu longgar:
+
+```text title="sebelum.txt"
+Bagaimana ulasan ini? "Sotonya enak, tapi datangnya lama."
+```
+
+Tidak ada petunjuk soal bentuk jawabannya, jadi model yang menentukan sendiri. Versi berikut lebih jelas:
+
+```text title="sesudah.txt"
+Beri label pada ulasan restoran.
+
+Aturan:
+- Jawab dengan satu kata: POSITIF, NEGATIF, atau CAMPURAN.
+- Jangan menambahkan penjelasan, karena jawabannya dibaca program.
+
+Contoh:
+<ulasan>Rawonnya juara, pasti balik lagi.</ulasan>
+Label: POSITIF
+
+<ulasan>Pesanan salah dan dingin.</ulasan>
+Label: NEGATIF
+
+<ulasan>Sotonya enak, tapi datangnya lama.</ulasan>
+Label:
+```
+
+Ada empat perbaikan: tugasnya disebut, pilihan jawabannya dibatasi, alasannya dijelaskan, dan ada contohnya. Tag `<ulasan>` memisahkan data dari instruksi.
+
+Halaman ini tidak menampilkan jawaban model, karena hasilnya bisa berbeda di tiap model.
+
+## Konsep kunci
+
+- **Prompt:** masukan yang kamu berikan ke model.
+- **System prompt:** instruksi dari pembuat aplikasi, terpisah dari pesan pengguna.
+- **Zero-shot:** meminta tanpa memberi contoh.
+- **Few-shot:** meminta sambil memberi beberapa contoh.
+- **Role prompting:** memberi peran, misalnya "kamu editor bahasa Indonesia".
+- **Chain-of-thought:** mengajak model menulis langkah berpikirnya sebelum menjawab.
+- **Prompt chaining:** memecah tugas besar menjadi beberapa permintaan berurutan.
+- **Eval:** tes untuk mengukur apakah perubahan prompt benar-benar membantu.
+- **Prompt injection:** masukan yang membuat model menyimpang dari instruksi yang seharusnya.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [cara kerja LLM](/genai/how-llms-work/).
+
+Sesudah ini, buat beberapa contoh uji untuk mengukur prompt-mu, lalu lanjut ke [agen AI](/genai/ai-agents/).
+
+## Alternatif
+
+Kalau mengubah prompt saja belum cukup, ada cara lain:
+
+- **RAG:** menambahkan dokumen yang relevan ke konteks saat pertanyaan datang.
+- **Fine-tuning:** melatih lagi model dengan data tambahan.
+- **Structured output:** memaksa jawaban mengikuti JSON Schema.
+
+## Sumber resmi
+
+- [OpenAI: prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OpenAI: mengoptimalkan model](https://developers.openai.com/api/docs/guides/model-optimization)
+- [OpenAI: structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Claude: gambaran umum prompt engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Claude: praktik terbaik menulis prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Claude: mengurangi hallucination](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [Claude: glosarium](https://platform.claude.com/docs/en/about-claude/glossary)
+- [Google: strategi menulis prompt](https://aistudio.google.com/docs/prompting-strategies)
+- [Google Cloud: pengenalan desain prompt](https://docs.cloud.google.com/gemini/platform/models/prompts/introduction-prompt-design)
+- [OWASP: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Makalah chain-of-thought](https://arxiv.org/abs/2201.11903)

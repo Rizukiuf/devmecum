@@ -1,0 +1,167 @@
+---
+title: SQL
+description: Pengenalan SQL, bahasa untuk mengambil dan mengubah data di basis data relasional.
+tech: sql
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.postgresql.org/docs/current/features.html
+  - https://www.postgresql.org/docs/current/sql-select.html
+  - https://www.postgresql.org/docs/current/tutorial-concepts.html
+  - https://www.postgresql.org/docs/current/tutorial-join.html
+  - https://www.postgresql.org/docs/current/tutorial-agg.html
+  - https://www.postgresql.org/docs/current/tutorial-transactions.html
+  - https://www.postgresql.org/docs/current/tutorial-window.html
+  - https://www.postgresql.org/docs/current/functions-comparison.html
+  - https://www.postgresql.org/docs/current/plpgsql-overview.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/sql.html
+  - https://www.ibm.com/history/relational-database
+  - https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
+  - https://learn.microsoft.com/en-us/sql/t-sql/queries/select-order-by-clause-transact-sql
+  - https://docs.cloud.google.com/bigquery/docs/introduction-sql
+  - https://www.sqlite.org/whentouse.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+  - https://www.mongodb.com/docs/manual/reference/sql-comparison/
+  - https://neo4j.com/docs/cypher-manual/current/introduction/cypher-overview/
+  - https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [kueri, basis-data, relasional]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+"Menu apa yang paling banyak dipesan bulan ini?" Dengan SQL, pertanyaan seperti itu ditulis sebagai satu perintah pendek, dan basis data yang mencari jawabannya.
+
+SQL adalah bahasa untuk mengambil dan mengubah data dalam tabel. Kamu menulis hasil yang kamu mau, bukan langkah-langkah untuk mendapatkannya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi:** membaca, menambah, mengubah, dan menghapus data.
+- **Analisis:** membuat ringkasan dan laporan. BigQuery dari Google, misalnya, dikueri dengan SQL.
+- **Pengelolaan basis data:** membuat tabel dan mengatur hak akses.
+
+## Popularitas dan status
+
+- **Pemakaian:** 58,4% responden Stack Overflow Developer Survey 2026 memakainya, peringkat kedua sesudah JavaScript.
+- **Asal:** dikembangkan Don Chamberlin dan Raymond Boyce di IBM.
+- **Standar:** ISO/IEC 9075. Edisi terbarunya SQL:2023.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kamu tidak menulis langkah pencariannya, berbeda dengan bahasa prosedural seperti Java.
+- Punya standar bersama yang menetapkan fitur inti, walau belum ada basis data yang mengaku memenuhinya secara penuh.
+- Beberapa perubahan bisa digabung dalam satu transaksi: berhasil semua atau batal semua.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Dialeknya berbeda-beda. Untuk membatasi jumlah baris, PostgreSQL memakai `LIMIT`, sedangkan SQL Server memakai `TOP`.
+- Logika bercabang dan berulang butuh perluasan, misalnya PL/pgSQL di PostgreSQL.
+- Rawan SQL injection kalau masukan pengguna ditempel langsung ke teks kueri. Pakai parameterized query.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** data berbentuk tabel yang saling berhubungan.
+- **Cocok:** meringkas data mentah menjadi laporan.
+- **Pertimbangkan bahasa kueri lain:** kalau basis datanya bukan relasional, misalnya MongoDB atau Neo4j.
+
+## Contoh minimal
+
+Contoh ini menjalankan SQL di SQLite lewat modul `sqlite3` di Python, jadi tidak perlu memasang server. Bagian SQL-nya ada di dalam tanda kutip tiga:
+
+```python title="pesanan.py"
+import sqlite3
+
+db = sqlite3.connect(':memory:')
+db.executescript("""
+CREATE TABLE pesanan (id INTEGER PRIMARY KEY, menu TEXT, kota TEXT, jumlah INTEGER);
+INSERT INTO pesanan (menu, kota, jumlah) VALUES
+  ('Soto ayam', 'Bandung', 3),
+  ('Gado-gado', 'Bandung', 1),
+  ('Soto ayam', 'Medan', 2),
+  ('Rawon', 'Medan', 4);
+""")
+
+kueri = """
+SELECT menu, SUM(jumlah) AS total
+FROM pesanan
+GROUP BY menu
+HAVING SUM(jumlah) > 1
+ORDER BY total DESC;
+"""
+
+for menu, total in db.execute(kueri):
+    print(menu, total)
+```
+
+Jalankan dengan `python pesanan.py`:
+
+```text
+Soto ayam 5
+Rawon 4
+```
+
+`GROUP BY` mengumpulkan pesanan per menu, lalu `SUM` menjumlahkannya. Gado-gado tidak muncul karena `HAVING` hanya meloloskan total di atas 1.
+
+## Konsep kunci
+
+- **Tabel, baris, kolom:** satu tabel berisi banyak baris, dan setiap barisnya punya kolom yang sama.
+- **`SELECT`:** mengambil data.
+- **`INSERT`, `UPDATE`, `DELETE`:** menambah, mengubah, dan menghapus baris.
+- **`WHERE` dan `HAVING`:** `WHERE` menyaring baris, `HAVING` menyaring hasil pengelompokan.
+- **`JOIN`:** menggabungkan baris dari beberapa tabel.
+- **`ORDER BY`:** mengurutkan hasil. Tanpa ini, urutannya tidak dijamin.
+- **`NULL`:** tanda bahwa nilainya tidak diketahui. Periksa dengan `IS NULL`, bukan `= NULL`.
+- **Transaksi:** sekumpulan perubahan yang diperlakukan sebagai satu kesatuan.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus. Sebaiknya kenali juga [dasar basis data](/database/database-fundamentals/).
+
+Sesudah ini, berlatihlah dengan [SQLite](/database/sqlite/), lalu pelajari window function untuk analisis yang lebih rumit.
+
+## Alternatif
+
+- **Kueri MongoDB:** datanya berupa dokumen, dan kuerinya ditulis dengan metode seperti `find()`.
+- **Cypher:** bahasa kueri Neo4j untuk data berbentuk graf.
+- **pandas:** operasi serupa ditulis sebagai kode Python, misalnya `groupby()` untuk `GROUP BY`.
+
+## Sumber resmi
+
+- [PostgreSQL: kesesuaian dengan standar SQL](https://www.postgresql.org/docs/current/features.html)
+- [PostgreSQL: SELECT](https://www.postgresql.org/docs/current/sql-select.html)
+- [PostgreSQL: konsep dasar](https://www.postgresql.org/docs/current/tutorial-concepts.html)
+- [PostgreSQL: join](https://www.postgresql.org/docs/current/tutorial-join.html)
+- [PostgreSQL: agregasi](https://www.postgresql.org/docs/current/tutorial-agg.html)
+- [PostgreSQL: transaksi](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [PostgreSQL: window function](https://www.postgresql.org/docs/current/tutorial-window.html)
+- [PostgreSQL: perbandingan dan NULL](https://www.postgresql.org/docs/current/functions-comparison.html)
+- [PostgreSQL: PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql-overview.html)
+- [Oracle: konsep SQL](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/sql.html)
+- [IBM: sejarah basis data relasional](https://www.ibm.com/history/relational-database)
+- [SQL Server: TOP](https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql)
+- [SQL Server: ORDER BY](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-order-by-clause-transact-sql)
+- [SQL di BigQuery](https://docs.cloud.google.com/bigquery/docs/introduction-sql)
+- [SQLite: kapan dipakai](https://www.sqlite.org/whentouse.html)
+- [OWASP: mencegah SQL injection](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [MongoDB: perbandingan dengan SQL](https://www.mongodb.com/docs/manual/reference/sql-comparison/)
+- [Neo4j: pengenalan Cypher](https://neo4j.com/docs/cypher-manual/current/introduction/cypher-overview/)
+- [pandas: perbandingan dengan SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)

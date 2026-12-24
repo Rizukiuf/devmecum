@@ -1,0 +1,151 @@
+---
+title: Agen AI dan tool use
+description: Pengenalan agen AI, program yang memberi LLM akses ke tool lalu membiarkannya menentukan langkah berikutnya.
+tech: ai-agents
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.anthropic.com/research/building-effective-agents
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+  - https://developers.openai.com/api/docs/guides/function-calling
+  - https://code.claude.com/docs/en/how-claude-code-works
+  - https://modelcontextprotocol.io/docs/getting-started/intro
+  - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+  - https://arxiv.org/abs/2210.03629
+  - https://survey.stackoverflow.co/2026/ai/data
+codeTested: true
+tags: [llm, tool-use, otomatisasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+LLM tidak tahu stok di warungmu hari ini. Tapi kalau kamu memberinya fungsi untuk mengecek stok, ia bisa meminta fungsi itu dijalankan, membaca hasilnya, lalu menjawab. Ini disebut tool use.
+
+Kalau LLM juga menentukan sendiri tool mana yang dipakai dan apa langkah berikutnya, sistemnya disebut agen.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Menulis kode:** Claude Code, misalnya, membaca file, mengeditnya, lalu menjalankan tes untuk memeriksa hasilnya.
+- **Layanan pelanggan:** menjawab pertanyaan sekaligus mengambil tindakan.
+- **Menghubungkan sistem:** memakai basis data atau API internal lewat permintaan berbahasa sehari-hari.
+
+## Popularitas dan status
+
+- **Pemakaian:** 26,2% responden Stack Overflow Developer Survey 2026 memakai agen AI atau alur kerja otomatis di pekerjaannya.
+- **Dukungan:** Anthropic dan OpenAI sama-sama mendokumentasikan tool use untuk modelnya.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa bertindak dan mengambil data terbaru, tidak seperti LLM tanpa tool.
+- Cocok untuk masalah yang jumlah langkahnya sulit ditebak, dibanding alur yang ditulis tetap di kode.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Lebih lambat dan lebih mahal daripada satu panggilan LLM.
+- Kesalahan di satu langkah bisa terbawa dan menumpuk di langkah berikutnya.
+- Isi halaman web atau email yang dibaca agen bisa memuat perintah titipan. Ini disebut prompt injection.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** masalah terbuka yang langkahnya baru ketahuan sambil jalan.
+- **Pilih alur tetap:** kalau urutan langkahnya sudah jelas. Hasilnya lebih mudah ditebak.
+- **Tidak perlu tool:** untuk merangkum atau menerjemahkan teks.
+
+Beri agen izin seperlunya saja, dan minta persetujuan manusia untuk tindakan yang berdampak besar.
+
+## Contoh minimal
+
+Contoh ini memperlihatkan alur kerja agen tanpa akun atau biaya. LLM-nya diganti fungsi `model_tiruan` yang memakai aturan tetap, supaya hasilnya selalu sama:
+
+```python title="agen.py"
+def cek_stok(menu):
+    stok = {'soto': 0, 'rawon': 7}
+    return stok[menu]
+
+
+def model_tiruan(riwayat):
+    """Pengganti LLM: aturan tetap, supaya hasilnya selalu sama."""
+    peran, isi = riwayat[-1]
+    if peran == 'pengguna':
+        return {'tool': 'cek_stok', 'menu': 'soto'}
+    if isi == 0:
+        return {'tool': 'cek_stok', 'menu': 'rawon'}
+    return {'jawaban': f'Soto habis, tapi rawon masih ada {isi} porsi.'}
+
+
+riwayat = [('pengguna', 'Soto masih ada? Kalau habis, bagaimana dengan rawon?')]
+
+for langkah in range(1, 6):  # paling banyak lima langkah
+    keputusan = model_tiruan(riwayat)
+    if 'jawaban' in keputusan:
+        print('Jawaban:', keputusan['jawaban'])
+        break
+    hasil = cek_stok(keputusan['menu'])
+    print(f"Langkah {langkah}: cek_stok({keputusan['menu']}) -> {hasil}")
+    riwayat.append(('tool', hasil))
+```
+
+Jalankan dengan `python agen.py`:
+
+```text
+Langkah 1: cek_stok(soto) -> 0
+Langkah 2: cek_stok(rawon) -> 7
+Jawaban: Soto habis, tapi rawon masih ada 7 porsi.
+```
+
+Model hanya meminta, dan program yang menjalankan `cek_stok`. Hasilnya dimasukkan ke riwayat, lalu model memutuskan lagi. Batas lima langkah mencegah agen berputar tanpa henti.
+
+## Konsep kunci
+
+- **Tool:** fungsi yang boleh diminta oleh model, misalnya `cek_stok`.
+- **Tool definition:** nama, deskripsi, dan bentuk masukan sebuah tool.
+- **Agentic loop:** putaran meminta tool, menjalankannya, dan membaca hasilnya sampai tugas selesai.
+- **Workflow:** langkahnya sudah ditentukan di kode, bukan dipilih model.
+- **ReAct:** pola yang berselang-seling antara berpikir dan bertindak.
+- **Kondisi berhenti:** batas supaya agen tetap terkendali, misalnya jumlah langkah maksimum.
+- **MCP:** standar terbuka untuk menghubungkan aplikasi AI ke data dan tool.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [cara kerja LLM](/genai/how-llms-work/) dan [prompt engineering](/genai/prompt-engineering/).
+
+Sesudah ini, ganti `model_tiruan` dengan LLM sungguhan lewat API, lalu kenali MCP.
+
+## Alternatif
+
+- **Satu panggilan LLM:** biasanya cukup untuk banyak aplikasi, asalkan dilengkapi dokumen dan contoh yang relevan.
+- **Workflow:** beberapa panggilan LLM dengan urutan yang kamu tentukan sendiri.
+
+## Sumber resmi
+
+- [Anthropic: membangun agen yang efektif](https://www.anthropic.com/research/building-effective-agents)
+- [Claude: gambaran umum tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Claude: cara kerja tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)
+- [Claude: mendefinisikan tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+- [Claude: menangani panggilan tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+- [OpenAI: function calling](https://developers.openai.com/api/docs/guides/function-calling)
+- [Cara kerja Claude Code](https://code.claude.com/docs/en/how-claude-code-works)
+- [Pengenalan MCP](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [OWASP: wewenang agen yang berlebihan](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+- [Makalah ReAct](https://arxiv.org/abs/2210.03629)
+- [Stack Overflow Developer Survey 2026: AI](https://survey.stackoverflow.co/2026/ai/data)
