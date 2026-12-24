@@ -1,0 +1,153 @@
+---
+title: Cara kerja LLM
+description: Pengenalan cara kerja large language model, dari token dan prediksi kata berikutnya sampai pelatihan dan batasnya.
+tech: how-llms-work
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://web.stanford.edu/~jurafsky/slp3/
+  - https://platform.claude.com/docs/en/about-claude/glossary
+  - https://platform.claude.com/docs/en/build-with-claude/context-windows
+  - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://developers.openai.com/api/docs/concepts
+  - https://huggingface.co/docs/transformers/llm_tutorial
+  - https://huggingface.co/docs/transformers/generation_strategies
+  - https://huggingface.co/docs/transformers/tokenizer_summary
+  - https://huggingface.co/docs/transformers/internal/generation_utils
+  - https://developers.google.com/machine-learning/glossary/fundamentals
+  - https://developers.google.com/machine-learning/intro-to-ml/what-is-ml
+  - https://developers.google.com/machine-learning/guides/rules-of-ml
+  - https://arxiv.org/abs/2005.14165
+  - https://arxiv.org/abs/2203.02155
+  - https://arxiv.org/abs/2305.15425
+  - https://arxiv.org/abs/2509.04664
+codeTested: true
+tags: [llm, token, pelatihan]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+"Kopi ini masih…" Kemungkinan besar kamu menebak "panas" atau "hangat", bukan "biru". Large language model (LLM) melakukan hal yang mirip: menebak potongan teks berikutnya, menambahkannya, lalu menebak lagi.
+
+Potongan teks itu disebut token. Dari tebakan yang diulang terus, jadilah sebuah jawaban.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+LLM dipakai untuk menulis kode, membuat konten, merangkum, dan bercakap-cakap. Memahami cara kerjanya membantumu dalam hal-hal ini:
+
+- **Memperkirakan biaya:** API seperti milik Claude menagih berdasarkan jumlah token.
+- **Mengenali batasnya:** prompt dan jawaban harus muat dalam panjang konteks model.
+- **Membaca jawabannya dengan kritis:** teks yang meyakinkan belum tentu benar.
+
+## Popularitas dan status
+
+Topik ini dibahas di buku *Speech and Language Processing* karya Jurafsky dan Martin. Draf edisi ketiganya gratis dibaca, dan versi terbarunya dirilis 19 Agustus 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu model bisa mengerjakan banyak tugas. GPT-3, misalnya, diuji pada berbagai tugas tanpa dilatih ulang untuk masing-masing.
+- Cukup diberi instruksi atau beberapa contoh di prompt.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Bisa mengarang jawaban yang terdengar masuk akal. Ini disebut hallucination.
+- Jumlah token untuk isi yang sama bisa jauh berbeda antarbahasa, dan itu memengaruhi biaya.
+- Jawabannya bisa berubah-ubah. Di Claude, temperature 0 pun tidak menjamin hasil yang selalu sama.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** menulis, merangkum, dan tugas lain yang bisa dijelaskan dengan kata-kata.
+- **Tambahkan sumber data:** kalau butuh informasi terbaru atau data internal. Tekniknya disebut RAG.
+- **Periksa ulang:** kalau jawabannya memuat fakta yang penting.
+
+## Contoh minimal
+
+Model memberi skor ke tiap kandidat token. Contoh ini mengubah skor karangan menjadi peluang dengan rumus softmax, lalu mencoba tiga nilai temperature:
+
+```python title="suhu.py"
+from math import exp
+
+# skor karangan untuk kata sesudah "Kopi ini masih"
+skor = {'panas': 2.0, 'hangat': 1.5, 'pahit': 0.5, 'biru': -2.0}
+
+
+def peluang(skor, temperature):
+    pangkat = {kata: exp(s / temperature) for kata, s in skor.items()}
+    total = sum(pangkat.values())
+    return {kata: p / total for kata, p in pangkat.items()}
+
+
+for temperature in (0.2, 1, 5):
+    hasil = peluang(skor, temperature)
+    print(temperature, {kata: f'{p:.0%}' for kata, p in hasil.items()})
+```
+
+Jalankan dengan `python suhu.py`:
+
+```text
+0.2 {'panas': '92%', 'hangat': '8%', 'pahit': '0%', 'biru': '0%'}
+1 {'panas': '54%', 'hangat': '33%', 'pahit': '12%', 'biru': '1%'}
+5 {'panas': '32%', 'hangat': '29%', 'pahit': '24%', 'biru': '15%'}
+```
+
+Di hasil ini, temperature 0,2 membuat "panas" hampir selalu terpilih. Dengan temperature 5, peluangnya lebih merata, dan "biru" pun ikut punya kesempatan.
+
+## Konsep kunci
+
+- **Token:** satuan teks yang diolah model, bisa berupa kata atau potongan kata.
+- **Context window:** ruang kerja model, diukur dalam token. Isinya percakapanmu dan jawaban yang sedang ditulis.
+- **Pretraining:** tahap awal, saat model belajar menebak kata berikutnya dari teks yang sangat banyak.
+- **Fine-tuning:** melatih lagi model yang sudah jadi dengan data tambahan.
+- **RLHF:** pelatihan dengan penilaian manusia supaya jawabannya lebih sesuai keinginan pengguna.
+- **Temperature:** pengatur keacakan saat memilih token.
+- **Hallucination:** jawaban yang meyakinkan tetapi salah.
+- **RAG:** mengambil dokumen yang relevan, lalu memasukkannya ke konteks sebelum model menjawab.
+
+## Prasyarat dan langkah berikutnya
+
+Untuk memahami bagian dalamnya, pelajari dulu [arsitektur Transformer](/ai-ml/transformer-architecture/).
+
+Sesudah ini, lanjut ke [prompt engineering](/genai/prompt-engineering/) dan [agen AI](/genai/ai-agents/).
+
+## Alternatif
+
+Untuk menyaring email spam, misalnya, ada cara lain:
+
+- **Model klasifikasi:** dilatih untuk menentukan kategori, seperti spam atau bukan. Lihat [dasar machine learning](/ai-ml/machine-learning-fundamentals/).
+- **Aturan biasa:** langsung memblokir email kalau pengirimnya ada di daftar hitam.
+
+## Sumber resmi
+
+- [Speech and Language Processing, edisi ketiga](https://web.stanford.edu/~jurafsky/slp3/)
+- [Claude: glosarium](https://platform.claude.com/docs/en/about-claude/glossary)
+- [Claude: context window](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Claude: harga](https://platform.claude.com/docs/en/about-claude/pricing)
+- [OpenAI: konsep dasar](https://developers.openai.com/api/docs/concepts)
+- [Hugging Face: tutorial LLM](https://huggingface.co/docs/transformers/llm_tutorial)
+- [Hugging Face: strategi menghasilkan teks](https://huggingface.co/docs/transformers/generation_strategies)
+- [Hugging Face: tokenizer](https://huggingface.co/docs/transformers/tokenizer_summary)
+- [Hugging Face: alat untuk menghasilkan teks](https://huggingface.co/docs/transformers/internal/generation_utils)
+- [Google: glosarium](https://developers.google.com/machine-learning/glossary/fundamentals)
+- [Google: apa itu machine learning](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml)
+- [Google: aturan machine learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+- [Makalah GPT-3](https://arxiv.org/abs/2005.14165)
+- [Makalah InstructGPT](https://arxiv.org/abs/2203.02155)
+- [Makalah perbedaan token antarbahasa](https://arxiv.org/abs/2305.15425)
+- [Makalah penyebab hallucination](https://arxiv.org/abs/2509.04664)
