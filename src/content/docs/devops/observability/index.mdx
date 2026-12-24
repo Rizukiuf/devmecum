@@ -1,0 +1,137 @@
+---
+title: Observability
+description: Pengenalan observability, cara memahami keadaan sistem dari luar lewat log, metrik, dan trace.
+tech: observability
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://glossary.cncf.io/observability/
+  - https://opentelemetry.io/docs/concepts/observability-primer/
+  - https://opentelemetry.io/docs/what-is-opentelemetry/
+  - https://opentelemetry.io/docs/concepts/sampling/
+  - https://opentelemetry.io/docs/security/handling-sensitive-data/
+  - https://dora.dev/capabilities/monitoring-and-observability/
+  - https://sre.google/sre-book/monitoring-distributed-systems/
+  - https://sre.google/sre-book/service-level-objectives/
+  - https://sre.google/workbook/monitoring/
+  - https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  - https://prometheus.io/docs/introduction/overview/
+  - https://www.cncf.io/projects/opentelemetry/
+codeTested: true
+tags: [log, metrik, trace]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Aplikasimu tiba-tiba lambat. Di bagian mana masalahnya? Observability adalah seberapa jauh kamu bisa menjawab pertanyaan seperti itu dari data yang dikeluarkan sistem, tanpa harus membongkar isinya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Data yang dikumpulkan biasanya ada tiga jenis:
+
+- **Log:** catatan kejadian beserta waktunya.
+- **Metrik:** angka yang diukur terus, misalnya pemakaian CPU atau jumlah error.
+- **Trace:** perjalanan satu permintaan melewati beberapa service.
+
+Data ini membantu tim menangani gangguan lebih cepat. Di Kubernetes, ketiganya dikumpulkan untuk memahami keadaan cluster.
+
+## Popularitas dan status
+
+- **Istilah:** tercatat di glosarium CNCF.
+- **Alat:** OpenTelemetry, proyek untuk mengumpulkan data ini, mencapai status Graduated di CNCF pada 11 Mei 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Membantu mencari masalah yang belum pernah diperkirakan.
+- Satu permintaan bisa diikuti walaupun melewati banyak service.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Memasang alatnya saja tidak cukup. Aplikasinya juga harus dibuat mengeluarkan data.
+- Data yang terlalu banyak bisa mahal untuk disimpan dan dianalisis.
+- Data sensitif bisa ikut terekam. Kamu sendiri yang harus menyaringnya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi terdiri dari banyak service, dan masalahnya sulit ditiru di komputer sendiri.
+- **Pakai metrik:** untuk dashboard dan peringatan, karena datanya cepat tersedia.
+- **Pakai log:** untuk mencari akar masalah, karena isinya lebih rinci.
+- **Jangan memasang terlalu banyak peringatan:** lama-lama orang mengabaikannya.
+
+## Contoh minimal
+
+Kenapa satu angka saja tidak cukup? Misalnya ada 100 permintaan. Sebanyak 95 selesai dalam 50 milidetik, tetapi 5 lainnya butuh 1 detik:
+
+```python
+# Lama 100 permintaan dalam milidetik: 95 cepat, 5 lambat
+durasi = [50] * 95 + [1000] * 5
+
+rata_rata = sum(durasi) / len(durasi)
+lambat = [d for d in durasi if d > 500]
+
+print("Rata-rata:", rata_rata, "ms")
+print("Terlama:", max(durasi), "ms")
+print("Permintaan lambat:", len(lambat), "dari", len(durasi))
+```
+
+Hasilnya:
+
+```text
+Rata-rata: 97.5 ms
+Terlama: 1000 ms
+Permintaan lambat: 5 dari 100
+```
+
+Rata-ratanya terlihat baik, padahal ada lima permintaan yang harus menunggu 1 detik. Metrik yang tepat memberi tahu bahwa ada masalah. Trace dan log membantu mencari penyebabnya.
+
+## Konsep kunci
+
+- **Telemetry:** data yang dikeluarkan sistem tentang dirinya sendiri.
+- **Span:** satu langkah kerja di dalam trace, lengkap dengan nama dan waktunya.
+- **Instrumentasi:** membuat aplikasi mengeluarkan log, metrik, dan trace.
+- **Sampling:** menyimpan sebagian trace saja supaya biayanya turun.
+- **Empat sinyal emas:** latency, traffic, errors, dan saturation. Google menyarankannya sebagai hal utama yang dipantau.
+- **SLI:** ukuran mutu layanan, misalnya waktu respons.
+- **SLO:** target untuk ukuran itu.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus.
+
+Sesudah ini, coba OpenTelemetry untuk mengeluarkan data dari aplikasimu, dan Prometheus untuk mengumpulkan metriknya.
+
+## Alternatif
+
+- **Monitoring:** memantau metrik atau log yang sudah ditentukan dari awal. Observability melengkapinya dengan cara menelusuri hal yang belum ditentukan.
+
+## Sumber resmi
+
+- [CNCF: observability](https://glossary.cncf.io/observability/)
+- [OpenTelemetry: pengantar observability](https://opentelemetry.io/docs/concepts/observability-primer/)
+- [Apa itu OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/)
+- [OpenTelemetry: sampling](https://opentelemetry.io/docs/concepts/sampling/)
+- [OpenTelemetry: data sensitif](https://opentelemetry.io/docs/security/handling-sensitive-data/)
+- [DORA: monitoring dan observability](https://dora.dev/capabilities/monitoring-and-observability/)
+- [Google SRE: memantau sistem terdistribusi](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [Google SRE: SLI dan SLO](https://sre.google/sre-book/service-level-objectives/)
+- [Google SRE Workbook: monitoring](https://sre.google/workbook/monitoring/)
+- [Kubernetes: observability](https://kubernetes.io/docs/concepts/cluster-administration/observability/)
+- [Pengenalan Prometheus](https://prometheus.io/docs/introduction/overview/)
+- [CNCF: OpenTelemetry](https://www.cncf.io/projects/opentelemetry/)
