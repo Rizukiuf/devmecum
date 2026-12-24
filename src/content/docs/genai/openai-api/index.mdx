@@ -1,0 +1,185 @@
+---
+title: OpenAI API
+description: Pengenalan OpenAI API, layanan berbayar untuk memakai model OpenAI dari aplikasimu sendiri.
+tech: openai-api
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://developers.openai.com/api/docs
+  - https://developers.openai.com/api/docs/quickstart
+  - https://developers.openai.com/api/reference/overview
+  - https://developers.openai.com/api/docs/models
+  - https://developers.openai.com/api/docs/pricing
+  - https://developers.openai.com/api/docs/changelog
+  - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/concepts
+  - https://developers.openai.com/api/docs/guides/text
+  - https://developers.openai.com/api/docs/guides/migrate-to-responses
+  - https://developers.openai.com/api/docs/guides/conversation-state
+  - https://developers.openai.com/api/docs/guides/function-calling
+  - https://developers.openai.com/api/docs/guides/structured-outputs
+  - https://developers.openai.com/api/docs/guides/streaming-responses
+  - https://developers.openai.com/api/docs/guides/images-vision
+  - https://developers.openai.com/api/docs/guides/audio
+  - https://developers.openai.com/api/docs/guides/speech-to-text
+  - https://developers.openai.com/api/docs/guides/rate-limits
+  - https://developers.openai.com/api/docs/guides/error-codes
+  - https://developers.openai.com/api/docs/guides/your-data
+  - https://developers.openai.com/api/docs/guides/production-best-practices
+  - https://developers.openai.com/api/docs/guides/safety-best-practices
+  - https://openai.com/index/openai-api/
+  - https://openai.com/policies/services-agreement/
+  - https://platform.claude.com/docs/en/models/overview
+  - https://aistudio.google.com/docs/pricing
+  - https://survey.stackoverflow.co/2026/technology/data/llm
+codeTested: false
+tags: [llm, api, openai, gpt]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Ingin kemampuan seperti ChatGPT ada di dalam aplikasimu sendiri? Jalurnya OpenAI API. Aplikasimu mengirim permintaan lewat HTTP, lalu menerima jawaban model. Tagihannya terpisah dari langganan ChatGPT.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Teks:** menjawab pertanyaan, merangkum, dan membantu menulis kode.
+- **Gambar:** memahami isi gambar, juga membuat dan mengedit gambar.
+- **Suara:** mengubah rekaman menjadi teks, atau percakapan suara langsung.
+- **Agen:** model meminta function di aplikasimu dijalankan, lalu memakai hasilnya.
+
+Perjanjian layanannya ditujukan untuk bisnis dan developer.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** 74,3% dari 11.895 penjawab memakai model OpenAI untuk pekerjaan. Yang ditanyakan modelnya, bukan pemakaian API secara langsung.
+- **Masih aktif dikembangkan?** Ya. Catatan perubahannya terus terisi sampai Desember 2026.
+- **Asal:** diumumkan pada 11 Juni 2020 sebagai layanan terbatas, dengan model keluarga GPT-3.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu layanan mencakup teks, pembuatan gambar, dan suara. Model Claude terkini hanya menghasilkan teks.
+- Tool bawaannya siap pakai, misalnya pencarian web dan pencarian file.
+- Jawaban bisa dipaksa mengikuti bentuk JSON tertentu.
+- Isi permintaanmu baru dipakai melatih model kalau kamu mengizinkannya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Jawabannya bisa salah, dan prompt yang sama bisa menghasilkan jawaban berbeda.
+- Biaya mengikuti jumlah token. Percakapan panjang menagih ulang isi sebelumnya sebagai masukan.
+- Model punya masa pakai. `gpt-4o`, misalnya, dijadwalkan berhenti pada 14 Januari 2027.
+- Ada batas jumlah permintaan dan token, yang berbeda untuk tiap model.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+OpenAI API cocok untuk:
+
+- Aplikasi yang butuh teks, gambar, dan suara dari satu penyedia.
+- Pekerjaan massal yang boleh ditunggu. Batch API memberi harga kira-kira separuhnya.
+
+Pertimbangkan yang lain kalau:
+
+- Model harus berjalan di servermu sendiri. Lihat [model open-weight](/genai/open-weight-models/).
+- Kamu ingin melatih ulang model OpenAI dengan data sendiri. Layanan itu tidak menerima pekerjaan baru sejak 15 Desember 2026.
+
+## Contoh minimal
+
+:::caution
+Contoh ini butuh akun dan API key, dan setiap panggilan bisa menimbulkan biaya. Pasang batas belanja sebelum mencoba.
+:::
+
+Pasang SDK-nya dengan `pip install openai`, simpan API key di environment variable `OPENAI_API_KEY`, lalu simpan kode ini sebagai `tanya.py`:
+
+```python title="tanya.py"
+from openai import OpenAI
+
+client = OpenAI()
+
+jawaban = client.responses.create(
+    model="gpt-6-luna",
+    input="Jelaskan apa itu API dalam satu kalimat.",
+)
+print(jawaban.output_text)
+```
+
+Jalankan dengan `python tanya.py`. Isi jawabannya bisa berbeda setiap kali.
+
+Berapa biayanya? Kalikan jumlah token dengan tarifnya. Misalnya 1.000 permintaan, masing-masing 500 token masuk dan 200 token keluar:
+
+| Model | Tarif per 1 juta token (masuk / keluar) | Total |
+|---|---|---|
+| `gpt-6-luna` | US$0,10 / US$0,50 | US$0,15 |
+| `gpt-6.3-astra` | US$8 / US$40 | US$12 |
+
+Tarif itu berlaku per 25 Desember 2026.
+
+## Konsep kunci
+
+- **API key:** kunci rahasia untuk memanggil layanan. Simpan di server, jangan di kode browser atau aplikasi mobile.
+- **Token:** potongan teks yang diproses model dan menjadi dasar tagihan.
+- **Responses API:** pintu utama yang disarankan untuk proyek baru.
+- **Chat Completions:** cara lama yang masih didukung.
+- **Peran pesan:** `developer` untuk aturan dari pembuat aplikasi, `user` untuk masukan pengguna.
+- **Function calling:** model meminta sebuah function dipanggil, tetapi aplikasimu yang menjalankannya.
+- **Structured Outputs:** jawaban mengikuti skema JSON yang kamu tentukan.
+- **Streaming:** jawaban dikirim sedikit demi sedikit selagi dibuat.
+- **Snapshot:** versi model yang dikunci supaya perilakunya konsisten.
+- **Rate limit:** batas pemakaian. Kalau terlewati, server membalas kode 429.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [cara kerja LLM](/genai/how-llms-work/), terutama token dan <Term id="context-window">context window</Term>. Pengetahuan tentang [REST API](/web-backend/rest-api-design/) juga perlu, karena layanan ini dipanggil lewat HTTP.
+
+Sesudah panggilan pertama, coba Structured Outputs, lalu function calling. Kalau alurnya mulai rumit, lanjutkan ke [OpenAI Agents SDK](/genai/openai-agents-sdk/).
+
+## Alternatif
+
+- **[Claude API](/genai/claude-api/):** dari Anthropic. Modelnya menerima teks dan gambar, dan keluarannya teks.
+- **[Gemini API](/genai/gemini-api/):** dari Google. Sebagian modelnya punya tingkat gratis, tetapi isi yang dikirim di sana dipakai untuk mengembangkan produk Google.
+
+## Sumber resmi
+
+- [Dokumentasi OpenAI API](https://developers.openai.com/api/docs)
+- [Mulai cepat](https://developers.openai.com/api/docs/quickstart)
+- [Referensi API](https://developers.openai.com/api/reference/overview)
+- [Daftar model dan tarif](https://developers.openai.com/api/docs/models)
+- [Harga](https://developers.openai.com/api/docs/pricing)
+- [Catatan perubahan](https://developers.openai.com/api/docs/changelog)
+- [Model yang dihentikan](https://developers.openai.com/api/docs/deprecations)
+- [Konsep dasar](https://developers.openai.com/api/docs/concepts)
+- [Membuat teks](https://developers.openai.com/api/docs/guides/text)
+- [Responses API dan Chat Completions](https://developers.openai.com/api/docs/guides/migrate-to-responses)
+- [Percakapan bertahap](https://developers.openai.com/api/docs/guides/conversation-state)
+- [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
+- [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Streaming](https://developers.openai.com/api/docs/guides/streaming-responses)
+- [Gambar](https://developers.openai.com/api/docs/guides/images-vision)
+- [Suara](https://developers.openai.com/api/docs/guides/audio)
+- [Suara ke teks](https://developers.openai.com/api/docs/guides/speech-to-text)
+- [Rate limit](https://developers.openai.com/api/docs/guides/rate-limits)
+- [Kode galat](https://developers.openai.com/api/docs/guides/error-codes)
+- [Pemakaian datamu](https://developers.openai.com/api/docs/guides/your-data)
+- [Praktik untuk produksi](https://developers.openai.com/api/docs/guides/production-best-practices)
+- [Praktik keamanan](https://developers.openai.com/api/docs/guides/safety-best-practices)
+- [Pengumuman tahun 2020](https://openai.com/index/openai-api/)
+- [Perjanjian layanan](https://openai.com/policies/services-agreement/)
+- [Model Claude](https://platform.claude.com/docs/en/models/overview)
+- [Harga Gemini API](https://aistudio.google.com/docs/pricing)
+- [Stack Overflow Developer Survey 2026: model AI](https://survey.stackoverflow.co/2026/technology/data/llm)
