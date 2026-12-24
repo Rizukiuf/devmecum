@@ -1,0 +1,156 @@
+---
+title: Pemrograman berorientasi objek (OOP)
+description: Pengenalan pemrograman berorientasi objek (OOP), dari class dan objek sampai enkapsulasi, inheritance, dan polimorfisme.
+tech: oop
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming
+  - https://docs.python.org/3/tutorial/classes.html
+  - https://docs.python.org/3/howto/functional.html
+  - https://docs.python.org/3/glossary.html
+  - https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop
+  - https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance
+  - https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism
+  - https://docs.oracle.com/javase/tutorial/java/concepts/object.html
+  - https://doc.rust-lang.org/book/ch18-01-what-is-oo.html
+  - https://go.dev/doc/faq
+  - https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/
+codeTested: true
+tags: [oop, class, objek, inheritance]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan program untuk warung kopi. Ada pesanan, ada menu, ada pelanggan. Dengan pemrograman berorientasi objek (OOP), tiap benda itu menjadi objek di dalam kode, lengkap dengan data dan hal-hal yang bisa dilakukannya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+OOP dipakai untuk menuangkan konsep yang diurus aplikasi ke dalam class. Contoh dari Microsoft: rekening bank menjadi satu class, lalu rekening berbunga, rekening kredit, dan kartu hadiah dibuat sebagai turunannya.
+
+Gaya ini tidak harus dipakai di seluruh program. Tampilannya bisa berorientasi objek, sementara pengolahan datanya tetap memakai fungsi biasa.
+
+## Popularitas dan status
+
+Gagasan awalnya lahir pada 1960-an di Norwegia. Bahasa Simula, buatan Ole-Johan Dahl dan Kristen Nygaard, sudah mengenal class, subclass, dan inheritance.
+
+Sekarang dukungannya berbeda-beda di tiap bahasa:
+
+- **Java dan C#** termasuk bahasa berorientasi objek.
+- **Python dan C++** mendukung OOP, tetapi tidak memaksakannya.
+- **Go** punya tipe dan method, tetapi tanpa hierarki tipe. Pembuatnya sendiri menjawab "ya dan tidak" saat ditanya apakah Go berorientasi objek.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Isi sebuah objek bisa dirombak tanpa mengubah kode yang memakainya, selama method publiknya tetap.
+- Tiap objek bisa dikerjakan sendiri-sendiri, tanpa menyentuh kode objek lain.
+- Kode yang sama tidak perlu disalin. Class turunan cukup menulis bagian yang berbeda dari induknya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Inheritance bisa membagikan lebih banyak kode daripada yang perlu, sampai class turunan punya method yang tidak masuk akal baginya.
+- Isi objek berubah selama program berjalan. Kalau kamu ingin menghindari perubahan seperti itu, gaya fungsional lebih pas.
+- Tidak semua bahasa menjaga data di dalam objek. Di Python, menyembunyikan data hanya kesepakatan antarprogrammer.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+OOP layak dicoba kalau:
+
+- Beberapa jenis benda bisa menerima perintah yang sama dengan cara berbeda, misalnya berbagai bentuk yang bisa digambar.
+- Satu class memang bentuk khusus dari class lain, seperti mamalia yang merupakan hewan.
+
+Pertimbangkan cara lain kalau:
+
+- Beberapa class hanya berbagi kemampuan, bukan jenis. Di C#, misalnya, interface dipakai untuk ini.
+- Programmu lebih banyak mengalirkan data dari satu fungsi ke fungsi lain.
+
+## Contoh minimal
+
+Dua jenis minuman, satu cara memakainya. Simpan sebagai `warung.py`:
+
+```python title="warung.py"
+class Minuman:
+    def __init__(self, nama, harga):
+        self.nama = nama
+        self.harga = harga
+
+    def label(self):
+        return f"{self.nama}: Rp{self.harga}"
+
+
+class MinumanDingin(Minuman):
+    def label(self):
+        return super().label() + " (pakai es)"
+
+
+pesanan = [Minuman("Kopi tubruk", 12000), MinumanDingin("Es teh", 6000)]
+
+for minuman in pesanan:
+    print(minuman.label())
+
+print("Total:", sum(minuman.harga for minuman in pesanan))
+```
+
+Jalankan dengan `python warung.py`:
+
+```text
+Kopi tubruk: Rp12000
+Es teh: Rp6000 (pakai es)
+Total: 18000
+```
+
+Perulangannya tidak perlu tahu jenis minumannya. Ia cukup memanggil `label()`, lalu tiap objek menjawab dengan caranya sendiri.
+
+## Konsep kunci
+
+- **Class:** cetakan untuk membuat objek.
+- **Instance:** objek yang dibuat dari sebuah class. `Minuman("Kopi tubruk", 12000)` adalah satu instance.
+- **Attribute:** data yang melekat pada objek, seperti `harga`.
+- **Method:** fungsi milik sebuah class, seperti `label()`.
+- **Constructor:** kode yang menyiapkan objek baru. Di Python, nilai awalnya diisi di `__init__`.
+- **Enkapsulasi:** isi objek dipisahkan dari bagian yang boleh dipakai kode lain.
+- **Inheritance:** membuat class baru dari class yang sudah ada.
+- **Override:** class turunan mengganti method milik induknya.
+- **Polimorfisme:** satu nama method, dengan perilaku berbeda di tiap class.
+
+## Prasyarat dan langkah berikutnya
+
+Baca dulu [paradigma pemrograman](/foundations/programming-paradigms/) untuk melihat posisi OOP di antara gaya lain, dan biasakan diri dengan fungsi di satu bahasa.
+
+Sesudah ini, lanjut ke prinsip SOLID dan design pattern.
+
+## Alternatif
+
+- **Prosedural:** program ditulis sebagai daftar instruksi, seperti di C.
+- **Fungsional:** masalah dipecah menjadi fungsi, dan perubahan data sebisa mungkin dihindari.
+
+## Sumber resmi
+
+- [MDN: pemrograman berorientasi objek](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming)
+- [Tutorial Python: class](https://docs.python.org/3/tutorial/classes.html)
+- [Python: Functional Programming HOWTO](https://docs.python.org/3/howto/functional.html)
+- [Glosarium Python](https://docs.python.org/3/glossary.html)
+- [Tutorial C#: OOP](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/tutorials/oop)
+- [C#: inheritance](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance)
+- [C#: polimorfisme](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism)
+- [Tutorial Java: objek](https://docs.oracle.com/javase/tutorial/java/concepts/object.html)
+- [Buku Rust: ciri bahasa berorientasi objek](https://doc.rust-lang.org/book/ch18-01-what-is-oo.html)
+- [FAQ Go](https://go.dev/doc/faq)
+- [Universitas Oslo: Ole-Johan Dahl](https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/)

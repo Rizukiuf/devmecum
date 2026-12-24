@@ -3,6 +3,9 @@ slug: linux
 type: platform
 domain: devops
 template: C
+creator: Linus Torvalds # sumber: https://www.kernel.org/linux.html
+firstRelease: 1991 # sumber: https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.01
+license: GPL-2.0-only # sumber: https://docs.kernel.org/process/license-rules.html
 website: https://www.kernel.org
 docs: https://docs.kernel.org/admin-guide/index.html
 requires: [terminal-and-shell, operating-systems]

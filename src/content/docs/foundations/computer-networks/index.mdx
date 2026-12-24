@@ -1,0 +1,164 @@
+---
+title: Jaringan komputer
+description: Pengenalan jaringan komputer, dari alamat IP, paket, dan router sampai port dan DNS, untuk memahami cara data berpindah antarperangkat.
+tech: computer-networks
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/rfc/rfc1122.txt
+  - https://www.rfc-editor.org/rfc/rfc791.txt
+  - https://www.rfc-editor.org/rfc/rfc8200.txt
+  - https://www.rfc-editor.org/rfc/rfc9293.txt
+  - https://www.rfc-editor.org/rfc/rfc768.txt
+  - https://www.rfc-editor.org/rfc/rfc8085.txt
+  - https://www.rfc-editor.org/rfc/rfc1034.txt
+  - https://www.rfc-editor.org/rfc/rfc1918.txt
+  - https://www.rfc-editor.org/rfc/rfc3022.txt
+  - https://www.rfc-editor.org/rfc/rfc3552.txt
+  - https://www.rfc-editor.org/rfc/rfc4632.txt
+  - https://www.rfc-editor.org/rfc/rfc9110.txt
+  - https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx
+  - https://www.ieee802.org/3/
+  - https://www.ieee802.org/11/
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  - https://man7.org/linux/man-pages/man8/traceroute.8.html
+  - https://docs.python.org/3/library/ipaddress.html
+codeTested: true
+tags: [jaringan, protokol, komunikasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pesan yang kamu kirim dari ponsel bisa sampai ke laptop teman di kota lain. Di baliknya ada jaringan komputer: perangkat-perangkat yang tersambung dan sepakat memakai aturan yang sama untuk bertukar data. Internet adalah gabungan dari banyak jaringan seperti itu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Browser mengambil halaman web lewat jaringan, begitu juga program lain yang memakai HTTP. Pernah bertemu situs yang tidak bisa dibuka atau server yang tidak menjawab?
+
+Di situlah dasar jaringan terpakai. Contohnya, `ping` ke alamat IP berhasil, tetapi `ping` ke nama komputernya gagal. Bisa jadi yang bermasalah adalah penerjemahan namanya.
+
+## Popularitas dan status
+
+ITU memperkirakan sekitar 6,3 miliar orang, atau 76% penduduk dunia, terhubung ke Internet pada 2026.
+
+Standarnya masih dikembangkan. Ethernet dipegang kelompok kerja IEEE 802.3, sedangkan Wi-Fi mengikuti standar dari IEEE 802.11.
+
+## Keunggulan dan kelemahan
+
+Yang dinilai di sini adalah rancangan Internet: jaringan berbasis paket yang disusun berlapis.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Router meneruskan setiap paket secara mandiri tanpa mengingat koneksinya, jadi jalur cadangan bisa dipakai saat ada gangguan.
+- Jaringan dengan kecepatan dan keandalan yang berbeda-beda tetap bisa saling tersambung.
+- Aplikasi bisa memilih cara kirimnya: TCP yang andal dan berurutan, atau UDP yang mekanismenya minimal.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- IP sendiri tidak menjamin kiriman sampai. Paket bisa hilang, rusak, dobel, atau tiba tidak berurutan, dan lapisan di atasnya yang harus membereskan.
+- Jalurnya tidak otomatis aman. Anggap saja isi paket bisa dibaca atau diubah di tengah jalan, lalu lindungi dengan enkripsi.
+- Alamat IPv4 hanya 32 bit. IPv6 memperpanjangnya menjadi 128 bit.
+- NAT membuat banyak perangkat bisa berbagi satu alamat publik, tetapi sumber masalah jadi lebih sulit dilacak.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Salah satu pilihan di dalamnya adalah TCP atau UDP:
+
+- **TCP** cocok kalau datanya harus sampai lengkap dan berurutan.
+- **UDP** tidak menjamin pengiriman maupun urutan. RFC 8085 menyarankan kebanyakan aplikasi memakai protokol yang sudah lengkap seperti TCP, kecuali ada alasan khusus.
+
+Untuk perangkat yang tidak perlu dijangkau langsung dari Internet, alamat privat sudah cukup. Hati-hati saat menggabungkan dua jaringan privat, karena alamatnya bisa bentrok.
+
+## Contoh minimal
+
+Apakah dua perangkat berada di jaringan yang sama? Program ini menjawabnya tanpa menyentuh jaringan sungguhan. Simpan sebagai `jaringan.py`:
+
+```python title="jaringan.py"
+from ipaddress import ip_address, ip_network
+
+rumah = ip_network("192.168.1.0/24")
+print("Jaringan:", rumah)
+print("Jumlah alamat:", rumah.num_addresses)
+
+for alamat in ("192.168.1.10", "192.168.2.10", "8.8.8.8"):
+    ip = ip_address(alamat)
+    letak = "di dalam" if ip in rumah else "di luar"
+    jenis = "privat" if ip.is_private else "publik"
+    print(f"{alamat}: {letak} jaringan rumah, alamat {jenis}")
+```
+
+Jalankan dengan `python jaringan.py`:
+
+```text
+Jaringan: 192.168.1.0/24
+Jumlah alamat: 256
+192.168.1.10: di dalam jaringan rumah, alamat privat
+192.168.2.10: di luar jaringan rumah, alamat privat
+8.8.8.8: di luar jaringan rumah, alamat publik
+```
+
+Angka `/24` berarti 24 bit pertama menandai jaringannya. Sisanya 8 bit, sehingga ada 256 alamat.
+
+Mau mencoba jaringan sungguhan? Jalankan `ping example.com`, lalu lihat router yang dilewati dengan `tracert example.com` di Windows atau `traceroute example.com` di Linux. Tanda bintang di hasilnya belum tentu berarti rusak, karena sebagian router memang tidak menjawab.
+
+## Konsep kunci
+
+- **Host:** komputer yang memakai jaringan, misalnya laptop atau server.
+- **Paket:** potongan data yang dikirim, terdiri dari header dan isi.
+- **Router:** perangkat yang meneruskan paket ke jaringan lain.
+- **Alamat IP:** alamat yang dipakai untuk mengirim paket ke sebuah host.
+- **Alamat privat:** alamat untuk jaringan internal, yaitu `10.0.0.0/8`, `172.16.0.0/12`, dan `192.168.0.0/16`.
+- **Port:** nomor untuk membedakan layanan di satu host. Bawaannya 80 untuk `http` dan 443 untuk `https`.
+- **DNS:** sistem nama terdistribusi, antara lain untuk mencari alamat dari nama seperti `example.com`.
+- **NAT:** penerjemahan alamat privat ke alamat publik.
+- **TTL:** angka di paket yang dikurangi setiap router. Kalau habis, paketnya dibuang.
+- **Lapisan TCP/IP:** application, transport, internet, dan link. Tiap lapisan mengurus bagiannya sendiri.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus. Sesudah ini, lanjut ke TCP/IP untuk melihat cara kerja tiap lapisan, lalu DNS dan HTTP.
+
+## Alternatif
+
+Susunan jaringan bisa dijelaskan dengan model berlapis, misalnya:
+
+- **Model TCP/IP:** empat lapisan, dipakai di dokumen standar Internet.
+- **Model OSI:** membagi lebih rinci. Lapisan application di TCP/IP menggabungkan tugas lapisan application dan presentation milik OSI.
+
+## Sumber resmi
+
+- [RFC 1122: syarat host Internet](https://www.rfc-editor.org/rfc/rfc1122.txt)
+- [RFC 791: IPv4](https://www.rfc-editor.org/rfc/rfc791.txt)
+- [RFC 8200: IPv6](https://www.rfc-editor.org/rfc/rfc8200.txt)
+- [RFC 9293: TCP](https://www.rfc-editor.org/rfc/rfc9293.txt)
+- [RFC 768: UDP](https://www.rfc-editor.org/rfc/rfc768.txt)
+- [RFC 8085: panduan memakai UDP](https://www.rfc-editor.org/rfc/rfc8085.txt)
+- [RFC 1034: konsep DNS](https://www.rfc-editor.org/rfc/rfc1034.txt)
+- [RFC 1918: alamat privat](https://www.rfc-editor.org/rfc/rfc1918.txt)
+- [RFC 3022: NAT](https://www.rfc-editor.org/rfc/rfc3022.txt)
+- [RFC 3552: model ancaman Internet](https://www.rfc-editor.org/rfc/rfc3552.txt)
+- [RFC 4632: CIDR](https://www.rfc-editor.org/rfc/rfc4632.txt)
+- [RFC 9110: HTTP](https://www.rfc-editor.org/rfc/rfc9110.txt)
+- [Statistik ITU](https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx)
+- [IEEE 802.3: Ethernet](https://www.ieee802.org/3/)
+- [IEEE 802.11: wireless LAN](https://www.ieee802.org/11/)
+- [Perintah `ping` di Windows](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping)
+- [Perintah `tracert` di Windows](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert)
+- [Perintah `traceroute` di Linux](https://man7.org/linux/man-pages/man8/traceroute.8.html)
+- [Modul `ipaddress` di Python](https://docs.python.org/3/library/ipaddress.html)

@@ -1,0 +1,173 @@
+---
+title: Paradigma pemrograman
+description: Pengenalan paradigma pemrograman, yaitu gaya mengurai masalah menjadi program, dari imperatif dan berorientasi objek sampai fungsional dan logika.
+tech: programming-paradigms
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csed.acm.org/wp-content/uploads/2023/09/FPL-Version-Gamma.pdf
+  - https://docs.python.org/3/howto/functional.html
+  - https://docs.python.org/3/library/sys.html
+  - https://learn.microsoft.com/en-us/dotnet/standard/linq/functional-vs-imperative-programming
+  - https://doc.rust-lang.org/book/ch18-01-what-is-oo.html
+  - https://docs.scala-lang.org/scala3/book/fp-pure-functions.html
+  - https://react.dev/learn/reacting-to-input-with-state
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  - https://github.com/clojure/core.logic
+  - https://www.swi-prolog.org/
+  - https://www.swi-prolog.org/features.html
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [paradigma, fungsional, berorientasi-objek, logika]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Minta dua orang menulis program untuk masalah yang sama, dan susunannya bisa jauh berbeda. Yang satu menulis langkah demi langkah, yang lain merangkai fungsi. Gaya mengurai masalah seperti itulah yang disebut paradigma pemrograman.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Kamu sudah memakai paradigma sejak baris kode pertama, walau belum tahu namanya. Mengenalnya membantumu membaca kode orang lain dan memilih gaya dengan sadar.
+
+Contohnya ada di banyak alat:
+
+- **Deklaratif:** di SQL kamu menulis data apa yang diinginkan, bukan cara mengambilnya. React memakai gagasan serupa untuk tampilan.
+- **Fungsional:** LINQ di .NET mengolah data lewat rangkaian fungsi.
+- **Logika:** aplikasi komersial pun ada yang memakainya lewat SWI-Prolog, selain dunia pendidikan dan riset.
+
+## Popularitas dan status
+
+Satu bahasa tidak harus berarti satu paradigma. JavaScript dan Python, misalnya, sama-sama mendukung beberapa gaya. Keduanya dipakai 66% dan 57,9% responden Stack Overflow Developer Survey 2025. Angka itu menghitung pemakai bahasanya, bukan gaya yang mereka pakai.
+
+## Keunggulan dan kelemahan
+
+Tiap gaya punya untung dan ruginya sendiri.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- **Berorientasi objek:** isi sebuah objek bisa diubah tanpa menyentuh kode pemakainya, selama method publiknya tetap.
+- **Fungsional:** pure function mudah diuji sendirian karena tidak bergantung pada data di luarnya.
+- **Deklaratif:** di React, tampilan baru bisa ditambahkan tanpa merusak yang sudah ada, karena tiap keadaan dijelaskan terpisah.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- **Imperatif:** untuk tampilan yang rumit, mengubah antarmuka langkah demi langkah makin sulit dikelola.
+- **Berorientasi objek:** inheritance bisa membagikan lebih banyak kode daripada yang perlu dan membuat rancangan kurang luwes.
+- **Fungsional:** program tetap harus membaca dan menulis ke dunia luar, jadi tidak semuanya bisa berupa pure function. Rekursi yang dalam juga bisa mentok; Python membatasi kedalamannya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Coba mulai dari bentuk masalahnya:
+
+- **Mengubah data menjadi data lain:** gaya fungsional pas, karena fokusnya pada hasil dan transformasinya.
+- **Data berbentuk tabel, pohon, atau graf yang penuh relasi:** pemrograman logika seperti Prolog layak dilirik.
+- **Benda yang punya keadaan dan perilaku sendiri:** pertimbangkan objek.
+
+Hindari memaksakan satu gaya. Dokumentasi Python mencontohkan program dengan antarmuka berorientasi objek dan logika pemrosesan yang prosedural atau fungsional. Hindari juga inheritance kalau kelas turunannya tidak butuh semua sifat induknya.
+
+## Contoh minimal
+
+Satu masalah, tiga gaya: jumlahkan kuadrat dari semua bilangan genap. Simpan sebagai `gaya.py`:
+
+```python title="gaya.py"
+angka = [1, 2, 3, 4, 5, 6]
+
+# Imperatif: ubah variabel langkah demi langkah
+total = 0
+for n in angka:
+    if n % 2 == 0:
+        total += n * n
+print("Imperatif:", total)
+
+# Fungsional: nyatakan hasilnya, tanpa variabel yang diubah
+print("Fungsional:", sum(n * n for n in angka if n % 2 == 0))
+
+
+# Berorientasi objek: data dan perilaku jadi satu
+class Penjumlah:
+    def __init__(self):
+        self.total = 0
+
+    def tambah(self, n):
+        if n % 2 == 0:
+            self.total += n * n
+
+
+penjumlah = Penjumlah()
+for n in angka:
+    penjumlah.tambah(n)
+print("Objek:", penjumlah.total)
+```
+
+Jalankan dengan `python gaya.py`:
+
+```text
+Imperatif: 56
+Fungsional: 56
+Objek: 56
+```
+
+Hasilnya sama. Untuk soal sekecil ini, versi objek jelas berlebihan; bandingkan panjang kodenya.
+
+## Konsep kunci
+
+- **Imperatif:** kamu menulis langkah yang harus dikerjakan komputer.
+- **Prosedural:** program berupa daftar instruksi, seperti di C dan Pascal.
+- **Deklaratif:** kamu menyebut hasil yang diinginkan, bukan langkah-langkahnya.
+- **Berorientasi objek:** program mengolah kumpulan objek yang menyimpan data dan punya method.
+- **Fungsional:** masalah dipecah menjadi fungsi-fungsi yang menerima masukan dan menghasilkan keluaran.
+- **State:** data yang diingat program dan bisa berubah selama berjalan.
+- **Side effect:** akibat fungsi selain nilai yang dikembalikannya, misalnya mencetak ke layar.
+- **Pure function:** fungsi yang hasilnya hanya ditentukan masukannya.
+- **Enkapsulasi:** menyembunyikan isi objek dari kode yang memakainya.
+
+:::note
+Pembagiannya tidak baku. Microsoft menggolongkan pemrograman fungsional sebagai bagian dari deklaratif, sedangkan dokumentasi Python menyejajarkan keduanya.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus. Contoh di atas lebih mudah diikuti kalau kamu pernah menulis perulangan dan fungsi.
+
+Sesudah ini, lanjut ke pemrograman berorientasi objek. Untuk gaya fungsional, coba Functional Programming HOWTO di dokumentasi Python.
+
+## Alternatif
+
+Beginilah gaya imperatif dan fungsional kalau disandingkan:
+
+| | Imperatif | Fungsional |
+|---|---|---|
+| Fokus | Cara mengerjakan | Hasil yang diinginkan |
+| Perubahan state | Penting | Tidak ada |
+| Urutan eksekusi | Penting | Kurang penting |
+| Pengatur alur | Perulangan, kondisi, dan pemanggilan fungsi | Pemanggilan fungsi, termasuk rekursi |
+
+## Sumber resmi
+
+- [Draf kurikulum CS2023: bahasa pemrograman (PDF)](https://csed.acm.org/wp-content/uploads/2023/09/FPL-Version-Gamma.pdf)
+- [Python: Functional Programming HOWTO](https://docs.python.org/3/howto/functional.html)
+- [Python: modul `sys`](https://docs.python.org/3/library/sys.html)
+- [Microsoft: fungsional dan imperatif](https://learn.microsoft.com/en-us/dotnet/standard/linq/functional-vs-imperative-programming)
+- [Buku Rust: ciri bahasa berorientasi objek](https://doc.rust-lang.org/book/ch18-01-what-is-oo.html)
+- [Scala: pure function](https://docs.scala-lang.org/scala3/book/fp-pure-functions.html)
+- [React: menanggapi input dengan state](https://react.dev/learn/reacting-to-input-with-state)
+- [MDN: JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [Pustaka `core.logic` untuk Clojure](https://github.com/clojure/core.logic)
+- [Situs SWI-Prolog](https://www.swi-prolog.org/)
+- [Fitur SWI-Prolog](https://www.swi-prolog.org/features.html)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)

@@ -1,0 +1,170 @@
+---
+title: Sistem operasi dan proses
+description: Pengenalan sistem operasi dan proses, yaitu bagaimana CPU dan memori dibagi ke banyak program tanpa saling mengganggu.
+tech: operating-systems
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csed.acm.org/knowledge-areas-operating-systems-os-cs2013-version/
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/when-to-use-multitasking
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking-considerations
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist
+  - https://docs.kernel.org/admin-guide/mm/concepts.html
+  - https://docs.kernel.org/scheduler/sched-eevdf.html
+  - https://man7.org/linux/man-pages/man1/ps.1.html
+  - https://man7.org/linux/man-pages/man2/intro.2.html
+  - https://man7.org/linux/man-pages/man7/sched.7.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap01.html
+  - https://docs.python.org/3/library/subprocess.html
+  - https://docs.python.org/3/library/os.html
+  - https://support.apple.com/guide/activity-monitor/welcome/mac
+  - https://docs.docker.com/learn/content/what-is-a-container/
+  - https://docs.zephyrproject.org/latest/introduction/index.html
+codeTested: true
+tags: [proses, memori, thread, kernel]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Browser, pemutar musik, dan editor kodemu terbuka bersamaan, padahal CPU dan RAM-nya itu-itu saja. Sistem operasi yang membagi perangkat keras itu ke semua program. Program yang sedang berjalan disebut proses, dan satu aplikasi bisa terdiri dari beberapa proses.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Konsep ini terpakai begitu programmu bermasalah saat berjalan. Tiap sistem operasi punya alat untuk mengintip prosesnya:
+
+- **Windows:** perintah `tasklist`.
+- **Linux:** perintah `ps`.
+- **macOS:** aplikasi Activity Monitor.
+
+Container juga berangkat dari konsep yang sama. Docker menjelaskannya sebagai proses yang berjalan terisolasi.
+
+## Popularitas dan status
+
+Untuk antarmuka sistem operasi ada standar bernama POSIX, yang tujuannya membuat kode sumber mudah dipindah antarsistem. Salah satu edisinya adalah POSIX.1-2024.
+
+Bagian dalamnya masih terus berubah. Linux, misalnya, mulai beralih ke penjadwal baru bernama EEVDF sejak kernel 6.6.
+
+## Keunggulan dan kelemahan
+
+Yang dinilai di sini adalah cara sistem operasi modern memisahkan program ke dalam proses.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu aplikasi yang crash tidak ikut menjatuhkan yang lain, karena tiap proses punya ruang alamat sendiri.
+- Program bisa memakai memori lebih besar daripada RAM yang tersedia. Sebagian isinya dipindah ke disk saat RAM menipis.
+- Banyak program tampak berjalan serentak, karena CPU berganti-ganti mengerjakannya dalam jatah waktu yang pendek.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Berpindah antarproses lebih lambat daripada berpindah antar-thread, karena konteks yang harus diganti lebih besar.
+- Tiap proses dan thread memakan memori, jadi jumlahnya ada batasnya.
+- Pemisahan ini tidak melindungi kernel dari dirinya sendiri. Di Windows, driver mode kernel yang crash bisa menjatuhkan seluruh sistem.
+- Memori tetap bisa habis. Kalau itu terjadi, Linux memilih satu program untuk dihentikan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Saat programmu perlu mengerjakan beberapa hal sekaligus, pilihannya kira-kira begini:
+
+- **Proses terpisah:** kalau tiap pekerjaan butuh memori sendiri dan harus terlindung dari yang lain.
+- **Thread:** kalau pekerjaannya perlu berbagi data, atau tampilan harus tetap responsif.
+- **Tidak keduanya:** kalau programmu cuma menunggu berkas selesai dibaca atau ditulis. Satu thread bisa menangani beberapa permintaan dengan I/O asinkron.
+
+Microsoft sendiri menyarankan memakai thread sesedikit mungkin.
+
+## Contoh minimal
+
+Program ini menjalankan program lain sebagai proses anak, lalu membaca hasilnya. Simpan sebagai `proses.py`:
+
+```python title="proses.py"
+import os
+import subprocess
+import sys
+
+kode_anak = """
+import os, sys
+print(os.getpid())
+sys.exit(3)
+"""
+
+hasil = subprocess.run([sys.executable, "-c", kode_anak], capture_output=True, text=True)
+
+pid_anak = int(hasil.stdout)
+print("PID induk dan anak berbeda:", pid_anak != os.getpid())
+print("Kode keluar anak:", hasil.returncode)
+```
+
+Jalankan dengan `python proses.py`:
+
+```text
+PID induk dan anak berbeda: True
+Kode keluar anak: 3
+```
+
+Keduanya sama-sama Python, tetapi masing-masing proses punya nomornya sendiri. Kode keluar 0 biasanya berarti sukses; angka 3 di sini sengaja dipilih supaya terlihat.
+
+## Konsep kunci
+
+- **Kernel:** bagian inti sistem operasi.
+- **Mode pengguna:** mode tempat aplikasi berjalan. Pasangannya adalah mode kernel, untuk bagian inti sistem operasi.
+- **System call:** pintu masuk program ke kernel.
+- **PID:** nomor pengenal sebuah proses.
+- **Thread:** satuan kerja di dalam proses yang diberi waktu CPU. Thread dalam satu proses berbagi memori.
+- **Scheduler:** bagian kernel yang memilih thread mana yang dijalankan berikutnya.
+- **Context switch:** menyimpan keadaan satu thread, lalu memulihkan keadaan thread lain.
+- **Virtual memory:** alamat memori yang dilihat program, yang kemudian diterjemahkan ke alamat fisik.
+- **Race condition dan deadlock:** masalah yang bisa muncul saat beberapa thread memakai sumber daya bersama tanpa sinkronisasi yang benar.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [cara kerja komputer](/foundations/how-computers-work/), terutama CPU dan memori.
+
+Sesudah ini, lanjut ke terminal dan shell, lalu Linux. Kalau tertarik pada program yang mengerjakan banyak hal sekaligus, coba konkurensi dan paralelisme.
+
+## Alternatif
+
+Kenali juga konsep yang berdekatan ini:
+
+- **Mesin virtual:** tiap mesin membawa sistem operasi lengkap dengan kernelnya sendiri.
+- **Container:** berbagi satu kernel dengan container lain.
+- **Sistem operasi real-time:** contohnya Zephyr, untuk perangkat embedded yang sumber dayanya terbatas.
+
+## Sumber resmi
+
+- [Kurikulum CS2013: sistem operasi](https://csed.acm.org/knowledge-areas-operating-systems-os-cs2013-version/)
+- [Microsoft: proses dan thread](https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads)
+- [Microsoft: multitasking](https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking)
+- [Microsoft: kapan memakai multitasking](https://learn.microsoft.com/en-us/windows/win32/procthread/when-to-use-multitasking)
+- [Microsoft: pertimbangan multitasking](https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking-considerations)
+- [Microsoft: mode pengguna dan mode kernel](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode)
+- [Microsoft: ruang alamat virtual](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces)
+- [Perintah `tasklist`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist)
+- [Kernel Linux: konsep memori](https://docs.kernel.org/admin-guide/mm/concepts.html)
+- [Kernel Linux: penjadwal EEVDF](https://docs.kernel.org/scheduler/sched-eevdf.html)
+- [Manual `ps`](https://man7.org/linux/man-pages/man1/ps.1.html)
+- [Manual system call Linux](https://man7.org/linux/man-pages/man2/intro.2.html)
+- [Manual penjadwalan Linux](https://man7.org/linux/man-pages/man7/sched.7.html)
+- [POSIX.1-2024](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap01.html)
+- [Python: modul `subprocess`](https://docs.python.org/3/library/subprocess.html)
+- [Python: modul `os`](https://docs.python.org/3/library/os.html)
+- [Apple: Activity Monitor](https://support.apple.com/guide/activity-monitor/welcome/mac)
+- [Docker: apa itu container](https://docs.docker.com/learn/content/what-is-a-container/)
+- [Pengantar Zephyr](https://docs.zephyrproject.org/latest/introduction/index.html)

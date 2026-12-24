@@ -1,0 +1,181 @@
+---
+title: JSON
+description: Pengenalan JSON, format teks untuk bertukar data terstruktur antarprogram, beserta aturan penulisan dan batasannya.
+tech: json
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/info/rfc8259
+  - https://www.rfc-editor.org/rfc/rfc8259.html
+  - https://www.rfc-editor.org/rfc/rfc7493.txt
+  - https://ecma-international.org/publications-and-standards/standards/ecma-404/
+  - https://ecma-international.org/wp-content/uploads/ECMA-404_3rd_edition_december_2026.pdf
+  - https://www.json.org/json-en.html
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON
+  - https://docs.python.org/3/library/json.html
+  - https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api
+  - https://docs.npmjs.com/cli/v11/configuring-npm/package-json
+  - https://code.visualstudio.com/docs/languages/json
+  - https://json-schema.org/overview/what-is-jsonschema
+  - https://yaml.org/spec/1.2.2/
+  - https://toml.io/en/v1.1.0
+  - https://www.w3.org/TR/xml/
+  - https://protobuf.dev/overview/
+codeTested: true
+tags: [json, format-data, serialisasi, api]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Programmu ditulis dengan Python, sedangkan aplikasi temanmu dengan JavaScript. Bagaimana keduanya bertukar data? JSON menjadi titik temunya: data ditulis sebagai teks biasa dengan aturan yang sama, apa pun bahasa pemrogramannya. Namanya singkatan dari JavaScript Object Notation, karena bentuknya terinspirasi cara JavaScript menulis object.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+JSON umum dipakai mengirim data antara server dan klien di aplikasi web. Beberapa tempat kamu akan menemuinya:
+
+- **API:** respons REST API GitHub berformat JSON, kecuali dinyatakan lain.
+- **Berkas proyek:** `package.json` milik npm harus berisi JSON yang sah.
+- **Pengaturan editor:** VS Code memakai varian JSON yang membolehkan komentar untuk `settings.json`.
+
+## Popularitas dan status
+
+JSON diperkenalkan di situs JSON.org pada 2001. Sekarang aturannya ditulis di dua dokumen yang dijaga tetap selaras: RFC 8259, yang berstatus Internet Standard, dan ECMA-404, yang edisi ketiganya terbit pada Desember 2026.
+
+Tidak perlu menunggu JSON versi baru. ECMA-404 memperkirakan tata bahasanya akan tetap seperti sekarang.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak terikat satu bahasa pemrograman. Situs json.org mendaftar pustakanya untuk puluhan bahasa.
+- Python punya modul `json` di pustaka standarnya, dan browser punya objek `JSON` bawaan.
+- Data bisa bersarang: object di dalam array, array di dalam object, dan seterusnya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak menerima komentar maupun koma di akhir daftar, berbeda dari YAML dan TOML yang mengenal komentar `#`.
+- Berkasnya bisa gagal dibaca seluruhnya hanya karena salah tanda baca.
+- Tidak punya tipe tanggal, jadi tanggal dikirim sebagai string.
+- Tidak ditujukan untuk data biner seperti gambar.
+- Bilangan bulat yang sangat besar bisa berubah. Di JavaScript, `12345678901234567890` terbaca sebagai `12345678901234568000`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+JSON cocok untuk:
+
+- Bertukar data terstruktur antarprogram yang bahasanya berbeda.
+- Mengirim data antara server dan halaman web.
+- Alat yang memang memintanya, seperti npm.
+
+Pertimbangkan yang lain kalau:
+
+- Berkasnya banyak disunting tangan. MDN menyebut JSON5 dan YAML sebagai format yang lebih ramah manusia.
+- Isinya data biner.
+- Kamu mengirim bilangan bulat di luar ±(2<sup>53</sup> − 1). Kalau tetap memakai JSON, kirim sebagai string.
+
+## Contoh minimal
+
+Program ini membaca teks JSON, mengubah isinya, lalu menuliskannya lagi. Simpan sebagai `menu.py`:
+
+```python title="menu.py"
+import json
+
+teks = '{"nama": "Kopi tubruk", "harga": 12000, "panas": true, "catatan": null}'
+
+menu = json.loads(teks)
+print(menu)
+print("Harga dua gelas:", menu["harga"] * 2)
+
+menu["ukuran"] = ["kecil", "besar"]
+print(json.dumps(menu, indent=2))
+
+try:
+    json.loads('{"nama": "Teh",}')
+except json.JSONDecodeError:
+    print("Ditolak: ada koma di akhir")
+```
+
+Jalankan dengan `python menu.py`:
+
+```text
+{'nama': 'Kopi tubruk', 'harga': 12000, 'panas': True, 'catatan': None}
+Harga dua gelas: 24000
+{
+  "nama": "Kopi tubruk",
+  "harga": 12000,
+  "panas": true,
+  "catatan": null,
+  "ukuran": [
+    "kecil",
+    "besar"
+  ]
+}
+Ditolak: ada koma di akhir
+```
+
+Perhatikan baris pertama. Itu sudah bukan JSON, melainkan dictionary Python: `true` menjadi `True` dan `null` menjadi `None`.
+
+## Konsep kunci
+
+- **Object:** kumpulan pasangan nama dan nilai di dalam `{}`. Namanya selalu string.
+- **Array:** deretan nilai di dalam `[]`, dipisah koma. Jenis isinya boleh campur.
+- **Value:** isi yang boleh dipakai, yaitu object, array, number, string, `true`, `false`, dan `null`.
+- **String:** teks di dalam tanda kutip ganda. Tanda kutip tunggal tidak sah.
+- **Escape:** cara menulis karakter khusus di dalam string dengan awalan `\`, misalnya `\"` dan `\n`.
+- **Serialization:** mengubah data di program menjadi teks supaya bisa dikirim. Kebalikannya, deserialization, mengubah teks itu kembali menjadi data.
+- **`application/json`:** media type resmi JSON, misalnya untuk header `Content-Type`.
+- **UTF-8:** encoding yang wajib dipakai saat JSON dikirim antarsistem yang terbuka.
+- **JSON Schema:** bahasa untuk mendeskripsikan bentuk data JSON yang diharapkan, sehingga datanya bisa divalidasi.
+
+:::caution
+Jangan membaca JSON dengan `eval()`, karena kode yang terselip di dalamnya bisa ikut berjalan. Pakai parser seperti `json.loads` atau `JSON.parse`, dan batasi ukuran data dari sumber yang tidak kamu percaya.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus. Kalau sudah kenal variabel dan daftar di satu bahasa pemrograman, contoh di atas akan lebih mudah diikuti.
+
+Sesudah ini, coba ambil data dari sebuah API dan baca isinya. Lalu lanjut ke desain REST API dan JSON Schema.
+
+## Alternatif
+
+- **YAML:** dirancang supaya mudah dibaca manusia. Versi 1.2 dibuat sebagai superset JSON.
+- **TOML:** format berkas konfigurasi yang punya tipe tanggal dan waktu.
+- **XML:** menandai data dengan elemen bertag dan atribut.
+- **Protocol Buffers:** format biner dengan skema di berkas `.proto`. Tanpa skema itu, isi pesannya tidak bisa ditafsirkan sepenuhnya.
+
+## Sumber resmi
+
+- [Status RFC 8259](https://www.rfc-editor.org/info/rfc8259)
+- [RFC 8259: format JSON](https://www.rfc-editor.org/rfc/rfc8259.html)
+- [RFC 7493: profil I-JSON](https://www.rfc-editor.org/rfc/rfc7493.txt)
+- [Halaman ECMA-404](https://ecma-international.org/publications-and-standards/standards/ecma-404/)
+- [ECMA-404 edisi ketiga (PDF)](https://ecma-international.org/wp-content/uploads/ECMA-404_3rd_edition_december_2026.pdf)
+- [json.org](https://www.json.org/json-en.html)
+- [MDN: objek `JSON`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON)
+- [MDN: bekerja dengan JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON)
+- [Modul `json` di Python](https://docs.python.org/3/library/json.html)
+- [Memulai REST API GitHub](https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api)
+- [Berkas `package.json`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json)
+- [JSON di VS Code](https://code.visualstudio.com/docs/languages/json)
+- [Apa itu JSON Schema](https://json-schema.org/overview/what-is-jsonschema)
+- [Spesifikasi YAML 1.2.2](https://yaml.org/spec/1.2.2/)
+- [Spesifikasi TOML 1.1.0](https://toml.io/en/v1.1.0)
+- [Spesifikasi XML 1.0](https://www.w3.org/TR/xml/)
+- [Ikhtisar Protocol Buffers](https://protobuf.dev/overview/)
