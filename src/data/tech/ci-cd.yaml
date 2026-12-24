@@ -8,8 +8,8 @@ docs: https://glossary.cncf.io/continuous-delivery/
 requires: [git]
 alternatives: []
 tags: [otomasi, pipeline, rilis]
-adoption: mapan # bawaan rubrik: tercatat di glosarium CNCF, tanpa angka survei; https://glossary.cncf.io/continuous-integration/
-trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
+adoption: arus-utama # survei CNCF 2024: 60% organisasi memakainya untuk sebagian besar atau semua aplikasi (responden komunitas cloud native); https://www.cncf.io/announcements/2025/04/01/cncf-research-reveals-how-cloud-native-technology-is-reshaping-global-business-and-innovation/
+trend: stabil # bawaan rubrik: tidak ditanyakan di Stack Overflow Developer Survey; angka CNCF sesudah 2024 tidak ditemukan
 useCases:
   - menjalankan tes di tiap perubahan kode
   - merilis perubahan kecil dengan sering

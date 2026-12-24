@@ -1,0 +1,126 @@
+---
+title: SDLC
+description: Pengenalan SDLC, tahap perjalanan perangkat lunak dari ide sampai dipensiunkan, dan beda waterfall dengan agile.
+tech: sdlc
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csrc.nist.gov/glossary/term/software_development_life_cycle
+  - https://standards.ieee.org/standard/12207-2026.html
+  - https://swehb.nasa.gov/display/SWEHBVB/SWE-019+-+Software+Life+Cycle
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  - https://www.gov.uk/service-manual/agile-delivery
+  - https://www.gov.uk/service-manual/agile-delivery/agile-government-services-introduction
+  - https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works
+  - https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works
+  - https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works
+  - https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works
+  - https://agilemanifesto.org/
+  - https://scrumguides.org/scrum-guide.html
+codeTested: tidak-berlaku
+tags: [proses, waterfall, agile]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Membangun rumah tidak dimulai dari memasang genting. Ada urutannya, dan perangkat lunak juga begitu. SDLC (software development life cycle) adalah cara kerja untuk merancang, membuat, dan memelihara perangkat lunak.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+SDLC membantu tim menyepakati langkah kerja dan kapan boleh lanjut ke tahap berikutnya. Contoh pemakainya:
+
+- **Pemerintah Inggris** membagi pembuatan layanan digitalnya menjadi lima fase, dari discovery sampai retirement.
+- **NASA**, dalam buku pegangan rekayasa perangkat lunaknya, meminta manajer proyek memilih dan mencatat model siklus hidup yang dipakai.
+
+## Popularitas dan status
+
+Proses siklus hidup perangkat lunak punya standar internasional, yaitu ISO/IEC/IEEE 12207. Edisi terbarunya terbit pada 15 April 2026, menggantikan edisi 2017.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Langkah kerja jadi teratur dan bisa diulang.
+- Ada titik untuk memutuskan lanjut atau berhenti. Berhenti lebih awal bisa menghemat waktu dan uang.
+- Modelnya bisa dipilih dan disesuaikan dengan proyek.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak ada satu model yang cocok untuk semua proyek.
+- Urusan keamanan biasanya harus disisipkan sendiri, karena jarang dibahas rinci di modelnya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Yang dipilih adalah modelnya, tergantung seberapa jelas kebutuhannya. Menurut panduan NASA:
+
+- **Kebutuhan sudah jelas:** waterfall.
+- **Sebagian besar sudah diketahui, tapi masih bisa berkembang:** incremental.
+- **Belum jelas dan bisa berubah:** evolutionary.
+- **Proyek kecil:** boleh memakai cara yang kurang formal.
+
+## Contoh minimal
+
+Misalnya kamu ingin membuat aplikasi antrean untuk puskesmas. Kalau mengikuti fase layanan digital pemerintah Inggris, perjalanannya kira-kira begini:
+
+| Fase | Yang dikerjakan |
+|---|---|
+| Discovery | Mencari tahu masalah pasien dan petugas. Belum membangun apa pun. |
+| Alpha | Membuat prototipe untuk menguji dugaan yang paling berisiko. |
+| Beta | Membangun aplikasinya, lalu mencobanya ke pengguna terbatas sebelum dibuka untuk umum. |
+| Live | Menjalankan aplikasi sambil terus memperbaikinya. |
+| Retirement | Menutup aplikasi kalau sudah tidak dibutuhkan. |
+
+Di akhir discovery, kamu boleh memutuskan untuk tidak lanjut. Mungkin saja masalahnya ternyata selesai tanpa aplikasi.
+
+## Konsep kunci
+
+- **Waterfall:** fase dikerjakan berurutan, dari kebutuhan sampai pemeliharaan.
+- **Incremental:** semua kebutuhan sistem ditetapkan dulu, lalu aplikasi dibangun dalam beberapa bagian berturut-turut.
+- **Evolutionary:** versi awal dirilis lebih dulu, lalu kemampuannya ditambah di tiap putaran.
+- **Spiral:** tiap putaran berisi perencanaan, analisis risiko, pembuatan, dan evaluasi.
+- **Agile:** pendekatan yang mengutamakan tanggap terhadap perubahan daripada mengikuti rencana.
+- **Scrum:** kerangka kerja ringan dengan putaran kerja bernama Sprint, paling lama satu bulan.
+- **SSDF:** kumpulan praktik pengembangan aman dari NIST yang bisa dimasukkan ke SDLC.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus.
+
+Sesudah ini, pelajari agile dan Scrum, lalu cara menggali kebutuhan dan cara menguji perangkat lunak.
+
+## Alternatif
+
+SDLC adalah payung besarnya, jadi yang dibandingkan adalah cara kerja di dalamnya:
+
+- **Waterfall:** tahapnya berurutan, dan umpan balik pengguna baru datang di akhir.
+- **Agile:** perencanaan, desain, pembuatan, dan pengujian berjalan bersamaan.
+
+## Sumber resmi
+
+- [NIST: definisi SDLC](https://csrc.nist.gov/glossary/term/software_development_life_cycle)
+- [IEEE: standar 12207-2026](https://standards.ieee.org/standard/12207-2026.html)
+- [NASA: siklus hidup perangkat lunak](https://swehb.nasa.gov/display/SWEHBVB/SWE-019+-+Software+Life+Cycle)
+- [NIST: Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [GOV.UK: fase layanan digital](https://www.gov.uk/service-manual/agile-delivery)
+- [GOV.UK: pengantar agile](https://www.gov.uk/service-manual/agile-delivery/agile-government-services-introduction)
+- [GOV.UK: discovery](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works)
+- [GOV.UK: alpha](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works)
+- [GOV.UK: beta](https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works)
+- [GOV.UK: live dan retirement](https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works)
+- [Agile Manifesto](https://agilemanifesto.org/)
+- [Scrum Guide](https://scrumguides.org/scrum-guide.html)

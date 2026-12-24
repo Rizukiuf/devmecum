@@ -1,0 +1,160 @@
+---
+title: CI/CD
+description: Pengenalan CI/CD, cara menguji dan merilis perubahan kode secara otomatis lewat pipeline.
+tech: ci-cd
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://glossary.cncf.io/continuous-integration/
+  - https://glossary.cncf.io/continuous-delivery/
+  - https://glossary.cncf.io/continuous-deployment/
+  - https://about.gitlab.com/topics/ci-cd/
+  - https://dora.dev/capabilities/continuous-integration/
+  - https://dora.dev/capabilities/continuous-delivery/
+  - https://dora.dev/capabilities/deployment-automation/
+  - https://dora.dev/capabilities/test-automation/
+  - https://dora.dev/capabilities/trunk-based-development/
+  - https://continuousdelivery.com/foundations/continuous-integration/
+  - https://docs.github.com/en/actions/get-started/continuous-integration
+  - https://docs.github.com/en/actions/get-started/understand-github-actions
+  - https://docs.gitlab.com/ci/
+  - https://docs.gitlab.com/ci/yaml/script/
+  - https://docs.gitlab.com/ci/caching/
+  - https://www.jenkins.io/doc/book/pipeline/
+  - https://nodejs.org/api/test.html
+  - https://www.cncf.io/reports/cncf-annual-survey-2024/
+  - https://www.cncf.io/announcements/2025/04/01/cncf-research-reveals-how-cloud-native-technology-is-reshaping-global-business-and-innovation/
+codeTested: true
+tags: [otomasi, pipeline, deploy]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan setiap kali kamu mengirim kode, ada asisten yang langsung mengujinya dan menyiapkannya untuk dirilis. Itulah gambaran CI/CD.
+
+CI (continuous integration) berarti perubahan kode sering digabungkan dan langsung diuji. CD punya dua kepanjangan:
+
+- **Continuous delivery:** kode selalu siap dirilis, dan manusia yang menekan tombolnya.
+- **Continuous deployment:** kode yang lolos tes langsung tayang tanpa menunggu persetujuan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menjalankan build, tes, dan pemeriksaan kode di setiap commit.
+- Merilis perubahan kecil dengan sering, bukan menumpuknya menjadi satu rilis besar.
+- Menjaga tim yang anggotanya mengubah kode yang saling terkait.
+
+## Popularitas dan status
+
+Menurut survei CNCF 2024, 60% organisasi memakai CI/CD untuk sebagian besar atau semua aplikasinya. Survei ini diisi komunitas cloud native, jadi angkanya tidak mewakili semua developer.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kesalahan ketahuan lebih awal, dan kode lebih mudah digabungkan.
+- Langkah manual saat rilis berkurang, begitu juga peluang salahnya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Bergantung pada tes otomatis yang cepat dan bisa dipercaya. Membuat dan merawatnya tidak mudah.
+- Memasang alatnya saja belum cukup. Kebiasaan kerja tim juga harus berubah.
+- Hasilnya belum tentu langsung terasa di awal.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kode dikerjakan banyak developer.
+- **Cocok:** tim ingin bisa merilis kapan saja.
+- **Cukup sampai continuous delivery:** untuk firmware dan aplikasi mobile. Continuous deployment lebih pas untuk layanan web.
+- **Tetap perlu pengujian manual:** misalnya untuk menilai apakah aplikasinya nyaman dipakai.
+
+## Contoh minimal
+
+Inti pipeline sederhana saja: kalau tes gagal, langkah berikutnya tidak dijalankan. Kamu bisa mencobanya di komputer sendiri dengan Node.js. Simpan ini sebagai `belanja.test.js`:
+
+```js
+const test = require('node:test');
+const assert = require('node:assert');
+
+test('total belanja', () => {
+  assert.strictEqual(10000 + 5000, 15000);
+});
+```
+
+Lalu buat `package.json` di folder yang sama:
+
+```json
+{
+  "scripts": {
+    "pipeline": "node --test && echo Tes lolos, lanjut deploy"
+  }
+}
+```
+
+Jalankan dengan `npm run pipeline`. Baris terakhirnya:
+
+```text
+Tes lolos, lanjut deploy
+```
+
+Sekarang ganti `15000` menjadi `14000`, lalu jalankan lagi. Tesnya gagal dan tulisan itu tidak muncul. Di layanan CI/CD seperti GitLab, script yang gagal juga menghentikan perintah sesudahnya.
+
+## Konsep kunci
+
+- **Pipeline:** rangkaian langkah otomatis dari kode sampai ke pengguna.
+- **Stage:** kelompok pekerjaan yang menentukan urutan, misalnya build, tes, lalu deploy.
+- **Job:** satu tugas di dalam pipeline.
+- **Runner:** mesin yang menjalankan job.
+- **Trigger:** kejadian yang memulai pipeline, misalnya commit atau jadwal.
+- **Artifact:** hasil job yang disimpan untuk dipakai tahap berikutnya.
+- **Trunk-based development:** perubahan kecil digabungkan ke branch utama minimal sekali sehari.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Git](/devops/git/), karena pipeline biasanya dimulai dari commit. Dasar tes otomatis juga membantu.
+
+Sesudah ini, coba buat satu pipeline sungguhan dengan salah satu alat di bawah.
+
+## Alternatif
+
+CI/CD adalah cara kerja, jadi yang dipilih adalah alatnya:
+
+- **GitHub Actions:** alurnya ditulis dalam file YAML di repo GitHub.
+- **GitLab CI/CD:** alurnya ditulis di file `.gitlab-ci.yml`.
+- **Jenkins:** alurnya bisa ditulis di file bernama Jenkinsfile.
+
+## Sumber resmi
+
+- [CNCF: continuous integration](https://glossary.cncf.io/continuous-integration/)
+- [CNCF: continuous delivery](https://glossary.cncf.io/continuous-delivery/)
+- [CNCF: continuous deployment](https://glossary.cncf.io/continuous-deployment/)
+- [GitLab: apa itu CI/CD](https://about.gitlab.com/topics/ci-cd/)
+- [DORA: continuous integration](https://dora.dev/capabilities/continuous-integration/)
+- [DORA: continuous delivery](https://dora.dev/capabilities/continuous-delivery/)
+- [DORA: otomasi deploy](https://dora.dev/capabilities/deployment-automation/)
+- [DORA: otomasi tes](https://dora.dev/capabilities/test-automation/)
+- [DORA: trunk-based development](https://dora.dev/capabilities/trunk-based-development/)
+- [Continuous Delivery: dasar CI](https://continuousdelivery.com/foundations/continuous-integration/)
+- [GitHub: continuous integration](https://docs.github.com/en/actions/get-started/continuous-integration)
+- [GitHub: mengenal GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [Dokumentasi GitLab CI/CD](https://docs.gitlab.com/ci/)
+- [GitLab: script](https://docs.gitlab.com/ci/yaml/script/)
+- [GitLab: cache dan artifact](https://docs.gitlab.com/ci/caching/)
+- [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/)
+- [Node.js: test runner](https://nodejs.org/api/test.html)
+- [CNCF: laporan survei 2024](https://www.cncf.io/reports/cncf-annual-survey-2024/)
+- [CNCF: hasil survei 2024](https://www.cncf.io/announcements/2025/04/01/cncf-research-reveals-how-cloud-native-technology-is-reshaping-global-business-and-innovation/)

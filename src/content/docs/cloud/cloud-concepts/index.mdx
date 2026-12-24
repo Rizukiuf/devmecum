@@ -1,0 +1,120 @@
+---
+title: Konsep cloud
+description: Pengenalan cloud computing, dari IaaS, PaaS, dan SaaS sampai pembagian tanggung jawab dengan penyedianya.
+tech: cloud-concepts
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  - https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf
+  - https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  - https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy
+  - https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/principles
+  - https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+  - https://cloud.google.com/learn/paas-vs-iaas-vs-saas
+  - https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Cloud_computing_-_statistics_on_the_use_by_enterprises
+codeTested: tidak-berlaku
+tags: [iaas, paas, saas]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau membuka warung, kamu bisa membangun tempat sendiri atau menyewa kios yang sudah siap. Cloud mirip dengan menyewa: server, penyimpanan, dan aplikasi dipakai lewat jaringan, lalu dilepas saat tidak perlu lagi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Layanan cloud dibagi menjadi tiga model:
+
+- **IaaS:** menyewa server virtual, penyimpanan, dan jaringan. Contohnya Azure Virtual Machines dan Google Compute Engine.
+- **PaaS:** kamu menyerahkan aplikasi, dan penyedia mengurus servernya. Contohnya Azure App Service dan Google Cloud Run.
+- **SaaS:** langsung memakai aplikasi jadi. Contohnya Microsoft 365 dan Google Workspace.
+
+## Popularitas dan status
+
+- **Pemakaian:** 52,74% perusahaan di Uni Eropa dengan minimal 10 pekerja memakai layanan cloud berbayar pada 2025, menurut Eurostat.
+- **Definisi:** NIST, lembaga standar Amerika Serikat, menerbitkan definisi cloud computing pada September 2011 dalam dokumen SP 800-145.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak perlu membangun data center dulu. Kamu membayar sesuai pemakaian.
+- Kapasitas bisa ditambah atau dikurangi dalam hitungan menit, jadi tidak perlu menebaknya dari awal.
+- Server fisik diurus penyedia, termasuk pemasangan dan listriknya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Biayanya berjalan terus dan perlu dipantau.
+- PaaS dan SaaS berisiko membuatmu bergantung pada satu penyedia.
+- Keamanan tidak sepenuhnya berpindah. Data dan akun tetap tanggung jawabmu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kebutuhan kapasitasnya naik turun.
+- **Cocok:** organisasi baru yang belum punya server sendiri.
+- **Pertimbangkan server sendiri:** kalau ada aturan yang mengharuskannya, atau investasi yang sudah berjalan.
+- **Pertimbangkan gabungan keduanya:** kalau sistem lama masih dipakai. Pengelolaannya lebih rumit.
+
+## Contoh minimal
+
+Misalnya kamu membuat toko online. Siapa yang mengurus apa? Tabel ini diringkas dari model tanggung jawab bersama milik Microsoft:
+
+| Bagian | Server sendiri | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| Data pelanggan | Kamu | Kamu | Kamu | Kamu |
+| Akun dan hak akses | Kamu | Kamu | Kamu | Kamu |
+| Aplikasi | Kamu | Kamu | Bersama | Bersama |
+| Sistem operasi | Kamu | Kamu | Penyedia | Penyedia |
+| Server fisik | Kamu | Penyedia | Penyedia | Penyedia |
+
+Makin ke kanan, makin sedikit yang kamu urus. Tapi dua baris teratas tidak pernah berubah: data dan akun selalu menjadi bagianmu.
+
+## Konsep kunci
+
+- **On-demand self-service:** menyediakan server sendiri tanpa harus menghubungi petugas penyedia.
+- **Elasticity:** kapasitas mengikuti naik turunnya permintaan.
+- **Multi-tenant:** satu infrastruktur dipakai bersama banyak pelanggan.
+- **Public cloud:** terbuka untuk umum.
+- **Private cloud:** khusus untuk satu organisasi.
+- **Hybrid cloud:** gabungan beberapa jenis cloud yang saling terhubung.
+- **Region:** wilayah geografis tempat layanan berjalan.
+- **Availability Zone:** istilah AWS untuk lokasi terpisah di dalam satu region.
+- **Shared responsibility:** pembagian tugas keamanan antara kamu dan penyedia.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [jaringan komputer](/foundations/computer-networks/) dan [sistem operasi](/foundations/operating-systems/).
+
+Sesudah ini, coba satu penyedia seperti AWS, Azure, atau Google Cloud, lalu pelajari [Docker](/devops/docker/).
+
+## Alternatif
+
+- **On-premises:** seluruh server dimiliki dan diurus sendiri. Kendalinya langsung di tanganmu, tetapi modal awalnya bisa besar.
+
+## Sumber resmi
+
+- [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final)
+- [Isi lengkap definisi NIST](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf)
+- [Azure: tanggung jawab bersama](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility)
+- [Azure: strategi memakai cloud](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/azure-adoption-strategy)
+- [Azure: mengoptimalkan biaya](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/principles)
+- [AWS: enam keunggulan cloud](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html)
+- [AWS: region dan Availability Zone](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
+- [Google Cloud: PaaS, IaaS, dan SaaS](https://cloud.google.com/learn/paas-vs-iaas-vs-saas)
+- [Eurostat: pemakaian cloud oleh perusahaan](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Cloud_computing_-_statistics_on_the_use_by_enterprises)

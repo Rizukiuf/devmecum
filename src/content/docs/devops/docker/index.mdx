@@ -1,0 +1,135 @@
+---
+title: Docker
+description: Pengenalan Docker, alat untuk mengemas aplikasi ke dalam kontainer supaya berjalan sama di laptop dan server.
+tech: docker
+chapter: 1
+level: umum
+status: terbit
+techVersion: "29.10"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://docs.docker.com/get-started/docker-overview/
+  - https://docs.docker.com/engine/
+  - https://docs.docker.com/engine/install/
+  - https://docs.docker.com/engine/release-notes/29/
+  - https://docs.docker.com/engine/release-notes/prior-releases/
+  - https://docs.docker.com/engine/security/
+  - https://docs.docker.com/engine/storage/volumes/
+  - https://docs.docker.com/build/concepts/dockerfile/
+  - https://docs.docker.com/compose/
+  - https://docs.docker.com/reference/cli/docker/container/run/
+  - https://docs.docker.com/subscription-billing/desktop-license/
+  - https://hub.docker.com/_/postgres
+  - https://docs.podman.io/en/latest/
+  - https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm
+  - https://kubernetes.io/docs/concepts/overview/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [kontainer, image, dockerfile]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pernah dengar "di laptop saya jalan, kok"? Docker membantu mengatasinya. Aplikasi dikemas bersama semua kebutuhannya ke dalam kontainer, jadi berjalan sama di laptop, server pengujian, dan produksi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyamakan lingkungan antara laptop dan server.
+- Menjalankan beberapa versi Node.js berdampingan untuk proyek yang berbeda.
+- Menjalankan database seperti PostgreSQL tanpa memasangnya di sistem.
+- Menjalankan aplikasi yang terdiri dari beberapa kontainer dengan Docker Compose.
+
+## Popularitas dan status
+
+- **Pemakaian:** 59,1% responden Stack Overflow 2026 yang menjawab pertanyaan tentang platform cloud dan alat pendukungnya memilih Docker atau Docker Compose. Itu peringkat pertama.
+- **Rilis pertama:** versi 0.1.0, 23 Maret 2013.
+- **Rilis terbaru:** versi 29.10.2, 10 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kontainer mulai dalam sekitar satu detik, karena tidak perlu menyalakan sistem operasi lain.
+- Lebih hemat CPU, memori, dan penyimpanan daripada mesin virtual.
+- Ada image resmi yang siap pakai, misalnya untuk Python, Node.js, dan MySQL.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Isolasinya lebih lemah daripada mesin virtual, karena semua kontainer berbagi kernel.
+- Daemon Docker memakai hak root secara bawaan, jadi hanya orang tepercaya yang boleh mengendalikannya.
+- Docker Desktop berbayar untuk pemakaian kerja di perusahaan besar.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi harus berjalan sama di banyak tempat.
+- **Cocok:** proyek butuh beberapa layanan sekaligus, misalnya aplikasi web dan database.
+- **Pilih mesin virtual:** kalau butuh batas keamanan yang kuat, atau sistem operasi yang berbeda dari mesinnya.
+- **Tambahkan Kubernetes:** kalau kontainer di produksi harus pulih dan bertambah secara otomatis.
+
+## Contoh minimal
+
+Contoh ini menjalankan kontainer dari image `busybox`, mengirim kata `hello` ke dalamnya, lalu mencetaknya kembali:
+
+```bash
+echo hello | docker run --rm -i busybox cat
+```
+
+```text
+hello
+```
+
+Kalau image `busybox` belum ada di komputermu, Docker mengunduhnya dulu. Opsi `-i` membuat kontainer bisa menerima masukan, dan `--rm` menghapus kontainer begitu selesai.
+
+## Konsep kunci
+
+- **Image:** paket berisi semua yang dibutuhkan untuk menjalankan aplikasi.
+- **Container:** proses terisolasi yang dijalankan dari sebuah image.
+- **Dockerfile:** file teks berisi langkah-langkah membuat image.
+- **Registry:** tempat menyimpan image. Bawaannya Docker Hub.
+- **Tag:** penanda versi sebuah image. Kalau dikosongkan, Docker memakai `latest`.
+- **Volume:** penyimpanan yang tetap ada walaupun kontainernya dihapus.
+- **Daemon:** proses di latar belakang yang mengelola image dan kontainer.
+- **Docker Compose:** alat untuk menjalankan beberapa kontainer dari satu file YAML.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu dasar [Linux](/devops/linux/). Di Windows dan macOS, Docker Engine tersedia lewat Docker Desktop.
+
+Sesudah ini, coba tulis Dockerfile untuk aplikasimu sendiri, simpan data dengan volume, lalu jalankan beberapa kontainer dengan Docker Compose.
+
+## Alternatif
+
+- **Podman:** perintahnya mirip Docker, tetapi tidak memakai daemon.
+- **Mesin virtual:** menjalankan sistem operasi lengkap. Isolasinya lebih kuat, tetapi lebih banyak memakai sumber daya.
+
+## Sumber resmi
+
+- [Pengenalan Docker](https://docs.docker.com/get-started/docker-overview/)
+- [Docker Engine](https://docs.docker.com/engine/)
+- [Memasang Docker Engine](https://docs.docker.com/engine/install/)
+- [Catatan rilis versi 29](https://docs.docker.com/engine/release-notes/29/)
+- [Catatan rilis lama](https://docs.docker.com/engine/release-notes/prior-releases/)
+- [Keamanan Docker Engine](https://docs.docker.com/engine/security/)
+- [Volume](https://docs.docker.com/engine/storage/volumes/)
+- [Dockerfile](https://docs.docker.com/build/concepts/dockerfile/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [Perintah docker run](https://docs.docker.com/reference/cli/docker/container/run/)
+- [Lisensi Docker Desktop](https://docs.docker.com/subscription-billing/desktop-license/)
+- [Image PostgreSQL](https://hub.docker.com/_/postgres)
+- [Dokumentasi Podman](https://docs.podman.io/en/latest/)
+- [Microsoft: kontainer dan mesin virtual](https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm)
+- [Pengenalan Kubernetes](https://kubernetes.io/docs/concepts/overview/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
