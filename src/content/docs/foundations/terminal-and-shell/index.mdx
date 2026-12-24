@@ -1,0 +1,163 @@
+---
+title: Terminal dan shell
+description: Pengenalan terminal dan shell, beda keduanya, dan cara merangkai perintah untuk bekerja dan mengotomatiskan tugas di komputer.
+tech: terminal-and-shell
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html
+  - https://www.opengroup.org/austin/
+  - https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html
+  - https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html
+  - https://learn.microsoft.com/en-us/windows/terminal/faq
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
+  - https://learn.microsoft.com/en-us/powershell/scripting/overview
+  - https://learn.microsoft.com/en-us/windows/wsl/about
+  - https://support.apple.com/en-us/102360
+  - https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/
+  - https://man.openbsd.org/ssh.1
+  - https://google.github.io/styleguide/shellguide.html
+  - https://survey.stackoverflow.co/2026/technology
+codeTested: true
+tags: [terminal, shell, baris-perintah, otomasi]
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Jendela hitam berisi teks itu sebenarnya dua program yang bekerja sama. Terminal adalah jendelanya: ia menampilkan tulisan, font, dan warna. Shell adalah yang membaca perintahmu di dalamnya, lalu menjalankannya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Shell bisa dipakai langsung, satu perintah demi satu perintah. Perintah yang sama juga bisa disimpan dalam berkas dan dijalankan sekaligus. Itulah skrip shell.
+
+Contoh pekerjaannya:
+
+- Mengotomatiskan tugas rutin, seperti pencadangan tiap malam.
+- Masuk ke komputer lain lewat `ssh` dan menjalankan perintah di sana.
+- Membangun, menguji, dan men-deploy aplikasi. PowerShell sering dipakai untuk ini di CI/CD.
+
+## Popularitas dan status
+
+Di Stack Overflow Developer Survey 2026, 51,3% responden memakai Bash atau shell lain, dan 24,6% memakai PowerShell.
+
+Shell yang kamu temui tergantung sistemnya. Di macOS, bawaannya zsh sejak versi 10.15. Windows punya dua: Command shell (`cmd`) dan PowerShell. Untuk shell bergaya Unix ada standarnya, yaitu POSIX, yang sampai sekarang masih dirawat.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Perintah kecil bisa dirangkai. Keluaran satu perintah langsung menjadi masukan perintah berikutnya.
+- Yang sudah kamu ketik bisa disimpan menjadi skrip, jadi tugas yang sama tidak perlu diulang dengan tangan.
+- Bisa dipakai di komputer jarak jauh lewat SSH.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Salah ketik bisa berakibat permanen. `rm` langsung menghapus tanpa lewat folder sampah, dan `>` menimpa isi berkas yang sudah ada.
+- Perintahnya tidak seragam. Cmdlet milik PowerShell, misalnya, tidak jalan di `cmd`.
+- Beberapa karakter seperti `$`, `&`, dan `;` punya arti khusus, jadi perlu dikutip kalau yang kamu maksud memang karakternya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Panduan gaya shell milik Google bisa jadi pegangan:
+
+- **Cocok:** alat kecil, atau skrip yang kerjanya memanggil program lain.
+- **Kurang cocok:** program yang mementingkan kinerja, alurnya rumit, atau panjangnya lebih dari 100 baris. Untuk itu, pakai bahasa yang lebih terstruktur.
+
+## Contoh minimal
+
+Buat folder kosong dan buka terminal di sana. Contoh ini menyimpan daftar buah ke berkas, lalu mengurutkannya tanpa nama yang dobel:
+
+<Tabs syncKey="shell">
+<TabItem label="Bash atau zsh">
+
+```sh
+printf 'melon\napel\njeruk\napel\n' > buah.txt
+sort buah.txt | uniq
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+'melon', 'apel', 'jeruk', 'apel' | Set-Content buah.txt
+Get-Content buah.txt | Sort-Object -Unique
+```
+
+</TabItem>
+</Tabs>
+
+Hasilnya sama:
+
+```text
+apel
+jeruk
+melon
+```
+
+Tanda `|` menyambungkan dua perintah, sedangkan `>` menyimpan keluaran ke berkas.
+
+## Konsep kunci
+
+- **Perintah:** instruksi yang kamu berikan ke shell.
+- **Direktori kerja:** folder tempat perintahmu sedang bekerja. Path yang tidak diawali `/` dihitung dari sini.
+- **Pipeline:** perintah-perintah yang disambung dengan `|`.
+- **Redirection:** `>` menulis keluaran ke berkas, `>>` menambahkannya di akhir, dan `<` membaca masukan dari berkas.
+- **stdin, stdout, stderr:** tiga aliran bawaan sebuah program, yaitu untuk masukan, keluaran, dan pesan galat.
+- **Status keluar:** angka yang ditinggalkan perintah saat selesai. Nol berarti berhasil.
+- **`PATH`:** daftar folder tempat shell mencari program.
+- **Wildcard:** `*` mewakili teks apa pun, sedangkan `?` mewakili satu karakter.
+
+:::caution
+Jangan menyalin perintah dari internet begitu saja, apalagi yang diawali `sudo`. Pahami dulu apa yang dilakukannya.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Kenali dulu [sistem operasi dan proses](/foundations/operating-systems/).
+
+Di Windows, kamu bisa berlatih Bash lewat WSL, yang menyediakan lingkungan Linux. Sesudah terbiasa, lanjut ke [Git](/devops/git/) dan Linux.
+
+## Alternatif
+
+Shell bisa dipilih sesuai kebutuhan:
+
+- **Bash:** shell bawaan sistem GNU.
+- **zsh:** shell bawaan macOS.
+- **PowerShell:** mengalirkan objek, bukan hanya teks. Tersedia di Windows, Linux, dan macOS.
+- **`cmd`:** shell pertama yang dibawa Windows. Untuk otomatisasi, Microsoft lebih menyarankan PowerShell.
+
+## Sumber resmi
+
+- [POSIX: bahasa perintah shell](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html)
+- [POSIX: definisi istilah](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap03.html)
+- [POSIX: variabel lingkungan](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html)
+- [Austin Group, pengelola POSIX](https://www.opengroup.org/austin/)
+- [Manual Bash: apa itu shell](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html)
+- [Manual Bash: apa itu Bash](https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html)
+- [FAQ Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/faq)
+- [Microsoft: perintah Windows](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands)
+- [Ikhtisar PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/overview)
+- [Tentang WSL](https://learn.microsoft.com/en-us/windows/wsl/about)
+- [Apple: zsh sebagai shell bawaan](https://support.apple.com/en-us/102360)
+- [Ubuntu: baris perintah untuk pemula](https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/)
+- [Manual `ssh`](https://man.openbsd.org/ssh.1)
+- [Google: panduan gaya shell](https://google.github.io/styleguide/shellguide.html)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology)
