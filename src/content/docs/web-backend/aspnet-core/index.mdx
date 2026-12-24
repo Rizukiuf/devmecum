@@ -1,0 +1,182 @@
+---
+title: ASP.NET Core
+description: Pengenalan ASP.NET Core, framework web dari .NET untuk membuat API dan aplikasi web dengan C#.
+tech: aspnet-core
+chapter: 1
+level: umum
+status: terbit
+techVersion: "11"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://learn.microsoft.com/en-us/aspnet/core/overview
+  - https://dotnet.microsoft.com/en-us/apps/aspnet
+  - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/
+  - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis
+  - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/
+  - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection
+  - https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api
+  - https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction
+  - https://learn.microsoft.com/en-us/aspnet/core/blazor/hosting-models
+  - https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/11/overview
+  - https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/
+  - https://devblogs.microsoft.com/dotnet/announcing-asp-net-core-1-0/
+  - https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new-sdk-templates
+  - https://learn.microsoft.com/en-us/ef/core/
+  - https://dotnet.microsoft.com/en-us/download/dotnet
+  - https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+  - https://dotnet.microsoft.com/en-us/platform/customers/aspnet
+  - https://docs.spring.io/spring-boot/index.html
+  - https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/introduction.md
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [csharp, dotnet, api]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Sudah bisa C# dan ingin membuat API atau situs web? ASP.NET Core adalah framework web untuk itu. Ia berjalan di atas .NET dan sudah membawa web server sendiri, jadi API pertamamu cukup beberapa baris kode.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **API:** untuk aplikasi mobile, atau untuk frontend seperti React dan Vue.
+- **Halaman web:** lewat Blazor, yang membuat tampilan interaktif dengan C#.
+- **Fitur waktu nyata:** chat, notifikasi, dan dashboard lewat SignalR.
+
+Microsoft memakainya di Bing, Xbox, Microsoft 365, dan Azure. Stack Overflow juga tercantum sebagai pemakainya.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 19,9% responden, peringkat 4 di antara framework dan teknologi web. Tahun 2025 angkanya 19,7%.
+- **Masih aktif dikembangkan?** Ya. Versi 11.0.1 terbit pada 8 Desember 2026, dan versi major baru keluar setiap November.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kebutuhan umum sudah tersedia, dari login, izin akses, logging, sampai pengaturan per lingkungan.
+- Bisa dikembangkan dan dijalankan di Windows, Linux, dan macOS.
+- Backend dan tampilan web bisa sama-sama ditulis dengan C# lewat Blazor.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Dukungan tiap versi terbatas: dua tahun untuk STS dan tiga tahun untuk LTS. Kamu perlu rutin memperbarui.
+- Pindah versi major bisa menuntut perubahan kode.
+- Memindahkan aplikasi dari ASP.NET lama tidak mudah, karena sebagian API-nya berbeda.
+- Blazor Server butuh koneksi terus-menerus dan tidak bisa dipakai offline.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+ASP.NET Core cocok untuk:
+
+- API dan aplikasi web yang timnya sudah memakai C#.
+- Aplikasi besar yang butuh banyak fitur siap pakai.
+- Aplikasi yang perlu mengirim kabar terbaru ke pengguna secara langsung.
+
+Pertimbangkan yang lain kalau:
+
+- Situsmu hanya berisi halaman statis.
+- Aplikasimu masih bergantung pada Web Forms, yang tidak tersedia di ASP.NET Core.
+- Timmu lebih nyaman dengan bahasa lain, misalnya Java atau TypeScript.
+
+## Contoh minimal
+
+Pasang .NET SDK, lalu buat proyek kosong:
+
+```sh
+dotnet new web -o Kedai
+cd Kedai
+```
+
+Ganti isi `Program.cs` dengan API menu kecil ini:
+
+```csharp title="Program.cs"
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var menu = new Dictionary<int, Menu>
+{
+    [1] = new("Kopi tubruk", 12000),
+    [2] = new("Teh manis", 6000),
+};
+
+app.MapGet("/menu/{id:int}", (int id) =>
+    menu.TryGetValue(id, out var item) ? Results.Ok(item) : Results.NotFound());
+
+app.Run("http://localhost:5080");
+
+record Menu(string Nama, int Harga);
+```
+
+Jalankan dengan `dotnet run`, lalu buka `http://localhost:5080/menu/1` di browser:
+
+```json
+{"nama":"Kopi tubruk","harga":12000}
+```
+
+Objek C# otomatis menjadi JSON. Kalau kamu membuka `/menu/9`, server menjawab dengan kode status 404 karena menunya tidak ada.
+
+## Konsep kunci
+
+- **`Program.cs`:** tempat aplikasi disusun dan dijalankan.
+- **Endpoint:** alamat yang bisa dipanggil, misalnya `/menu/1`.
+- **Routing:** mencocokkan request dengan endpoint-nya.
+- **Minimal API:** cara menulis endpoint langsung dengan `MapGet` dan kawan-kawannya, seperti contoh di atas.
+- **Controller:** cara lain menulis API, dengan class.
+- **Middleware:** komponen yang dilewati setiap request secara berurutan. Urutannya berpengaruh, termasuk ke keamanan.
+- **Dependency injection:** class menerima objek yang dibutuhkannya dari luar, tidak membuatnya sendiri.
+- **Kestrel:** web server bawaannya.
+- **`appsettings.json`:** file pengaturan. Nilainya bisa ditimpa environment variable.
+
+<VersionNote version="11">
+.NET 11 termasuk STS dengan dukungan sampai 14 November 2028. Versi bernomor genap seperti .NET 10 adalah LTS.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [C#](/languages/csharp/), kenali [.NET](/web-backend/dotnet/), dan pahami [HTTP](/foundations/http/).
+
+Sesudah contoh ini, ikuti [tutorial Minimal API](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api) yang membuat aplikasi daftar tugas. Lalu sambungkan ke database dengan Entity Framework Core.
+
+## Alternatif
+
+- **Spring Boot:** untuk membuat aplikasi server di Java, juga dengan web server tertanam.
+- **NestJS:** framework server untuk Node.js yang dibuat dengan TypeScript.
+
+## Sumber resmi
+
+- [Ikhtisar ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/overview)
+- [Situs ASP.NET Core](https://dotnet.microsoft.com/en-us/apps/aspnet)
+- [Dasar-dasar](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/)
+- [Pilihan membuat API](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis)
+- [Middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/)
+- [Dependency injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection)
+- [Tutorial Minimal API](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api)
+- [SignalR](https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction)
+- [Model hosting Blazor](https://learn.microsoft.com/en-us/aspnet/core/blazor/hosting-models)
+- [Perubahan yang merusak di versi 11](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/11/overview)
+- [Migrasi dari ASP.NET Framework](https://learn.microsoft.com/en-us/aspnet/core/migration/fx-to-core/)
+- [Pengumuman ASP.NET Core 1.0](https://devblogs.microsoft.com/dotnet/announcing-asp-net-core-1-0/)
+- [Templat `dotnet new`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new-sdk-templates)
+- [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/)
+- [Unduhan .NET](https://dotnet.microsoft.com/en-us/download/dotnet)
+- [Kebijakan dukungan .NET](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+- [Pemakai ASP.NET Core](https://dotnet.microsoft.com/en-us/platform/customers/aspnet)
+- [Spring Boot](https://docs.spring.io/spring-boot/index.html)
+- [Pengenalan NestJS](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/introduction.md)
+- [Stack Overflow Developer Survey 2026: framework web](https://survey.stackoverflow.co/2026/technology/data/web-framework)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
