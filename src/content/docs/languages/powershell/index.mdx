@@ -1,0 +1,183 @@
+---
+title: PowerShell
+description: Pengenalan PowerShell, shell dan bahasa scripting lintas platform yang mengolah objek, bukan sekadar teks.
+tech: powershell
+chapter: 1
+level: umum
+status: terbit
+techVersion: "7.7"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://learn.microsoft.com/en-us/powershell/scripting/overview
+  - https://learn.microsoft.com/en-us/powershell/scripting/discover-powershell
+  - https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction
+  - https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started
+  - https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell
+  - https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows
+  - https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle
+  - https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell
+  - https://learn.microsoft.com/en-us/powershell/scripting/whats-new/unix-support
+  - https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/performance/script-authoring-considerations
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/foreach-object
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_objects
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_aliases
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scripts
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies
+  - https://learn.microsoft.com/en-us/powershell/azure/what-is-azure-powershell
+  - https://github.com/PowerShell/PowerShell/releases
+  - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  - https://tiswww.case.edu/php/chet/bash/bashref.html
+  - https://docs.python.org/3/faq/general.html
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [shell, scripting, windows, otomasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Di banyak shell, hasil perintah berupa teks yang harus kamu potong-potong sendiri. PowerShell mengembalikan objek, jadi kamu tinggal menyebut bagian yang dibutuhkan, misalnya nama atau ukurannya. Ia adalah shell sekaligus bahasa scripting, dan jalan di Windows, Linux, serta macOS.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Mengurus Windows:** misalnya membuat akun pengguna di Active Directory.
+- **Mengelola cloud:** Microsoft menyediakan modul Azure PowerShell. Ada juga modul untuk AWS.
+- **CI/CD:** di GitHub Actions, PowerShell adalah shell bawaan untuk runner Windows.
+
+Pemakainya dulu terutama system administrator. Sekarang tim DevOps dan developer juga memakainya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 24,6% responden Stack Overflow Developer Survey 2026, peringkat kesembilan.
+- **Versi terbaru:** 7.7.1, terbit pada 8 Desember 2026.
+- **Versi LTS:** 7.6, didukung sampai 14 November 2028.
+
+Rilis pertamanya, Windows PowerShell 1.0, keluar pada November 2006. Sejak versi 6.0, PowerShell menjadi open source dan lintas platform.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Data diambil langsung dari properti objek, tanpa mengurai teks.
+- Nama perintahnya berpola kata kerja dan kata benda, seperti `Get-Process`, jadi fungsinya mudah ditebak.
+- CSV, JSON, dan XML bisa diolah tanpa memasang alat tambahan.
+- `Get-Command` dan `Get-Help` membantumu mencari perintah langsung dari shell.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Pipeline cenderung lebih lambat daripada memakai .NET langsung. Bedanya terasa saat mengolah berkas besar.
+- Ada dua produk yang mirip: Windows PowerShell 5.1 bawaan Windows, dan PowerShell 7 yang dipasang terpisah. Sebagian skrip lama tidak jalan di versi 7.
+- Tidak semua perintah tersedia di Linux dan macOS. `Get-Service`, misalnya, hanya ada di Windows.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** otomasi di Windows, Active Directory, dan Azure.
+- **Cocok:** mengolah data JSON atau CSV langsung dari terminal.
+- **Pertimbangkan Bash:** kalau skripmu hanya berjalan di Linux dan kebanyakan memanggil program bawaannya.
+- **Pertimbangkan Python:** kalau skripnya sudah tumbuh menjadi aplikasi.
+
+## Contoh minimal
+
+Di Windows, pasang PowerShell 7 dengan WinGet. Untuk Linux dan macOS, ikuti panduan di situs resminya.
+
+```powershell
+winget install --id Microsoft.PowerShell --source winget
+```
+
+Simpan ini sebagai `warung.ps1`:
+
+```powershell title="warung.ps1" {8}
+$pesanan = @'
+[
+  { "nama": "Soto ayam", "harga": 15000 },
+  { "nama": "Es teh", "harga": 4000 }
+]
+'@ | ConvertFrom-Json
+
+$pesanan | Where-Object { $_.harga -gt 5000 } | ForEach-Object { "$($_.nama): Rp$($_.harga)" }
+
+$total = ($pesanan | Measure-Object -Property harga -Sum).Sum
+"Total semua pesanan: Rp$total"
+```
+
+Jalankan:
+
+```sh
+pwsh -File warung.ps1
+```
+
+```text
+Soto ayam: Rp15000
+Total semua pesanan: Rp19000
+```
+
+`ConvertFrom-Json` mengubah teks JSON menjadi objek. Karena itu, harganya cukup diambil dengan `$_.harga`, tanpa memotong-motong teks.
+
+:::caution
+Di Windows, skrip `.ps1` bisa ditolak karena execution policy. Baca dulu isi skrip dari internet sebelum mengubah aturan itu.
+:::
+
+## Konsep kunci
+
+- **Cmdlet:** perintah PowerShell bernama Verb-Noun, dibaca "command-let".
+- **Objek:** data yang punya properti (informasi) dan method (aksi).
+- **Pipeline:** rangkaian perintah dengan tanda `|`. Objek dari kiri diteruskan ke kanan satu per satu.
+- **`$_`:** objek yang sedang diproses.
+- **Modul:** paket berisi cmdlet dan fungsi yang bisa dipakai ulang.
+- **Alias:** nama lain untuk sebuah perintah.
+- **Profile:** skrip yang berjalan setiap kali PowerShell dibuka.
+- **Execution policy:** pengaturan di Windows tentang kapan skrip boleh dijalankan. Ini pengaman dari kecelakaan, bukan tembok keamanan.
+- **`pwsh`:** perintah untuk membuka PowerShell 7. Windows PowerShell 5.1 memakai `powershell`.
+
+## Prasyarat dan langkah berikutnya
+
+Kenali dulu [terminal dan shell](/foundations/terminal-and-shell/): pindah folder, menjalankan perintah, dan menyambungkan perintah.
+
+Sesudah itu, coba `Get-Command`, `Get-Help`, dan `Get-Member`. Buku PowerShell 101 di Microsoft Learn bisa jadi bacaan lanjutan. Contohnya memakai versi 5.1, tetapi konsep dasarnya sama.
+
+## Alternatif
+
+- **[Bash](/languages/bash/):** pipeline-nya menyambungkan keluaran satu perintah ke masukan perintah berikutnya. PowerShell mengirim objek .NET.
+- **[Python](/languages/python/):** bahasa serbaguna dengan pustaka standar yang besar.
+
+## Sumber resmi
+
+- [Ikhtisar PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/overview)
+- [Mengenal PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/discover-powershell)
+- [PowerShell 101: pengantar](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction)
+- [PowerShell 101: memulai](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started)
+- [Memasang PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell)
+- [Memasang PowerShell di Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)
+- [Masa dukungan PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle)
+- [Beda dengan Windows PowerShell 5.1](https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell)
+- [PowerShell di Linux dan macOS](https://learn.microsoft.com/en-us/powershell/scripting/whats-new/unix-support)
+- [Pertimbangan kinerja skrip](https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/performance/script-authoring-considerations)
+- [`ForEach-Object`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/foreach-object)
+- [Tentang objek](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_objects)
+- [Tentang pipeline](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines)
+- [Tentang modul](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_modules)
+- [Tentang alias](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_aliases)
+- [Tentang profile](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)
+- [Tentang skrip](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scripts)
+- [Tentang execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+- [Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/what-is-azure-powershell)
+- [Rilis PowerShell](https://github.com/PowerShell/PowerShell/releases)
+- [GitHub Actions: sintaks workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Manual Bash](https://tiswww.case.edu/php/chet/bash/bashref.html)
+- [Tanya jawab Python](https://docs.python.org/3/faq/general.html)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
