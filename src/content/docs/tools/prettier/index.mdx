@@ -1,0 +1,177 @@
+---
+title: Prettier
+description: Pengenalan Prettier, alat yang merapikan format kode secara otomatis dengan gaya yang sudah ditentukan.
+tech: prettier
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.10"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://prettier.io/
+  - https://prettier.io/docs/
+  - https://prettier.io/docs/why-prettier
+  - https://prettier.io/docs/install
+  - https://prettier.io/docs/cli
+  - https://prettier.io/docs/options
+  - https://prettier.io/docs/option-philosophy
+  - https://prettier.io/docs/rationale
+  - https://prettier.io/docs/ignore
+  - https://prettier.io/docs/plugins
+  - https://prettier.io/docs/editors
+  - https://prettier.io/docs/precommit
+  - https://prettier.io/docs/comparison
+  - https://github.com/prettier/prettier-vscode
+  - https://archive.jlongster.com/A-Prettier-Formatter
+  - https://prettier.io/blog/2026/11/11/3.10.0
+  - https://github.com/prettier/prettier/releases
+  - https://registry.npmjs.org/prettier/latest
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prettier
+  - https://biomejs.dev/
+  - https://oxc.rs/docs/guide/usage/formatter.html
+  - https://dprint.dev/
+codeTested: true
+tags: [formatter, javascript, css]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kutip tunggal atau ganda? Pakai titik koma atau tidak? Perdebatan seperti ini bisa menghabiskan waktu tim. Prettier memilihkan gayanya, lalu menulis ulang format kodemu supaya seragam.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyamakan gaya kode satu tim tanpa berdebat.
+- Merapikan proyek lama yang gayanya campur aduk.
+- Memformat berkas dari editor, sebelum commit, atau diperiksa di CI.
+
+Bahasa yang didukung langsung antara lain JavaScript, TypeScript, HTML, CSS, JSON, YAML, dan Markdown. PHP, Ruby, dan beberapa bahasa lain memakai plugin. Situs resminya menyebut React, Jest, dan webpack sebagai pemakai.
+
+## Popularitas dan status
+
+- **Unduhan:** 789 juta kali dari npm selama November 2026. Ini jumlah unduhan, bukan jumlah pengguna.
+- **Asal:** diumumkan James Long pada 10 Januari 2017.
+- **Versi:** seri 3.10 terbit pada 11 November 2026. Rilis terbarunya 3.10.3, pada 14 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pilihan gayanya sengaja dibuat sedikit, jadi tidak banyak yang perlu diputuskan.
+- Satu alat untuk banyak bahasa yang dipakai di proyek web.
+- Yang berubah hanya formatnya. Perilaku kode harus tetap sama.
+- Bisa disambungkan ke VS Code, JetBrains, Vim, dan editor lain.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Kalau tidak cocok dengan gayanya, ruang untuk mengubahnya sempit. Usulan opsi format baru tidak diterima.
+- Tidak mencari bug. Itu tugas linter seperti ESLint.
+- Tidak mengurutkan `import`.
+- Hasil format bisa sedikit berbeda antarversi, bahkan di rilis patch. Pasang versi yang persis sama di satu tim.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Prettier cocok kalau kamu ingin gaya kode seragam dan tidak keberatan dengan pilihan bawaannya. Pakai bersama linter: Prettier untuk format, linter untuk mutu kode.
+
+Lewati, atau kecualikan sebagian, kalau:
+
+- Kamu ingin mengatur banyak detail gaya sendiri.
+- Ada bagian yang tata letaknya disengaja, misalnya matriks. Beri komentar `// prettier-ignore` di atasnya.
+- Berkasnya hasil build. Masukkan ke `.prettierignore`.
+
+## Contoh minimal
+
+Kamu perlu [Node.js](/web-backend/nodejs/). Pasang Prettier di folder proyek:
+
+```sh
+npm install --save-dev --save-exact prettier
+```
+
+Simpan kode yang berantakan ini:
+
+```js title="belanja.js"
+const daftar = [{nama:'Beras',harga:68000},{nama:'Telur',harga:28000}, {nama:'Kopi',harga:15000}]
+function total(barang){ return barang.reduce((jumlah,{harga})=>jumlah+harga,0) }
+console.log( 'Total:',total(daftar) )
+```
+
+Jalankan `npx prettier belanja.js --write`. Isi berkasnya berubah menjadi:
+
+```js title="belanja.js"
+const daftar = [
+  { nama: "Beras", harga: 68000 },
+  { nama: "Telur", harga: 28000 },
+  { nama: "Kopi", harga: 15000 },
+];
+function total(barang) {
+  return barang.reduce((jumlah, { harga }) => jumlah + harga, 0);
+}
+console.log("Total:", total(daftar));
+```
+
+Untuk memeriksa tanpa mengubah apa pun, jalankan `npx prettier belanja.js --check`:
+
+```text
+Checking formatting...
+All matched files use Prettier code style!
+```
+
+## Konsep kunci
+
+- **Opinionated:** alat yang sudah memilihkan gaya dan membatasi pengaturannya.
+- **AST (abstract syntax tree):** susunan kode setelah diurai. Prettier mencetak ulang kode dari sini.
+- **`--write` dan `--check`:** yang pertama menulis ulang berkas, yang kedua hanya memeriksa.
+- **`printWidth`:** panjang baris yang dituju, bawaannya 80. Ini panduan, bukan batas mati.
+- **`.prettierrc`:** berkas pengaturan proyek. Isinya boleh hanya `{}`.
+- **`.prettierignore`:** daftar berkas yang dilewati.
+- **Format on save:** pengaturan editor untuk merapikan berkas setiap kali disimpan.
+- **Pre-commit hook:** perintah yang jalan sebelum commit, misalnya memformat berkas yang akan disimpan.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu cukup tahu dasar satu bahasa yang didukung, misalnya [JavaScript](/languages/javascript/), dan cara memasang paket dengan [package manager](/tools/package-manager/).
+
+Sesudah itu, aktifkan format on save di [VS Code](/tools/vs-code/), lalu jalankan `--check` di [CI/CD](/devops/ci-cd/). Kalau proyekmu memakai ESLint, tambahkan `eslint-config-prettier` supaya aturan keduanya tidak bentrok.
+
+## Alternatif
+
+- **Biome:** pemformat sekaligus linter berbasis Rust, dengan satu berkas konfigurasi.
+- **Oxfmt:** pemformat dari proyek Oxc. Pengurutan `import` sudah tersedia di dalamnya.
+- **dprint:** pemformat berbasis Rust yang mendukung bahasa lewat plugin.
+
+## Sumber resmi
+
+- [Situs Prettier](https://prettier.io/)
+- [Apa itu Prettier](https://prettier.io/docs/)
+- [Alasan memakai Prettier](https://prettier.io/docs/why-prettier)
+- [Pemasangan](https://prettier.io/docs/install)
+- [CLI](https://prettier.io/docs/cli)
+- [Opsi](https://prettier.io/docs/options)
+- [Filosofi opsi](https://prettier.io/docs/option-philosophy)
+- [Alasan di balik format](https://prettier.io/docs/rationale)
+- [Mengabaikan kode](https://prettier.io/docs/ignore)
+- [Plugin](https://prettier.io/docs/plugins)
+- [Integrasi editor](https://prettier.io/docs/editors)
+- [Pre-commit hook](https://prettier.io/docs/precommit)
+- [Dibandingkan dengan linter](https://prettier.io/docs/comparison)
+- [Ekstensi VS Code](https://github.com/prettier/prettier-vscode)
+- [Pengumuman pertama](https://archive.jlongster.com/A-Prettier-Formatter)
+- [Rilis 3.10](https://prettier.io/blog/2026/11/11/3.10.0)
+- [Daftar rilis](https://github.com/prettier/prettier/releases)
+- [Data paket di npm](https://registry.npmjs.org/prettier/latest)
+- [Unduhan npm November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prettier)
+- [Biome](https://biomejs.dev/)
+- [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)
+- [dprint](https://dprint.dev/)

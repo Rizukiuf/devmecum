@@ -1,0 +1,172 @@
+---
+title: Tailwind CSS
+description: Pengenalan Tailwind CSS, framework CSS yang menata halaman dengan class kecil langsung di HTML.
+tech: tailwind-css
+chapter: 1
+level: umum
+status: terbit
+techVersion: "4.3"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://tailwindcss.com/
+  - https://tailwindcss.com/docs/styling-with-utility-classes
+  - https://tailwindcss.com/docs/detecting-classes-in-source-files
+  - https://tailwindcss.com/docs/compatibility
+  - https://tailwindcss.com/docs/upgrade-guide
+  - https://tailwindcss.com/docs/preflight
+  - https://tailwindcss.com/docs/installation/play-cdn
+  - https://tailwindcss.com/docs/installation/using-vite
+  - https://tailwindcss.com/docs/installation/tailwind-cli
+  - https://tailwindcss.com/docs/font-size
+  - https://tailwindcss.com/docs/responsive-design
+  - https://tailwindcss.com/docs/theme
+  - https://tailwindcss.com/docs/adding-custom-styles
+  - https://tailwindcss.com/docs/functions-and-directives
+  - https://tailwindcss.com/docs/dark-mode
+  - https://tailwindcss.com/docs/editor-setup
+  - https://tailwindcss.com/blog/tailwindcss-v4
+  - https://raw.githubusercontent.com/tailwindlabs/tailwindcss/main/CHANGELOG.md
+  - https://github.com/tailwindlabs/tailwindcss/releases/tag/v0.1.0
+  - https://getbootstrap.com/docs/5.3/getting-started/introduction/
+  - https://getbootstrap.com/docs/5.3/components/modal/
+  - https://getbootstrap.com/docs/5.3/components/navbar/
+  - https://getbootstrap.com/docs/5.3/utilities/api/
+  - https://sass-lang.com/documentation/
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [css, utility-first, styling]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Biasanya kamu menulis HTML di satu berkas, lalu bolak-balik ke berkas CSS untuk menatanya. Dengan Tailwind CSS, tampilannya kamu susun dari class kecil langsung di HTML, misalnya `font-bold` untuk huruf tebal.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menata halaman tanpa menulis banyak CSS sendiri.
+- Menjaga warna, jarak, dan ukuran tetap seragam.
+- Membuat tampilan yang menyesuaikan lebar layar dan mode gelap.
+
+Beranda Tailwind menampilkan openai.com, shopify.com, dan reddit.com sebagai contoh situs yang memakainya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 21,8% responden Stack Overflow Developer Survey 2025 memakai Tailwind CSS 4.
+- **Asal:** versi 0.1.0 terbit pada 1 November 2017. Pengembangnya Tailwind Labs.
+- **Versi:** seri 4 terbit pada Januari 2025. Rilis terbarunya 4.3.5, pada 6 November 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kamu tidak perlu mengarang nama class untuk setiap elemen.
+- Mengubah class di satu elemen hanya berpengaruh ke elemen itu.
+- Hover, fokus, dan ukuran layar bisa diatur dari class. Atribut `style` tidak bisa melakukannya.
+- CSS yang dihasilkan hanya untuk class yang ditemukan di kodemu.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Versi 4 butuh Safari 16.4, Chrome 111, atau Firefox 128 ke atas. Untuk browser yang lebih lama, dokumentasinya menyarankan tetap di 3.4.
+- Nama class yang dirangkai saat program berjalan, seperti `bg-${warna}-600`, tidak terdeteksi.
+- Versi 4 tidak dirancang untuk dipakai bersama Sass, Less, atau Stylus.
+- Gaya bawaan browser dihapus. Judul dan daftar tampil polos sampai kamu menatanya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Tailwind cocok kalau kamu membuat desain sendiri dan markup-nya dipecah menjadi komponen, jadi deretan class yang sama tidak perlu ditulis berulang.
+
+Pertimbangkan cara lain kalau:
+
+- Kamu ingin komponen siap pakai seperti modal dan navbar. Bootstrap menyediakannya.
+- Nilainya baru diketahui saat program berjalan, misalnya warna dari database. Pakai atribut `style`.
+
+## Contoh minimal
+
+Simpan sebagai `index.html`, lalu buka di browser. Kamu perlu koneksi internet karena Tailwind-nya dimuat dari CDN:
+
+```html title="index.html"
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warung</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="p-6">
+    <h1 class="text-3xl font-bold">Warung Bu Sri</h1>
+    <button class="mt-4 rounded bg-sky-700 px-4 py-2 text-white hover:bg-sky-900">
+      Pesan sekarang
+    </button>
+  </body>
+</html>
+```
+
+Judulnya tampil tebal dengan ukuran 30 piksel. Tombolnya biru dengan sudut membulat, dan warnanya menjadi lebih gelap saat kursor berada di atasnya.
+
+Cara CDN ini hanya untuk mencoba. Di proyek sungguhan, pasang lewat plugin [Vite](/web-frontend/vite/) atau Tailwind CLI.
+
+## Konsep kunci
+
+- **Utility class:** class kecil dengan satu tugas, seperti `mt-4` untuk jarak atas.
+- **Variant:** awalan yang memberi syarat. `hover:bg-sky-900` hanya berlaku saat kursor di atas elemen.
+- **Breakpoint:** awalan seperti `md:` berlaku mulai lebar layar tertentu ke atas. Class tanpa awalan berlaku di semua ukuran.
+- **`@theme`:** tempat mengatur warna, huruf, dan ukuran milik proyekmu.
+- **Arbitrary value:** nilai bebas di dalam kurung siku, misalnya `top-[117px]`.
+- **Preflight:** gaya dasar yang menghapus bawaan browser.
+- **`@apply`:** memakai utility class di dalam CSS buatanmu.
+- **Dark mode:** awalan `dark:` untuk tampilan mode gelap.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [CSS](/web-frontend/css/), terutama jarak, flexbox, dan <Term id="media-query">media query</Term>. Class Tailwind mewakili properti CSS itu.
+
+Sesudah itu, pasang Tailwind di proyek Vite, lalu coba breakpoint dan mode gelap. Ekstensi resminya untuk [VS Code](/tools/vs-code/) membantu melengkapi nama class.
+
+## Alternatif
+
+- **Bootstrap:** menyediakan komponen jadi seperti modal dan navbar, ditambah utility class.
+- **Sass:** bahasa yang menambahkan variabel, nesting, dan mixin, lalu dikompilasi menjadi CSS.
+- **CSS biasa:** tanpa alat tambahan, dan tetap bisa dipakai berdampingan dengan Tailwind.
+
+## Sumber resmi
+
+- [Situs Tailwind CSS](https://tailwindcss.com/)
+- [Menata dengan utility class](https://tailwindcss.com/docs/styling-with-utility-classes)
+- [Mendeteksi class di kode sumber](https://tailwindcss.com/docs/detecting-classes-in-source-files)
+- [Dukungan browser](https://tailwindcss.com/docs/compatibility)
+- [Panduan pindah versi](https://tailwindcss.com/docs/upgrade-guide)
+- [Preflight](https://tailwindcss.com/docs/preflight)
+- [Play CDN](https://tailwindcss.com/docs/installation/play-cdn)
+- [Pemasangan dengan Vite](https://tailwindcss.com/docs/installation/using-vite)
+- [Pemasangan dengan Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli)
+- [Ukuran huruf](https://tailwindcss.com/docs/font-size)
+- [Desain responsif](https://tailwindcss.com/docs/responsive-design)
+- [Theme](https://tailwindcss.com/docs/theme)
+- [Menambah gaya sendiri](https://tailwindcss.com/docs/adding-custom-styles)
+- [Fungsi dan direktif](https://tailwindcss.com/docs/functions-and-directives)
+- [Mode gelap](https://tailwindcss.com/docs/dark-mode)
+- [Pengaturan editor](https://tailwindcss.com/docs/editor-setup)
+- [Pengumuman Tailwind CSS 4.0](https://tailwindcss.com/blog/tailwindcss-v4)
+- [Catatan perubahan](https://raw.githubusercontent.com/tailwindlabs/tailwindcss/main/CHANGELOG.md)
+- [Rilis 0.1.0](https://github.com/tailwindlabs/tailwindcss/releases/tag/v0.1.0)
+- [Pengenalan Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [Komponen modal Bootstrap](https://getbootstrap.com/docs/5.3/components/modal/)
+- [Komponen navbar Bootstrap](https://getbootstrap.com/docs/5.3/components/navbar/)
+- [Utility Bootstrap](https://getbootstrap.com/docs/5.3/utilities/api/)
+- [Dokumentasi Sass](https://sass-lang.com/documentation/)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)

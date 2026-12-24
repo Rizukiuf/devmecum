@@ -1,0 +1,192 @@
+---
+title: Vitest
+description: Pengenalan Vitest, framework tes JavaScript dan TypeScript yang memakai konfigurasi Vite.
+tech: vitest
+chapter: 1
+level: umum
+status: terbit
+techVersion: "5.1"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://vitest.dev/guide/
+  - https://vitest.dev/guide/why
+  - https://vitest.dev/guide/features
+  - https://vitest.dev/guide/comparisons
+  - https://vitest.dev/guide/cli
+  - https://vitest.dev/guide/browser/
+  - https://vitest.dev/guide/coverage
+  - https://vitest.dev/guide/snapshot
+  - https://vitest.dev/guide/mocking
+  - https://vitest.dev/guide/learn/writing-tests
+  - https://vitest.dev/guide/learn/matchers
+  - https://vitest.dev/guide/learn/testing-in-practice
+  - https://vitest.dev/guide/testing-types
+  - https://vitest.dev/guide/migration
+  - https://vitest.dev/guide/migration/jest
+  - https://vitest.dev/config/environment
+  - https://vitest.dev/blog/
+  - https://registry.npmjs.org/vitest/latest
+  - https://api.github.com/repos/vitest-dev/vitest/releases/tags/v0.0.1
+  - https://api.github.com/repos/vitest-dev/vitest/releases/tags/v1.0.0
+  - https://api.github.com/repos/vitest-dev/vitest/releases/tags/v5.1.2
+  - https://vite.dev/guide/features
+  - https://angular.dev/guide/testing
+  - https://vuejs.org/guide/scaling-up/testing.html
+  - https://jestjs.io/docs/getting-started
+  - https://jestjs.io/docs/ecmascript-modules
+  - https://nodejs.org/api/test.html
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+codeTested: true
+tags: [javascript, unit-test, vite]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bagaimana kamu tahu perubahan hari ini tidak merusak fungsi yang kemarin sudah benar? Tulis tesnya, lalu biarkan komputer yang memeriksa. Vitest menjalankan tes untuk kode JavaScript dan TypeScript, dengan konfigurasi yang sama seperti proyek Vite-mu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menguji fungsi dan komponen satu per satu.
+- Menguji komponen di browser sungguhan lewat Browser Mode.
+- Mengukur seberapa banyak kode yang tersentuh tes.
+
+Proyek baru Angular CLI memakai Vitest secara bawaan, dan dokumentasi Vue merekomendasikannya untuk proyek berbasis Vite.
+
+## Popularitas dan status
+
+- **Pemakaian:** 19,4% responden pertanyaan alat pengujian di Stack Overflow Developer Survey 2026. Jest 20,8%.
+- **Asal:** versi 0.0.1 terbit pada 3 Desember 2021, dan 1.0 pada 4 Desember 2023.
+- **Versi:** seri 5.0 terbit pada 3 September 2026. Rilis stabil terbarunya 5.1.2, pada 25 November 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Di proyek Vite, pengaturannya cukup satu. Vitest membaca `vite.config.js` yang sudah ada.
+- TypeScript, JSX, dan `import` bisa langsung dipakai.
+- Sebagian besar API-nya kompatibel dengan Jest, jadi pengguna Jest tidak mulai dari nol.
+- Dalam watch mode, hanya tes yang terkait perubahan yang diulang.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Vite tetap ikut terpasang, walaupun proyekmu tidak memakainya.
+- Butuh Node.js 22.12 ke atas.
+- Berkas tes biasa tidak diperiksa tipenya. Jalankan `tsc --noEmit` terpisah.
+- Pindah dari Jest tetap perlu penyesuaian. Misalnya, `test` dan `expect` harus diimpor dulu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Vitest cocok untuk tes unit dan komponen, terutama di proyek yang sudah memakai [Vite](/web-frontend/vite/).
+
+Pertimbangkan yang lain kalau:
+
+- Kamu ingin menguji alur pengguna dari awal sampai akhir. Dokumentasi Vitest menyarankan [Playwright](/testing/playwright/) untuk itu.
+- Proyekmu masih memakai Node.js di bawah 22.12.
+
+## Contoh minimal
+
+Pasang Vitest di folder proyek:
+
+```sh
+npm install -D vitest
+```
+
+Buat fungsi yang akan diuji, lalu berkas tesnya:
+
+```js title="ongkir.js"
+export function hitungOngkir(beratKg) {
+  if (beratKg <= 0) throw new Error('Berat harus lebih dari 0 kg');
+  return beratKg * 9000;
+}
+```
+
+```js title="ongkir.test.js"
+import { expect, test } from 'vitest';
+import { hitungOngkir } from './ongkir.js';
+
+test('menghitung ongkir per kilogram', () => {
+  expect(hitungOngkir(3)).toBe(27000);
+});
+
+test('menolak berat nol', () => {
+  expect(() => hitungOngkir(0)).toThrow('Berat harus lebih dari 0 kg');
+});
+```
+
+Jalankan `npx vitest run`. Di keluarannya ada dua baris ini:
+
+```text
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+```
+
+Coba ganti `9000` menjadi `8000`, lalu jalankan lagi. Tes pertama akan gagal.
+
+## Konsep kunci
+
+- **`test`:** satu tes, berisi nama dan fungsi yang memeriksa sesuatu. Nama lainnya `it`.
+- **`describe`:** mengelompokkan tes yang berkaitan.
+- **`expect` dan matcher:** `expect` menerima nilai, matcher seperti `toBe` menyatakan syaratnya.
+- **`toBe` dan `toEqual`:** `toBe` untuk nilai sederhana seperti angka, `toEqual` membandingkan isi objek.
+- **Watch mode:** tes diulang setiap kali berkas berubah. Ini yang terjadi kalau kamu menjalankan `npx vitest` di terminal.
+- **Mock:** tiruan sebuah fungsi atau layanan. Lihat juga <Term id="test-double">test double</Term>.
+- **Snapshot:** keluaran yang disimpan sebagai acuan, lalu dibandingkan di pemeriksaan berikutnya.
+- **Coverage:** laporan bagian kode yang dijalankan oleh tes.
+- **Environment:** tempat tes berjalan. Bawaannya Node.js, dan jsdom bisa dipakai untuk meniru browser.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [JavaScript](/languages/javascript/) dan [Node.js](/web-backend/nodejs/). Baca juga [testing pyramid](/testing/testing-pyramid/) supaya tahu mana yang perlu diuji dengan tes unit.
+
+Sesudah itu, pelajari matcher lain, cara menguji kode async, lalu mock. Pakai mock kalau yang asli lambat atau hasilnya tidak menentu.
+
+## Alternatif
+
+- **Jest:** API-nya mirip. TypeScript perlu Babel atau `ts-jest`, dan dukungan ESM-nya masih eksperimental.
+- **`node:test`:** sudah ada di Node.js, jadi tidak perlu memasang paket.
+- **Playwright:** untuk tes end-to-end. Bisa dipakai berdampingan dengan Vitest.
+
+## Sumber resmi
+
+- [Panduan Vitest](https://vitest.dev/guide/)
+- [Alasan memakai Vitest](https://vitest.dev/guide/why)
+- [Fitur](https://vitest.dev/guide/features)
+- [Perbandingan dengan alat lain](https://vitest.dev/guide/comparisons)
+- [CLI](https://vitest.dev/guide/cli)
+- [Browser Mode](https://vitest.dev/guide/browser/)
+- [Coverage](https://vitest.dev/guide/coverage)
+- [Snapshot](https://vitest.dev/guide/snapshot)
+- [Mock](https://vitest.dev/guide/mocking)
+- [Menulis tes](https://vitest.dev/guide/learn/writing-tests)
+- [Matcher](https://vitest.dev/guide/learn/matchers)
+- [Praktik pengujian](https://vitest.dev/guide/learn/testing-in-practice)
+- [Tes tipe](https://vitest.dev/guide/testing-types)
+- [Pindah versi](https://vitest.dev/guide/migration)
+- [Pindah dari Jest](https://vitest.dev/guide/migration/jest)
+- [Pilihan environment](https://vitest.dev/config/environment)
+- [Blog Vitest](https://vitest.dev/blog/)
+- [Data paket di npm](https://registry.npmjs.org/vitest/latest)
+- [Rilis 0.0.1](https://api.github.com/repos/vitest-dev/vitest/releases/tags/v0.0.1)
+- [Rilis 1.0.0](https://api.github.com/repos/vitest-dev/vitest/releases/tags/v1.0.0)
+- [Rilis 5.1.2](https://api.github.com/repos/vitest-dev/vitest/releases/tags/v5.1.2)
+- [Fitur TypeScript di Vite](https://vite.dev/guide/features)
+- [Pengujian di Angular](https://angular.dev/guide/testing)
+- [Pengujian di Vue](https://vuejs.org/guide/scaling-up/testing.html)
+- [Memulai Jest](https://jestjs.io/docs/getting-started)
+- [ESM di Jest](https://jestjs.io/docs/ecmascript-modules)
+- [Test runner Node.js](https://nodejs.org/api/test.html)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/code-test)
