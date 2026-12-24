@@ -1,0 +1,160 @@
+---
+title: JavaScript
+description: Pengenalan JavaScript, bahasa pemrograman yang membuat halaman web interaktif dan juga berjalan di server lewat Node.js.
+tech: javascript
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://ecma-international.org/publications-and-standards/standards/ecma-262/
+  - https://raw.githubusercontent.com/tc39/ecma262/es2026/spec.html
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  - https://developer.mozilla.org/en-US/docs/Glossary/JavaScript
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript
+  - https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts
+  - https://nodejs.org/en/learn/getting-started/introduction-to-nodejs
+  - https://nodejs.org/en/learn/getting-started/differences-between-nodejs-and-the-browser
+  - https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop
+  - https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line
+  - https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [web, scripting, frontend, backend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Tombol yang bereaksi saat diklik, peta yang bisa digeser, keranjang belanja yang langsung berubah: di halaman web, perilaku seperti itu ditulis dengan JavaScript. Bahasa yang sama juga bisa berjalan di server lewat Node.js.
+
+Namanya mirip Java, tetapi keduanya bahasa yang berbeda.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Di browser:** menanggapi klik dan isian formulir, atau mengubah isi halaman tanpa memuat ulang.
+- **Di server:** mengolah berkas dan berbicara dengan database, misalnya lewat Node.js. Developer frontend jadi bisa menulis backend tanpa belajar bahasa baru.
+- **Di terminal:** menjalankan skrip dengan perintah `node`.
+
+## Popularitas dan status
+
+- **Pemakaian:** peringkat pertama di Stack Overflow Developer Survey 2026, dengan 62,0% responden.
+- **Standar:** bahasa intinya bernama resmi ECMAScript. Edisi baru terbit setiap Juni sejak 2015, dan yang terbaru adalah ECMAScript 2026.
+
+Bahasa ini berawal dari Netscape, pembuat browser Navigator. Penciptanya Brendan Eich.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa langsung dicoba di konsol browser, tanpa memasang apa pun.
+- Satu bahasa untuk frontend dan backend.
+- Cocok untuk program yang banyak menunggu jaringan atau berkas. Sambil menunggu, pekerjaan lain tetap jalan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tipe data bisa berubah diam-diam. `42 + "1"` menghasilkan teks `"421"`, bukan angka 43.
+- Salah ketik nama properti tidak menimbulkan galat. Kalau dipakai menghitung, hasilnya malah `NaN`.
+- Pekerjaan yang lama bisa membuat halaman macet, karena tugas berikutnya harus menunggu sampai selesai.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** halaman yang perlu menanggapi pengunjung, dan server yang banyak menunggu database atau jaringan.
+- **Pertimbangkan TypeScript:** kalau kodenya besar dan kamu ingin kesalahan tipe ketahuan sebelum dijalankan.
+- **Pertimbangkan cara lain:** untuk perhitungan berat. Di browser, game 3D dan penyuntingan video bisa memakai WebAssembly.
+
+## Contoh minimal
+
+Simpan sebagai `belanja.js`:
+
+```js title="belanja.js"
+const belanja = [
+  { nama: 'Beras', harga: 75000 },
+  { nama: 'Garam', harga: 5000 },
+  { nama: 'Minyak', harga: 38000 },
+];
+
+const mahal = belanja.filter((barang) => barang.harga > 10000);
+
+for (const barang of mahal) {
+  console.log(`${barang.nama}: Rp${barang.harga}`);
+}
+```
+
+Jalankan dengan `node belanja.js`, atau tempel isinya di konsol browser:
+
+```text
+Beras: Rp75000
+Minyak: Rp38000
+```
+
+`filter` menerima sebuah fungsi, lalu mengumpulkan barang yang lolos ke array baru. Array `belanja` sendiri tidak berubah.
+
+## Konsep kunci
+
+- **`const` dan `let`:** cara membuat variabel. Pakai `const`, kecuali variabelnya memang perlu diisi ulang.
+- **Tipe dinamis:** satu variabel boleh berganti isi dari angka menjadi teks.
+- **`===`:** membandingkan tanpa mengubah tipe data. Hampir selalu lebih tepat daripada `==`.
+- **Closure:** fungsi yang tetap bisa memakai variabel dari tempat ia dibuat.
+- **DOM:** sarana JavaScript untuk membaca dan mengubah HTML di browser. Bukan bagian dari bahasanya.
+- **Event loop:** antrean tugas yang dikerjakan satu per satu.
+- **Promise dan `async`/`await`:** cara menangani hasil yang datangnya belakangan, misalnya data dari server.
+- **Module:** berkas yang berbagi kode lewat `import` dan `export`.
+
+## Prasyarat dan langkah berikutnya
+
+Untuk membuat halaman web, pelajari dulu [HTML](/web-frontend/html/) dan dasar [CSS](/web-frontend/css/).
+
+Mulailah dari variabel, kondisi, perulangan, dan fungsi. Sesudah itu, pelajari DOM dan kode asinkron. Langkah berikutnya bisa [React](/web-frontend/react/) untuk antarmuka, atau [TypeScript](/languages/typescript/).
+
+## Alternatif
+
+- **TypeScript:** JavaScript dengan pemeriksa tipe. Tipenya dibuang saat dikompilasi, dan hasilnya tetap JavaScript.
+- **WebAssembly:** format biner yang biasanya dihasilkan dari C/C++ atau Rust. Dipakai bersama JavaScript, bukan menggantikannya.
+
+## Sumber resmi
+
+- [ECMA-262 di Ecma International](https://ecma-international.org/publications-and-standards/standards/ecma-262/)
+- [Naskah spesifikasi ECMAScript 2026](https://raw.githubusercontent.com/tc39/ecma262/es2026/spec.html)
+- [MDN: JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [MDN: glosarium JavaScript](https://developer.mozilla.org/en-US/docs/Glossary/JavaScript)
+- [MDN: pengantar JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction)
+- [MDN: tipe data](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures)
+- [MDN: perbandingan kesetaraan](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness)
+- [MDN: closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)
+- [MDN: memakai Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [MDN: module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
+- [MDN: model eksekusi](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model)
+- [MDN: `const`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const)
+- [MDN: `filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)
+- [MDN: belajar JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting)
+- [MDN: apa itu JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript)
+- [MDN: konsep WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts)
+- [Node.js: pengantar](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
+- [Node.js: beda dengan browser](https://nodejs.org/en/learn/getting-started/differences-between-nodejs-and-the-browser)
+- [Node.js: jangan menghambat event loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
+- [Node.js: menjalankan skrip](https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line)
+- [TypeScript untuk pemula](https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)

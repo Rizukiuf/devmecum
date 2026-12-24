@@ -8,7 +8,7 @@ docs: https://www.rfc-editor.org/rfc/rfc9205.html
 requires: [http, json]
 alternatives: [graphql, grpc]
 tags: [rest, api, http, desain]
-adoption: mapan # bawaan rubrik: REST didefinisikan disertasi Roy Fielding dan dipraktikkan luas, tanpa angka survei; https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+adoption: mapan # bawaan rubrik: REST didefinisikan disertasi Roy Fielding dan dipraktikkan luas, tanpa angka survei independen (Postman 2025, vendor: 93%); https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
 trend: stabil # bawaan rubrik: konsep atau standar tanpa bukti kuantitatif dua titik data
 useCases:
   - merancang API yang konsisten

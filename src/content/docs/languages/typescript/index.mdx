@@ -1,0 +1,159 @@
+---
+title: TypeScript
+description: Pengenalan TypeScript, JavaScript dengan pemeriksa tipe yang menemukan banyak kesalahan sebelum program dijalankan.
+tech: typescript
+chapter: 1
+level: umum
+status: terbit
+techVersion: "7.1"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.typescriptlang.org/
+  - https://www.typescriptlang.org/download/
+  - https://www.typescriptlang.org/docs/handbook/intro.html
+  - https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html
+  - https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html
+  - https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html
+  - https://www.typescriptlang.org/docs/handbook/tsconfig-json.html
+  - https://www.typescriptlang.org/docs/handbook/2/basic-types.html
+  - https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+  - https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+  - https://www.typescriptlang.org/docs/handbook/2/generics.html
+  - https://www.typescriptlang.org/docs/handbook/2/type-declarations.html
+  - https://devblogs.microsoft.com/typescript/ten-years-of-typescript/
+  - https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+  - https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/
+  - https://nodejs.org/api/typescript.html
+  - https://vuejs.org/guide/typescript/overview.html
+  - https://dart.dev/overview
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [tipe-statis, web, frontend, backend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+TypeScript adalah JavaScript yang diberi tipe. Kamu menandai mana yang angka, mana yang teks, lalu pemeriksanya mencari yang tidak cocok sebelum program dijalankan. Hasil akhirnya tetap JavaScript biasa.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi web yang besar:** tipe membantu saat kodenya sudah ratusan atau ribuan baris.
+- **Pustaka:** Vue ditulis dengan TypeScript, dan paket resminya menyertakan informasi tipe.
+- **Backend:** Node.js bisa menjalankan berkas `.ts` langsung, dengan beberapa batasan.
+
+## Popularitas dan status
+
+- **Pemakaian:** 43,8% responden Stack Overflow Developer Survey 2026, peringkat keenam.
+- **Versi:** TypeScript 7.1 diumumkan pada 17 Desember 2026.
+- **Perubahan besar:** sejak versi 7.0, kompilatornya ditulis dalam Go. Menurut pengukuran tim TypeScript, build penuh umumnya 8–12 kali lebih cepat daripada versi 6.0.
+
+Microsoft memperkenalkan TypeScript ke publik pada 1 Oktober 2012.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Salah ketik dan salah tipe ketahuan lebih awal, bukan saat aplikasi sudah dipakai orang.
+- Bisa dipasang sedikit demi sedikit. Berkas JavaScript dan TypeScript boleh hidup bersama di satu proyek.
+- Tidak semua hal perlu ditandai, karena tipe sering bisa ditebak dari nilainya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tipe hilang setelah kompilasi. Saat program berjalan, tidak ada lagi yang memeriksanya.
+- Pemeriksanya kadang terlalu hati-hati, sehingga kode yang sebenarnya benar ikut ditegur.
+- Kamu tetap harus belajar JavaScript. TypeScript tidak menggantikannya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kode yang besar, atau proyek JavaScript yang ingin ditambahi tipe sedikit demi sedikit.
+- **Belum perlu:** kalau kamu belum mengenal dasar JavaScript. Pelajari itu dulu.
+- **Cukup JavaScript:** kalau hanya ingin pemeriksaan ringan. Tulis `// @ts-check` di baris pertama berkas `.js`, dan editor yang mendukung akan memeriksanya.
+
+## Contoh minimal
+
+Contoh ini butuh Node.js. Buat folder kosong, lalu simpan ini sebagai `harga.ts`:
+
+```ts title="harga.ts"
+function total(kopi: number, roti: number): number {
+  return kopi + roti;
+}
+
+console.log(total(15000, '12000'));
+```
+
+Harga roti sengaja ditulis sebagai teks. Pasang TypeScript, lalu periksa berkasnya:
+
+```sh
+npm init -y
+npm install --save-dev typescript
+npx tsc --noEmit --pretty false harga.ts
+```
+
+Kesalahannya langsung ditunjuk, lengkap dengan nomor baris dan kolom:
+
+```text
+harga.ts(5,26): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+```
+
+Di JavaScript biasa, program yang sama berjalan tanpa protes dan mencetak `1500012000`. Teks dan angka disambung, bukan dijumlahkan.
+
+Ganti `'12000'` menjadi `12000`, lalu jalankan perintah terakhir lagi. Kali ini tidak ada keluaran, artinya tidak ada kesalahan.
+
+## Konsep kunci
+
+- **Type annotation:** tipe yang kamu tulis sendiri, seperti `kopi: number`.
+- **Type inference:** tipe yang ditebak dari nilai awalnya.
+- **Union:** nilai yang boleh salah satu dari beberapa tipe, misalnya `number | string`.
+- **Narrowing:** tipe yang menyempit setelah kamu memeriksanya, misalnya dengan `typeof`.
+- **Interface dan type alias:** dua cara memberi nama pada bentuk sebuah objek.
+- **Generics:** kode yang bekerja untuk banyak tipe tanpa kehilangan informasi tipenya.
+- **`any`:** mematikan pemeriksaan untuk sebuah nilai.
+- **`strict`:** menyalakan semua pemeriksaan ketat. Di versi 7 aktif secara bawaan.
+- **`tsconfig.json`:** berkas pengaturan proyek TypeScript.
+- **Berkas `.d.ts`:** hanya berisi informasi tipe.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [JavaScript](/languages/javascript/), terutama fungsi dan objek. Untuk mencoba tanpa memasang apa pun, pakai Playground di situs resminya.
+
+Sesudah itu, pelajari narrowing dan generics, lalu coba pindahkan satu berkas dari proyek JavaScript milikmu.
+
+## Alternatif
+
+- **JavaScript:** tanpa langkah kompilasi, tetapi kesalahan tipe baru terlihat saat program berjalan.
+- **Dart:** bahasa di balik Flutter. Jaminan null safety-nya tetap berlaku saat program berjalan.
+
+## Sumber resmi
+
+- [Situs TypeScript](https://www.typescriptlang.org/)
+- [Memasang TypeScript](https://www.typescriptlang.org/download/)
+- [Handbook: pengantar](https://www.typescriptlang.org/docs/handbook/intro.html)
+- [Handbook: TypeScript untuk pemula](https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html)
+- [Handbook: pindah dari JavaScript](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html)
+- [Handbook: memeriksa berkas JavaScript](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html)
+- [Handbook: `tsconfig.json`](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html)
+- [Handbook: dasar-dasar](https://www.typescriptlang.org/docs/handbook/2/basic-types.html)
+- [Handbook: tipe sehari-hari](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+- [Handbook: narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [Handbook: generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)
+- [Handbook: berkas deklarasi](https://www.typescriptlang.org/docs/handbook/2/type-declarations.html)
+- [Sepuluh tahun TypeScript](https://devblogs.microsoft.com/typescript/ten-years-of-typescript/)
+- [Pengumuman TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+- [Pengumuman TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)
+- [Node.js: menjalankan TypeScript](https://nodejs.org/api/typescript.html)
+- [Vue: dukungan TypeScript](https://vuejs.org/guide/typescript/overview.html)
+- [Ikhtisar Dart](https://dart.dev/overview)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)

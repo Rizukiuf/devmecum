@@ -1,0 +1,170 @@
+---
+title: Web API dan DOM
+description: Pengenalan Web API dan DOM, cara JavaScript membaca, mengubah, dan menanggapi halaman web di browser.
+tech: web-api-dom
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://dom.spec.whatwg.org/
+  - https://whatwg.org/faq
+  - https://www.w3.org/TR/REC-DOM-Level-1/
+  - https://developer.mozilla.org/en-US/docs/Web/API
+  - https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+  - https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API
+  - https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
+  - https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+  - https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
+  - https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
+  - https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+  - https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API
+  - https://developer.mozilla.org/en-US/docs/Web/API/Bluetooth
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/JavaScript
+  - https://react.dev/learn/manipulating-the-dom-with-refs
+  - https://react.dev/learn/reacting-to-input-with-state
+  - https://github.com/jsdom/jsdom
+codeTested: true
+tags: [dom, browser, event, fetch]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Saat membuka halaman, browser mengubah HTML menjadi pohon objek di memori. Pohon itulah DOM (Document Object Model). JavaScript mengubah halaman dengan mengubah pohonnya: menambah elemen, mengganti teks, atau menunggu klik.
+
+DOM adalah salah satu Web API, yaitu kumpulan kemampuan yang disediakan browser untuk kode di halaman web.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Mengubah halaman:** menambah, menghapus, atau mengganti isi dan gaya elemen.
+- **Menanggapi pengunjung:** menjalankan kode saat tombol diklik atau formulir diisi.
+- **Mengambil data:** Fetch API memperbarui sebagian halaman tanpa memuat ulang semuanya.
+- **Kemampuan lain:** menyimpan data di browser, menggambar, memutar video, atau membaca lokasi.
+
+Framework juga memakainya. React, misalnya, mengurus perubahan DOM untukmu.
+
+## Popularitas dan status
+
+- **Standar:** DOM dirawat WHATWG sebagai Living Standard, artinya terus diperbarui. Pembaruan terakhir yang kami lihat bertanggal 21 Desember 2026.
+- **Dukungan:** bagian dasarnya, seperti `querySelector()` dan `addEventListener()`, tersedia di semua browser utama sejak Juli 2015.
+
+Spesifikasi DOM Level 1 terbit pada 1 Oktober 1998 lewat W3C.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak perlu memasang apa pun, karena sudah tersedia di browser.
+- Kemampuannya luas, dari jaringan sampai penyimpanan dan grafis.
+- Sebagian kemampuan, seperti notifikasi, baru aktif setelah pengunjung memberi izin.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Mengubah DOM terlalu sering bisa membuat halaman lambat.
+- Setiap perubahan harus kamu perintahkan satu per satu. Makin besar tampilannya, makin sulit dijaga.
+- Memasukkan teks dari orang lain lewat `innerHTML` berisiko, karena teks itu dibaca sebagai HTML dan bisa membawa kode jahat.
+- Di luar bagian dasar, dukungannya belum merata. Web Bluetooth, misalnya, belum ada di semua browser.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** interaksi kecil di halaman, seperti menu, tab, atau pemeriksaan formulir.
+- **Biarkan React yang mengurus:** kalau elemen itu dibuat React. Mengubahnya sendiri bisa membuat tampilan kacau atau aplikasi berhenti.
+- **Pakai CSS:** untuk animasi yang bisa dikerjakan CSS.
+- **Pakai IndexedDB:** untuk menyimpan data besar di browser, bukan Web Storage.
+
+## Contoh minimal
+
+Simpan sebagai `daftar.html`, lalu buka di browser:
+
+```html title="daftar.html"
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Daftar belanja</title>
+  </head>
+  <body>
+    <input id="barang" value="Telur" />
+    <button>Tambah</button>
+    <ul></ul>
+
+    <script>
+      const masukan = document.querySelector('#barang');
+      const daftar = document.querySelector('ul');
+
+      document.querySelector('button').addEventListener('click', () => {
+        const butir = document.createElement('li');
+        butir.textContent = masukan.value;
+        daftar.append(butir);
+      });
+    </script>
+  </body>
+</html>
+```
+
+Klik **Tambah**, dan "Telur" muncul di daftar. Ganti isinya, klik lagi, dan butir baru muncul di bawahnya.
+
+Kode itu mencari elemen, menunggu klik, membuat elemen `<li>`, lalu memasangnya ke daftar. Isinya diberikan lewat `textContent`, jadi apa pun yang diketik diperlakukan sebagai teks biasa.
+
+## Konsep kunci
+
+- **Node:** setiap titik di pohon DOM, termasuk elemen dan teks.
+- **`document`:** pintu masuk ke halaman yang sedang dibuka.
+- **`querySelector()`:** mencari elemen pertama yang cocok dengan selector CSS. Hasilnya `null` kalau tidak ada.
+- **Event:** tanda bahwa sesuatu terjadi, misalnya klik.
+- **Event listener:** fungsi yang dijalankan saat event itu terjadi.
+- **Event bubbling:** event di elemen dalam ikut terasa di elemen yang membungkusnya.
+- **`fetch()`:** mengambil data lewat jaringan. Jawaban 404 tidak dianggap gagal, jadi periksa `response.ok`.
+- **Web Storage:** penyimpanan di browser, yaitu `localStorage` dan `sessionStorage`.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu mengenal [HTML](/web-frontend/html/) dan dasar [JavaScript](/languages/javascript/). Pengetahuan dasar [CSS](/web-frontend/css/) juga membantu, karena elemen dicari dengan selector CSS.
+
+Sesudah ini, pelajari Fetch API dan [JSON](/foundations/json/), lalu coba [React](/web-frontend/react/).
+
+## Alternatif
+
+Keduanya tetap berurusan dengan DOM:
+
+- **React:** kamu menyebut tampilan yang diinginkan, lalu React yang memperbarui DOM.
+- **jsdom:** tiruan DOM untuk Node.js, berguna untuk menguji kode tanpa browser.
+
+## Sumber resmi
+
+- [DOM Living Standard](https://dom.spec.whatwg.org/)
+- [Tanya jawab WHATWG](https://whatwg.org/faq)
+- [W3C: DOM Level 1](https://www.w3.org/TR/REC-DOM-Level-1/)
+- [MDN: Web API](https://developer.mozilla.org/en-US/docs/Web/API)
+- [MDN: pengantar DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)
+- [MDN: HTML DOM API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API)
+- [MDN: `querySelector()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector)
+- [MDN: `addEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+- [MDN: `textContent`](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent)
+- [MDN: `innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML)
+- [MDN: memakai Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [MDN: Web Storage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API)
+- [MDN: Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Bluetooth)
+- [MDN: skrip DOM](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting)
+- [MDN: event bubbling](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling)
+- [MDN: pengantar API browser](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction)
+- [MDN: kinerja JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/JavaScript)
+- [React: memakai DOM langsung](https://react.dev/learn/manipulating-the-dom-with-refs)
+- [React: menanggapi masukan](https://react.dev/learn/reacting-to-input-with-state)
+- [jsdom](https://github.com/jsdom/jsdom)
