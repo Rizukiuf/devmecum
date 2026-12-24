@@ -1,0 +1,145 @@
+---
+title: Arsitektur Transformer
+description: Pengenalan Transformer, arsitektur jaringan saraf berbasis attention yang menjadi dasar model bahasa besar.
+tech: transformer-architecture
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://arxiv.org/abs/1706.03762
+  - https://arxiv.org/html/1706.03762v7
+  - https://www.tensorflow.org/text/tutorials/transformer
+  - https://huggingface.co/docs/transformers/glossary
+  - https://huggingface.co/docs/transformers/cache_explanation
+  - https://arxiv.org/abs/2005.14165
+  - https://arxiv.org/abs/2010.11929
+  - https://huggingface.co/docs/transformers/model_doc/whisper
+  - https://arxiv.org/abs/2205.14135
+  - https://arxiv.org/abs/2312.00752
+  - https://arxiv.org/html/2312.00752v2
+codeTested: true
+tags: [attention, jaringan-saraf, llm]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+"Kucing itu tidur karena ia lelah." Siapa yang lelah? Kamu langsung tahu, karena menghubungkan "ia" dengan "kucing". Transformer melakukan hal serupa dengan mekanisme bernama attention.
+
+Transformer adalah arsitektur jaringan saraf untuk mengolah data berurutan seperti kalimat. Setiap kata bisa langsung memperhatikan kata lain di kalimat itu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Teks:** awalnya dibuat untuk penerjemahan. Model bahasa besar seperti GPT-3 juga memakainya.
+- **Gambar:** Vision Transformer memotong gambar menjadi bagian kecil, lalu mengolahnya seperti deretan kata.
+- **Suara:** Whisper adalah Transformer yang mengubah ucapan menjadi teks.
+
+## Popularitas dan status
+
+- **Asal:** makalah "Attention Is All You Need", terbit Juni 2017.
+- **Sekarang:** makalah Mamba, arsitektur pesaingnya, pada 2024 masih menyebut kebanyakan model fondasi dibangun di atas Transformer.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pelatihannya bisa diparalelkan di GPU, tidak seperti RNN yang harus memproses kata satu per satu.
+- Kata yang berjauhan bisa langsung terhubung. Di RNN, informasinya harus melewati banyak langkah.
+- Satu rancangan bisa dipakai untuk teks, gambar, dan suara.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Biaya attention naik kuadratik. Kalau teksnya dua kali lebih panjang, hitungannya sekitar empat kali lebih banyak.
+- Teks dihasilkan token demi token, jadi bisa lambat.
+- Tidak bisa melihat apa pun di luar jendela konteksnya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** data berurutan yang bagian-bagiannya saling berkaitan, seperti bahasa.
+- **Cocok:** kalau sudah ada model terlatih yang bisa kamu sesuaikan.
+- **Pertimbangkan arsitektur lain:** kalau urutannya sangat panjang, karena biaya attention cepat membesar.
+
+## Contoh minimal
+
+Contoh ini menghitung bobot attention untuk tiga kata. Tiap kata diwakili dua angka karangan, dan kodenya hanya memakai pustaka bawaan Python:
+
+```python title="attention.py"
+from math import exp, sqrt
+
+# tiap kata diwakili dua angka (karangan)
+kata = {'kucing': [1, 0], 'itu': [0, 1], 'tidur': [1, 1]}
+
+
+def softmax(skor):
+    pangkat = [exp(s) for s in skor]
+    return [p / sum(pangkat) for p in pangkat]
+
+
+for nama, query in kata.items():
+    skor = [sum(q * k for q, k in zip(query, key)) / sqrt(2) for key in kata.values()]
+    bobot = softmax(skor)
+    print(nama, [f'{b:.2f}' for b in bobot])
+```
+
+Jalankan dengan `python attention.py`:
+
+```text
+kucing ['0.40', '0.20', '0.40']
+itu ['0.20', '0.40', '0.40']
+tidur ['0.25', '0.25', '0.50']
+```
+
+Setiap baris menunjukkan pembagian perhatian satu kata ke "kucing", "itu", dan "tidur". Jumlahnya selalu 1. "Kucing" lebih memperhatikan dirinya dan "tidur" daripada "itu", karena angkanya lebih mirip.
+
+Contoh ini disederhanakan. Di model sungguhan, query dan key dihitung dengan bobot yang dipelajari saat pelatihan.
+
+## Konsep kunci
+
+- **Token:** potongan teks yang diolah model, bisa berupa kata atau bagian kata.
+- **Embedding:** deretan angka yang mewakili sebuah token.
+- **Self-attention:** cara tiap token menentukan token lain mana yang perlu diperhatikan.
+- **Query, key, value:** tiga hasil olahan embedding. Query dicocokkan dengan key, lalu hasilnya menentukan value mana yang banyak diambil.
+- **Multi-head attention:** beberapa attention yang berjalan bersamaan.
+- **Positional encoding:** informasi posisi yang ditambahkan, karena attention sendiri tidak mengenal urutan.
+- **Encoder:** mengubah masukan menjadi representasi angka.
+- **Decoder:** menghasilkan keluaran satu per satu.
+- **Causal mask:** menutup token yang belum muncul supaya model tidak mengintip jawabannya.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [dasar deep learning](/ai-ml/deep-learning-fundamentals/).
+
+Sesudah ini, lanjut ke [cara kerja LLM](/genai/how-llms-work/).
+
+## Alternatif
+
+- **RNN:** memproses urutan selangkah demi selangkah, jadi sulit diparalelkan.
+- **CNN:** bisa diparalelkan, tetapi butuh banyak lapisan untuk menghubungkan bagian yang berjauhan.
+- **Mamba:** biayanya naik linear terhadap panjang urutan, bukan kuadratik.
+
+## Sumber resmi
+
+- [Makalah Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [Isi lengkap makalahnya](https://arxiv.org/html/1706.03762v7)
+- [TensorFlow: tutorial Transformer](https://www.tensorflow.org/text/tutorials/transformer)
+- [Hugging Face: glosarium](https://huggingface.co/docs/transformers/glossary)
+- [Hugging Face: cara kerja cache](https://huggingface.co/docs/transformers/cache_explanation)
+- [Makalah GPT-3](https://arxiv.org/abs/2005.14165)
+- [Makalah Vision Transformer](https://arxiv.org/abs/2010.11929)
+- [Hugging Face: Whisper](https://huggingface.co/docs/transformers/model_doc/whisper)
+- [Makalah FlashAttention](https://arxiv.org/abs/2205.14135)
+- [Makalah Mamba](https://arxiv.org/abs/2312.00752)
+- [Isi lengkap makalah Mamba](https://arxiv.org/html/2312.00752v2)
