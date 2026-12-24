@@ -1,0 +1,181 @@
+---
+title: Dasar basis data dan pemodelan
+description: Pengenalan dasar basis data, dari tabel, key, dan relasi sampai normalisasi dan transaksi.
+tech: database-fundamentals
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csed.acm.org/
+  - https://csed.acm.org/knowledge-areas/
+  - https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks
+  - https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description
+  - https://support.microsoft.com/en-us/office/database-design-basics-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5
+  - https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
+  - https://www.postgresql.org/docs/current/ddl-constraints.html
+  - https://www.postgresql.org/docs/current/tutorial-concepts.html
+  - https://www.postgresql.org/docs/current/tutorial-transactions.html
+  - https://www.postgresql.org/docs/current/tutorial-join.html
+  - https://www.postgresql.org/docs/current/indexes-intro.html
+  - https://www.postgresql.org/docs/current/glossary.html
+  - https://www.mongodb.com/docs/manual/data-modeling/
+  - https://www.sqlite.org/foreignkeys.html
+  - https://docs.python.org/3/library/sqlite3.html
+codeTested: true
+tags: [pemodelan-data, relasional, normalisasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan alamat pelanggan ditulis ulang di setiap pesanan. Begitu ia pindah rumah, semua pesanannya harus ikut diubah. Pemodelan data membantu mencegah masalah seperti ini sejak tabel dirancang.
+
+Halaman ini berfokus pada model relasional: data disimpan dalam tabel yang saling terhubung.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Merancang tabel:** menentukan data apa yang disimpan dan bagaimana tabelnya terhubung.
+- **Mengurangi data ganda:** alamat pelanggan cukup ada di satu tabel.
+- **Memilih jenis database:** mencocokkan cara data dibaca dan ditulis dengan model penyimpanannya.
+
+Contoh pemakaian model relasional antara lain pengelolaan pesanan, stok, dan penagihan.
+
+## Popularitas dan status
+
+- **Asal model relasional:** makalah E.F. Codd dari IBM, terbit Juni 1970.
+- **Pendidikan:** Data Management adalah salah satu bidang di CS2023, panduan kurikulum ilmu komputer dari ACM, IEEE-CS, dan AAAI.
+
+## Keunggulan dan kelemahan
+
+Yang dibahas di sini adalah tabel relasional yang dinormalisasi.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Data yang berubah cukup diperbarui di satu tempat, dibanding menyalinnya ke banyak tabel.
+- Database menolak data yang melanggar foreign key. Di MongoDB, aplikasimu yang harus menjaganya.
+- Beberapa perubahan bisa dibungkus dalam satu transaksi. Kalau satu langkah gagal, semuanya batal.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Jumlah tabel bertambah, dan terlalu banyak tabel kecil bisa menurunkan performa.
+- Skema ditentukan sebelum data masuk. Dokumen MongoDB lebih longgar: isinya boleh berbeda-beda dalam satu collection.
+- Menyebar data ke banyak server umumnya butuh sharding atau partisi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** transaksi yang melibatkan beberapa tabel, misalnya pesanan dan stok.
+- **Pertimbangkan document database:** kalau bentuk datanya terus berubah.
+- **Pertimbangkan key-value:** kalau data selalu dicari lewat kuncinya, misalnya cache.
+- **Pertimbangkan graph database:** kalau yang ditelusuri adalah hubungan berlapis-lapis.
+
+Tidak perlu langsung memakai banyak jenis database. Satu saja cukup selama kebutuhanmu terpenuhi.
+
+## Contoh minimal
+
+Contoh ini memakai SQLite lewat modul `sqlite3` di Python, jadi tidak perlu memasang server:
+
+```python title="toko.py"
+import sqlite3
+
+db = sqlite3.connect(':memory:')
+db.execute('PRAGMA foreign_keys = ON')
+db.executescript("""
+CREATE TABLE pelanggan (
+  id INTEGER PRIMARY KEY,
+  nama TEXT NOT NULL,
+  kota TEXT NOT NULL
+);
+CREATE TABLE pesanan (
+  id INTEGER PRIMARY KEY,
+  pelanggan_id INTEGER NOT NULL REFERENCES pelanggan (id),
+  menu TEXT NOT NULL
+);
+INSERT INTO pelanggan VALUES (1, 'Sari', 'Bandung');
+INSERT INTO pesanan VALUES (1, 1, 'Soto ayam'), (2, 1, 'Rawon');
+""")
+
+db.execute("UPDATE pelanggan SET kota = 'Medan' WHERE id = 1")
+
+gabungan = """
+SELECT pesanan.id, nama, kota, menu
+FROM pesanan JOIN pelanggan ON pelanggan.id = pelanggan_id
+ORDER BY pesanan.id
+"""
+for baris in db.execute(gabungan):
+    print(baris)
+
+try:
+    db.execute("INSERT INTO pesanan VALUES (3, 99, 'Gado-gado')")
+except sqlite3.IntegrityError as galat:
+    print('Ditolak:', galat)
+```
+
+Jalankan dengan `python toko.py`:
+
+```text
+(1, 'Sari', 'Medan', 'Soto ayam')
+(2, 'Sari', 'Medan', 'Rawon')
+Ditolak: FOREIGN KEY constraint failed
+```
+
+Kota Sari diubah sekali, dan kedua pesanannya langsung menampilkan kota yang baru. Pesanan terakhir ditolak karena pelanggan nomor 99 tidak ada.
+
+Baris `PRAGMA` diperlukan karena SQLite tidak memeriksa foreign key secara bawaan.
+
+## Konsep kunci
+
+- **Tabel, baris, kolom:** tabel pelanggan berisi satu baris per pelanggan, dengan kolom seperti nama dan kota.
+- **Primary key:** penanda unik tiap baris, dan tidak boleh kosong.
+- **Foreign key:** kolom yang menunjuk ke baris di tabel lain.
+- **Constraint:** aturan untuk isi kolom, misalnya `NOT NULL` atau `UNIQUE`.
+- **One-to-many:** satu pelanggan punya banyak pesanan.
+- **Many-to-many:** satu pesanan memuat banyak menu dan satu menu ada di banyak pesanan. Hubungan ini butuh tabel ketiga.
+- **Normalisasi:** menata tabel menurut aturan tertentu supaya data ganda berkurang.
+- **Join:** kueri yang menggabungkan baris dari beberapa tabel.
+- **Transaksi:** sekumpulan perubahan yang berhasil semua atau batal semua.
+- **Index:** membantu menemukan baris tanpa membaca seluruh tabel, tetapi menambah beban saat data diubah.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat untuk konsepnya. Contoh di atas memakai sedikit [Python](/languages/python/).
+
+Sesudah ini, pelajari [SQL](/languages/sql/), lalu coba di [SQLite](/database/sqlite/).
+
+## Alternatif
+
+Selain model relasional, ada model data lain:
+
+- **Document:** tiap data disimpan sebagai dokumen dengan skema yang fleksibel.
+- **Key-value:** sederhana dan cepat, tetapi pilihan kuerinya terbatas.
+- **Graph:** dirancang untuk menelusuri hubungan antardata.
+
+## Sumber resmi
+
+- [CS2023: panduan kurikulum](https://csed.acm.org/)
+- [CS2023: daftar bidang](https://csed.acm.org/knowledge-areas/)
+- [Makalah Codd tentang model relasional](https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks)
+- [Microsoft: normalisasi database](https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description)
+- [Microsoft: dasar desain database](https://support.microsoft.com/en-us/office/database-design-basics-eb2159cf-1e30-401a-8084-bd4f9c9ca1f5)
+- [Azure: memahami model penyimpanan data](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models)
+- [PostgreSQL: constraint](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [PostgreSQL: konsep dasar](https://www.postgresql.org/docs/current/tutorial-concepts.html)
+- [PostgreSQL: transaksi](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [PostgreSQL: join](https://www.postgresql.org/docs/current/tutorial-join.html)
+- [PostgreSQL: pengenalan index](https://www.postgresql.org/docs/current/indexes-intro.html)
+- [PostgreSQL: glosarium](https://www.postgresql.org/docs/current/glossary.html)
+- [MongoDB: pemodelan data](https://www.mongodb.com/docs/manual/data-modeling/)
+- [SQLite: foreign key](https://www.sqlite.org/foreignkeys.html)
+- [Python: modul sqlite3](https://docs.python.org/3/library/sqlite3.html)
