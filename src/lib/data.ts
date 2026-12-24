@@ -10,7 +10,9 @@ import { computeStage, type Stage } from './maturity.ts';
 import { buildCatalog, type CatalogEntry } from './catalog.ts';
 import { DEFAULT_LOCALE, localized, localizePath, splitLocale } from './locales.ts';
 import { readMetricsFile, type TechMetrics } from './metrics.ts';
-import { isFixtureTech, type Domain, type Tech, type Template } from './schemas.ts';
+import type { Line } from './enums.ts';
+import { itemTechs } from './roadmap.ts';
+import { isFixtureTech, type Domain, type Roadmap, type Tech, type Template } from './schemas.ts';
 
 export type TechPage = {
   /** ID entri Starlight, mis. `languages/python/04-sintaks-dasar/variabel`. */
@@ -161,6 +163,55 @@ export function getCatalog(locale = DEFAULT_LOCALE): Promise<CatalogEntry[]> {
       if (stage >= 1 && href !== undefined) hrefs.set(tech.slug, localizePath(href, locale));
     }
     return buildCatalog({ techs, domains: await getAllDomains(locale), stages, hrefs, locale });
+  });
+}
+
+export type RoadmapRef = { name: string; line: Line; href: string };
+export type RoadmapView = RoadmapRef & {
+  id: string;
+  description: string;
+  /** Roadmap pendahulu dan lanjutannya (kebalikan `after`). */
+  after: RoadmapRef[];
+  next: RoadmapRef[];
+  stages: {
+    title: string;
+    description: string;
+    items: { need: Roadmap['stages'][number]['items'][number]['need']; techs: CatalogEntry[] }[];
+  }[];
+};
+
+/** Semua roadmap, urut `order`. Roadmap uji hanya ikut bila DEVMECUM_FIXTURES=1. */
+export function getRoadmaps(locale = DEFAULT_LOCALE): Promise<RoadmapView[]> {
+  return cached(`roadmaps:${locale}`, async () => {
+    const techs = new Map((await getCatalog(locale)).map((entry) => [entry.slug, entry]));
+    const roadmaps = (await getCollection('roadmaps'))
+      .map((entry) => localized(entry.data as Roadmap, locale))
+      .filter((roadmap) => fixturesEnabled() || !isFixtureTech(roadmap.id))
+      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+    const ref = ({ id, name, line }: Roadmap): RoadmapRef => ({ name, line, href: localizePath(`/roadmaps/${id}/`, locale) });
+
+    return roadmaps.map((roadmap) => ({
+      ...ref(roadmap),
+      id: roadmap.id,
+      description: roadmap.description,
+      after: roadmaps.filter(({ id }) => roadmap.after.includes(id)).map(ref),
+      next: roadmaps.filter(({ after }) => after.includes(roadmap.id)).map(ref),
+      stages: roadmap.stages.map((stage) => {
+        const { title, description, items } = localized(stage, locale);
+        return {
+          title,
+          description,
+          items: items.map((item) => ({
+            need: item.need,
+            techs: itemTechs(item).map((slug) => {
+              const tech = techs.get(slug);
+              if (tech === undefined) throw new Error(`Roadmap "${roadmap.id}": teknologi "${slug}" tidak ada di katalog`);
+              return tech;
+            }),
+          })),
+        };
+      }),
+    }));
   });
 }
 

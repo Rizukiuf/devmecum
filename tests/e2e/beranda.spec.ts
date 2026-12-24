@@ -15,11 +15,13 @@ test('halaman tak dikenal memberi 404', async ({ page }) => {
   expect(res?.status()).toBe(404);
 });
 
-test('beranda mengarahkan ke Ringkasan Python', async ({ page }) => {
+test('tombol di pembuka beranda membuka halaman yang ada', async ({ page, request }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Mulai dari Python' }).click();
-  await expect(page).toHaveURL(/\/languages\/python\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Python');
+  const hrefs = await page
+    .locator('.dm-hero-actions a')
+    .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
 });
 
 test('Ringkasan Python memuat kartu data, lencana, dan stempel verifikasi', async ({ page }) => {
@@ -39,7 +41,7 @@ test('sidebar Python tidak memuat teknologi lain', async ({ page }) => {
     .first()
     .locator('a')
     .evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-  expect(hrefs).toEqual(['/', '/catalog/', '/languages/', '/languages/python/']);
+  expect(hrefs).toEqual(['/', '/roadmaps/', '/catalog/', '/languages/', '/languages/python/']);
   expect(await page.content()).not.toContain('/foundations/uji-komponen/');
 });
 

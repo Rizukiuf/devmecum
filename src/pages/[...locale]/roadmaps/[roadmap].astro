@@ -1,0 +1,86 @@
+---
+// Satu roadmap sebagai jalur tegak: tahap adalah stasiun besar bernomor, topik
+// titik di antaranya, dan butir "pilih salah satu" satu kotak berisi beberapa pilihan.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { GetStaticPaths } from 'astro';
+import RoadmapStop from '../../../components/RoadmapStop.astro';
+import { getRoadmaps } from '../../../lib/data.ts';
+import { useI18n } from '../../../lib/i18n.ts';
+import { localeParams } from '../../../lib/locales.ts';
+
+export const getStaticPaths = (async () => {
+  const paths = localeParams().map(async ({ locale, param }) =>
+    (await getRoadmaps(locale)).map((roadmap) => ({ params: { locale: param, roadmap: roadmap.id }, props: { roadmap } })),
+  );
+  return (await Promise.all(paths)).flat();
+}) satisfies GetStaticPaths;
+
+const { name, description, line, after, next, stages } = Astro.props.roadmap;
+const { t } = useI18n(Astro);
+const headings = stages.map(({ title }, index) => ({ depth: 2, slug: `stage-${index + 1}`, text: `${index + 1}. ${title}` }));
+---
+
+<StarlightPage frontmatter={{ title: name, description }} headings={headings}>
+  <p>{description}</p>
+  {
+    after.length > 0 && (
+      <p>
+        {t('dm.roadmap.after')}{' '}
+        {after.map(({ name, href }, index) => (
+          <Fragment>
+            {index > 0 && ', '}
+            <a href={href}>{name}</a>
+          </Fragment>
+        ))}
+      </p>
+    )
+  }
+  <p class="dm-route-legend">{t('dm.roadmap.legend')}</p>
+  <ol class="dm-route not-content" data-line={line}>
+    {
+      stages.map(({ title, description, items }, index) => (
+        <li class="dm-route-stage">
+          <h2 id={`stage-${index + 1}`}>
+            <span class="dm-route-number" aria-hidden="true">{index + 1}</span>
+            {title}
+          </h2>
+          <p>{description}</p>
+          <ul>
+            {items.map(({ need, techs }) =>
+              need === 'pilih' ? (
+                <li class="dm-route-choice">
+                  <strong>{t('dm.roadmap.choose')}</strong>
+                  <ul>
+                    {techs.map((tech) => (
+                      <li>
+                        <RoadmapStop tech={tech} />
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li class:list={['dm-route-stop', { 'dm-route-optional': need === 'opsional' }]}>
+                  <RoadmapStop tech={techs[0]!} optional={need === 'opsional'} />
+                </li>
+              ),
+            )}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    next.length > 0 && (
+      <nav class="dm-route-next not-content" aria-labelledby="next">
+        <h2 id="next">{t('dm.roadmap.next')}</h2>
+        <ul>
+          {next.map(({ name, href, line }) => (
+            <li data-line={line}>
+              <a href={href}>{name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</StarlightPage>

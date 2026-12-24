@@ -9,14 +9,17 @@ import { findCycle } from './graph.ts';
 import { parseFrontmatter } from './frontmatter.ts';
 import { extractLinks } from './links.ts';
 import { DEFAULT_LOCALE, splitLocale } from './locales.ts';
+import { learnedTechs, roadmapProblems } from './roadmap.ts';
 import { buildIdIndex, pageSlug, parseId, type IdIndex } from './ids.ts';
 import {
   domainSchema,
   materiSchema,
+  roadmapSchema,
   techSchema,
   templateSchema,
   type Domain,
   type PageMeta,
+  type Roadmap,
   type Template,
 } from './schemas.ts';
 
@@ -38,6 +41,7 @@ export type Project = {
   domainsFile: RawFile;
   templatesFile: RawFile;
   techFiles: RawFile[];
+  roadmapFiles: RawFile[];
   pages: PageFile[];
 };
 
@@ -83,6 +87,7 @@ export type LoadOptions = {
 export async function loadProject(root: string, options: LoadOptions = {}): Promise<Project> {
   const selected = options.pages ?? (() => true);
   const techNames = await listFiles(join(root, DATA_DIR, 'tech'), /\.ya?ml$/);
+  const roadmapNames = await listFiles(join(root, DATA_DIR, 'roadmaps'), /\.ya?ml$/);
   const pageNames = await listFiles(join(root, DOCS_DIR), /\.mdx?$/);
 
   const pages = await mapLimit(pageNames, READ_LIMIT, async (docsPath): Promise<PageFile> => {
@@ -100,6 +105,7 @@ export async function loadProject(root: string, options: LoadOptions = {}): Prom
     domainsFile: await readYaml(root, `${DATA_DIR}/domains.yaml`),
     templatesFile: await readYaml(root, `${DATA_DIR}/templates.yaml`),
     techFiles: await mapLimit(techNames, READ_LIMIT, (name) => readYaml(root, `${DATA_DIR}/tech/${name}`)),
+    roadmapFiles: await mapLimit(roadmapNames, READ_LIMIT, (name) => readYaml(root, `${DATA_DIR}/roadmaps/${name}`)),
     pages,
   };
 }
@@ -371,6 +377,45 @@ export function validateProject(project: Project, now: Date): Problem[] {
       .map((slug) => fileBySlug.get(slug)!)
       .sort()[0]!;
     error(first, `requires membentuk lingkaran: ${cycle.join(' → ')}`);
+  }
+
+  // --- Roadmap ---
+  const roadmaps = new Map<string, { file: string; roadmap: Roadmap }>();
+  for (const raw of project.roadmapFiles) {
+    if (raw.readError) {
+      error(raw.file, raw.readError);
+      continue;
+    }
+    const result = roadmapSchema.safeParse(raw.data);
+    if (!result.success) {
+      for (const issue of result.error.issues) error(raw.file, describeIssue(issue));
+      continue;
+    }
+    const fileName = raw.file.split('/').pop()!.replace(/\.ya?ml$/, '');
+    if (result.data.id !== fileName) error(raw.file, `id "${result.data.id}" harus sama dengan nama file ("${fileName}")`);
+    roadmaps.set(result.data.id, { file: raw.file, roadmap: result.data });
+  }
+  const afterCycle = findCycle(new Map([...roadmaps].map(([id, { roadmap }]) => [id, roadmap.after])));
+  if (afterCycle !== undefined) {
+    error(roadmaps.get(afterCycle[0]!)!.file, `after membentuk lingkaran: ${afterCycle.join(' → ')}`);
+  }
+  for (const { file, roadmap } of roadmaps.values()) {
+    const learned = new Set<string>();
+    const visited = new Set<string>();
+    const queue = [...roadmap.after];
+    for (const id of queue) {
+      if (visited.has(id)) continue;
+      visited.add(id);
+      const before = roadmaps.get(id)?.roadmap;
+      if (before === undefined) {
+        // Pendahulu dari pendahulu dilaporkan di berkasnya sendiri.
+        if (roadmap.after.includes(id)) error(file, `after: roadmap "${id}" tidak ada atau tidak sah`);
+        continue;
+      }
+      for (const slug of learnedTechs(before.stages)) learned.add(slug);
+      queue.push(...before.after);
+    }
+    for (const problem of roadmapProblems(roadmap.stages, requiresGraph, learned)) error(file, problem);
   }
 
   // Adopsi dan tren wajib dinilai (K11).

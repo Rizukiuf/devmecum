@@ -1,0 +1,17 @@
+---
+// Satu topik di roadmap. Yang belum punya Ringkasan menautkan dokumentasi resminya.
+import type { CatalogEntry } from '../lib/catalog.ts';
+import { useI18n } from '../lib/i18n.ts';
+
+interface Props {
+  tech: CatalogEntry;
+  optional?: boolean;
+}
+const { tech, optional = false } = Astro.props;
+const { t } = useI18n(Astro);
+const notes = [optional && t('dm.roadmap.optional'), tech.href === undefined && t('dm.roadmap.docs')].filter(Boolean);
+---
+
+<a class:list={{ 'dm-route-external': tech.href === undefined }} href={tech.href ?? tech.docs}>{tech.name}</a>
+{notes.length > 0 && <small>{notes.join(' · ')}</small>}
+{tech.useCases[0] !== undefined && <p>{tech.useCases[0]}</p>}

@@ -5,6 +5,7 @@
   "dm.site.tagline": "A sourced, dated guide to IT technologies",
 
   "dm.nav.home": "Home",
+  "dm.nav.roadmaps": "Roadmaps",
   "dm.nav.catalog": "Catalog",
   "dm.nav.domains": "Fields",
   "dm.nav.breadcrumb": "Breadcrumbs",
@@ -74,6 +75,18 @@
   "dm.popularity.downloadsShort.minggu": "{{value}} {{registry}} downloads per week",
   "dm.popularity.downloadsShort.90-hari": "{{value}} {{registry}} downloads per 90 days",
   "dm.popularity.date": "as of {{date}}",
+
+  "dm.roadmap.title": "Learning roadmaps",
+  "dm.roadmap.description": "Not sure where to start? Pick a goal, then follow the stages in order.",
+  "dm.roadmap.empty": "The first roadmap is on its way.",
+  "dm.roadmap.stages": "Stages: {{total}}",
+  "dm.roadmap.topics": "Topics: {{total}}",
+  "dm.roadmap.after": "Continues from",
+  "dm.roadmap.next": "Continue to",
+  "dm.roadmap.choose": "Pick one",
+  "dm.roadmap.optional": "Optional",
+  "dm.roadmap.docs": "Official documentation",
+  "dm.roadmap.legend": "Filled stops are required, open stops are optional, and a box means one of them is enough.",
 
   "dm.catalog.description": "Every technology in Devmecum. Filter by field, type, coverage, adoption, and trend.",
   "dm.catalog.list": "Technologies",

@@ -5,6 +5,7 @@
   "dm.site.tagline": "Buku panduan teknologi IT berbahasa Indonesia",
 
   "dm.nav.home": "Beranda",
+  "dm.nav.roadmaps": "Roadmap",
   "dm.nav.catalog": "Katalog",
   "dm.nav.domains": "Domain",
   "dm.nav.breadcrumb": "Remah roti",
@@ -74,6 +75,18 @@
   "dm.popularity.downloadsShort.minggu": "{{value}} unduhan {{registry}} per minggu",
   "dm.popularity.downloadsShort.90-hari": "{{value}} unduhan {{registry}} per 90 hari",
   "dm.popularity.date": "per {{date}}",
+
+  "dm.roadmap.title": "Roadmap belajar",
+  "dm.roadmap.description": "Belum tahu harus mulai dari mana? Pilih tujuanmu, lalu ikuti urutannya dari tahap pertama.",
+  "dm.roadmap.empty": "Roadmap pertama sedang disusun.",
+  "dm.roadmap.stages": "{{total}} tahap",
+  "dm.roadmap.topics": "{{total}} topik",
+  "dm.roadmap.after": "Lanjutan dari",
+  "dm.roadmap.next": "Lanjut ke",
+  "dm.roadmap.choose": "Pilih salah satu",
+  "dm.roadmap.optional": "Opsional",
+  "dm.roadmap.docs": "Dokumentasi resmi",
+  "dm.roadmap.legend": "Titik penuh wajib dipelajari, titik kosong opsional, dan kotak berarti cukup pilih salah satu.",
 
   "dm.catalog.description": "Semua teknologi di Devmecum, bisa disaring menurut domain, jenis, kematangan, adopsi, dan tren.",
   "dm.catalog.list": "Daftar teknologi",

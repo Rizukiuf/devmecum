@@ -28,6 +28,7 @@ export default defineConfig({
         './src/styles/base.css',
         './src/styles/peta.css',
         './src/styles/katalog.css',
+        './src/styles/roadmap.css',
         './src/styles/settings.css',
         './src/styles/themes/light.css',
         './src/styles/themes/dark.css',
@@ -44,13 +45,15 @@ export default defineConfig({
       routeMiddleware: './src/routeData.ts',
       // Gagalkan build bila ada tautan internal yang menunjuk halaman yang tidak ada.
       // Validator hanya mengenal halaman konten Starlight; halaman kustom di
-      // `src/pages` ([...locale]/catalog.astro) ia tolak sebagai "invalid link to custom page".
+      // `src/pages` (katalog, roadmap) ia tolak sebagai "invalid link to custom page".
       // Daftarkan di `exclude` hanya rute kustom yang ditautkan dari konten.
       // Pola dicocokkan persis dengan tautan seperti ditulis di konten: tulis `/catalog/`
       // lengkap dengan garis miring penutup, tanpa `#anchor`.
       plugins: [
         starlightLinksValidator({
-          exclude: activeLocales().map((locale) => localizePath('/catalog/', locale)),
+          exclude: activeLocales().flatMap((locale) =>
+            ['/catalog/', '/roadmaps/'].map((path) => localizePath(path, locale)),
+          ),
           // Halaman yang belum diterjemahkan memang memakai isi bahasa bawaan.
           errorOnFallbackPages: false,
         }),

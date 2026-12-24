@@ -1,0 +1,15 @@
+# Roadmap uji, bukan konten nyata: lanjutan dari uji-rute. Hanya ikut dibangun
+# bila DEVMECUM_FIXTURES=1.
+id: uji-lanjutan
+name: Uji Lanjutan
+description: Menguji tautan antarroadmap.
+order: 91
+line: craft
+after: [uji-rute]
+stages:
+  - title: Tahap lanjutan
+    description: Prasyaratnya dipenuhi roadmap pendahulu.
+    items:
+      - { need: wajib, tech: git }
+translations:
+  en: { name: Continuation Test, description: Testing links between roadmaps. }

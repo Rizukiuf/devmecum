@@ -16,6 +16,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const { locale, t, path } = useI18n(context);
   const text = {
     home: t('dm.nav.home'),
+    roadmaps: t('dm.nav.roadmaps'),
     catalog: t('dm.nav.catalog'),
     domains: t('dm.nav.domains'),
     overview: t('dm.stage.1'),

@@ -10,6 +10,7 @@ import {
   domainSchema,
   pageExtension,
   refinePage,
+  roadmapSchema,
   techSchema,
   templateSchema,
 } from './lib/schemas.ts';
@@ -42,6 +43,11 @@ export const collections = {
   tech: defineCollection({
     loader: glob({ base: './src/data/tech', pattern: '*.yaml' }),
     schema: techSchema,
+  }),
+  // Satu file YAML per roadmap.
+  roadmaps: defineCollection({
+    loader: glob({ base: './src/data/roadmaps', pattern: '*.yaml' }),
+    schema: roadmapSchema,
   }),
   domains: defineCollection({ loader: file('src/data/domains.yaml'), schema: domainSchema }),
   templates: defineCollection({ loader: file('src/data/templates.yaml'), schema: templateSchema }),

@@ -107,10 +107,10 @@ Setiap task satu PR beserta tesnya. Semua teks lewat `useI18n`, alamat berbahasa
 
 ### Task 7: Roadmap dan "Mulai dari sini"
 
-- [ ] `src/data/roadmaps/<peran>.yaml`: tahap berurutan; tiap butir merujuk ID teknologi dan bertanda wajib, opsional, atau pilih salah satu.
-- [ ] `/roadmaps/` untuk memilih tujuan, `/roadmaps/<peran>/` untuk jalurnya, memakai gaya "Peta jalur".
-- [ ] Topik tanpa Ringkasan tampil dengan tautan ke dokumentasi resminya, jadi roadmap berguna sejak awal.
-- [ ] `pnpm validate` menolak ID yang tidak terdaftar dan urutan yang melanggar `requires`.
+- [x] `src/data/roadmaps/<peran>.yaml`: tahap berurutan; tiap butir merujuk ID teknologi dan bertanda wajib, opsional, atau pilih salah satu. `after` menyebut roadmap pendahulu, sehingga isinya tidak diulang.
+- [x] `/roadmaps/` untuk memilih tujuan, `/roadmaps/<peran>/` untuk jalurnya, memakai gaya "Peta jalur".
+- [x] Topik tanpa Ringkasan tampil dengan tautan ke dokumentasi resminya, jadi roadmap berguna sejak awal.
+- [x] `pnpm validate` menolak ID yang tidak terdaftar dan urutan yang melanggar `requires`.
 - [ ] Isi lewat PR konten. Lima peran pertama: pemula, frontend, backend, data analyst, AI/LLM engineer. Sebelas peran lain di rancangan §6 menyusul sesudah gelombang 2.
 - [ ] Beranda menautkan `/roadmaps/` sebagai pintu masuk utama.
 
