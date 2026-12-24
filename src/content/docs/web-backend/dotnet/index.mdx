@@ -1,0 +1,144 @@
+---
+title: .NET
+description: Pengenalan .NET, platform dari Microsoft untuk membuat aplikasi web, desktop, dan mobile, umumnya dengan bahasa C#.
+tech: dotnet
+chapter: 1
+level: umum
+status: terbit
+techVersion: "11"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://learn.microsoft.com/en-us/dotnet/core/introduction
+  - https://learn.microsoft.com/en-us/dotnet/standard/glossary
+  - https://learn.microsoft.com/en-us/dotnet/standard/choosing-core-framework-server
+  - https://learn.microsoft.com/en-us/dotnet/core/releases-and-support
+  - https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+  - https://dotnet.microsoft.com/en-us/platform/customers
+  - https://learn.microsoft.com/en-us/dotnet/core/deploying/
+  - https://learn.microsoft.com/en-us/dotnet/core/install/windows
+  - https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new
+  - https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run
+  - https://learn.microsoft.com/en-us/dotnet/core/tutorials/create-console-app
+  - https://learn.microsoft.com/en-us/dotnet/fundamentals/languages
+  - https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-11.0
+  - https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui
+  - https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/
+  - https://nodejs.org/en/about
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: false
+tags: [platform, csharp, runtime, backend]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+.NET bukan bahasa pemrograman, melainkan platform: kumpulan runtime, pustaka, dan alat untuk membuat aplikasi. Bahasa yang paling populer di atasnya adalah C#.
+
+Hati-hati dengan namanya. **.NET Framework** adalah versi lama yang hanya berjalan di Windows, sedangkan **.NET** yang dibahas di sini dulu bernama .NET Core.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Web dan API:** lewat ASP.NET Core.
+- **Mobile dan desktop:** .NET MAUI menyasar Android, iOS, macOS, dan Windows dari satu basis kode.
+- **Desktop Windows:** lewat WPF atau Windows Forms.
+
+Menurut Microsoft, pemakainya antara lain Stack Overflow dan Geocaching.
+
+## Popularitas dan status
+
+- **Pemakaian:** 19,2% responden Stack Overflow Developer Survey 2025 memakai .NET versi 8 ke atas.
+- **Versi terbaru:** .NET 11, terbit pada 10 November 2026 dan didukung sampai 14 November 2028.
+- **Versi LTS:** .NET 10, didukung sampai tanggal yang sama.
+
+Versi mayor terbit setiap November. Nomor genap berstatus LTS dengan dukungan tiga tahun, nomor ganjil berstatus STS dengan dukungan dua tahun.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Aplikasi web dan layanan bisa berjalan di Windows, Linux, dan macOS.
+- Beberapa versi .NET bisa terpasang berdampingan di satu mesin.
+- Memori diurus otomatis oleh garbage collector.
+- Runtime bisa ikut dibawa bersama aplikasi, jadi tidak harus dipasang dulu di mesin tujuan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Masa dukungannya dua atau tiga tahun, jadi aplikasi harus rutin naik versi.
+- Naik ke versi mayor bisa menuntut perubahan pada kode lama.
+- Tidak semua bagiannya lintas platform. WPF, misalnya, hanya berjalan di Windows.
+- Sebagian teknologi .NET Framework tidak tersedia, termasuk ASP.NET Web Forms.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi server baru, termasuk yang berjalan di container.
+- **Cocok:** aplikasi mobile dan desktop yang berbagi kode C#.
+- **Tetap di .NET Framework:** kalau aplikasi lamamu bergantung pada Web Forms atau pustaka yang belum tersedia untuk .NET.
+
+## Contoh minimal
+
+Pasang .NET SDK, lalu buat proyek baru:
+
+```sh
+dotnet new console -o Halo
+cd Halo
+dotnet run
+```
+
+```text
+Hello, World!
+```
+
+`dotnet new` membuat proyek dari templat, dan `dotnet run` membangun lalu menjalankannya. Kodenya ada di `Program.cs`.
+
+## Konsep kunci
+
+- **SDK dan runtime:** SDK untuk membuat aplikasi, runtime untuk menjalankannya. SDK sudah berisi runtime.
+- **CLR:** runtime .NET, yang juga mengurus memori.
+- **IL dan JIT:** kode dikompilasi menjadi IL, lalu JIT mengubahnya menjadi kode mesin saat program berjalan.
+- **Assembly:** berkas `.dll` atau `.exe` hasil kompilasi.
+- **BCL:** pustaka dasar .NET, dengan nama berawalan `System`.
+- **NuGet:** package manager untuk .NET.
+- **Target framework:** versi .NET yang dituju proyek, misalnya `net11.0`.
+- **LTS dan STS:** dua jenis rilis. LTS didukung tiga tahun, STS dua tahun.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu dasar [C#](/languages/csharp/). F# dan Visual Basic juga bisa dipakai, tetapi contoh di sini memakai C#.
+
+Untuk membuat web, lanjutkan ke ASP.NET Core.
+
+## Alternatif
+
+- **[Node.js](/web-backend/nodejs/):** menjalankan JavaScript, juga untuk membuat aplikasi jaringan. Node.js adalah runtime, sedangkan .NET juga mencakup kompilator dan framework seperti ASP.NET Core.
+
+## Sumber resmi
+
+- [Pengantar .NET](https://learn.microsoft.com/en-us/dotnet/core/introduction)
+- [Daftar istilah .NET](https://learn.microsoft.com/en-us/dotnet/standard/glossary)
+- [Memilih .NET atau .NET Framework](https://learn.microsoft.com/en-us/dotnet/standard/choosing-core-framework-server)
+- [Rilis dan dukungan](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)
+- [Kebijakan dukungan](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+- [Pemakai .NET](https://dotnet.microsoft.com/en-us/platform/customers)
+- [Cara publish aplikasi](https://learn.microsoft.com/en-us/dotnet/core/deploying/)
+- [Memasang di Windows](https://learn.microsoft.com/en-us/dotnet/core/install/windows)
+- [Perintah `dotnet new`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new)
+- [Perintah `dotnet run`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run)
+- [Tutorial aplikasi konsol](https://learn.microsoft.com/en-us/dotnet/core/tutorials/create-console-app)
+- [Bahasa di .NET](https://learn.microsoft.com/en-us/dotnet/fundamentals/languages)
+- [Ikhtisar ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-11.0)
+- [Apa itu .NET MAUI](https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui)
+- [Ikhtisar WPF](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/)
+- [Tentang Node.js](https://nodejs.org/en/about)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
