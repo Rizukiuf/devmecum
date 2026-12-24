@@ -1,0 +1,167 @@
+---
+title: Infrastructure as Code
+description: Pengenalan Infrastructure as Code, cara menulis server dan jaringan dalam file supaya bisa dibuat ulang dengan hasil yang sama.
+tech: infrastructure-as-code
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://glossary.cncf.io/infrastructure-as-code/
+  - https://learn.microsoft.com/en-us/devops/deliver/what-is-infrastructure-as-code
+  - https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/infrastructure-as-code-design
+  - https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/infrastructure-as-code-updates
+  - https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  - https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+  - https://developer.hashicorp.com/terraform/intro
+  - https://developer.hashicorp.com/terraform/intro/core-workflow
+  - https://developer.hashicorp.com/terraform/language/resources/terraform-data
+  - https://developer.hashicorp.com/terraform/language/state/purpose
+  - https://developer.hashicorp.com/terraform/language/state/sensitive-data
+  - https://opentofu.org/faq/
+  - https://www.pulumi.com/docs/iac/concepts/
+  - https://docs.ansible.com/ansible/latest/getting_started/introduction.html
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [terraform, otomasi, deklaratif]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Masakan yang resepnya ditulis bisa dibuat lagi oleh siapa saja. Infrastructure as Code (IaC) menerapkan ide itu ke infrastruktur: server, jaringan, dan pengaturannya ditulis dalam file, bukan diklik satu per satu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membuat lingkungan uji yang mirip produksi, lalu membongkarnya setelah selesai.
+- Meninjau perubahan infrastruktur bersama tim sebelum diterapkan.
+- Memasang infrastruktur yang sama di beberapa wilayah.
+
+IaC dipakai antara lain oleh tim infrastruktur dan tim DevOps.
+
+## Popularitas dan status
+
+Di Stack Overflow 2026, alat IaC yang dipilih responden antara lain Terraform (18,3%), Ansible (12,0%), OpenTofu (3,6%), dan Pulumi (2,0%). Satu orang bisa memakai lebih dari satu alat, jadi angkanya tidak bisa dijumlahkan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Lingkungan yang dibuat dari file yang sama hasilnya juga sama.
+- Riwayatnya jelas: apa yang berubah, siapa yang mengubah, dan kapan.
+- Perubahan bisa dilihat dulu sebelum diterapkan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tim perlu waktu untuk mempelajari bahasanya.
+- Kode infrastrukturnya juga harus dirawat.
+- Perubahan kecil bisa lebih lama daripada langsung mengubahnya di portal.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu punya beberapa lingkungan, misalnya uji dan produksi.
+- **Cocok:** perubahan infrastruktur perlu disetujui tim dulu.
+- **Hati-hati:** kalau sudah memakai IaC, jangan mengubah lewat jalur lain kecuali darurat. Isi file dan keadaan aslinya bisa jadi berbeda.
+
+## Contoh minimal
+
+Contoh ini memakai Terraform dan tidak butuh akun cloud. `terraform_data` hanya menyimpan data, jadi tidak ada server sungguhan yang dibuat. Simpan sebagai `main.tf`:
+
+```hcl
+variable "ukuran" {
+  default = "kecil"
+}
+
+resource "terraform_data" "server" {
+  input = var.ukuran
+}
+
+output "ukuran_server" {
+  value = terraform_data.server.output
+}
+```
+
+Jalankan dua perintah ini, lalu ketik `yes` saat diminta:
+
+```bash
+terraform init
+terraform apply
+```
+
+Bagian akhir keluarannya:
+
+```text
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+ukuran_server = "kecil"
+```
+
+Sekarang jalankan `terraform plan`. Karena file dan keadaannya sudah sama, tidak ada yang perlu dikerjakan:
+
+```text
+No changes. Your infrastructure matches the configuration.
+```
+
+Coba ganti `"kecil"` menjadi `"besar"` dan jalankan `terraform plan` lagi. Terraform menampilkan rencana perubahannya, tetapi belum menerapkannya:
+
+```text
+Plan: 0 to add, 1 to change, 0 to destroy.
+```
+
+## Konsep kunci
+
+- **Deklaratif:** kamu menulis hasil akhirnya, dan alat yang mencari caranya.
+- **Imperatif:** kamu menulis langkah-langkahnya satu per satu.
+- **Idempotence:** dijalankan berkali-kali, hasilnya tetap sama.
+- **Drift:** keadaan asli sudah berbeda dari yang tertulis di file.
+- **State:** catatan Terraform tentang apa saja yang sudah dibuat. Isinya bisa memuat rahasia, jadi jangan dimasukkan ke Git.
+- **Plan:** pratinjau perubahan sebelum diterapkan.
+- **Provider:** penghubung Terraform ke layanan seperti AWS atau Azure.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [konsep cloud](/cloud/cloud-concepts/) dan [Git](/devops/git/).
+
+Sesudah ini, pilih satu alat dan coba buat satu layanan kecil di cloud. Periksa dulu biayanya, dan bongkar lagi setelah selesai. Lalu jalankan perubahannya lewat [CI/CD](/devops/ci-cd/).
+
+## Alternatif
+
+IaC adalah cara kerja, jadi yang dipilih adalah alatnya:
+
+- **Terraform:** deklaratif, dan mendukung banyak penyedia layanan.
+- **OpenTofu:** turunan Terraform yang dikelola di bawah Linux Foundation.
+- **Pulumi:** memakai bahasa pemrograman seperti TypeScript dan Python.
+- **Ansible:** memakai file YAML bernama playbook, tanpa memasang agen di server tujuan.
+- **CloudFormation:** layanan AWS untuk mengatur sumber daya AWS lewat templat.
+
+## Sumber resmi
+
+- [CNCF: Infrastructure as Code](https://glossary.cncf.io/infrastructure-as-code/)
+- [Microsoft: apa itu IaC](https://learn.microsoft.com/en-us/devops/deliver/what-is-infrastructure-as-code)
+- [Azure: merancang IaC](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/infrastructure-as-code-design)
+- [Azure: memperbarui lewat IaC](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/infrastructure-as-code-updates)
+- [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
+- [AWS: mendeteksi drift](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html)
+- [Pengenalan Terraform](https://developer.hashicorp.com/terraform/intro)
+- [Alur kerja Terraform](https://developer.hashicorp.com/terraform/intro/core-workflow)
+- [Terraform: terraform_data](https://developer.hashicorp.com/terraform/language/resources/terraform-data)
+- [Terraform: kegunaan state](https://developer.hashicorp.com/terraform/language/state/purpose)
+- [Terraform: data sensitif di state](https://developer.hashicorp.com/terraform/language/state/sensitive-data)
+- [Tanya jawab OpenTofu](https://opentofu.org/faq/)
+- [Konsep Pulumi](https://www.pulumi.com/docs/iac/concepts/)
+- [Pengenalan Ansible](https://docs.ansible.com/ansible/latest/getting_started/introduction.html)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
