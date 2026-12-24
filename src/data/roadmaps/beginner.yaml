@@ -1,0 +1,62 @@
+id: beginner
+name: Pemula
+description: Dari belum pernah menulis kode sampai bisa membuat program kecil dan menyimpannya di GitHub.
+order: 1
+line: core
+stages:
+  - title: Kenali komputermu
+    description: Program berjalan di atas komputer dan sistem operasi, jadi mulai dari sana. Cukup gambaran besarnya dulu.
+    items:
+      - { need: wajib, tech: how-computers-work }
+      - { need: wajib, tech: operating-systems }
+      - { need: opsional, tech: number-systems }
+    translations:
+      en:
+        title: Get to know your computer
+        description: Programs run on top of a computer and an operating system, so start there. The big picture is enough for now.
+  - title: Siapkan alat kerja
+    description: Biasakan diri dengan editor kode dan terminal. Keduanya akan kamu pakai di semua tahap berikutnya.
+    items:
+      - { need: wajib, tech: vs-code }
+      - { need: wajib, tech: terminal-and-shell }
+      - { need: opsional, tech: markdown }
+    translations:
+      en:
+        title: Set up your tools
+        description: Get comfortable with a code editor and the terminal. You will use both in every stage that follows.
+  - title: Tulis program pertama
+    description: Belajar memecah masalah menjadi langkah kecil, lalu menuliskannya dalam satu bahasa. Pilih satu saja dan jangan buru-buru pindah.
+    items:
+      - { need: wajib, tech: logic-and-algorithms }
+      - { need: pilih, tech: [python, javascript] }
+      - { need: wajib, tech: data-structures }
+      - { need: opsional, tech: programming-paradigms }
+      - { need: opsional, tech: clean-code }
+    translations:
+      en:
+        title: Write your first program
+        description: Learn to break a problem into small steps, then write them down in one language. Pick just one and stay with it for a while.
+  - title: Simpan dan bagikan kodemu
+    description: Catat setiap perubahan dengan Git, lalu taruh proyek pertamamu di GitHub.
+    items:
+      - { need: wajib, tech: git }
+      - { need: wajib, tech: github }
+    translations:
+      en:
+        title: Save and share your code
+        description: Record every change with Git, then put your first project on GitHub.
+  - title: Pahami cara internet bekerja
+    description: Bekal untuk hampir semua jalur sesudah ini, dari membuat situs sampai memakai layanan AI.
+    items:
+      - { need: wajib, tech: computer-networks }
+      - { need: wajib, tech: http }
+      - { need: wajib, tech: json }
+      - { need: opsional, tech: dns }
+    translations:
+      en:
+        title: See how the internet works
+        description: Useful for nearly every path after this one, from building websites to calling AI services.
+translations:
+  en:
+    name: Beginner
+    description: From never having written code to building a small program and keeping it on GitHub.

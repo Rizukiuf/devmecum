@@ -1,0 +1,62 @@
+id: data-analyst
+name: Data analyst
+description: Mengubah data mentah menjadi jawaban, grafik, dan laporan yang bisa dipakai mengambil keputusan.
+order: 4
+line: data
+stages:
+  - title: Pahami data
+    description: Bekali diri dengan statistik dasar, supaya kamu tahu kapan sebuah angka berarti dan kapan hanya kebetulan.
+    items:
+      - { need: wajib, tech: statistics-for-data }
+    translations:
+      en:
+        title: Understand data
+        description: Learn basic statistics so you can tell when a number means something and when it is just chance.
+  - title: Ambil data dengan SQL
+    description: Latih tahap ini berulang-ulang dengan data sungguhan. SQLite cukup untuk berlatih di komputer sendiri.
+    items:
+      - { need: wajib, tech: database-fundamentals }
+      - { need: wajib, tech: sql }
+      - { need: opsional, tech: sqlite }
+      - { need: opsional, tech: postgresql }
+    translations:
+      en:
+        title: Get data with SQL
+        description: Practise this stage again and again with real data. SQLite is enough to practise on your own computer.
+  - title: Sajikan dalam dasbor
+    description: Ceritakan temuanmu lewat grafik yang mudah dibaca. Satu alat sudah cukup untuk mulai.
+    items:
+      - { need: pilih, tech: [power-bi, tableau, data-studio, metabase] }
+    translations:
+      en:
+        title: Present it in a dashboard
+        description: Tell the story with charts that are easy to read. One tool is enough to start.
+  - title: Olah data dengan Python
+    description: Untuk data yang terlalu besar, terlalu kotor, atau terlalu sering berulang untuk dikerjakan dengan tangan.
+    items:
+      - { need: wajib, tech: python }
+      - { need: wajib, tech: jupyter }
+      - { need: wajib, tech: numpy }
+      - { need: wajib, tech: pandas }
+      - { need: wajib, tech: matplotlib }
+      - { need: opsional, tech: seaborn }
+      - { need: opsional, tech: polars }
+    translations:
+      en:
+        title: Work with data in Python
+        description: For data that is too big, too messy, or too repetitive to handle manually.
+  - title: Kenali aliran data perusahaan
+    description: Pahami dari mana data datang dan bagaimana ia disiapkan, supaya mudah bekerja dengan data engineer.
+    items:
+      - { need: wajib, tech: etl-and-elt }
+      - { need: wajib, tech: data-warehouse-lakehouse }
+      - { need: opsional, tech: bigquery }
+      - { need: opsional, tech: dbt }
+    translations:
+      en:
+        title: Follow the data pipeline
+        description: Know where data comes from and how it is prepared, so working with data engineers is easy.
+translations:
+  en:
+    name: Data analyst
+    description: Turn raw data into answers, charts, and reports that support decisions.

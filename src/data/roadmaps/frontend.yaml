@@ -1,0 +1,77 @@
+id: frontend
+name: Frontend developer
+description: Membangun bagian aplikasi web yang dilihat dan dipakai langsung oleh pengguna.
+order: 2
+line: web
+after: [beginner]
+stages:
+  - title: Susun dan hias halaman
+    description: Buat beberapa halaman sungguhan dengan HTML dan CSS sebelum menyentuh framework apa pun.
+    items:
+      - { need: wajib, tech: html }
+      - { need: wajib, tech: css }
+      - { need: wajib, tech: responsive-design }
+      - { need: wajib, tech: web-accessibility }
+    translations:
+      en:
+        title: Structure and style a page
+        description: Build a few real pages with HTML and CSS before touching any framework.
+  - title: Buat halaman interaktif
+    description: Kuasai JavaScript dan cara mengubah halaman lewat DOM. Framework akan jauh lebih mudah dipahami sesudahnya.
+    items:
+      - { need: wajib, tech: javascript }
+      - { need: wajib, tech: web-api-dom }
+    translations:
+      en:
+        title: Make it interactive
+        description: Learn JavaScript and how to change a page through the DOM. Frameworks make much more sense afterwards.
+  - title: Pakai perkakas modern
+    description: Pasang library, jalankan server pengembangan, dan tangkap kesalahan lebih awal dengan tipe data.
+    items:
+      - { need: wajib, tech: package-manager }
+      - { need: wajib, tech: nodejs }
+      - { need: wajib, tech: vite }
+      - { need: wajib, tech: typescript }
+      - { need: opsional, tech: prettier }
+    translations:
+      en:
+        title: Use modern tooling
+        description: Install libraries, run a development server, and catch mistakes early with types.
+  - title: Kuasai satu framework
+    description: Konsepnya mirip satu sama lain, jadi dalami satu dulu. Lihat lowongan di sekitarmu bila bingung memilih.
+    items:
+      - { need: pilih, tech: [react, vue, angular, svelte] }
+      - { need: opsional, tech: tailwind-css }
+      - { need: opsional, tech: sass }
+    translations:
+      en:
+        title: Master one framework
+        description: The ideas carry over between them, so go deep on one first. Check job listings near you if you cannot decide.
+  - title: Uji dan percepat
+    description: Pastikan aplikasimu tetap benar saat diubah dan tetap ringan saat dibuka.
+    items:
+      - { need: wajib, tech: sdlc }
+      - { need: wajib, tech: testing-pyramid }
+      - { need: wajib, tech: vitest }
+      - { need: wajib, tech: web-performance }
+      - { need: opsional, tech: playwright }
+    translations:
+      en:
+        title: Test it and speed it up
+        description: Keep the app correct as it changes and light when it loads.
+  - title: Tayangkan aplikasimu
+    description: Terbitkan proyekmu supaya bisa dibuka orang lain. Sesudah itu, coba framework full-stack yang cocok dengan pilihanmu tadi.
+    items:
+      - { need: pilih, tech: [vercel, netlify] }
+      - { need: opsional, tech: ci-cd }
+      - { need: opsional, tech: nextjs }
+      - { need: opsional, tech: nuxt }
+      - { need: opsional, tech: sveltekit }
+    translations:
+      en:
+        title: Ship it
+        description: Publish your project so others can open it. Then try the full-stack framework that matches your earlier choice.
+translations:
+  en:
+    name: Frontend developer
+    description: Build the part of a web app that people see and use directly.
