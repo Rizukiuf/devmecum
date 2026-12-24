@@ -1,0 +1,182 @@
+---
+title: OAuth 2.0 dan OIDC
+description: Pengenalan OAuth 2.0 dan OpenID Connect, dua standar di balik tombol masuk dengan akun lain dan izin akses antaraplikasi.
+tech: oauth2-oidc
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/rfc/rfc6749.html
+  - https://www.rfc-editor.org/info/rfc6749/
+  - https://www.rfc-editor.org/rfc/rfc6750.html
+  - https://www.rfc-editor.org/rfc/rfc7636.html
+  - https://www.rfc-editor.org/rfc/rfc8252.html
+  - https://www.rfc-editor.org/rfc/rfc9700.html
+  - https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/
+  - https://openid.net/specs/openid-connect-core-1_0.html
+  - https://openid.net/specs/openid-connect-core-1_0-final.html
+  - https://openid.net/developers/how-connect-works/
+  - https://developers.google.com/identity/openid-connect/openid-connect
+  - https://learn.microsoft.com/en-us/entra/identity-platform/v2-app-types
+  - https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc
+  - https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps
+  - https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html
+  - https://www.rfc-editor.org/rfc/rfc7617.html
+codeTested: true
+tags: [otorisasi, identitas, login, ietf]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BestPractice from '@components/BestPractice.astro';
+import Diagram from '@components/Diagram.astro';
+
+## Sekilas
+
+Kamu menekan "Masuk dengan Google", lalu sebuah aplikasi baru tahu nama dan emailmu tanpa pernah melihat password Google-mu. Ada dua standar yang bekerja di sana. OAuth 2.0 mengurus izin: apa yang boleh diakses aplikasi itu. OpenID Connect (OIDC) menambahkan identitas: siapa yang sedang masuk.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Masuk dengan akun lain:** Google memakai OIDC untuk ini.
+- **Memberi izin terbatas:** aplikasi bisa mengakses data lewat API tanpa memegang password pemiliknya.
+- **Single sign-on:** sekali masuk untuk beberapa aplikasi.
+- **Antarlayanan:** server mengakses API lain tanpa ada pengguna yang terlibat.
+
+Microsoft memakai keduanya sebagai dasar platform identitasnya. GitHub memakai OAuth 2.0 untuk aplikasi yang terhubung ke akun penggunanya.
+
+## Popularitas dan status
+
+- **OAuth 2.0:** terbit sebagai RFC 6749 pada Oktober 2012, berstatus Proposed Standard di IETF.
+- **OIDC Core 1.0:** selesai pada Februari 2014. Perbaikan terakhirnya bertanggal 15 Desember 2023.
+- **Masih dikembangkan?** Ya. Panduan keamanan terbarunya, RFC 9700, terbit pada Januari 2025. OAuth 2.1 masih berupa draf (datatracker.ietf.org, per 24 Desember 2026).
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pengguna tidak perlu menyerahkan password ke aplikasi lain.
+- Izinnya bisa dibatasi, misalnya hanya membaca profil, dan ada masa berlakunya.
+- Dengan OIDC, aplikasimu tidak perlu menyimpan password pengguna.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- OAuth 2.0 punya banyak bagian opsional, jadi dua penyedia bisa berbeda perilakunya.
+- RFC 6749 saja tidak cukup. Sebagian caranya sekarang dilarang atau tidak disarankan oleh RFC 9700.
+- Siapa pun yang memegang bearer token bisa memakainya, jadi token yang bocor berbahaya.
+- Keluar dari satu aplikasi belum tentu mengeluarkanmu dari aplikasi lain.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Pilih sesuai kebutuhannya:
+
+- **Pengguna masuk ke aplikasimu lewat penyedia lain:** pakai OIDC.
+- **Aplikasimu mengakses data pengguna di layanan lain:** pakai OAuth 2.0.
+- **Server mengakses API tanpa pengguna:** pakai OAuth 2.0 dengan client credentials.
+
+Hindari yang ini:
+
+- Memakai OAuth 2.0 saja sebagai bukti login. Bagian itu tugas OIDC.
+- Meminta password pengguna di aplikasimu, lalu menukarnya dengan token. RFC 9700 melarang cara ini.
+- Membuka halaman login di dalam web-view aplikasi mobile. Pakai browser perangkatnya.
+
+## Contoh minimal
+
+Beginilah alur yang umum disebut authorization code flow:
+
+<Diagram title="Alur authorization code dengan PKCE antara pengguna, aplikasi, dan server otorisasi" code={`sequenceDiagram
+  participant P as Pengguna
+  participant A as Aplikasi
+  participant S as Server otorisasi
+  A->>S: Minta login, kirim challenge
+  S->>P: Tampilkan halaman login dan izin
+  P->>S: Setuju
+  S->>A: Kirim code
+  A->>S: Tukar code, kirim verifier
+  S->>A: Kirim access token dan ID token`} />
+
+Challenge dan verifier di gambar itu bagian dari PKCE. Aplikasi mengirim challenge di awal, lalu membuktikan bahwa ia pemiliknya dengan mengirim verifier. Orang yang mencuri code di tengah jalan tidak punya verifier itu.
+
+Membuat challenge cukup beberapa baris di Node.js. Simpan sebagai `pkce.mjs`:
+
+```js title="pkce.mjs"
+import { createHash, randomBytes } from 'node:crypto';
+
+const buatChallenge = (verifier) =>
+  createHash('sha256').update(verifier).digest('base64url');
+
+// Nilai uji dari RFC 7636, supaya hasilnya bisa dicocokkan.
+console.log(buatChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'));
+
+// Di aplikasi nyata, buat verifier acak yang baru untuk setiap login.
+const verifier = randomBytes(32).toString('base64url');
+console.log(verifier.length);
+```
+
+Jalankan dengan `node pkce.mjs`:
+
+```text
+E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+43
+```
+
+Baris pertama sama dengan contoh di RFC 7636.
+
+<BestPractice>Pakai library yang sudah matang untuk alur login dan pemeriksaan token. Contoh ini untuk memahami caranya, bukan untuk ditiru di aplikasi nyata.</BestPractice>
+
+## Konsep kunci
+
+- **Resource owner:** pemilik data, biasanya pengguna.
+- **Client:** aplikasi yang meminta akses.
+- **Authorization server:** server yang memeriksa pengguna, meminta persetujuan, dan menerbitkan token.
+- **Resource server:** server yang menyimpan data dan menerima token.
+- **Access token:** kunci sementara untuk mengakses data.
+- **Refresh token:** dipakai untuk meminta access token baru.
+- **Scope:** daftar izin yang diminta aplikasi.
+- **Redirect URI:** alamat tujuan sesudah pengguna memberi izin. Server harus mencocokkannya dengan tepat.
+- **ID token:** token khusus OIDC yang berisi keterangan tentang pengguna yang masuk. Bentuknya JWT.
+- **Claim:** satu keterangan di dalam token. `sub`, misalnya, adalah pengenal pengguna.
+
+:::caution
+Jangan memakai alamat email sebagai pengenal unik pengguna. Yang dijamin unik di OIDC adalah gabungan claim `iss` dan `sub`.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu paham [HTTP](/foundations/http/), terutama redirect, dan [JSON](/foundations/json/).
+
+Sesudah itu, coba pasang login Google di proyek kecil dengan library resmi untuk bahasamu. Lalu baca RFC 9700 untuk mengenali kelemahan OAuth yang sudah diketahui dan cara menghindarinya.
+
+## Alternatif
+
+- **SAML 2.0:** standar berbasis XML untuk single sign-on. Menurut OpenID Foundation, SAML dipakai di sebagian lingkungan perusahaan dan akademik.
+- **HTTP Basic:** yang dikirim aplikasi ke server adalah nama dan password, bukan token.
+
+## Sumber resmi
+
+- [RFC 6749: OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749.html)
+- [Status RFC 6749](https://www.rfc-editor.org/info/rfc6749/)
+- [RFC 6750: bearer token](https://www.rfc-editor.org/rfc/rfc6750.html)
+- [RFC 7636: PKCE](https://www.rfc-editor.org/rfc/rfc7636.html)
+- [RFC 8252: OAuth untuk aplikasi native](https://www.rfc-editor.org/rfc/rfc8252.html)
+- [RFC 9700: praktik keamanan OAuth](https://www.rfc-editor.org/rfc/rfc9700.html)
+- [Draf OAuth 2.1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/)
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
+- [OpenID Connect Core 1.0, edisi final 2014](https://openid.net/specs/openid-connect-core-1_0-final.html)
+- [Cara kerja OpenID Connect](https://openid.net/developers/how-connect-works/)
+- [OpenID Connect di Google](https://developers.google.com/identity/openid-connect/openid-connect)
+- [Jenis aplikasi di platform identitas Microsoft](https://learn.microsoft.com/en-us/entra/identity-platform/v2-app-types)
+- [OpenID Connect di Microsoft](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc)
+- [OAuth di GitHub](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)
+- [SAML 2.0](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html)
+- [RFC 7617: HTTP Basic](https://www.rfc-editor.org/rfc/rfc7617.html)
