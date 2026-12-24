@@ -17,6 +17,13 @@ if (existsSync(`${dist}foundations/uji-komponen/`)) {
   failures.push('dist/ memuat konten uji (foundations/uji-komponen).');
 }
 
+// Versi Markdown dan daftarnya untuk alat AI.
+if (existsSync(`${dist}foundations/uji-komponen.md`)) {
+  failures.push('dist/ memuat konten uji (foundations/uji-komponen.md).');
+}
+if (!existsSync(`${dist}llms.txt`)) failures.push('dist/llms.txt tidak ada.');
+else if (readFileSync(`${dist}llms.txt`, 'utf8').includes('/uji-')) failures.push('dist/llms.txt memuat konten uji.');
+
 // Bahasa yang belum tayang tidak boleh ikut terbit.
 for (const [code, { published }] of Object.entries(LOCALES)) {
   if (code !== DEFAULT_LOCALE && !published && existsSync(`${dist}${code}/`)) {

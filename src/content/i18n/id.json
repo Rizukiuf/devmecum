@@ -116,10 +116,15 @@
   "dm.stamp.stale": "Perlu ditinjau",
   "dm.stamp.untested": "Belum diuji otomatis",
 
+  "dm.page.copy": "Salin sebagai Markdown",
+  "dm.page.copied": "Tersalin",
+  "dm.page.copyFailed": "Gagal menyalin",
   "dm.page.edit": "Sunting halaman",
   "dm.page.report": "Lapor kesalahan",
   "dm.page.reportTitle": "Kesalahan di {{path}}",
   "dm.page.reportBody": "Halaman: {{url}}\n\nApa yang salah:\n\nSumber yang benar (tautan):\n",
+
+  "dm.llms.about": "Setiap halaman di daftar ini berupa Markdown, lengkap dengan tanggal verifikasi dan sumber resminya. Versi untuk dibaca manusia ada di alamat yang sama tanpa akhiran .md.",
 
   "dm.content.pros": "Keunggulan",
   "dm.content.cons": "Kelemahan",

@@ -1,3 +1,8 @@
 # Nama berkas di /_astro/ memuat hash isinya, jadi aman disimpan lama oleh browser.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Versi Markdown memuat isi yang sama dengan halamannya, jadi tidak ikut hasil pencarian.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex

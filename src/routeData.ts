@@ -52,6 +52,12 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
   );
 
+  // Versi Markdown halaman ini (src/pages/[...id].md.ts), supaya mudah ditemukan alat AI.
+  route.head.push({
+    tag: 'link',
+    attrs: { rel: 'alternate', type: 'text/markdown', href: `${site.url}${currentHref.slice(0, -1)}.md` },
+  });
+
   for (const [name, content] of Object.entries(filters)) {
     if (content === undefined) continue;
     route.head.push({ tag: 'meta', attrs: { 'data-pagefind-filter': `${name}[content]`, content } });
