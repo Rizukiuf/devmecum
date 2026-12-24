@@ -1,0 +1,168 @@
+---
+title: TCP/IP
+description: Pengenalan TCP/IP, keluarga protokol Internet yang membagi tugas pengiriman data ke empat lapisan, dari alamat IP sampai koneksi TCP.
+tech: tcp-ip
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/info/rfc9293
+  - https://www.rfc-editor.org/rfc/rfc9293.html
+  - https://www.rfc-editor.org/info/rfc791
+  - https://www.rfc-editor.org/rfc/rfc791.html
+  - https://www.rfc-editor.org/info/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc8200.html
+  - https://www.rfc-editor.org/rfc/rfc1122.html
+  - https://www.rfc-editor.org/rfc/rfc675.html
+  - https://www.rfc-editor.org/rfc/rfc768.html
+  - https://www.rfc-editor.org/rfc/rfc8085.html
+  - https://www.rfc-editor.org/rfc/rfc7413.html
+  - https://www.rfc-editor.org/rfc/rfc9000.html
+  - https://www.rfc-editor.org/rfc/rfc9110.html
+  - https://www.rfc-editor.org/rfc/rfc9114.html
+  - https://man7.org/linux/man-pages/man7/tcp.7.html
+  - https://docs.python.org/3/library/socket.html
+  - https://blog.apnic.net/2026/04/28/google-hits-50-ipv6
+codeTested: true
+tags: [tcp, ip, protokol, jaringan]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mengirim surat butuh dua hal: alamat yang benar, dan kepastian bahwa isinya sampai utuh. Di Internet, IP mengurus alamatnya, sedangkan TCP memastikan datanya tiba lengkap dan berurutan. Keduanya bagian dari keluarga protokol Internet.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Alamat `https://` yang kamu buka punya port bawaan TCP 443, sedangkan `http://` memakai TCP 80.
+
+Kalau ingin memakai TCP langsung dari program, pintunya adalah socket. Di Python, ada modul `socket`.
+
+## Popularitas dan status
+
+TCP, IPv4, dan IPv6 sama-sama berstatus Internet Standard. Spesifikasi TCP sudah ada sejak Desember 1974 (RFC 675). Versi yang berlaku sekarang, RFC 9293, terbit pada Agustus 2022.
+
+Bagaimana dengan IPv6? Per 23 April 2026, 50% pengguna mengakses Google lewat IPv6 (blog APNIC).
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- TCP mendeteksi data yang hilang atau rusak, lalu mengirimnya ulang. UDP tidak menjamin itu.
+- TCP menyesuaikan kecepatan kirim dengan kemampuan penerima dan kepadatan jaringan.
+- Satu komputer bisa melayani banyak layanan sekaligus, karena port memisahkan aliran datanya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- TCP tidak mengenkripsi apa pun. Pengamanannya dititipkan ke protokol lain, misalnya TLS.
+- Koneksi harus dibuka dulu sebelum data biasa bisa dikirim, jadi ada jeda satu perjalanan bolak-balik.
+- Satu paket yang hilang bisa menahan yang lain. Di HTTP/2, semua request dalam koneksi itu ikut tersendat.
+- Alamat IPv4 hanya 32 bit. IPv6 memperpanjangnya menjadi 128 bit.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+TCP cocok kalau datamu harus sampai lengkap dan berurutan, dan kamu tidak mau membuat sendiri mekanismenya.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu perlu mengirim ke banyak penerima sekaligus. TCP hanya menghubungkan dua titik.
+- Aplikasimu mengirim pesan kecil dan siap menangani sendiri data yang hilang. UDP tidak perlu membuka koneksi.
+- Banyak aliran data berjalan bersamaan dan tidak boleh saling menahan. QUIC dirancang untuk itu.
+
+## Contoh minimal
+
+Program ini membuka server TCP kecil di komputermu, lalu mengirim pesan kepadanya. Simpan sebagai `gema.py`:
+
+```python title="gema.py"
+import socket
+from threading import Thread
+
+
+def layani(server):
+    koneksi, _ = server.accept()
+    with koneksi:
+        while data := koneksi.recv(1024):
+            koneksi.sendall(data.upper())
+
+
+# Port 0: biarkan sistem operasi memilih port yang kosong
+with socket.create_server(("127.0.0.1", 0)) as server:
+    alamat = server.getsockname()
+    Thread(target=layani, args=(server,), daemon=True).start()
+
+    with socket.create_connection(alamat) as klien:
+        for pesan in ("halo", "apa kabar"):
+            klien.sendall(pesan.encode())
+            print(pesan, "->", klien.recv(1024).decode())
+```
+
+Jalankan dengan `python gema.py`:
+
+```text
+halo -> HALO
+apa kabar -> APA KABAR
+```
+
+`127.0.0.1` adalah alamat komputermu sendiri, jadi pesannya tidak keluar ke jaringan.
+
+:::note
+TCP mengirim aliran byte, bukan pesan yang terpisah-pisah. Contoh ini aman karena klien menunggu jawaban sebelum mengirim lagi. Di aplikasi sungguhan, tentukan sendiri batas pesannya, misalnya dengan baris baru.
+:::
+
+## Konsep kunci
+
+- **Empat lapisan:** application, transport (tempat TCP dan UDP), internet (tempat IP), dan link.
+- **Datagram:** paket yang dikirim IP. Tiap paket ditangani sendiri-sendiri.
+- **Segment:** potongan data TCP yang dibawa di dalam datagram.
+- **Alamat IP:** penunjuk letak tujuan di jaringan.
+- **Port:** nomor yang menunjukkan layanan mana yang dituju.
+- **Socket:** ujung sebuah koneksi, yaitu pasangan alamat IP dan port.
+- **Three-way handshake:** tiga langkah pembuka sebelum koneksi TCP siap dipakai.
+- **Nomor urut:** penanda posisi data, supaya penerima bisa menyusunnya lagi.
+- **Flow control:** penerima memberi tahu seberapa banyak data yang sanggup ditampungnya.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [jaringan komputer](/foundations/computer-networks/): paket, router, alamat IP, dan port.
+
+Sesudah ini, lanjut ke DNS dan HTTP. Untuk mengamankan koneksi, pelajari TLS.
+
+## Alternatif
+
+Dua pilihan selain TCP untuk mengirim data aplikasi:
+
+- **UDP:** masih satu keluarga. Mekanismenya minimal, tanpa koneksi dan tanpa jaminan sampai.
+- **QUIC:** berjalan di atas UDP dan sudah memadukan TLS. HTTP/3 memakainya.
+
+## Sumber resmi
+
+- [Status RFC 9293](https://www.rfc-editor.org/info/rfc9293)
+- [RFC 9293: TCP](https://www.rfc-editor.org/rfc/rfc9293.html)
+- [Status RFC 791](https://www.rfc-editor.org/info/rfc791)
+- [RFC 791: IPv4](https://www.rfc-editor.org/rfc/rfc791.html)
+- [Status RFC 8200](https://www.rfc-editor.org/info/rfc8200)
+- [RFC 8200: IPv6](https://www.rfc-editor.org/rfc/rfc8200.html)
+- [RFC 1122: syarat host Internet](https://www.rfc-editor.org/rfc/rfc1122.html)
+- [RFC 675: spesifikasi TCP 1974](https://www.rfc-editor.org/rfc/rfc675.html)
+- [RFC 768: UDP](https://www.rfc-editor.org/rfc/rfc768.html)
+- [RFC 8085: panduan memakai UDP](https://www.rfc-editor.org/rfc/rfc8085.html)
+- [RFC 7413: TCP Fast Open](https://www.rfc-editor.org/rfc/rfc7413.html)
+- [RFC 9000: QUIC](https://www.rfc-editor.org/rfc/rfc9000.html)
+- [RFC 9110: HTTP](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [Manual TCP di Linux](https://man7.org/linux/man-pages/man7/tcp.7.html)
+- [Modul `socket` di Python](https://docs.python.org/3/library/socket.html)
+- [Blog APNIC: IPv6 di Google](https://blog.apnic.net/2026/04/28/google-hits-50-ipv6)
