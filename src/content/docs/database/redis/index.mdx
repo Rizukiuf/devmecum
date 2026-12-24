@@ -1,0 +1,207 @@
+---
+title: Redis
+description: Pengenalan Redis, database di memori yang dipakai untuk cache, sesi, penghitung, antrean, dan papan peringkat.
+tech: redis
+chapter: 1
+level: umum
+status: terbit
+techVersion: "8.12"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://redis.io/docs/latest/develop/get-started/faq/
+  - https://github.com/redis/redis/blob/unstable/README.md
+  - https://redis.io/docs/latest/develop/data-types/
+  - https://redis.io/docs/latest/develop/data-types/sorted-sets/
+  - https://redis.io/docs/latest/develop/data-types/lists/
+  - https://redis.io/docs/latest/develop/using-commands/keyspace/
+  - https://redis.io/docs/latest/commands/set/
+  - https://redis.io/docs/latest/commands/incr/
+  - https://redis.io/docs/latest/commands/zrange/
+  - https://redis.io/docs/latest/develop/using-commands/transactions/
+  - https://redis.io/docs/latest/develop/reference/eviction/
+  - https://redis.io/docs/latest/develop/clients/
+  - https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+  - https://redis.io/docs/latest/operate/oss_and_stack/management/replication/
+  - https://redis.io/docs/latest/operate/oss_and_stack/management/security/
+  - https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/
+  - https://raw.githubusercontent.com/redis/redis/8.12.2/redis.conf
+  - https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/docker/
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+  - https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/windows/
+  - https://redis.io/legal/licenses/
+  - https://api.github.com/repos/redis/redis/releases/tags/8.12.2
+  - https://redis.io/customers/ulta-beauty/
+  - https://valkey.io/topics/migration/
+  - https://valkey.io/
+  - https://docs.memcached.org/
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: false
+tags: [key-value, cache, in-memory]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Ada data yang dibaca terus-menerus, misalnya isi keranjang atau skor pemain. Redis menyimpan data seperti itu di memori, jadi membaca dan menulisnya sangat cepat. Isinya bukan tabel, tetapi pasangan key dan value, dan value-nya bisa berupa teks, daftar, sampai papan peringkat.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Redis biasanya menemani database utama, bukan menggantikannya. Beberapa pekerjaan yang didukungnya:
+
+- **<Term id="cache">Cache</Term>:** menyimpan salinan data dari server atau database yang lebih lambat.
+- **Sesi:** menyimpan data sesi pengguna.
+- **Pembatas laju:** menghitung jumlah request dalam satu rentang waktu.
+- **Antrean:** menampung pekerjaan untuk diproses di latar belakang.
+- **Papan peringkat:** mengurutkan pemain menurut skor.
+
+Contoh pemakainya Ulta Beauty, yang menyimpan cache data inventaris di Redis Cloud, layanan berbayar dari Redis.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 28,3% responden, peringkat 4 di antara database.
+- **Stack Overflow Developer Survey 2025:** 28%, peringkat 5.
+- **Masih aktif dikembangkan?** Ya. Versi 8.12.2 terbit pada 8 Desember 2026 (GitHub, per 24 Desember 2026).
+
+Lisensinya pernah berubah. Sampai versi 7.2, Redis memakai BSD. Versi 7.4 pindah ke RSALv2 atau SSPLv1, yang bukan lisensi open source. Sejak versi 8 ada pilihan ketiga, yaitu AGPLv3, yang diakui OSI sebagai open source.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Latensinya rendah, karena data utamanya ada di memori.
+- Value-nya bisa berupa list, set, atau sorted set, sedangkan Memcached tidak memahami isi data yang disimpannya.
+- Key bisa diberi masa berlaku, lalu terhapus sendiri.
+- Kamu bisa memilih cara menyimpan ke disk: snapshot, catatan tiap penulisan, keduanya, atau tidak sama sekali.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Semua data harus muat di memori.
+- Data terakhir bisa hilang kalau server mati mendadak. Dengan snapshot saja, yang hilang bisa beberapa menit terakhir.
+- Satu perintah yang lambat, misalnya `KEYS` pada data besar, membuat klien lain ikut menunggu.
+- Transaksinya tidak punya rollback. Kalau satu perintah gagal saat dijalankan, perintah lainnya tetap jalan.
+- Di Windows, panduan resminya memakai Docker.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Redis cocok untuk:
+
+- Salinan data yang aman dibuang dan bisa diambil ulang dari sumbernya.
+- Data kecil yang sangat sering ditulis, seperti penghitung.
+- Antrean sederhana dan papan peringkat.
+
+Pertimbangkan yang lain kalau:
+
+- Datamu lebih besar dari memori yang tersedia.
+- Kamu butuh rollback saat ada perintah yang gagal.
+- Data tidak boleh hilang sedikit pun, tetapi kamu cuma mengandalkan snapshot.
+
+## Contoh minimal
+
+Jalankan Redis lewat Docker, lalu buka `redis-cli` di dalamnya:
+
+```sh
+docker run -d --name redis-coba redis:8.12
+docker exec -it redis-coba redis-cli
+```
+
+Ketik perintah di belakang tanda `>`. Contoh ini menyimpan kode yang berlaku lima menit, menghitung kunjungan, lalu menyusun papan peringkat:
+
+```text
+> SET kode:budi 4821 EX 300
+OK
+> GET kode:budi
+"4821"
+> INCR kunjungan
+(integer) 1
+> INCR kunjungan
+(integer) 2
+> ZADD skor 120 budi 95 sari 140 dewi
+(integer) 3
+> ZRANGE skor 0 1 REV WITHSCORES
+1) "dewi"
+2) "140"
+3) "budi"
+4) "120"
+```
+
+`EX 300` memberi masa berlaku 300 detik. `ZRANGE … REV` mengurutkan dari skor tertinggi, dan `0 1` mengambil dua teratas.
+
+Kalau sudah selesai, tutup `redis-cli` dan hapus container-nya dengan `docker rm -f redis-coba`.
+
+## Konsep kunci
+
+- **Key:** nama unik untuk satu data. Pola yang disarankan seperti `user:1000`.
+- **TTL:** sisa masa berlaku sebuah key.
+- **Eviction:** pembuangan key oleh server saat batas memorinya tercapai. Beda dengan TTL, yang habis karena waktu.
+- **Hash:** kumpulan pasangan field dan nilai dalam satu key.
+- **List:** deretan teks menurut urutan masuk.
+- **Set:** kumpulan teks unik tanpa urutan.
+- **Sorted set:** kumpulan teks unik yang diurutkan menurut skor.
+- **RDB:** snapshot seluruh data pada satu waktu.
+- **AOF:** catatan setiap penulisan, yang diputar ulang saat server menyala.
+- **Replikasi:** menyalin data dari satu server ke server lain.
+
+<VersionNote version="8.12">
+AOF tidak aktif secara bawaan. Kalau datanya penting, nyalakan RDB dan AOF bersama-sama.
+</VersionNote>
+
+:::caution
+Jangan membuka Redis langsung ke internet. Batasi aksesnya hanya untuk aplikasimu sendiri.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [dasar database](/database/database-fundamentals/). Contoh di atas juga butuh [Docker](/devops/docker/).
+
+Sesudah itu, coba sambungkan Redis ke aplikasimu, misalnya dengan redis-py untuk Python atau node-redis untuk JavaScript. Lalu pelajari cara menentukan masa berlaku cache dan pilihan penyimpanan ke disk.
+
+## Alternatif
+
+- **Valkey:** fork dari Redis 7.2.4 yang berlisensi BSD.
+- **Memcached:** penyimpanan key-value di memori untuk data kecil. Antarservernya tidak ada replikasi, sedangkan Redis punya.
+
+## Sumber resmi
+
+- [Tanya jawab Redis](https://redis.io/docs/latest/develop/get-started/faq/)
+- [README Redis](https://github.com/redis/redis/blob/unstable/README.md)
+- [Tipe data](https://redis.io/docs/latest/develop/data-types/)
+- [Sorted set](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
+- [List](https://redis.io/docs/latest/develop/data-types/lists/)
+- [Key dan masa berlaku](https://redis.io/docs/latest/develop/using-commands/keyspace/)
+- [Perintah `SET`](https://redis.io/docs/latest/commands/set/)
+- [Perintah `INCR`](https://redis.io/docs/latest/commands/incr/)
+- [Perintah `ZRANGE`](https://redis.io/docs/latest/commands/zrange/)
+- [Transaksi](https://redis.io/docs/latest/develop/using-commands/transactions/)
+- [Eviction](https://redis.io/docs/latest/develop/reference/eviction/)
+- [Klien resmi](https://redis.io/docs/latest/develop/clients/)
+- [Penyimpanan ke disk](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+- [Replikasi](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+- [Keamanan](https://redis.io/docs/latest/operate/oss_and_stack/management/security/)
+- [Latensi](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/)
+- [Konfigurasi bawaan 8.12.2](https://raw.githubusercontent.com/redis/redis/8.12.2/redis.conf)
+- [Memasang lewat Docker](https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/docker/)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)
+- [Memasang di Windows](https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/windows/)
+- [Lisensi](https://redis.io/legal/licenses/)
+- [Rilis 8.12.2](https://api.github.com/repos/redis/redis/releases/tags/8.12.2)
+- [Ulta Beauty memakai Redis Cloud](https://redis.io/customers/ulta-beauty/)
+- [Valkey: migrasi dari Redis](https://valkey.io/topics/migration/)
+- [Valkey](https://valkey.io/)
+- [Memcached](https://docs.memcached.org/)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
