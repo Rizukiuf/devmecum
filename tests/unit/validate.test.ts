@@ -431,3 +431,33 @@ test('Ringkasan: tautan eksternal di isi harus ada di sources', async () => {
   expect(await problems(isi('https://www.python.org/about/#sejarah'))).toEqual([]);
   await expectOneError(isi('https://pypi.org/'), PY + 'index.mdx', 'https://pypi.org/');
 });
+
+const RM = 'src/data/roadmaps/';
+const roadmapYaml = (id: string, extra = '', tech = 'python') => `id: ${id}
+name: ${id}
+description: Isi.
+order: 1
+line: core
+${extra}stages:
+  - title: Tahap
+    description: Isi.
+    items: [{ need: wajib, tech: ${tech} }]
+`;
+
+test('roadmap sah, termasuk yang melanjutkan roadmap lain', async () => {
+  const sql = pythonYaml.replace('name: Python', 'name: SQL').replace('slug: python', 'slug: sql').replace('requires: []', 'requires: [python]');
+  const files = { 'src/data/tech/sql.yaml': sql, [RM + 'a.yaml']: roadmapYaml('a'), [RM + 'b.yaml']: roadmapYaml('b', 'after: [a]\n') };
+  expect(await problems({ ...files, [RM + 'c.yaml']: roadmapYaml('c', 'after: [b]\n', 'sql') })).toEqual([]);
+  await expectOneError({ ...files, [RM + 'c.yaml']: roadmapYaml('c', '', 'sql') }, RM + 'c.yaml', 'python');
+});
+
+test('roadmap: id beda dengan nama file, pendahulu tak dikenal, lingkaran, dan ID tak terdaftar ditolak', async () => {
+  await expectOneError({ [RM + 'a.yaml']: roadmapYaml('b') }, RM + 'a.yaml', 'nama file');
+  await expectOneError({ [RM + 'a.yaml']: roadmapYaml('a', 'after: [z]\n') }, RM + 'a.yaml', '"z"');
+  await expectOneError({ [RM + 'a.yaml']: roadmapYaml('a', '', 'cobol') }, RM + 'a.yaml', 'cobol');
+  await expectOneError(
+    { [RM + 'a.yaml']: roadmapYaml('a', 'after: [b]\n'), [RM + 'b.yaml']: roadmapYaml('b', 'after: [a]\n') },
+    RM + 'a.yaml',
+    'lingkaran',
+  );
+});

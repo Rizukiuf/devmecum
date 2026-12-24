@@ -1,0 +1,25 @@
+# Roadmap uji, bukan konten nyata: memuat semua jenis butir. Hanya ikut dibangun
+# bila DEVMECUM_FIXTURES=1.
+id: uji-rute
+name: Uji Rute
+description: Menguji tampilan satu roadmap.
+order: 90
+line: infra
+stages:
+  - title: Tahap pertama
+    description: Memuat topik wajib dan opsional.
+    items:
+      - { need: wajib, tech: how-computers-work }
+      - { need: wajib, tech: operating-systems }
+      - { need: wajib, tech: terminal-and-shell }
+      - { need: opsional, tech: uji-terdaftar }
+    translations:
+      en: { title: First stage, description: Has required and optional topics. }
+  - title: Tahap kedua
+    description: Memuat pilihan.
+    items:
+      - { need: pilih, tech: [python, uji-komponen] }
+    translations:
+      en: { title: Second stage, description: Has a choice. }
+translations:
+  en: { name: Route Test, description: Testing how one roadmap looks. }

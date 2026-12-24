@@ -13,7 +13,7 @@ test('sidebar hanya memuat teknologi yang dibuka', async ({ page }) => {
   const sidebar = page.locator('nav[aria-label="Utama"]').first();
   const hrefs = await sidebar.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
 
-  expect(hrefs).toEqual(['/', '/catalog/', '/foundations/', TECH, USANG, DIAGRAM]);
+  expect(hrefs).toEqual(['/', '/roadmaps/', '/catalog/', '/foundations/', TECH, USANG, DIAGRAM]);
   expect(await page.content()).not.toContain('/languages/python/');
 });
 
@@ -50,7 +50,7 @@ test('sidebar katalog memuat semua domain', async ({ page }) => {
   await page.goto('/catalog/');
   const sidebar = page.locator('nav[aria-label="Utama"]').first();
   const hrefs = await sidebar.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-  expect(hrefs).toEqual(['/', '/catalog/', ...domains.map((d) => `/${d.id}/`)]);
+  expect(hrefs).toEqual(['/', '/roadmaps/', '/catalog/', ...domains.map((d) => `/${d.id}/`)]);
   expect(domains).toHaveLength(18);
   await expect(sidebar.locator('a[aria-current="page"]')).toHaveAttribute('href', '/catalog/');
 });

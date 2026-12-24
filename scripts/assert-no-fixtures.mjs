@@ -1,4 +1,4 @@
-// Memastikan build produksi tidak memuat konten uji (teknologi `uji-*`).
+// Memastikan build produksi tidak memuat konten uji (teknologi dan roadmap `uji-*`).
 // Dijalankan di alur deploy sebelum mengunggah dist/.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +32,7 @@ if (existsSync(ogDir)) {
 }
 
 // Halaman daftar dan peta situs tidak boleh menyebut teknologi uji.
-const scanned = ['catalog/index.html', 'foundations/index.html'];
+const scanned = ['catalog/index.html', 'foundations/index.html', 'roadmaps/index.html'];
 for (const name of readdirSync(dist)) {
   if (/^sitemap.*\.xml$/.test(name)) scanned.push(name);
 }
@@ -49,9 +49,9 @@ for (const rel of scanned) {
   // Pencocokan sempit (lihat src/lib/fixture-guard.ts): slug halaman nyata
   // berawalan "uji-" tidak boleh menggagalkan build.
   if (rel.endsWith('.xml')) {
-    for (const url of sitemapFixtureUrls(text)) failures.push(`dist/${rel} memuat URL teknologi uji ${url}.`);
+    for (const url of sitemapFixtureUrls(text)) failures.push(`dist/${rel} memuat URL konten uji ${url}.`);
   } else if (htmlHasFixtureSlug(text)) {
-    failures.push(`dist/${rel} memuat kartu teknologi uji (data-slug="uji-").`);
+    failures.push(`dist/${rel} memuat konten uji (data-slug="uji-").`);
   }
 }
 

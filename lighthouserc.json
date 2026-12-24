@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["http://localhost/", "http://localhost/foundations/uji-komponen/", "http://localhost/catalog/"],
+      "url": ["http://localhost/", "http://localhost/foundations/uji-komponen/", "http://localhost/catalog/", "http://localhost/roadmaps/"],
       "numberOfRuns": 3
     },
     "assert": {

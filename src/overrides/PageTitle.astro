@@ -1,11 +1,13 @@
 ---
 // Pengganti PageTitle Starlight. Untuk halaman materi, judul diapit remah roti
-// di atas dan baris meta (level, versi, tanggal verifikasi) di bawah.
+// di atas dan baris meta (level, versi, tanggal verifikasi) di bawah. Halaman satu
+// roadmap hanya memakai remah rotinya.
 import Breadcrumb from '../components/Breadcrumb.astro';
 import FreshnessStamp from '../components/FreshnessStamp.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import { getDomain, getTech, getTemplate } from '../lib/data.ts';
 import { useI18n } from '../lib/i18n.ts';
+import { splitLocale } from '../lib/locales.ts';
 
 const { locale, t, path } = useI18n(Astro);
 const { title, tech: techSlug, chapter, level } = Astro.locals.starlightRoute.entry.data;
@@ -21,6 +23,12 @@ if (tech !== undefined) {
   if (domain !== undefined) crumbs.push({ label: domain.name, href: path(`/${domain.id}/`) });
   crumbs.push(chapterTitle === undefined ? { label: tech.name } : { label: tech.name, href: techHref });
   if (chapterTitle !== undefined) crumbs.push({ label: chapterTitle });
+} else if (/^\/roadmaps\/[^/]+/.test(splitLocale(Astro.url.pathname).rest)) {
+  crumbs.push(
+    { label: t('dm.nav.home'), href: path('/') },
+    { label: t('dm.nav.roadmaps'), href: path('/roadmaps/') },
+    { label: title },
+  );
 }
 ---
 

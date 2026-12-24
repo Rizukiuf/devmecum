@@ -165,3 +165,11 @@ Tautan di dalam teks memakai path situs (`/languages/python/`); penjaga tautan s
 ## 9. Keamanan
 
 Materi keamanan menjelaskan ancaman agar pembaca bisa bertahan: cara kerja, tanda-tandanya, dan pencegahannya. Tidak memuat contoh serangan yang siap dipakai terhadap sistem nyata, kode eksploitasi, atau cara menghindari deteksi.
+
+## 10. Roadmap
+
+Satu berkas `src/data/roadmaps/<id>.yaml` per tujuan belajar. Contoh yang memuat semua jenis butir: `src/data/roadmaps/uji-rute.yaml`.
+
+- `need: wajib` hanya untuk yang tidak bisa dilewati. Sisanya `opsional`, atau `pilih` bila cukup satu dari beberapa.
+- Setiap prasyarat (`requires`) harus sudah muncul sebelumnya di roadmap itu atau di pendahulunya (`after`). Butir `pilih` di pendahulu tidak dihitung, karena pembaca hanya mengambil salah satunya.
+- Judul tahap berupa ajakan ("Simpan data"), dan penjelasannya satu atau dua kalimat nasihat tanpa klaim yang butuh sumber. Keterangan tiap topik diambil dari butir pertama `useCases` teknologinya.

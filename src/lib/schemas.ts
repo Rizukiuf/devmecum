@@ -12,7 +12,7 @@ export const TEMPLATE_IDS = ['A', 'B', 'C', 'D', 'E'] as const;
 export const VERSION_SOURCE_KINDS = ['npm', 'pypi', 'crates', 'maven', 'github'] as const;
 export const DOWNLOAD_REGISTRIES = ['npm', 'pypi', 'crates'] as const;
 
-/** Teknologi uji (slug berawalan `uji-`): hanya ikut dibangun bila DEVMECUM_FIXTURES=1. */
+/** Teknologi atau roadmap uji (slug berawalan `uji-`): hanya ikut dibangun bila DEVMECUM_FIXTURES=1. */
 export const isFixtureTech = (slug: string): boolean => slug.startsWith('uji-');
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -165,6 +165,37 @@ export const templateSchema = z.strictObject({
   ),
 });
 
+/**
+ * Satu roadmap: tahap berurutan yang merujuk ID teknologi. `after` menyebut roadmap
+ * pendahulu yang dianggap sudah ditempuh. Urutannya diperiksa src/lib/roadmap.ts.
+ */
+export const roadmapSchema = z.strictObject({
+  id: slug,
+  name: z.string().min(1),
+  description: z.string().min(1).max(200),
+  order: z.number().int().min(1),
+  line: z.enum(LINES),
+  after: z.array(slug).default([]),
+  stages: z
+    .array(
+      z.strictObject({
+        title: z.string().min(1),
+        description: z.string().min(1).max(300),
+        items: z
+          .array(
+            z.discriminatedUnion('need', [
+              z.strictObject({ need: z.enum(['wajib', 'opsional']), tech: slug }),
+              z.strictObject({ need: z.literal('pilih'), tech: z.array(slug).min(2) }),
+            ]),
+          )
+          .min(1),
+        translations: translations({ title: z.string().min(1), description: z.string().min(1).max(300) }),
+      }),
+    )
+    .min(1),
+  translations: translations({ name: z.string().min(1), description: z.string().min(1).max(200) }),
+});
+
 /** Kolom frontmatter Devmecum di atas kolom bawaan Starlight (rancangan §5.8). */
 export const pageExtension = z.object({
   description: z.string({ error: 'description wajib diisi' }).min(1, 'description wajib diisi'),
@@ -248,4 +279,5 @@ export type VersionSource = z.infer<typeof versionSourceSchema>;
 export type Tech = z.infer<typeof techSchema>;
 export type Domain = z.infer<typeof domainSchema>;
 export type Template = z.infer<typeof templateSchema>;
+export type Roadmap = z.infer<typeof roadmapSchema>;
 export type PageMeta = z.infer<typeof materiSchema>;

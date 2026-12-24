@@ -1,0 +1,43 @@
+---
+// Pemilihan roadmap: satu jalur per tujuan. Isinya dari src/data/roadmaps/.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { GetStaticPaths } from 'astro';
+import { getRoadmaps } from '../../../lib/data.ts';
+import { useI18n } from '../../../lib/i18n.ts';
+import { WIDE_LAYOUT_HEAD } from '../../../lib/layout.ts';
+import { localeParams } from '../../../lib/locales.ts';
+
+export const getStaticPaths = (() =>
+  localeParams().map(({ param }) => ({ params: { locale: param } }))) satisfies GetStaticPaths;
+
+const { locale, t } = useI18n(Astro);
+const roadmaps = await getRoadmaps(locale);
+const description = t('dm.roadmap.description');
+---
+
+<StarlightPage frontmatter={{ title: t('dm.roadmap.title'), description, tableOfContents: false, head: WIDE_LAYOUT_HEAD }}>
+  <p>{description}</p>
+  {roadmaps.length === 0 && <p>{t('dm.roadmap.empty')}</p>}
+  <ul class="dm-lines not-content">
+    {
+      roadmaps.map(({ id, line, href, name, description, after, stages }) => (
+        <li data-line={line} data-slug={id}>
+          <h2><a href={href}>{name}</a></h2>
+          <p>{description}</p>
+          <p class="dm-lines-meta">
+            {[
+              t('dm.roadmap.stages', { total: stages.length }),
+              t('dm.roadmap.topics', { total: stages.flatMap(({ items }) => items).length }),
+              after.length > 0 && `${t('dm.roadmap.after')} ${after.map(({ name }) => name).join(', ')}`,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+          <ol class="dm-lines-track">
+            {stages.map(({ title }) => <li><span>{title}</span></li>)}
+          </ol>
+        </li>
+      ))
+    }
+  </ul>
+</StarlightPage>
