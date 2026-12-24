@@ -1,0 +1,166 @@
+---
+title: Node.js
+description: Pengenalan Node.js, program yang menjalankan JavaScript di luar browser untuk server, alat baris perintah, dan otomasi.
+tech: nodejs
+chapter: 1
+level: umum
+status: terbit
+techVersion: "26"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://nodejs.org/en/about
+  - https://nodejs.org/en/about/previous-releases
+  - https://nodejs.org/en/blog/release/v26.15.1
+  - https://nodejs.org/en/learn/getting-started/introduction-to-nodejs
+  - https://nodejs.org/en/learn/getting-started/differences-between-nodejs-and-the-browser
+  - https://nodejs.org/en/learn/getting-started/how-much-javascript-do-you-need-to-know-to-use-nodejs
+  - https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager
+  - https://nodejs.org/en/learn/getting-started/security-best-practices
+  - https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop
+  - https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick
+  - https://nodejs.org/en/learn/asynchronous-work/overview-of-blocking-vs-non-blocking
+  - https://nodejs.org/api/synopsis.html
+  - https://nodejs.org/api/http.html
+  - https://nodejs.org/api/esm.html
+  - https://nodejs.org/api/permissions.html
+  - https://nodejs.org/api/process.html
+  - https://raw.githubusercontent.com/nodejs/Release/main/README.md
+  - https://vite.dev/guide/
+  - https://www.electronjs.org/docs/latest/
+  - https://docs.deno.com/runtime/
+  - https://docs.deno.com/runtime/fundamentals/security/
+  - https://bun.com/docs
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+codeTested: true
+tags: [runtime, server, javascript, npm]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+JavaScript tidak hanya untuk browser. Dengan Node.js, bahasa yang sama bisa dipakai untuk membuat server, alat baris perintah, atau skrip di komputermu. Ia bukan bahasa baru, melainkan program yang menjalankan JavaScript.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Server web dan API:** Node.js dirancang untuk aplikasi jaringan.
+- **Alat frontend:** Vite, misalnya, membutuhkan Node.js untuk server pengembangan dan proses build.
+- **Aplikasi desktop:** Electron membawa Node.js di dalamnya.
+
+## Popularitas dan status
+
+- **Pemakaian:** peringkat pertama di kategori kerangka dan teknologi web Stack Overflow Developer Survey 2026, dengan 46,4% responden.
+- **Versi:** seri 26 berstatus Active LTS, artinya mendapat dukungan jangka panjang. Dukungannya direncanakan berakhir pada 30 April 2029. Rilis 26.15.1 terbit pada 17 Desember 2026.
+
+Untuk aplikasi yang dipakai orang, pilih versi berstatus LTS.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu server bisa melayani ribuan koneksi bersamaan, dan kamu tidak perlu mengatur thread sendiri.
+- Developer frontend bisa menulis kode server dengan bahasa yang sudah dikenalnya.
+- Versi Node.js kamu yang menentukan, jadi fitur JavaScript baru bisa dipakai tanpa memikirkan browser pengunjung.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Kurang cocok untuk perhitungan berat. Satu tugas yang lama bisa membuat permintaan pengunjung lain ikut menunggu.
+- Paket yang kamu pasang bisa mengakses jaringan dan berkas di komputermu, jadi pilih dengan hati-hati.
+- Ada dua sistem modul, CommonJS dan ES modules, dengan cara menulis yang berbeda.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** server yang lebih banyak menunggu database, berkas, atau jaringan daripada menghitung.
+- **Cocok:** proyek frontend yang alat build-nya berjalan di Node.js.
+- **Pertimbangkan yang lain:** kalau server banyak melakukan perhitungan rumit.
+- **Tidak bisa:** menjalankan kode yang bergantung pada `document` atau `window`, karena keduanya milik browser.
+
+## Contoh minimal
+
+Pasang Node.js, lalu simpan ini sebagai `server.mjs`:
+
+```js title="server.mjs"
+import { createServer } from 'node:http';
+
+const server = createServer((permintaan, jawaban) => {
+  jawaban.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  jawaban.end(`Kamu membuka ${permintaan.url}\n`);
+});
+
+server.listen(3000, '127.0.0.1', () => {
+  console.log('Buka http://127.0.0.1:3000/kopi');
+});
+```
+
+Jalankan dengan `node server.mjs`. Di terminal muncul:
+
+```text
+Buka http://127.0.0.1:3000/kopi
+```
+
+Buka alamat itu di browser, dan halamannya menampilkan:
+
+```text
+Kamu membuka /kopi
+```
+
+Fungsi di dalam `createServer` dipanggil setiap kali ada permintaan masuk. Untuk menghentikan server, tekan <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+## Konsep kunci
+
+- **Runtime:** lingkungan yang menjalankan kode. Node.js memakai V8, mesin JavaScript yang juga dipakai Chrome.
+- **Event loop:** mekanisme yang membuat Node.js bisa mengerjakan hal lain selagi menunggu berkas atau jaringan.
+- **Blocking:** operasi yang membuat kode JavaScript berhenti menunggu.
+- **Callback:** fungsi yang dipanggil setelah sebuah operasi selesai.
+- **CommonJS dan ES modules:** dua cara memuat kode, dengan `require()` dan `import`.
+- **npm:** package manager standar Node.js.
+- **`package.json`:** berkas yang mencatat dependensi proyek.
+- **LTS:** versi dengan dukungan jangka panjang.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu nyaman dengan [JavaScript](/languages/javascript/), termasuk fungsi, Promise, dan `async`/`await`.
+
+Sesudah ini, pelajari [package manager](/tools/package-manager/) dan [HTTP](/foundations/http/), lalu coba sebuah framework seperti Express.
+
+## Alternatif
+
+- **Deno:** menjalankan JavaScript dan TypeScript. Bedanya, akses ke berkas dan jaringan ditolak sampai kamu mengizinkannya.
+- **Bun:** menggabungkan runtime, package manager, alat uji, dan bundler. Mesin JavaScript-nya JavaScriptCore, bukan V8.
+
+## Sumber resmi
+
+- [Tentang Node.js](https://nodejs.org/en/about)
+- [Rilis dan masa dukungan](https://nodejs.org/en/about/previous-releases)
+- [Catatan rilis 26.15.1](https://nodejs.org/en/blog/release/v26.15.1)
+- [Pengantar Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
+- [Beda Node.js dan browser](https://nodejs.org/en/learn/getting-started/differences-between-nodejs-and-the-browser)
+- [JavaScript yang perlu dikuasai](https://nodejs.org/en/learn/getting-started/how-much-javascript-do-you-need-to-know-to-use-nodejs)
+- [Pengantar npm](https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager)
+- [Praktik keamanan](https://nodejs.org/en/learn/getting-started/security-best-practices)
+- [Jangan menghambat event loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
+- [Event loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
+- [Blocking dan non-blocking](https://nodejs.org/en/learn/asynchronous-work/overview-of-blocking-vs-non-blocking)
+- [Contoh pemakaian](https://nodejs.org/api/synopsis.html)
+- [Modul `http`](https://nodejs.org/api/http.html)
+- [ES modules](https://nodejs.org/api/esm.html)
+- [Izin akses](https://nodejs.org/api/permissions.html)
+- [Proses dan sinyal](https://nodejs.org/api/process.html)
+- [Jadwal rilis](https://raw.githubusercontent.com/nodejs/Release/main/README.md)
+- [Panduan Vite](https://vite.dev/guide/)
+- [Dokumentasi Electron](https://www.electronjs.org/docs/latest/)
+- [Dokumentasi Deno](https://docs.deno.com/runtime/)
+- [Deno: keamanan](https://docs.deno.com/runtime/fundamentals/security/)
+- [Dokumentasi Bun](https://bun.com/docs)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/web-framework)
