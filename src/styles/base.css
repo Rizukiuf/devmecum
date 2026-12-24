@@ -70,6 +70,24 @@ button[data-open-modal] {
   color: var(--sl-color-gray-2);
 }
 
+/* Tempatnya sudah disediakan sebelum skrip dimuat, supaya halaman tidak bergeser. */
+dm-copy-markdown:not(:defined) {
+  visibility: hidden;
+}
+.dm-copy {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sl-color-gray-2);
+  font: inherit;
+  cursor: pointer;
+}
+.dm-copy:hover {
+  border-color: var(--sl-color-gray-3);
+  color: var(--sl-color-white);
+}
+
 /* --- Lencana --- */
 .dm-badge {
   display: inline-block;

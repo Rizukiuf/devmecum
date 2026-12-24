@@ -121,8 +121,8 @@ Setiap task satu PR beserta tesnya. Semua teks lewat `useI18n`, alamat berbahasa
 
 ### Task 9: Ramah AI
 
-- [ ] `/llms.txt` dibangkitkan dari halaman terbit.
-- [ ] Tombol "Salin sebagai Markdown" di halaman baca.
+- [x] `/llms.txt` dibangkitkan dari halaman terbit.
+- [x] Tombol "Salin sebagai Markdown" di halaman baca.
 
 ## Urutan
 

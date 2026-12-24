@@ -116,10 +116,15 @@
   "dm.stamp.stale": "Needs review",
   "dm.stamp.untested": "Not tested automatically",
 
+  "dm.page.copy": "Copy as Markdown",
+  "dm.page.copied": "Copied",
+  "dm.page.copyFailed": "Copy failed",
   "dm.page.edit": "Edit page",
   "dm.page.report": "Report a mistake",
   "dm.page.reportTitle": "Mistake on {{path}}",
   "dm.page.reportBody": "Page: {{url}}\n\nWhat is wrong:\n\nCorrect source (link):\n",
+
+  "dm.llms.about": "Every page listed here is Markdown and includes its verification date and official sources. The version for human readers is at the same address without the .md suffix.",
 
   "dm.content.pros": "Strengths",
   "dm.content.cons": "Weaknesses",

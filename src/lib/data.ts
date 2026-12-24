@@ -20,6 +20,7 @@ export type TechPage = {
   id: string;
   href: string;
   title: string;
+  description?: string;
   chapter: number;
   /** Path relatif terhadap folder teknologi, mis. `04-sintaks-dasar/variabel.mdx`. */
   relPath: string;
@@ -77,10 +78,10 @@ const loadPages = (locale: string) =>
     // Di produksi halaman draf tidak ada di situs, jadi tidak boleh muncul di navigasi.
     const entries = await getCollection('docs', (entry) => !(import.meta.env.PROD && entry.data.draft));
     const pages = new Map<string, TechPage[]>();
-    const translatedTitles = new Map<string, string>();
+    const translated = new Map<string, { title: string; description?: string | undefined }>();
     for (const entry of entries) {
       const { locale: own, rest } = splitLocale(entry.id);
-      if (own === locale) translatedTitles.set(rest, entry.data.title);
+      if (own === locale) translated.set(rest, entry.data);
     }
 
     for (const entry of entries) {
@@ -91,11 +92,13 @@ const loadPages = (locale: string) =>
       const base = `${tech.domain}/${tech.slug}`;
       const rest = entry.id === base ? '' : entry.id.slice(base.length + 1);
       const relPath = rest === '' ? 'index.mdx' : `${rest}.mdx`;
+      const { title, description } = translated.get(entry.id) ?? entry.data;
       const list = pages.get(tech.slug) ?? [];
       list.push({
         id: entry.id,
         href: localizePath(`/${entry.id}/`, locale),
-        title: translatedTitles.get(entry.id) ?? entry.data.title,
+        title,
+        ...(description !== undefined && { description }),
         chapter: entry.data.chapter,
         relPath,
         slug: pageSlug(relPath),

@@ -158,6 +158,7 @@ Peringatan tentang hal yang bisa salah.
 - `Diagram`: wajib `title` (dibaca pembaca layar). Hanya bila gambar menjelaskan mekanisme yang sulit dengan kata.
 - `Term`: istilah dari topik lain yang belum dijelaskan di halaman itu, pada kemunculan pertamanya di dalam kalimat. Cukup yang benar-benar menolong pembaca, umumnya paling banyak tiga per halaman; jangan di judul, di "Konsep kunci", atau di dalam tautan. ID-nya ada di `src/data/glossary.yaml`.
 - Jangan menulis blok kode ` ```mermaid `; itu tidak dirender.
+- Pakai hanya komponen di bagian ini dan `Tabs`. Setiap halaman juga terbit sebagai Markdown (`/<halaman>.md`), dan komponen atau ekspresi `{…}` lain menggagalkan build. Komponen baru didaftarkan di `src/lib/markdown.ts` lewat PR aplikasi.
 
 ## 8. Rujukan antarhalaman
 

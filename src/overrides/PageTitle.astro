@@ -3,6 +3,7 @@
 // di atas dan baris meta (level, versi, tanggal verifikasi) di bawah. Halaman satu
 // roadmap hanya memakai remah rotinya.
 import Breadcrumb from '../components/Breadcrumb.astro';
+import CopyMarkdown from '../components/CopyMarkdown.astro';
 import FreshnessStamp from '../components/FreshnessStamp.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import { getDomain, getTech, getTemplate } from '../lib/data.ts';
@@ -42,6 +43,7 @@ if (tech !== undefined) {
     <p class="dm-page-meta">
       {level !== undefined && <LevelBadge level={level} />}
       <FreshnessStamp />
+      <CopyMarkdown />
     </p>
   )
 }

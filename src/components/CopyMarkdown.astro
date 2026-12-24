@@ -1,0 +1,48 @@
+---
+// Tombol "Salin sebagai Markdown". Isinya diambil dari /<halaman>.md saat diklik.
+// Tanpa JavaScript tombolnya tidak terlihat (src/styles/base.css).
+import { useI18n } from '../lib/i18n.ts';
+
+const { t } = useI18n(Astro);
+const href = `${Astro.url.pathname.replace(/\/$/, '')}.md`;
+---
+
+<dm-copy-markdown
+  data-href={href}
+  data-copied={t('dm.page.copied')}
+  data-failed={t('dm.page.copyFailed')}
+  data-pagefind-ignore
+>
+  <button type="button" class="dm-copy">{t('dm.page.copy')}</button>
+  <span role="status"></span>
+</dm-copy-markdown>
+
+<script>
+  class CopyMarkdown extends HTMLElement {
+    #timer = 0;
+
+    connectedCallback(): void {
+      this.querySelector('button')!.addEventListener('click', () => void this.#copy());
+    }
+
+    async #copy(): Promise<void> {
+      const { href, copied, failed } = this.dataset;
+      const status = this.querySelector('[role="status"]')!;
+      try {
+        // Isi diserahkan sebagai Promise: Safari menolak salinan yang dimulai sesudah `await`.
+        const text = fetch(href!).then((response) => {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.blob();
+        });
+        const blob = text.then((body) => new Blob([body], { type: 'text/plain' }));
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+        status.textContent = copied!;
+      } catch {
+        status.textContent = failed!;
+      }
+      clearTimeout(this.#timer);
+      this.#timer = window.setTimeout(() => (status.textContent = ''), 3000);
+    }
+  }
+  customElements.define('dm-copy-markdown', CopyMarkdown);
+</script>
