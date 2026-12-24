@@ -1,0 +1,164 @@
+---
+title: C#
+description: Pengenalan C#, bahasa bertipe statis dari Microsoft yang berjalan di platform .NET untuk web, desktop, dan game.
+tech: csharp
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/what-you-can-build
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tips-for-java-developers
+  - https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tips-for-python-developers
+  - https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history
+  - https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning
+  - https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction
+  - https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries
+  - https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types
+  - https://learn.microsoft.com/en-us/dotnet/core/introduction
+  - https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps
+  - https://learn.microsoft.com/en-us/dotnet/core/deploying/
+  - https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process
+  - https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals
+  - https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/
+  - https://docs.unity.com/en-us/engine/current/manual/programming-environment/overview-of-dot-net-in-unity/csharp-compiler
+  - https://kotlinlang.org/docs/faq.html
+  - https://go.dev/doc/faq
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: false
+tags: [dotnet, oop, tipe-statis, game]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+C# (dibaca "C Sharp") adalah bahasa pemrograman, sedangkan .NET adalah platform tempat programnya berjalan. Sintaksnya sekeluarga dengan C, jadi bentuknya akan terasa akrab kalau kamu pernah memakai Java atau JavaScript.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Web dan API:** lewat ASP.NET Core.
+- **Desktop Windows:** lewat WPF dan Windows Forms.
+- **Mobile dan desktop dari satu basis kode:** lewat .NET MAUI.
+- **Game:** Unity memakai C# sebagai bahasa scripting.
+
+## Popularitas dan status
+
+- **Pemakaian:** 27,1% responden Stack Overflow Developer Survey 2026, peringkat kedelapan.
+- **Versi terbaru:** C# 15, terbit pada November 2026.
+
+C# dikembangkan di Microsoft. Versi 1.0 terbit pada Januari 2002.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tipe setiap variabel diketahui saat kompilasi, jadi salah tipe ketahuan sebelum program dijalankan.
+- Memori diurus otomatis oleh garbage collector.
+- Dengan LINQ, koleksi di memori, XML, dan database bisa dikueri dengan pola yang sama.
+- Kompilator bisa memperingatkan variabel yang mungkin berisi `null`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Secara bawaan, hasil publish sebuah proyek C# membutuhkan runtime .NET di mesin tujuan. Runtime bisa ikut dibawa, tetapi ukurannya jadi lebih besar.
+- WPF dan Windows Forms hanya berjalan di Windows.
+- Versi bahasa terikat versi .NET. C# 15, misalnya, membutuhkan .NET 11 ke atas.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** web dan API dengan ASP.NET Core.
+- **Cocok:** aplikasi desktop Windows.
+- **Cocok:** game dengan Unity. Periksa dulu versi C# yang didukungnya, karena Unity 6.7 masih memakai C# 9.
+- **Pertimbangkan yang lain:** kalau performa dan ukuran program harus menyaingi C. C# memang tidak dirancang untuk itu.
+
+## Contoh minimal
+
+Pasang .NET SDK versi 10 atau lebih baru. Di folder kosong, simpan ini sebagai `warung.cs`:
+
+```csharp title="warung.cs"
+Menu[] pesanan = [new("Soto ayam", 15000), new("Es teh", 4000)];
+
+foreach (var menu in pesanan)
+{
+    Console.WriteLine($"{menu.Nama}: Rp{menu.Harga}");
+}
+
+var total = pesanan.Sum(menu => menu.Harga);
+Console.WriteLine($"Total: Rp{total}");
+
+record Menu(string Nama, int Harga);
+```
+
+Jalankan:
+
+```sh
+dotnet run warung.cs
+```
+
+```text
+Soto ayam: Rp15000
+Es teh: Rp4000
+Total: Rp19000
+```
+
+`record` membuat tipe untuk menyimpan data, dan `Sum` adalah bagian dari LINQ. Program ini tidak membutuhkan class `Program` atau method `Main`.
+
+## Konsep kunci
+
+- **.NET:** platform berisi runtime, pustaka, dan alat untuk program C#.
+- **CIL dan JIT:** kode C# dikompilasi menjadi CIL, lalu JIT mengubahnya menjadi kode mesin saat program berjalan.
+- **Value type dan reference type:** `int` termasuk yang pertama, `string` dan array termasuk yang kedua.
+- **Property:** data milik objek yang dibaca dan diisi lewat accessor.
+- **Record:** tipe yang kode pembanding kesamaannya dibuatkan kompilator.
+- **Namespace:** pengelompokan tipe. Kata kunci `using` membuat isinya bisa dipakai tanpa nama lengkap.
+- **LINQ:** kueri yang ditulis langsung di dalam C#.
+- **`async` dan `await`:** cara menulis kode asinkron yang terbaca berurutan.
+- **NuGet:** package manager untuk .NET.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus. Tutorial resminya bisa diikuti tanpa pengalaman memprogram.
+
+Setelah nyaman dengan dasarnya, pelajari [OOP](/foundations/oop/), lalu pilih bidang yang kamu minati: web, desktop, mobile, atau game.
+
+## Alternatif
+
+- **Java:** sintaksnya mirip dan sama-sama memakai garbage collector. Java punya checked exception, C# tidak.
+- **Kotlin:** juga bertipe statis, tetapi terhubung dengan ekosistem Java.
+- **Go:** dikompilasi langsung menjadi kode mesin. Kesalahan dikembalikan sebagai nilai, bukan exception.
+
+## Sumber resmi
+
+- [Ikhtisar C#](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/overview)
+- [Yang bisa dibuat dengan C#](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/what-you-can-build)
+- [Tutorial pemula](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/)
+- [C# untuk developer Java](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tips-for-java-developers)
+- [C# untuk developer Python](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tips-for-python-developers)
+- [Riwayat versi C#](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history)
+- [Versi bahasa dan versi .NET](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning)
+- [Spesifikasi C#: pengantar](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction)
+- [Pengantar LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries)
+- [Peringatan `null`](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types)
+- [Pengantar .NET](https://learn.microsoft.com/en-us/dotnet/core/introduction)
+- [Aplikasi satu berkas](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps)
+- [Cara publish aplikasi .NET](https://learn.microsoft.com/en-us/dotnet/core/deploying/)
+- [Proses eksekusi di .NET](https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process)
+- [Dasar garbage collection](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals)
+- [Ikhtisar WPF](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/)
+- [Unity: kompilator C#](https://docs.unity.com/en-us/engine/current/manual/programming-environment/overview-of-dot-net-in-unity/csharp-compiler)
+- [Tanya jawab Kotlin](https://kotlinlang.org/docs/faq.html)
+- [Tanya jawab Go](https://go.dev/doc/faq)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
