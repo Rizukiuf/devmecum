@@ -1,0 +1,167 @@
+---
+title: Kubernetes
+description: Pengenalan Kubernetes, platform untuk menjalankan dan mengurus banyak kontainer secara otomatis.
+tech: kubernetes
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.38"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://kubernetes.io/docs/concepts/overview/
+  - https://kubernetes.io/docs/concepts/overview/components/
+  - https://kubernetes.io/docs/concepts/architecture/nodes/
+  - https://kubernetes.io/docs/concepts/workloads/pods/
+  - https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  - https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+  - https://kubernetes.io/docs/concepts/services-networking/service/
+  - https://kubernetes.io/docs/concepts/configuration/secret/
+  - https://kubernetes.io/docs/tasks/tools/
+  - https://kubernetes.io/docs/setup/production-environment/
+  - https://kubernetes.io/docs/tutorials/hello-minikube/
+  - https://kubernetes.io/releases/
+  - https://minikube.sigs.k8s.io/docs/start/
+  - https://www.cncf.io/projects/kubernetes/
+  - https://www.cncf.io/case-studies/ly-corporation-2/
+  - https://docs.docker.com/engine/swarm/
+  - https://docs.docker.com/compose/intro/features-uses/
+  - https://developer.hashicorp.com/nomad/docs/what-is-nomad
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: false
+tags: [kontainer, cluster, orkestrasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mengurus satu kontainer itu gampang. Kalau jumlahnya puluhan dan tersebar di banyak server, siapa yang menyalakan ulang saat ada yang mati? Kubernetes mengurusnya: kamu menulis keadaan yang diinginkan, lalu Kubernetes terus menjaganya.
+
+Namanya sering disingkat K8s, karena ada delapan huruf di antara K dan s.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyalakan ulang atau mengganti kontainer yang gagal.
+- Menambah atau mengurangi jumlah aplikasi yang berjalan sesuai beban.
+- Memperbarui aplikasi secara bertahap, dan mengembalikannya ke versi lama kalau bermasalah.
+
+Contoh pemakainya LY Corporation di Jepang, yang mengelola lebih dari 1.300 cluster.
+
+## Popularitas dan status
+
+- **Pemakaian:** 26,0% responden Stack Overflow 2026 yang menjawab pertanyaan tentang platform cloud dan alat pendukungnya.
+- **Asal:** dibuka sebagai proyek open source oleh Google pada 2014, dan sekarang dinaungi CNCF.
+- **Rilis terbaru:** versi 1.38.0, 16 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Aplikasi yang mati bisa pulih otomatis.
+- Pembaruan dilakukan bertahap, dan bisa dibatalkan.
+- Bisa dipakai untuk banyak jenis aplikasi, termasuk yang menyimpan data.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Komponennya banyak, jadi ada banyak hal yang perlu dipelajari dan dirawat.
+- Database, logging, dan monitoring tidak disediakan bawaan. Kamu memilihnya sendiri.
+- Isi Secret tidak dienkripsi secara bawaan di tempat penyimpanannya. Kamu perlu mengaktifkannya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kontainer dijalankan di banyak server.
+- **Cocok:** beban naik turun, dan kapasitasnya perlu ikut menyesuaikan.
+- **Pilih yang lain:** kalau cukup satu server. Docker Compose bisa dipakai untuk itu.
+- **Pakai layanan terkelola:** kalau tidak mau mengurus cluster sendiri.
+
+## Contoh minimal
+
+Untuk belajar, kamu bisa membuat cluster kecil di komputer sendiri dengan minikube. Pasang dulu Docker, kubectl, dan minikube.
+
+Simpan ini sebagai `web.yaml`. Isinya meminta tiga salinan nginx:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+```
+
+Lalu nyalakan cluster, terapkan filenya, dan lihat hasilnya:
+
+```bash
+minikube start
+kubectl apply -f web.yaml
+kubectl get deployments
+```
+
+Kalau ketiganya sudah siap, kolom `READY` menampilkan `3/3`. Coba ganti `replicas` menjadi 5, lalu jalankan `kubectl apply` lagi. Kubernetes akan menambah dua salinan. Setelah selesai, matikan dengan `minikube stop`.
+
+## Konsep kunci
+
+- **Cluster:** kumpulan mesin yang dikelola Kubernetes.
+- **Node:** satu mesin di dalam cluster, bisa fisik atau virtual.
+- **Control plane:** bagian yang mengatur seluruh cluster.
+- **Pod:** unit terkecil yang dijalankan, berisi satu atau beberapa kontainer.
+- **Deployment:** mengatur jumlah Pod dan cara memperbaruinya.
+- **Service:** alamat tetap untuk mengakses sekumpulan Pod.
+- **Secret:** objek untuk menyimpan data rahasia seperti password.
+- **kubectl:** alat baris perintah untuk mengatur cluster.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Docker](/devops/docker/), karena yang dijalankan Kubernetes adalah kontainer.
+
+Sesudah ini, ikuti tutorial Hello Minikube di situs resminya. Lalu pelajari Service supaya aplikasimu bisa diakses.
+
+## Alternatif
+
+- **Docker Swarm mode:** fitur cluster bawaan Docker Engine, dijalankan lewat perintah Docker.
+- **Nomad:** buatan HashiCorp, berupa satu program. Bisa juga menjalankan aplikasi tanpa kontainer.
+- **Docker Compose:** untuk aplikasi beberapa kontainer di satu server.
+
+## Sumber resmi
+
+- [Pengenalan Kubernetes](https://kubernetes.io/docs/concepts/overview/)
+- [Komponen Kubernetes](https://kubernetes.io/docs/concepts/overview/components/)
+- [Node](https://kubernetes.io/docs/concepts/architecture/nodes/)
+- [Pod](https://kubernetes.io/docs/concepts/workloads/pods/)
+- [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
+- [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)
+- [Memasang kubectl](https://kubernetes.io/docs/tasks/tools/)
+- [Kubernetes di produksi](https://kubernetes.io/docs/setup/production-environment/)
+- [Tutorial Hello Minikube](https://kubernetes.io/docs/tutorials/hello-minikube/)
+- [Daftar rilis](https://kubernetes.io/releases/)
+- [Memulai minikube](https://minikube.sigs.k8s.io/docs/start/)
+- [CNCF: Kubernetes](https://www.cncf.io/projects/kubernetes/)
+- [CNCF: LY Corporation](https://www.cncf.io/case-studies/ly-corporation-2/)
+- [Docker Swarm mode](https://docs.docker.com/engine/swarm/)
+- [Kegunaan Docker Compose](https://docs.docker.com/compose/intro/features-uses/)
+- [Pengenalan Nomad](https://developer.hashicorp.com/nomad/docs/what-is-nomad)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
