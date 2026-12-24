@@ -33,6 +33,7 @@ tags: [serbaguna, scripting, data, otomasi]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 import VersionNote from '@components/VersionNote.astro';
 
@@ -74,7 +75,7 @@ FAQ yang sama menyarankan Python sebagai bahasa pertama. Alasannya, sintaksnya s
 <Fragment slot="kelemahan">
 
 - Di build standar, GIL (global interpreter lock) membuat hanya satu thread yang menjalankan bytecode Python pada satu waktu. Akibatnya, pekerjaan yang berat di CPU tidak bisa dibagi paralel antar-thread.
-- Anotasi tipe tidak ditegakkan saat runtime. Go adalah bahasa statically typed; di Python kamu perlu type checker terpisah.
+- Anotasi tipe tidak ditegakkan saat <Term id="runtime">runtime</Term>. Go adalah bahasa statically typed; di Python kamu perlu type checker terpisah.
 - Python dijalankan lewat interpreter, sedangkan Go dikompilasi ke kode mesin native. Soal kecepatan, ukur sendiri dengan benchmark untuk beban kerjamu.
 - Antarversi ada API yang dihapus. Python 3.15 menghapus, misalnya, `glob.glob0()`, `glob.glob1()`, dan modul `sre_*`, jadi kode lama mungkin perlu diperbarui.
 - Dukungan per seri terbatas: 3.15 didukung sampai Oktober 2031, dan 3.10 sudah berakhir. Proyek jangka panjang perlu rencana pindah versi.

@@ -25,6 +25,7 @@ tags: [paradigma, fungsional, berorientasi-objek, logika]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 
 ## Sekilas
@@ -64,7 +65,7 @@ Tiap gaya punya untung dan ruginya sendiri.
 <Fragment slot="kelemahan">
 
 - **Imperatif:** untuk tampilan yang rumit, mengubah antarmuka langkah demi langkah makin sulit dikelola.
-- **Berorientasi objek:** inheritance bisa membagikan lebih banyak kode daripada yang perlu dan membuat rancangan kurang luwes.
+- **Berorientasi objek:** <Term id="inheritance">inheritance</Term> bisa membagikan lebih banyak kode daripada yang perlu dan membuat rancangan kurang luwes.
 - **Fungsional:** program tetap harus membaca dan menulis ke dunia luar, jadi tidak semuanya bisa berupa pure function. Rekursi yang dalam juga bisa mentok; Python membatasi kedalamannya.
 
 </Fragment>

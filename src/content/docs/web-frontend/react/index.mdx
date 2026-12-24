@@ -42,6 +42,7 @@ tags: [ui, komponen, javascript, frontend]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 import VersionNote from '@components/VersionNote.astro';
 
@@ -72,8 +73,8 @@ React awalnya dikembangkan di Meta. Sejak Februari 2026 pemiliknya adalah React 
 <ProsCons>
 <Fragment slot="keunggulan">
 
-- Deklaratif: kamu menulis seperti apa tampilannya untuk setiap keadaan, bukan langkah demi langkah cara mengubah halaman.
-- DOM hanya diubah di bagian yang hasilnya berbeda. Teks yang sedang diketik di sebuah `<input>` tidak hilang saat komponen di sekitarnya dirender ulang.
+- <Term id="deklaratif">Deklaratif</Term>: kamu menulis seperti apa tampilannya untuk setiap keadaan, bukan langkah demi langkah cara mengubah halaman.
+- <Term id="dom">DOM</Term> hanya diubah di bagian yang hasilnya berbeda. Teks yang sedang diketik di sebuah `<input>` tidak hilang saat komponen di sekitarnya dirender ulang.
 - Bisa diadopsi bertahap di situs yang sudah berjalan.
 - Sebisa mungkin, perubahan yang merusak kode lama didahului peringatan di mode development, dan perbaikan keamanan juga diberikan ke versi mayor lama yang terdampak.
 

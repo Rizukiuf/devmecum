@@ -7,3 +7,1120 @@
   tech: [uji-komponen, uji-terdaftar]
   translations:
     en: { term: Term Test, description: A term for testing how the glossary looks. }
+
+- id: agentic-loop
+  term: Agentic loop
+  description: Putaran model meminta tool, membaca hasilnya, lalu menentukan langkah berikutnya sampai tugas selesai.
+  tech: [ai-agents]
+  translations:
+    en:
+      description: The cycle where a model asks for a tool, reads the result, and picks the next step until the task is done.
+
+- id: agile
+  term: Agile
+  description: Pendekatan pengembangan yang mengutamakan tanggap terhadap perubahan daripada mengikuti rencana.
+  tech: [sdlc]
+  translations:
+    en:
+      description: A development approach that values responding to change over following a plan.
+
+- id: alamat-ip
+  term: Alamat IP
+  description: Alamat yang dipakai untuk mengirim paket ke sebuah host di jaringan.
+  tech: [computer-networks, tcp-ip]
+  translations:
+    en:
+      term: IP address
+      description: The address used to send packets to a host on a network.
+
+- id: array
+  term: Array
+  description: Deretan nilai yang disimpan berurutan. Di JSON ditulis di dalam kurung siku.
+  tech: [json, numpy]
+  translations:
+    en:
+      description: An ordered list of values. In JSON it is written inside square brackets.
+
+- id: artifact
+  term: Artifact
+  description: Hasil sebuah job di pipeline yang disimpan untuk dipakai tahap berikutnya.
+  tech: [ci-cd]
+  translations:
+    en:
+      description: The output of a pipeline job, kept for later stages.
+
+- id: backpropagation
+  term: Backpropagation
+  description: Cara menentukan bobot mana yang perlu dinaikkan atau diturunkan supaya loss mengecil.
+  tech: [deep-learning-fundamentals]
+  translations:
+    en:
+      description: The method for working out which weights to raise or lower so that the loss shrinks.
+
+- id: blocking
+  term: Blocking
+  description: Operasi yang membuat program berhenti menunggu sampai selesai, sebelum mengerjakan hal lain.
+  tech: [nodejs]
+  translations:
+    en:
+      description: An operation that makes a program stop and wait until it finishes before doing anything else.
+
+- id: branch
+  term: Branch
+  description: Jalur pengembangan terpisah di Git, sehingga perubahan bisa dikerjakan tanpa menyentuh cabang utama.
+  tech: [git]
+  translations:
+    en:
+      description: A separate line of development in Git, so changes can be made without touching the main branch.
+
+- id: bytecode
+  term: Bytecode
+  description: Hasil kompilasi yang dijalankan oleh mesin virtual, bukan langsung oleh CPU. Contohnya berkas .class milik Java.
+  tech: [java, python]
+  translations:
+    en:
+      description: Compiled output that a virtual machine runs instead of the CPU itself. Java's .class files are one example.
+
+- id: cache
+  term: Cache
+  description: Tempat simpan sementara untuk data yang sering dipakai, supaya bisa diambil lebih cepat. Ada di CPU, browser, sampai server.
+  tech: [how-computers-work, http]
+  translations:
+    en:
+      description: Temporary storage for data that is used often, so it can be fetched faster. Found in CPUs, browsers, and servers.
+
+- id: callback
+  term: Callback
+  description: Fungsi yang dipanggil setelah sebuah operasi selesai.
+  tech: [nodejs, javascript]
+  translations:
+    en:
+      description: A function that is called once an operation has finished.
+
+- id: chain-of-thought
+  term: Chain-of-thought
+  description: Teknik prompt yang mengajak model menulis langkah berpikirnya sebelum menjawab.
+  tech: [prompt-engineering]
+  translations:
+    en:
+      description: A prompting technique that asks the model to write out its reasoning before answering.
+
+- id: class
+  term: Class
+  description: Cetakan untuk membuat objek, berisi data dan method yang dimiliki objek itu.
+  tech: [oop, java, csharp]
+  translations:
+    en:
+      description: A template for creating objects, holding the data and methods those objects have.
+
+- id: closure
+  term: Closure
+  description: Fungsi yang tetap bisa memakai variabel dari tempat ia dibuat.
+  tech: [javascript]
+  translations:
+    en:
+      description: A function that can still use the variables from the place where it was created.
+
+- id: cluster
+  term: Cluster
+  description: Kumpulan mesin yang dikelola sebagai satu kesatuan.
+  tech: [kubernetes]
+  translations:
+    en:
+      description: A group of machines managed as one unit.
+
+- id: commit
+  term: Commit
+  description: Satu titik dalam riwayat Git, berisi potret keadaan proyek saat itu.
+  tech: [git]
+  translations:
+    en:
+      description: One point in a Git history, holding a snapshot of the project at that moment.
+
+- id: component
+  term: Component
+  description: Potongan tampilan yang bisa dipakai ulang. Di React wujudnya fungsi yang mengembalikan tampilan.
+  tech: [react]
+  translations:
+    en:
+      description: A reusable piece of the interface. In React it is a function that returns what to show.
+
+- id: constructor
+  term: Constructor
+  description: Kode yang menyiapkan objek baru saat objek itu dibuat.
+  tech: [oop]
+  translations:
+    en:
+      description: Code that sets up a new object when it is created.
+
+- id: container
+  term: Container (kontainer)
+  description: Proses terisolasi yang dijalankan dari sebuah image, lengkap dengan semua yang dibutuhkan aplikasinya.
+  tech: [docker, kubernetes]
+  translations:
+    en:
+      term: Container
+      description: An isolated process started from an image, with everything its app needs.
+
+- id: context-switch
+  term: Context switch
+  description: Saat sistem operasi menyimpan keadaan satu thread, lalu memulihkan keadaan thread lain.
+  tech: [operating-systems]
+  translations:
+    en:
+      description: When the operating system saves the state of one thread and restores the state of another.
+
+- id: context-window
+  term: Context window
+  description: Ruang kerja sebuah LLM, diukur dalam token. Isinya percakapan dan jawaban yang sedang ditulis.
+  tech: [how-llms-work]
+  translations:
+    en:
+      description: An LLM's working space, measured in tokens. It holds the conversation and the answer being written.
+
+- id: cookie
+  term: Cookie
+  description: Data kecil yang dititipkan server ke klien, lalu dikirim balik di request berikutnya.
+  tech: [http]
+  translations:
+    en:
+      description: A small piece of data the server hands to the client, which sends it back with later requests.
+
+- id: cpu
+  term: CPU
+  description: Bagian komputer yang menjalankan instruksi program.
+  tech: [how-computers-work]
+  translations:
+    en:
+      description: The part of a computer that runs program instructions.
+
+- id: daemon
+  term: Daemon
+  description: Proses yang berjalan di latar belakang untuk mengurus sesuatu, misalnya mengelola kontainer Docker.
+  tech: [docker]
+  translations:
+    en:
+      description: A process that runs in the background to look after something, such as managing Docker containers.
+
+- id: deadlock
+  term: Deadlock
+  description: Keadaan saat beberapa thread saling menunggu sehingga tidak ada yang bisa lanjut.
+  tech: [operating-systems]
+  translations:
+    en:
+      description: When several threads wait on each other, so none of them can continue.
+
+- id: defense-in-depth
+  term: Defense in depth
+  description: Memasang beberapa lapis pengaman, tidak bergantung pada satu saja.
+  tech: [information-security-fundamentals]
+  translations:
+    en:
+      description: Using several layers of protection instead of relying on just one.
+
+- id: deklaratif
+  term: Deklaratif
+  description: Gaya menulis yang menyebut hasil yang diinginkan, bukan langkah-langkahnya.
+  tech: [programming-paradigms, infrastructure-as-code, sql]
+  translations:
+    en:
+      term: Declarative
+      description: A style where you state the result you want, not the steps to get there.
+
+- id: dependensi
+  term: Dependensi
+  description: Paket pihak ketiga yang dipakai sebuah proyek.
+  tech: [package-manager]
+  translations:
+    en:
+      term: Dependency
+      description: A third-party package that a project uses.
+
+- id: dns
+  term: DNS
+  description: Sistem nama terdistribusi, antara lain untuk mencari alamat IP dari nama seperti example.com.
+  tech: [computer-networks]
+  translations:
+    en:
+      description: A distributed naming system, used among other things to find the IP address behind a name like example.com.
+
+- id: dom
+  term: DOM
+  description: Pohon berisi elemen dan teks yang dibuat browser dari HTML. JavaScript memakainya untuk membaca dan mengubah halaman.
+  tech: [web-api-dom, html, javascript]
+  translations:
+    en:
+      description: The tree of elements and text a browser builds from HTML. JavaScript uses it to read and change the page.
+
+- id: drift
+  term: Drift
+  description: Keadaan infrastruktur yang asli sudah berbeda dari yang tertulis di kode.
+  tech: [infrastructure-as-code]
+  translations:
+    en:
+      description: When real infrastructure no longer matches what the code says.
+
+- id: elasticity
+  term: Elasticity
+  description: Kemampuan menambah dan mengurangi kapasitas mengikuti permintaan.
+  tech: [cloud-concepts]
+  translations:
+    en:
+      description: The ability to add and remove capacity as demand changes.
+
+- id: embedding
+  term: Embedding
+  description: Deretan angka yang mewakili sebuah token atau teks, sehingga bisa dihitung oleh model.
+  tech: [transformer-architecture]
+  translations:
+    en:
+      description: A list of numbers that stands for a token or a text, so a model can calculate with it.
+
+- id: encoder-decoder
+  term: Encoder dan decoder
+  description: Encoder mengubah masukan menjadi representasi angka, dan decoder menghasilkan keluaran satu per satu.
+  tech: [transformer-architecture]
+  translations:
+    en:
+      term: Encoder and decoder
+      description: The encoder turns the input into a numeric representation, and the decoder produces the output piece by piece.
+
+- id: enkapsulasi
+  term: Enkapsulasi
+  description: Memisahkan isi sebuah objek dari bagian yang boleh dipakai kode lain.
+  tech: [oop, programming-paradigms]
+  translations:
+    en:
+      term: Encapsulation
+      description: Keeping the inside of an object separate from the part other code may use.
+
+- id: epoch
+  term: Epoch
+  description: Satu putaran pelatihan yang memakai seluruh data latih.
+  tech: [deep-learning-fundamentals]
+  translations:
+    en:
+      description: One round of training over the whole training set.
+
+- id: escape
+  term: Escape
+  description: Cara menulis karakter khusus di dalam teks, biasanya dengan awalan garis miring terbalik.
+  tech: [json]
+  translations:
+    en:
+      description: A way to write special characters inside text, usually with a leading backslash.
+
+- id: eval
+  term: Eval
+  description: Tes untuk mengukur mutu keluaran model, misalnya sesudah prompt diubah.
+  tech: [prompt-engineering]
+  translations:
+    en:
+      description: A test that measures the quality of a model's output, for example after a prompt change.
+
+- id: event
+  term: Event
+  description: Tanda bahwa sesuatu terjadi di halaman, misalnya tombol diklik.
+  tech: [web-api-dom]
+  translations:
+    en:
+      description: A signal that something happened on the page, such as a button click.
+
+- id: event-loop
+  term: Event loop
+  description: Mekanisme yang mengerjakan antrean tugas satu per satu, sehingga program tidak diam selagi menunggu berkas atau jaringan.
+  tech: [javascript, nodejs]
+  translations:
+    en:
+      description: The mechanism that works through queued tasks one at a time, so a program is not idle while waiting for files or the network.
+
+- id: feature
+  term: Feature
+  description: Masukan yang dipakai model machine learning untuk menebak, misalnya luas rumah.
+  tech: [machine-learning-fundamentals]
+  translations:
+    en:
+      description: An input a machine learning model uses to make a guess, such as the size of a house.
+
+- id: few-shot
+  term: Few-shot
+  description: Meminta sesuatu ke model sambil memberi beberapa contoh. Tanpa contoh sama sekali disebut zero-shot.
+  tech: [prompt-engineering]
+  translations:
+    en:
+      description: Asking a model for something while giving a few examples. With no examples it is called zero-shot.
+
+- id: fine-tuning
+  term: Fine-tuning
+  description: Melatih lagi model yang sudah jadi dengan data tambahan.
+  tech: [how-llms-work]
+  translations:
+    en:
+      description: Training an existing model further with extra data.
+
+- id: flaky-test
+  term: Flaky test
+  description: Tes yang kadang gagal walaupun tidak ada bug.
+  tech: [testing-pyramid]
+  translations:
+    en:
+      description: A test that sometimes fails even though there is no bug.
+
+- id: foreign-key
+  term: Foreign key
+  description: Kolom yang menunjuk ke baris di tabel lain.
+  tech: [database-fundamentals, sql]
+  translations:
+    en:
+      description: A column that points to a row in another table.
+
+- id: generics
+  term: Generics
+  description: Kode yang bekerja untuk banyak tipe tanpa kehilangan informasi tipenya.
+  tech: [typescript]
+  translations:
+    en:
+      description: Code that works with many types without losing the type information.
+
+- id: gradien
+  term: Gradien
+  description: Kumpulan turunan untuk semua parameter model, yaitu petunjuk ke arah mana parameter digeser saat pelatihan.
+  tech: [math-for-ml, deep-learning-fundamentals]
+  translations:
+    en:
+      term: Gradient
+      description: The derivatives for all of a model's parameters, showing which way to move them during training.
+
+- id: hallucination
+  term: Hallucination
+  description: Jawaban LLM yang meyakinkan tetapi salah.
+  tech: [how-llms-work]
+  translations:
+    en:
+      description: An LLM answer that sounds convincing but is wrong.
+
+- id: header
+  term: Header
+  description: Keterangan tambahan yang dikirim sebelum isi pesan, misalnya jenis isinya.
+  tech: [http]
+  translations:
+    en:
+      description: Extra information sent before the body of a message, such as the type of its content.
+
+- id: host
+  term: Host
+  description: Komputer yang memakai jaringan, misalnya laptop atau server.
+  tech: [computer-networks]
+  translations:
+    en:
+      description: A computer that uses the network, such as a laptop or a server.
+
+- id: hyperparameter
+  term: Hyperparameter
+  description: Pengaturan pelatihan yang ditentukan manusia, bukan dipelajari model. Contohnya batch size.
+  tech: [deep-learning-fundamentals]
+  translations:
+    en:
+      description: A training setting chosen by a person rather than learned by the model. Batch size is one example.
+
+- id: idempotent
+  term: Idempotent
+  description: Dijalankan sekali atau berkali-kali, efeknya tetap sama.
+  tech: [http, rest-api-design, infrastructure-as-code]
+  translations:
+    en:
+      description: Running it once or many times has the same effect.
+
+- id: image
+  term: Image
+  description: Paket berisi semua yang dibutuhkan untuk menjalankan aplikasi. Kontainer dijalankan dari sini.
+  tech: [docker]
+  translations:
+    en:
+      description: A package with everything needed to run an app. Containers are started from it.
+
+- id: imperatif
+  term: Imperatif
+  description: Gaya menulis yang menyebut langkah-langkah yang harus dikerjakan komputer.
+  tech: [programming-paradigms, infrastructure-as-code]
+  translations:
+    en:
+      term: Imperative
+      description: A style where you spell out the steps the computer must take.
+
+- id: index-database
+  term: Index (database)
+  description: Bagian database yang membantu menemukan baris tanpa membaca seluruh tabel, tetapi menambah beban saat data diubah.
+  tech: [database-fundamentals]
+  translations:
+    en:
+      description: A part of a database that helps find rows without reading the whole table, at the cost of extra work when data changes.
+
+- id: inheritance
+  term: Inheritance
+  description: Membuat class baru dari class yang sudah ada. Di CSS, artinya sebagian nilai turun dari elemen induk ke anaknya.
+  tech: [oop, css]
+  translations:
+    en:
+      description: Building a new class from an existing one. In CSS, it means some values pass from a parent element to its children.
+
+- id: instance
+  term: Instance
+  description: Objek yang dibuat dari sebuah class.
+  tech: [oop]
+  translations:
+    en:
+      description: An object created from a class.
+
+- id: interpreter
+  term: Interpreter
+  description: Program yang membaca lalu menjalankan kode.
+  tech: [python]
+  translations:
+    en:
+      description: A program that reads code and runs it.
+
+- id: jit
+  term: JIT
+  description: Mengubah kode menjadi kode mesin saat program sedang berjalan.
+  tech: [csharp, dotnet]
+  translations:
+    en:
+      description: Turning code into machine code while the program is running.
+
+- id: join
+  term: Join
+  description: Kueri yang menggabungkan baris dari beberapa tabel.
+  tech: [sql, database-fundamentals]
+  translations:
+    en:
+      description: A query that combines rows from several tables.
+
+- id: kernel
+  term: Kernel
+  description: Bagian inti sistem operasi. Program meminta layanannya lewat system call.
+  tech: [operating-systems, linux]
+  translations:
+    en:
+      description: The core of an operating system. Programs ask for its services through system calls.
+
+- id: kode-status
+  term: Kode status
+  description: Hasil sebuah request HTTP dalam tiga angka. 2xx berhasil, 4xx ada yang salah di sisi klien, 5xx ada yang salah di server.
+  tech: [http, rest-api-design]
+  translations:
+    en:
+      term: Status code
+      description: The result of an HTTP request in three digits. 2xx means success, 4xx a problem on the client side, 5xx a problem on the server.
+
+- id: label
+  term: Label
+  description: Jawaban yang ingin ditebak model machine learning, misalnya harga rumah.
+  tech: [machine-learning-fundamentals]
+  translations:
+    en:
+      description: The answer a machine learning model tries to guess, such as the price of a house.
+
+- id: learning-rate
+  term: Learning rate
+  description: Besar langkah setiap kali parameter model digeser saat pelatihan.
+  tech: [math-for-ml]
+  translations:
+    en:
+      description: The size of the step each time a model's parameters are moved during training.
+
+- id: least-privilege
+  term: Least privilege
+  description: Hak akses diberikan sebatas yang diperlukan untuk tugasnya.
+  tech: [information-security-fundamentals]
+  translations:
+    en:
+      description: Giving only the access needed for the task.
+
+- id: lockfile
+  term: Lockfile
+  description: Berkas berisi versi persis dari semua paket yang terpasang, misalnya package-lock.json.
+  tech: [package-manager]
+  translations:
+    en:
+      description: A file with the exact versions of every installed package, such as package-lock.json.
+
+- id: loss
+  term: Loss
+  description: Ukuran seberapa jauh tebakan model dari jawaban yang benar.
+  tech: [machine-learning-fundamentals, deep-learning-fundamentals, math-for-ml]
+  translations:
+    en:
+      description: A measure of how far a model's guess is from the right answer.
+
+- id: lts
+  term: LTS
+  description: Rilis dengan masa dukungan yang lebih panjang daripada rilis biasa.
+  tech: [nodejs, dotnet]
+  translations:
+    en:
+      description: A release that is supported for longer than a regular one.
+
+- id: manifest
+  term: Manifest
+  description: Berkas berisi daftar paket yang diminta sebuah proyek, misalnya package.json.
+  tech: [package-manager, nodejs]
+  translations:
+    en:
+      description: A file listing the packages a project asks for, such as package.json.
+
+- id: matriks
+  term: Matriks
+  description: Angka yang disusun dalam baris dan kolom.
+  tech: [math-for-ml]
+  translations:
+    en:
+      term: Matrix
+      description: Numbers arranged in rows and columns.
+
+- id: mcp
+  term: MCP
+  description: Standar terbuka untuk menghubungkan aplikasi AI ke data dan tool.
+  tech: [ai-agents]
+  translations:
+    en:
+      description: An open standard for connecting AI apps to data and tools.
+
+- id: media-query
+  term: Media query
+  description: Aturan CSS yang hanya berlaku pada kondisi tertentu, misalnya lebar layar.
+  tech: [css]
+  translations:
+    en:
+      description: A CSS rule that only applies under certain conditions, such as a given screen width.
+
+- id: merge
+  term: Merge
+  description: Menggabungkan perubahan dari satu cabang Git ke cabang yang sedang aktif.
+  tech: [git]
+  translations:
+    en:
+      description: Bringing the changes from one Git branch into the active one.
+
+- id: method
+  term: Method
+  description: Fungsi milik sebuah class atau objek. Di HTTP, method adalah maksud dari request, misalnya GET atau POST.
+  tech: [oop, http]
+  translations:
+    en:
+      description: A function that belongs to a class or object. In HTTP, the method is the purpose of a request, such as GET or POST.
+
+- id: multi-tenant
+  term: Multi-tenant
+  description: Satu infrastruktur yang dipakai bersama oleh banyak pelanggan.
+  tech: [cloud-concepts]
+  translations:
+    en:
+      description: One infrastructure shared by many customers.
+
+- id: nat
+  term: NAT
+  description: Penerjemahan alamat IP privat ke alamat publik.
+  tech: [computer-networks]
+  translations:
+    en:
+      description: Translating private IP addresses to a public one.
+
+- id: node
+  term: Node
+  description: "Satu titik di dalam struktur yang lebih besar: elemen atau teks di pohon DOM, atau satu mesin di cluster Kubernetes."
+  tech: [web-api-dom, kubernetes]
+  translations:
+    en:
+      description: "A single point in a larger structure: an element or text in the DOM tree, or one machine in a Kubernetes cluster."
+
+- id: normalisasi
+  term: Normalisasi
+  description: Menata tabel database menurut aturan tertentu supaya data ganda berkurang.
+  tech: [database-fundamentals]
+  translations:
+    en:
+      term: Normalization
+      description: Arranging database tables by certain rules to cut down on duplicated data.
+
+- id: "null"
+  term: "NULL"
+  description: Tanda di SQL bahwa sebuah nilai tidak diketahui. Memeriksanya dengan IS NULL, bukan tanda sama dengan.
+  tech: [sql]
+  translations:
+    en:
+      description: SQL's marker for an unknown value. Check for it with IS NULL, not an equals sign.
+
+- id: overfitting
+  term: Overfitting
+  description: Model yang pas dengan data latih, tetapi buruk pada data baru.
+  tech: [machine-learning-fundamentals]
+  translations:
+    en:
+      description: When a model fits its training data well but does poorly on new data.
+
+- id: pagination
+  term: Pagination
+  description: Membagi hasil yang banyak menjadi beberapa halaman.
+  tech: [rest-api-design]
+  translations:
+    en:
+      description: Splitting a long list of results into pages.
+
+- id: paket
+  term: Paket (perangkat lunak)
+  description: Perangkat lunak yang dikemas supaya bisa dipasang oleh package manager.
+  tech: [package-manager]
+  translations:
+    en:
+      term: Package
+      description: Software bundled so that a package manager can install it.
+
+- id: paket-jaringan
+  term: Paket (jaringan)
+  description: Potongan data yang dikirim lewat jaringan, terdiri dari header dan isi.
+  tech: [computer-networks, tcp-ip]
+  translations:
+    en:
+      term: Packet
+      description: A chunk of data sent over a network, made of a header and a body.
+
+- id: path
+  term: PATH
+  description: Daftar folder tempat shell mencari program.
+  tech: [terminal-and-shell]
+  translations:
+    en:
+      description: The list of folders where the shell looks for programs.
+
+- id: pipeline
+  term: Pipeline
+  description: Di CI/CD, rangkaian langkah otomatis dari kode sampai ke pengguna. Di terminal, perintah-perintah yang disambung supaya keluaran yang satu menjadi masukan berikutnya.
+  tech: [ci-cd, terminal-and-shell]
+  translations:
+    en:
+      description: In CI/CD, the automated steps from code to users. In a terminal, commands joined so that the output of one feeds the next.
+
+- id: pod
+  term: Pod
+  description: Unit terkecil yang dijalankan Kubernetes, berisi satu atau beberapa kontainer.
+  tech: [kubernetes]
+  translations:
+    en:
+      description: The smallest unit Kubernetes runs, holding one or more containers.
+
+- id: polimorfisme
+  term: Polimorfisme
+  description: Satu nama method, dengan perilaku berbeda di tiap class.
+  tech: [oop]
+  translations:
+    en:
+      term: Polymorphism
+      description: One method name with different behavior in each class.
+
+- id: port
+  term: Port
+  description: Nomor untuk membedakan layanan di satu host, misalnya 443 untuk HTTPS.
+  tech: [computer-networks, tcp-ip]
+  translations:
+    en:
+      description: A number that tells apart the services on one host, such as 443 for HTTPS.
+
+- id: primary-key
+  term: Primary key
+  description: Penanda unik tiap baris di sebuah tabel, dan tidak boleh kosong.
+  tech: [database-fundamentals]
+  translations:
+    en:
+      description: The unique marker for each row in a table. It cannot be empty.
+
+- id: promise
+  term: Promise
+  description: Objek JavaScript untuk menangani hasil yang datangnya belakangan, misalnya data dari server.
+  tech: [javascript]
+  translations:
+    en:
+      description: A JavaScript object for handling a result that arrives later, such as data from a server.
+
+- id: prompt
+  term: Prompt
+  description: Masukan yang diberikan ke model AI.
+  tech: [prompt-engineering, how-llms-work]
+  translations:
+    en:
+      description: The input given to an AI model.
+
+- id: prompt-injection
+  term: Prompt injection
+  description: Masukan yang membuat model menyimpang dari instruksi yang seharusnya diikuti.
+  tech: [prompt-engineering]
+  translations:
+    en:
+      description: Input that makes a model stray from the instructions it should follow.
+
+- id: props
+  term: Props
+  description: Data yang diberikan komponen induk ke komponen anaknya.
+  tech: [react]
+  translations:
+    en:
+      description: Data a parent component passes to its child component.
+
+- id: pure-function
+  term: Pure function
+  description: Fungsi yang hasilnya hanya ditentukan masukannya.
+  tech: [programming-paradigms]
+  translations:
+    en:
+      description: A function whose result depends only on its input.
+
+- id: race-condition
+  term: Race condition
+  description: Masalah saat hasil program bergantung pada urutan kerja beberapa thread yang memakai data bersama.
+  tech: [operating-systems]
+  translations:
+    en:
+      description: A problem where a program's result depends on the order in which threads touch shared data.
+
+- id: rag
+  term: RAG
+  description: Mengambil dokumen yang relevan, lalu memasukkannya ke konteks sebelum LLM menjawab.
+  tech: [how-llms-work]
+  translations:
+    en:
+      description: Fetching relevant documents and adding them to the context before an LLM answers.
+
+- id: ram
+  term: RAM
+  description: Tempat data yang sedang dipakai program. Isinya hilang saat komputer dimatikan.
+  tech: [how-computers-work]
+  translations:
+    en:
+      description: Where programs keep the data they are using. Its contents are lost when the computer is turned off.
+
+- id: redirection
+  term: Redirection
+  description: Mengarahkan keluaran perintah ke berkas, atau mengambil masukannya dari berkas.
+  tech: [terminal-and-shell]
+  translations:
+    en:
+      description: Sending a command's output to a file, or taking its input from one.
+
+- id: region
+  term: Region
+  description: Wilayah geografis tempat layanan cloud berjalan.
+  tech: [cloud-concepts]
+  translations:
+    en:
+      description: A geographic area where cloud services run.
+
+- id: registri
+  term: Registri (registry)
+  description: Tempat paket atau image diterbitkan dan diambil, misalnya registri npm, PyPI, dan Docker Hub.
+  tech: [package-manager, docker]
+  translations:
+    en:
+      term: Registry
+      description: Where packages or images are published and downloaded, such as the npm registry, PyPI, and Docker Hub.
+
+- id: repository
+  term: Repository
+  description: Tempat Git menyimpan proyek beserta seluruh riwayatnya.
+  tech: [git]
+  translations:
+    en:
+      description: Where Git keeps a project along with its whole history.
+
+- id: resource
+  term: Resource
+  description: Benda yang diberi alamat dan menjadi sasaran request, misalnya halaman, gambar, atau data pesanan.
+  tech: [http, rest-api-design]
+  translations:
+    en:
+      description: Something that has an address and is the target of a request, such as a page, an image, or an order.
+
+- id: root
+  term: root
+  description: Pengguna Linux dengan hak penuh atas sistem.
+  tech: [linux]
+  translations:
+    en:
+      description: The Linux user with full rights over the system.
+
+- id: router
+  term: Router
+  description: Perangkat yang meneruskan paket ke jaringan lain.
+  tech: [computer-networks]
+  translations:
+    en:
+      description: A device that forwards packets to other networks.
+
+- id: runtime
+  term: Runtime
+  description: Lingkungan yang menjalankan kode, misalnya Node.js untuk JavaScript. Kata ini juga dipakai untuk masa saat program sedang berjalan.
+  tech: [nodejs, dotnet]
+  translations:
+    en:
+      description: The environment that runs code, such as Node.js for JavaScript. The word also means the time while a program is running.
+
+- id: scrum
+  term: Scrum
+  description: Kerangka kerja ringan dengan putaran kerja bernama Sprint, paling lama satu bulan.
+  tech: [sdlc]
+  translations:
+    en:
+      description: A lightweight framework with work cycles called Sprints, each at most one month long.
+
+- id: selector
+  term: Selector
+  description: Bagian CSS yang memilih elemen mana yang diberi gaya.
+  tech: [css, web-api-dom]
+  translations:
+    en:
+      description: The part of CSS that picks which elements get styled.
+
+- id: self-attention
+  term: Self-attention
+  description: Cara tiap token menentukan token lain mana yang perlu diperhatikan.
+  tech: [transformer-architecture]
+  translations:
+    en:
+      description: How each token works out which other tokens to pay attention to.
+
+- id: semantic-versioning
+  term: Semantic versioning
+  description: Pola versi MAJOR.MINOR.PATCH. Angka pertama naik kalau ada perubahan yang tidak kompatibel.
+  tech: [package-manager]
+  translations:
+    en:
+      description: The MAJOR.MINOR.PATCH version pattern. The first number goes up when a change is not compatible.
+
+- id: serialization
+  term: Serialization
+  description: Mengubah data di program menjadi bentuk yang bisa dikirim, misalnya teks JSON. Kebalikannya disebut deserialization.
+  tech: [json]
+  translations:
+    en:
+      description: Turning a program's data into a form that can be sent, such as JSON text. The reverse is called deserialization.
+
+- id: shared-responsibility
+  term: Shared responsibility
+  description: Pembagian tugas keamanan antara pelanggan dan penyedia cloud.
+  tech: [cloud-concepts]
+  translations:
+    en:
+      description: How security duties are split between the customer and the cloud provider.
+
+- id: side-effect
+  term: Side effect
+  description: Akibat sebuah fungsi selain nilai yang dikembalikannya, misalnya mencetak ke layar.
+  tech: [programming-paradigms]
+  translations:
+    en:
+      description: Anything a function does besides returning a value, such as printing to the screen.
+
+- id: slo
+  term: SLI dan SLO
+  description: SLI adalah ukuran mutu layanan, misalnya waktu respons. SLO adalah target untuk ukuran itu.
+  tech: [observability]
+  translations:
+    en:
+      term: SLI and SLO
+      description: An SLI is a measure of service quality, such as response time. An SLO is the target for it.
+
+- id: socket
+  term: Socket
+  description: Ujung sebuah koneksi jaringan, yaitu pasangan alamat IP dan port.
+  tech: [tcp-ip]
+  translations:
+    en:
+      description: "One end of a network connection: an IP address paired with a port."
+
+- id: state
+  term: State
+  description: Data yang diingat program dan bisa berubah selama berjalan.
+  tech: [programming-paradigms, react, infrastructure-as-code]
+  translations:
+    en:
+      description: Data a program remembers and can change while it runs.
+
+- id: stateless
+  term: Stateless
+  description: Server memahami setiap request tanpa bergantung pada request sebelumnya.
+  tech: [http, rest-api-design]
+  translations:
+    en:
+      description: The server understands each request without relying on earlier ones.
+
+- id: stdin-stdout
+  term: stdin, stdout, stderr
+  description: Tiga aliran bawaan sebuah program, yaitu untuk masukan, keluaran, dan pesan galat.
+  tech: [terminal-and-shell]
+  translations:
+    en:
+      description: A program's three standard streams, for input, output, and error messages.
+
+- id: supervised-learning
+  term: Supervised learning
+  description: Melatih model dengan data yang sudah punya label.
+  tech: [machine-learning-fundamentals]
+  translations:
+    en:
+      description: Training a model on data that already has labels.
+
+- id: system-call
+  term: System call
+  description: Pintu masuk program ke kernel, misalnya untuk membuka berkas.
+  tech: [operating-systems]
+  translations:
+    en:
+      description: A program's way into the kernel, for example to open a file.
+
+- id: system-prompt
+  term: System prompt
+  description: Instruksi untuk model dari pembuat aplikasi, terpisah dari pesan pengguna.
+  tech: [prompt-engineering]
+  translations:
+    en:
+      description: Instructions to the model from the app's maker, kept apart from the user's messages.
+
+- id: telemetry
+  term: Telemetry
+  description: Data yang dikeluarkan sistem tentang dirinya sendiri, seperti log, metrik, dan trace.
+  tech: [observability]
+  translations:
+    en:
+      description: Data a system gives out about itself, such as logs, metrics, and traces.
+
+- id: temperature
+  term: Temperature
+  description: Pengatur keacakan saat LLM memilih token berikutnya.
+  tech: [how-llms-work]
+  translations:
+    en:
+      description: The setting for how random an LLM is when it picks the next token.
+
+- id: tensor
+  term: Tensor
+  description: Susunan angka yang jumlah dimensinya bisa lebih dari dua.
+  tech: [math-for-ml]
+  translations:
+    en:
+      description: An arrangement of numbers that can have more than two dimensions.
+
+- id: test-double
+  term: Test double
+  description: Pengganti objek asli saat tes. Contohnya stub dan mock.
+  tech: [testing-pyramid]
+  translations:
+    en:
+      description: A stand-in for a real object during a test. Stubs and mocks are examples.
+
+- id: thread
+  term: Thread
+  description: Satuan kerja di dalam proses yang diberi waktu CPU. Thread dalam satu proses berbagi memori.
+  tech: [operating-systems]
+  translations:
+    en:
+      description: A unit of work inside a process that gets CPU time. Threads in one process share memory.
+
+- id: token
+  term: Token
+  description: Satuan teks yang diolah model bahasa, bisa berupa kata atau potongan kata.
+  tech: [how-llms-work, transformer-architecture]
+  translations:
+    en:
+      description: The unit of text a language model works with, either a word or part of one.
+
+- id: tool-ai
+  term: Tool (AI)
+  description: Fungsi yang boleh diminta model untuk dijalankan aplikasi, misalnya mengecek stok.
+  tech: [ai-agents]
+  translations:
+    en:
+      description: A function the model may ask the app to run, such as checking stock.
+
+- id: trace
+  term: Trace dan span
+  description: Trace adalah perjalanan satu permintaan melewati beberapa service. Tiap langkahnya disebut span, lengkap dengan nama dan waktunya.
+  tech: [observability]
+  translations:
+    en:
+      term: Trace and span
+      description: A trace is the journey of one request across several services. Each step is a span, with its own name and timing.
+
+- id: transaksi
+  term: Transaksi
+  description: Sekumpulan perubahan di database yang berhasil semua atau batal semua.
+  tech: [database-fundamentals, sql, sqlite]
+  translations:
+    en:
+      term: Transaction
+      description: A set of database changes that all succeed or are all undone.
+
+- id: trunk-based-development
+  term: Trunk-based development
+  description: Kebiasaan menggabungkan perubahan kecil ke cabang utama minimal sekali sehari.
+  tech: [ci-cd]
+  translations:
+    en:
+      description: The habit of merging small changes into the main branch at least once a day.
+
+- id: type-inference
+  term: Type inference
+  description: Tipe yang ditebak kompilator dari nilainya, tanpa ditulis sendiri.
+  tech: [typescript]
+  translations:
+    en:
+      description: A type the compiler works out from the value, without you writing it.
+
+- id: vektor
+  term: Vektor
+  description: Deretan angka, misalnya tinggi dan berat satu orang.
+  tech: [math-for-ml]
+  translations:
+    en:
+      term: Vector
+      description: A list of numbers, such as one person's height and weight.
+
+- id: virtual-environment
+  term: Virtual environment
+  description: Folder berisi interpreter dan paket Python yang terpisah untuk satu proyek.
+  tech: [python]
+  translations:
+    en:
+      description: A folder with its own Python interpreter and packages for a single project.
+
+- id: virtual-memory
+  term: Virtual memory
+  description: Alamat memori yang dilihat program, yang kemudian diterjemahkan ke alamat fisik.
+  tech: [operating-systems, how-computers-work]
+  translations:
+    en:
+      description: The memory addresses a program sees, which are then translated to physical ones.
+
+- id: volume
+  term: Volume
+  description: Penyimpanan yang tetap ada walaupun kontainernya dihapus.
+  tech: [docker]
+  translations:
+    en:
+      description: Storage that stays around even when its container is removed.
+
+- id: vulnerability
+  term: Vulnerability (kerentanan)
+  description: Kelemahan sistem yang bisa dimanfaatkan ancaman.
+  tech: [information-security-fundamentals]
+  translations:
+    en:
+      term: Vulnerability
+      description: A weakness in a system that a threat can make use of.
+
+- id: weight-bias
+  term: Weight dan bias
+  description: Angka di dalam jaringan saraf yang disesuaikan selama pelatihan.
+  tech: [deep-learning-fundamentals]
+  translations:
+    en:
+      term: Weight and bias
+      description: The numbers inside a neural network that are adjusted during training.

@@ -28,6 +28,7 @@ tags: [pemodelan-data, relasional, normalisasi]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 
 ## Sekilas
@@ -78,7 +79,7 @@ Yang dibahas di sini adalah tabel relasional yang dinormalisasi.
 
 - **Cocok:** transaksi yang melibatkan beberapa tabel, misalnya pesanan dan stok.
 - **Pertimbangkan document database:** kalau bentuk datanya terus berubah.
-- **Pertimbangkan key-value:** kalau data selalu dicari lewat kuncinya, misalnya cache.
+- **Pertimbangkan key-value:** kalau data selalu dicari lewat kuncinya, misalnya <Term id="cache">cache</Term>.
 - **Pertimbangkan graph database:** kalau yang ditelusuri adalah hubungan berlapis-lapis.
 
 Tidak perlu langsung memakai banyak jenis database. Satu saja cukup selama kebutuhanmu terpenuhi.
