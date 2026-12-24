@@ -1,0 +1,194 @@
+---
+title: pandas
+description: Pengenalan pandas, pustaka Python untuk membaca, membersihkan, dan meringkas data berbentuk tabel.
+tech: pandas
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.1"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://pandas.pydata.org/docs/getting_started/overview.html
+  - https://pandas.pydata.org/docs/getting_started/index.html
+  - https://pandas.pydata.org/docs/getting_started/install.html
+  - https://pandas.pydata.org/about/
+  - https://pandas.pydata.org/docs/user_guide/10min.html
+  - https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html
+  - https://pandas.pydata.org/docs/user_guide/dsintro.html
+  - https://pandas.pydata.org/docs/user_guide/io.html
+  - https://pandas.pydata.org/docs/user_guide/timeseries.html
+  - https://pandas.pydata.org/docs/user_guide/groupby.html
+  - https://pandas.pydata.org/docs/user_guide/scale.html
+  - https://pandas.pydata.org/docs/user_guide/enhancingperf.html
+  - https://pandas.pydata.org/docs/user_guide/gotchas.html
+  - https://pandas.pydata.org/docs/user_guide/migration.html
+  - https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html
+  - https://pandas.pydata.org/community/ecosystem.html
+  - https://pandas.pydata.org/docs/whatsnew/index.html
+  - https://pypi.org/project/pandas/
+  - https://scikit-learn.org/stable/faq.html
+  - https://docs.polars.io/
+  - https://docs.polars.io/user-guide/migration/pandas/
+  - https://duckdb.org/why_duckdb
+  - https://duckdb.org/docs/2.0/guides/python/sql_on_pandas.html
+  - https://survey.stackoverflow.co/2024/technology
+  - https://survey.stackoverflow.co/2023/
+codeTested: true
+tags: [python, dataframe, analisis]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Punya data penjualan di spreadsheet dan ingin tahu total per menu? Dengan pandas, itu cukup beberapa baris Python. Pustaka ini menyimpan data sebagai tabel bernama `DataFrame`, lalu memberimu alat untuk membersihkan, menyaring, dan meringkasnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Membaca dan menulis data:** antara lain CSV, Excel, JSON, Parquet, dan tabel SQL.
+- **Merapikan:** mengurus data yang hilang dan menggabungkan beberapa tabel.
+- **Meringkas:** menghitung per kelompok, atau mengolah data menurut waktu.
+- **Menjelajah di notebook:** Jupyter menampilkan `DataFrame` sebagai tabel.
+
+Dokumentasinya menyebut keuangan, statistik, ilmu sosial, dan teknik sebagai bidang pemakainya.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2024:** dipakai 20,7% responden. Tahun 2023 angkanya 19,0%.
+- **Masih aktif dikembangkan?** Ya. Versi 3.0 terbit pada 21 Januari 2026, dan 3.1.2 menyusul pada 30 November 2026.
+- **Asal:** mulai dikembangkan tahun 2008 di AQR Capital Management, lalu menjadi open source pada 2009.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Data dicocokkan menurut label, bukan posisi, saat dua kolom dihitung bersama.
+- Fungsi untuk data hilang, pengelompokan, penggabungan tabel, dan deret waktu sudah tersedia.
+- Pengetahuan SQL dan Excel ikut terpakai, karena banyak operasinya punya padanan.
+- Bisa diteruskan ke pustaka lain. seaborn dan scikit-learn menerima `DataFrame`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Data diolah di memori, jadi data yang lebih besar dari RAM sulit ditangani.
+- Kolom teks boros memori kalau nilai uniknya sedikit. Tipe `category` bisa menghematnya.
+- `apply` per baris mahal, karena function Python dipanggil untuk setiap baris.
+- Kolom bilangan bulat dari NumPy berubah menjadi `float64` begitu ada nilai yang hilang.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+pandas cocok untuk:
+
+- Data tabel dari spreadsheet atau database yang perlu dibersihkan dan dijelajahi.
+- Tabel yang tiap kolomnya punya tipe berbeda.
+
+Pertimbangkan yang lain kalau:
+
+- Datanya tidak muat di memori dan pengolahannya rumit.
+- Datanya array angka berdimensi banyak. Itu wilayah [NumPy](/data/numpy/).
+
+## Contoh minimal
+
+Pasang dengan `pip install pandas`, lalu simpan kode ini sebagai `penjualan.py`. Perhatikan satu jumlah yang kosong:
+
+```python title="penjualan.py" {9-10}
+import pandas as pd
+
+df = pd.DataFrame({
+    "menu": ["Kopi", "Teh", "Kopi", "Roti", "Teh"],
+    "jumlah": [3, 2, 1, 4, None],
+    "harga": [12000, 6000, 12000, 15000, 6000],
+})
+
+df["jumlah"] = df["jumlah"].fillna(0).astype(int)
+df["total"] = df["jumlah"] * df["harga"]
+print(df)
+
+print()
+print(df.groupby("menu")["total"].sum())
+```
+
+Jalankan dengan `python penjualan.py`:
+
+```text
+   menu  jumlah  harga  total
+0  Kopi       3  12000  36000
+1   Teh       2   6000  12000
+2  Kopi       1  12000  12000
+3  Roti       4  15000  60000
+4   Teh       0   6000      0
+
+menu
+Kopi    48000
+Roti    60000
+Teh     12000
+Name: total, dtype: int64
+```
+
+`fillna(0)` mengisi yang kosong dengan nol. Baris berikutnya mengalikan dua kolom sekaligus, tanpa loop. Terakhir, `groupby` menjumlahkan total tiap menu.
+
+## Konsep kunci
+
+- **DataFrame:** tabel dengan label baris dan kolom. Tiap kolom boleh punya tipe sendiri.
+- **Series:** satu kolom data beserta labelnya.
+- **Index:** label baris. Kalau tidak ditentukan, isinya angka mulai dari 0.
+- **NaN:** penanda nilai yang hilang.
+- **Boolean indexing:** menyaring baris dengan syarat, misalnya `df[df["total"] > 10000]`.
+- **Group by:** membagi data ke beberapa kelompok, menghitung tiap kelompok, lalu menyatukan hasilnya.
+- **Merge:** menggabungkan dua tabel lewat kolom yang sama, seperti `JOIN` di SQL.
+- **Vektorisasi:** menghitung satu kolom sekaligus, bukan nilai demi nilai.
+
+<VersionNote version="3.0">
+Mengubah nilai lewat dua kurung siku berurutan, seperti `df["a"][0] = 1`, tidak lagi mengubah tabelnya. Tulis `df.loc[0, "a"] = 1`.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu dasar [Python](/languages/python/). [NumPy](/data/numpy/) juga perlu dikenal karena menjadi fondasi pandas. Kalau sudah paham [SQL](/languages/sql/), dokumentasinya punya daftar padanan yang membantu.
+
+Sesudah contoh ini, coba baca file CSV milikmu sendiri dengan `pd.read_csv()`. Lalu ikuti [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html), dan lanjutkan ke pembuatan grafik.
+
+## Alternatif
+
+- **Polars:** pustaka DataFrame berinti Rust yang membagi kerja ke semua inti CPU. Tidak memakai index.
+- **DuckDB:** database SQL yang berjalan di dalam program. Bisa membaca `DataFrame` pandas langsung, jadi keduanya bisa dipakai bersama.
+- **pandas API on Spark:** cara pakainya mirip pandas, tetapi berjalan di atas Apache Spark.
+
+## Sumber resmi
+
+- [Gambaran umum pandas](https://pandas.pydata.org/docs/getting_started/overview.html)
+- [Mulai memakai pandas](https://pandas.pydata.org/docs/getting_started/index.html)
+- [Memasang pandas](https://pandas.pydata.org/docs/getting_started/install.html)
+- [Tentang pandas](https://pandas.pydata.org/about/)
+- [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
+- [Tabel di pandas](https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html)
+- [Struktur data](https://pandas.pydata.org/docs/user_guide/dsintro.html)
+- [Membaca dan menulis data](https://pandas.pydata.org/docs/user_guide/io.html)
+- [Deret waktu](https://pandas.pydata.org/docs/user_guide/timeseries.html)
+- [Group by](https://pandas.pydata.org/docs/user_guide/groupby.html)
+- [Data besar](https://pandas.pydata.org/docs/user_guide/scale.html)
+- [Meningkatkan performa](https://pandas.pydata.org/docs/user_guide/enhancingperf.html)
+- [Hal yang sering mengejutkan](https://pandas.pydata.org/docs/user_guide/gotchas.html)
+- [Panduan pindah ke 3.0](https://pandas.pydata.org/docs/user_guide/migration.html)
+- [Perbandingan dengan SQL](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html)
+- [Ekosistem pandas](https://pandas.pydata.org/community/ecosystem.html)
+- [Daftar rilis](https://pandas.pydata.org/docs/whatsnew/index.html)
+- [pandas di PyPI](https://pypi.org/project/pandas/)
+- [Tanya jawab scikit-learn](https://scikit-learn.org/stable/faq.html)
+- [Polars](https://docs.polars.io/)
+- [Polars bagi pemakai pandas](https://docs.polars.io/user-guide/migration/pandas/)
+- [Kenapa DuckDB](https://duckdb.org/why_duckdb)
+- [SQL di atas pandas dengan DuckDB](https://duckdb.org/docs/2.0/guides/python/sql_on_pandas.html)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Stack Overflow Developer Survey 2023](https://survey.stackoverflow.co/2023/)
