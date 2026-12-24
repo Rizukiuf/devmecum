@@ -1,0 +1,151 @@
+---
+title: Package manager
+description: Pengenalan package manager, alat yang memasang, memperbarui, dan mencatat paket yang dibutuhkan proyek atau komputermu.
+tech: package-manager
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management
+  - https://learn.microsoft.com/en-us/windows/package-manager/
+  - https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html
+  - https://docs.npmjs.com/cli/v11/commands/npm-ci
+  - https://docs.npmjs.com/cli/v11/commands/npm-ls
+  - https://docs.npmjs.com/cli/v11/commands/npm-audit
+  - https://docs.npmjs.com/threats-and-mitigations
+  - https://packaging.python.org/en/latest/tutorials/installing-packages/
+  - https://packaging.python.org/en/latest/tutorials/packaging-projects/
+  - https://packaging.python.org/en/latest/specifications/externally-managed-environments/
+  - https://packaging.python.org/en/latest/specifications/pylock-toml/
+  - https://pip.pypa.io/en/stable/topics/dependency-resolution/
+  - https://semver.org/
+  - https://go.dev/ref/mod
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [dependensi, registri, lockfile]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu memasang satu paket, ternyata paket itu butuh paket lain, dan paket lain itu butuh yang lain lagi. Package manager mengurus rantai itu untukmu: mencari, mengunduh, memasang, dan mencatat semuanya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Ada package manager yang bekerja untuk satu proyek, ada juga yang untuk seluruh komputer:
+
+- **Untuk proyek:** npm di JavaScript, pip di Python. Yang dipasang adalah pustaka untuk kodemu.
+- **Untuk komputer:** APT di Debian, WinGet di Windows. Paketnya dipasang ke sistem, bukan ke satu proyek.
+
+Di dalam tim, catatan yang dibuatnya menjaga agar versi paket di laptopmu sama dengan di laptop rekanmu. Kalau kamu membuat pustaka sendiri, alat sejenis juga dipakai untuk menerbitkannya.
+
+## Popularitas dan status
+
+Di Stack Overflow Developer Survey 2026, npm dipakai 54,6% responden, pip 42,1%, dan Homebrew 27,3%. Ketiganya muncul di pertanyaan yang juga memuat platform cloud, jadi angka itu bukan pembagian pasar antar-package manager.
+
+Bidang ini masih bergerak. Python, misalnya, baru menyetujui format lockfile bersama, `pylock.toml`, pada April 2025.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Paket yang dibutuhkan oleh paketmu ikut terpasang. Jumlahnya bisa puluhan sampai ratusan.
+- Pemasangan bisa diulang di komputer lain dengan hasil yang sama, asalkan lockfile-nya tidak berubah.
+- Celah keamanan yang sudah diketahui bisa dicek sekali jalan, misalnya dengan `npm audit`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Kamu ikut menjalankan kode orang lain. Akun pembuat paket bisa dibajak, dan ada paket jahat yang namanya sengaja dimiripkan dengan paket populer.
+- Dua paket bisa meminta versi yang bertentangan dari paket ketiga. Kalau tidak ada versi yang cocok, pemasangan gagal.
+- Mencari kombinasi versi yang cocok kadang lama, karena pip bisa perlu mengunduh beberapa versi dulu untuk memeriksanya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** proyek yang memakai pustaka orang lain, apalagi kalau dikerjakan bersama atau dipasang otomatis di server.
+- **Pikir dulu:** sebelum menambah paket, tanyakan apakah kamu memang membutuhkannya. Periksa juga apakah paket itu masih dirawat.
+- **Jangan dicampur:** pakai satu alat saja dalam satu proyek, misalnya npm atau Yarn, tidak keduanya.
+- **Hati-hati di Linux:** Python bawaan sistem bisa menolak `pip install`. Buat virtual environment untuk proyekmu.
+
+## Contoh minimal
+
+Contoh ini butuh Node.js. Buat folder kosong bernama `coba`, buka terminal di sana, lalu pasang satu paket:
+
+```sh
+npm init -y
+npm install is-odd@3.0.1
+npm ls --all
+```
+
+Perintah terakhir menampilkan isi proyek sebagai pohon:
+
+```text
+`-- is-odd@3.0.1
+  `-- is-number@6.0.0
+```
+
+Kamu hanya meminta `is-odd`, tetapi `is-number` ikut terpasang karena `is-odd` membutuhkannya. Baris pertama keluaran, yang berisi nama dan lokasi folder, tidak ditampilkan di sini.
+
+Sekarang hapus folder `node_modules`, lalu jalankan:
+
+```sh
+npm ci
+```
+
+Kedua paket kembali dengan versi yang sama. `npm ci` membacanya dari `package-lock.json`.
+
+:::tip
+Paket sekecil ini pas untuk latihan. Di proyek sungguhan, tanyakan dulu apakah kamu bisa menulisnya sendiri.
+:::
+
+## Konsep kunci
+
+- **Paket:** perangkat lunak yang dikemas supaya bisa dipasang.
+- **Dependensi:** paket pihak ketiga yang dipakai proyekmu.
+- **Sub-dependensi:** dependensi milik dependensimu. Kamu tidak memasangnya langsung.
+- **Registri:** tempat paket diterbitkan dan diambil, seperti registri npm atau PyPI.
+- **Manifest:** berkas berisi daftar paket yang kamu minta, misalnya `package.json`.
+- **Lockfile:** berkas berisi versi persis yang terpasang, misalnya `package-lock.json`. Simpan di Git, sedangkan `node_modules` tidak.
+- **Semantic versioning:** pola versi `MAJOR.MINOR.PATCH`. Angka pertama naik kalau ada perubahan yang tidak kompatibel.
+- **Resolusi dependensi:** proses memilih versi tiap paket yang akan dipasang.
+
+## Prasyarat dan langkah berikutnya
+
+Biasakan diri dulu dengan [terminal dan shell](/foundations/terminal-and-shell/). [Git](/devops/git/) juga berguna untuk menyimpan lockfile.
+
+Sesudah ini, pelajari alat yang sesuai bahasamu: npm atau pnpm untuk JavaScript, pip atau uv untuk [Python](/languages/python/).
+
+## Alternatif
+
+- **Mengurus sendiri:** kamu mencari, mengunduh, dan menaruh tiap berkas dengan tangan, lalu mengulanginya untuk semua sub-dependensi.
+- **Vendoring:** salinan paket disimpan di dalam proyek. Di Go, `go mod vendor` melakukannya, dan hasilnya bisa di-build tanpa jaringan.
+
+## Sumber resmi
+
+- [MDN: dasar package management](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management)
+- [Microsoft: Windows Package Manager](https://learn.microsoft.com/en-us/windows/package-manager/)
+- [Debian: alat pengelola paket](https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html)
+- [`npm ci`](https://docs.npmjs.com/cli/v11/commands/npm-ci)
+- [`npm ls`](https://docs.npmjs.com/cli/v11/commands/npm-ls)
+- [`npm audit`](https://docs.npmjs.com/cli/v11/commands/npm-audit)
+- [npm: ancaman dan pencegahannya](https://docs.npmjs.com/threats-and-mitigations)
+- [Python: memasang paket](https://packaging.python.org/en/latest/tutorials/installing-packages/)
+- [Python: menerbitkan paket](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
+- [Python: lingkungan yang dikelola sistem](https://packaging.python.org/en/latest/specifications/externally-managed-environments/)
+- [Python: spesifikasi `pylock.toml`](https://packaging.python.org/en/latest/specifications/pylock-toml/)
+- [pip: resolusi dependensi](https://pip.pypa.io/en/stable/topics/dependency-resolution/)
+- [Semantic Versioning](https://semver.org/)
+- [Go: referensi modul](https://go.dev/ref/mod)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
