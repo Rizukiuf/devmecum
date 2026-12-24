@@ -24,7 +24,7 @@ M3 punya dua jalur yang bisa berjalan bersamaan: **konten** (439 halaman Ringkas
 | K4 | Batas "perlu ditinjau" untuk Ringkasan menjadi dua kali batas domainnya: 12 bulan, dan 6 bulan untuk domain yang cepat berubah. Bab mendalam tetap 6 dan 3 bulan | Dengan batas sekarang, 440 halaman berarti sekitar 87 pemeriksaan ulang per bulan; dengan usulan ini sekitar 43. Nomor versi di kartu data sudah dipantau terpisah |
 | K5 | "Mulai dari sini" dan daftar roadmap menjadi satu halaman, `/roadmaps/` | Keduanya menjawab pertanyaan yang sama: "saya ingin jadi apa?" |
 | K6 | Istilah glosarium ditandai penulis dengan `<Term id="…">`, bukan ditautkan otomatis | Penautan otomatis mudah salah sasaran, misalnya "Go" atau "port" |
-| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` untuk tiap topik. Modelnya biasanya Sonnet high; sementara ini Opus high, diatur di `.claude/agents/` | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
+| K7 | Menyetujui rencana ini berarti menyetujui pemakaian subagent `peneliti` dan `pemeriksa-fakta` untuk tiap topik. Modelnya biasanya Sonnet high; gelombang 0 memakai Opus high, sejak PR 1a Opus medium, diatur di `.claude/agents/` | Keduanya bagian dari skill, dan pemeriksa fakta memang harus bekerja di konteks terpisah |
 
 ## Jalur konten
 
@@ -36,14 +36,23 @@ M3 punya dua jalur yang bisa berjalan bersamaan: **konten** (439 halaman Ringkas
 | 3 Konsep | Sisa templat E | 114 |
 | 4 Sisanya | Bahasa, framework, tool, dan database lain | 165 |
 
-Bila rata-rata Python berlaku untuk semua, gelombang 0–2 butuh sekitar 20–24 jam kerja agen. Angka itu baru perkiraan dari satu topik; gelombang 0 menggantinya dengan hasil ukur.
+Hasil ukur gelombang 0 (Opus high; hanya waktu dan token subagent):
+
+| Topik | Riset | Pemeriksaan | Total | Hasil |
+|---|---|---|---|---|
+| SQLite | 76 ribu token | 2 putaran | 165 ribu | terbit |
+| HTTP | 82 ribu | 2 putaran | 168 ribu | terbit |
+| React | 72 ribu | 3 putaran | 239 ribu | terbit |
+| Git | 68 ribu | 4 putaran | 293 ribu | draf |
+
+Riset memakan sekitar 3 menit dan satu putaran pemeriksaan 2–3 menit, dan beberapa topik bisa berjalan bersamaan. Rata-ratanya sekitar 215 ribu token per topik, jadi gelombang 1 sekitar 8 juta token dan gelombang 2 sekitar 25 juta bila alurnya tidak berubah. Task 2 bertujuan menurunkannya; ukur lagi sesudah PR 1a.
 
 ### Task 1: Gelombang percobaan
 
 Cabang `konten/ringkasan-0-percobaan`.
 
-- [ ] Kerjakan `git`, `sqlite`, `http`, lalu `react` lewat `/tulis-ringkasan` dan `/verifikasi-halaman`.
-- [ ] Catat per topik: waktu, jumlah putaran, klaim yang gagal beserta sebabnya, dan status `codeTested`.
+- [x] Kerjakan `git`, `sqlite`, `http`, lalu `react` lewat `/tulis-ringkasan` dan `/verifikasi-halaman`.
+- [x] Catat per topik: waktu, jumlah putaran, klaim yang gagal beserta sebabnya, dan status `codeTested`.
 - [ ] 👤 Pemilik meninjau akurasi dan gaya bahasa keempat halaman.
 
 **Selesai bila** keempatnya terbit dan disetujui.
@@ -52,10 +61,11 @@ Cabang `konten/ringkasan-0-percobaan`.
 
 Cabang `m3/perbaikan-jalur`. Ubah skill, agent, panduan, atau templat berdasarkan temuan Task 1. Yang sudah pasti perlu dijawab:
 
-- [ ] Bagian "Contoh minimal" dan "Popularitas dan status" untuk topik konsep, yang sering tidak punya kode maupun angka.
-- [ ] Contoh untuk layanan cloud yang butuh akun.
-- [ ] Apakah putaran kedua dan ketiga boleh memeriksa hanya klaim yang berubah.
-- [ ] Cara menjalankan banyak topik: beberapa topik dalam satu sesi, atau satu topik per sesi `claude -p`. Pilih dari waktu dan kuota yang terukur.
+- [x] Bagian "Contoh minimal" dan "Popularitas dan status" untuk topik konsep: aturannya di panduan §3.
+- [x] Contoh untuk layanan cloud yang butuh akun: emulator resmi, atau perintah tanpa keluaran dengan `codeTested: false`.
+- [x] Putaran kedua dan ketiga memeriksa hanya kalimat yang berubah. Di gelombang 0, pemeriksa yang mengulang seluruh halaman menggagalkan kalimat yang sudah diloloskan putaran sebelumnya.
+- [x] Banyak topik: satu sesi per PR, tiga atau empat topik bersamaan.
+- [x] Tambahan dari temuan: `techVersion` tidak wajib untuk topik tanpa versi, dan validator menolak tautan yang belum ada di `sources`.
 
 ### Task 3: Gelombang 1 — akar
 

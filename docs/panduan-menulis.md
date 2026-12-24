@@ -54,6 +54,15 @@ Halaman `index.mdx` setiap teknologi. Mulai dari `templates/ringkasan.mdx`. **Ur
 | Alternatif | Alternatif yang relevan dan beda utamanya |
 | Sumber resmi | Tautan sama dengan `sources` di frontmatter |
 
+`pnpm validate` menolak tautan eksternal di halaman yang belum ada di `sources`.
+
+Dua bagian menyesuaikan jenis topiknya:
+
+- **Popularitas dan status.** Konsep dan standar jarang punya angka pemakaian. Tulis status standarnya atau tempat konsep itu dipakai; satu atau dua kalimat cukup.
+- **Contoh minimal.** Utamakan kode kecil yang bisa dijalankan.
+  - Konsep tanpa kode: satu contoh kasus konkret, perhitungan kecil, atau `<Diagram>`, dengan `codeTested: tidak-berlaku`.
+  - Layanan cloud: emulator resmi atau perintah yang jalan tanpa akun. Kalau tidak ada, tampilkan konfigurasi atau perintahnya tanpa keluaran, dengan `codeTested: false`, dan beri tahu pembaca bila langkahnya bisa menimbulkan biaya.
+
 ## 4. Frontmatter
 
 Skema lengkapnya ada di `src/lib/schemas.ts`; `pnpm validate` menolak yang salah.
@@ -66,7 +75,7 @@ chapter: 7                 # nomor bab di templat; 1 = Ringkasan
 level: menengah            # dasar | menengah | lanjut | profesional | umum
 status: draf               # draf | terbit
 prerequisites: [python/variabel-tipe-data]
-techVersion: "3.x"         # SELALU dalam tanda kutip
+techVersion: "3.x"         # SELALU dalam tanda kutip; tidak ditulis bila topiknya tanpa versi
 lastVerified: 2026-11-15
 factChecked: 2026-11-15    # hanya untuk status terbit
 sources: [https://docs.python.org/3/tutorial/controlflow.html]
@@ -75,7 +84,7 @@ tags: [fungsi, closure]
 ```
 
 - **Versi selalu dalam tanda kutip.** `3.10` tanpa kutip dibaca YAML sebagai angka `3.1`.
-- **`techVersion` halaman adalah seri yang dibahas** (`"3.15"`, atau `"3.x"` bila halaman netral terhadap versi), bukan nomor rilis persis. Nomor rilis persis (`3.15.2`) hanya ada di `latestVersion` pada `src/data/tech/<slug>.yaml`; kalau berubah, sesuaikan `techVersion` hanya bila seri-nya ikut berganti.
+- **`techVersion` halaman adalah seri yang dibahas** (`"3.15"`, atau `"3.x"` bila halaman netral terhadap versi), bukan nomor rilis persis. Nomor rilis persis (`3.15.2`) hanya ada di `latestVersion` pada `src/data/tech/<slug>.yaml`; kalau berubah, sesuaikan `techVersion` hanya bila seri-nya ikut berganti. Kolom ini wajib hanya bila data teknologinya punya `latestVersion`.
 - `index.mdx` wajib `chapter: 1` dan `level: umum`. Halaman bab berada di folder `NN-nama-bab/` dengan `NN` sama dengan `chapter`, dan `level` harus sama dengan level bab itu di `src/data/templates.yaml`.
 - Status `terbit` mensyaratkan `factChecked` dan minimal satu sumber (Ringkasan: dua).
 - **`factChecked` hanya diisi oleh skill `verifikasi-halaman`**, tidak pernah dengan tangan.

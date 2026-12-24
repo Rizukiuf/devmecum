@@ -1,5 +1,5 @@
 ---
-// Stempel kemutakhiran: versi yang dibahas dan tanggal verifikasi terakhir.
+// Stempel kemutakhiran: versi yang dibahas (bila topiknya berversi) dan tanggal verifikasi terakhir.
 // Lencana "Perlu ditinjau" dihitung saat build; situs dibangun ulang tiap minggu
 // supaya lencana ini tetap sesuai tanggal.
 import { getDomain, getTech } from '../lib/data.ts';
@@ -15,10 +15,12 @@ const { t, date } = useI18n(Astro);
 ---
 
 {
-  techVersion !== undefined && lastVerified !== undefined && (
+  lastVerified !== undefined && (
     <>
       <span class="dm-stamp">
-        {t('dm.stamp.verified', { version: techVersion, date: date(lastVerified) })}
+        {techVersion === undefined
+          ? t('dm.stamp.verifiedOnly', { date: date(lastVerified) })
+          : t('dm.stamp.verified', { version: techVersion, date: date(lastVerified) })}
       </span>
       {stale && <span class="dm-badge dm-badge-stale">{t('dm.stamp.stale')}</span>}
       {codeTested === false && <span class="dm-badge dm-badge-untested">{t('dm.stamp.untested')}</span>}

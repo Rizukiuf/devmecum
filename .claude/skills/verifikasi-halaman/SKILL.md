@@ -15,13 +15,16 @@ Argumen: `$ARGUMENTS` = slug teknologi (halaman `index.mdx`-nya) atau path file 
    - Tulis setiap contoh ke folder sementara di luar repo (pakai alat Write), jalankan dengan path literal, dan bandingkan keluarannya dengan yang tertulis. Catat versi runtime yang dipakai.
    - Bila berbeda, perbaiki halaman agar sama dengan hasil nyata.
    - Semua contoh cocok → `codeTested: true`. Bahasanya tidak bisa dijalankan di sini, atau contohnya butuh versi lebih baru dari yang terpasang → `codeTested: false`, dan sebut alasannya di laporan.
+   - Halaman tanpa kode → `codeTested: tidak-berlaku`. Contoh yang butuh akun cloud atau layanan berbayar tidak dijalankan: jangan membuat akun atau sumber daya, tulis `codeTested: false`, dan jangan menulis keluaran karangan.
    - Runtime lokal boleh lebih lama dari `techVersion` **selama contohnya tidak memakai fitur khusus versi baru**. Tulis kedua versi di laporan ("dijalankan di 3.11.9; halaman membahas 3.15").
    - Perintah PowerShell berinterpolasi string (`"$d\..."`) bisa ditolak pemeriksa sintaks alat. Itu bukan penolakan izin: tulis ulang dengan path literal dan lanjutkan.
 2. **Periksa fakta.** Jalankan subagent `pemeriksa-fakta` dengan **hanya path file** halaman itu.
 3. **Bila `HASIL: GAGAL`:**
    - Untuk setiap klaim `tidak didukung` atau `salinan`: tambahkan sumber resmi yang memuatnya ke `sources`, tulis ulang dengan kata sendiri, atau hapus klaimnya.
    - Ganti URL di `sources` yang tidak terbuka dengan sumber resmi yang terbuka.
-   - Ulangi langkah 2. **Paling banyak tiga putaran**; sesudah itu berhenti dan laporkan klaim yang tersisa ke pemilik.
+   - Ulangi pemeriksaan hanya untuk yang berubah. Isi prompt-nya cuma path file dan "Kalimat yang berubah:" berisi kutipan persis setiap kalimat yang ditulis ulang atau yang sumbernya baru ditambahkan, tanpa penjelasan. Kalimat yang dihapus tidak perlu disebut.
+   - Periksa seluruh halaman lagi bila putaran pertama gagal karena sumber tidak terbuka, atau bila lebih dari sepertiga halaman ditulis ulang.
+   - **Paling banyak tiga putaran**; sesudah itu berhenti dan laporkan klaim yang tersisa ke pemilik.
 4. **Bila `HASIL: LOLOS`:**
    - Periksa tabelnya sendiri: bila ada klaim faktual (di luar status `contoh kode`) berstatus `tidak bisa diperiksa`, **berhenti** dan tampilkan klaim itu ke pemilik; terbitkan hanya sesudah pemilik menyetujui secara eksplisit.
    - Setel `factChecked` dan `lastVerified` ke tanggal hari ini (YYYY-MM-DD), dan `status: terbit`.

@@ -91,6 +91,7 @@
   "dm.domain.empty": "Belum ada teknologi terdaftar di domain ini.",
 
   "dm.stamp.verified": "Membahas versi {{version}} · Diverifikasi {{date}}",
+  "dm.stamp.verifiedOnly": "Diverifikasi {{date}}",
   "dm.stamp.stale": "Perlu ditinjau",
   "dm.stamp.untested": "Belum diuji otomatis",
 

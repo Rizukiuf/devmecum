@@ -190,7 +190,6 @@ const REQUIRED_FOR_MATERI = [
   'chapter',
   'level',
   'status',
-  'techVersion',
   'lastVerified',
   'codeTested',
 ] as const;

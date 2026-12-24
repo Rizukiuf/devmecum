@@ -7,6 +7,7 @@ import { mapLimit } from './concurrency.ts';
 import { formatDate } from './freshness.ts';
 import { findCycle } from './graph.ts';
 import { parseFrontmatter } from './frontmatter.ts';
+import { extractLinks } from './links.ts';
 import { DEFAULT_LOCALE, splitLocale } from './locales.ts';
 import { buildIdIndex, pageSlug, parseId, type IdIndex } from './ids.ts';
 import {
@@ -26,6 +27,8 @@ type PageFile = {
   file: string;
   docsPath: string;
   frontmatter?: Record<string, unknown> | null;
+  /** Tautan eksternal di isi halaman. */
+  links?: string[];
   readError?: string;
   /** Tidak dibaca (validasi terfokus); hanya dipakai untuk indeks ID. */
   skipped?: true;
@@ -87,7 +90,7 @@ export async function loadProject(root: string, options: LoadOptions = {}): Prom
     if (!selected(docsPath)) return { file, docsPath, skipped: true };
     try {
       const parsed = parseFrontmatter(await readFile(join(root, file), 'utf8'));
-      return { file, docsPath, frontmatter: parsed?.data ?? null };
+      return { file, docsPath, frontmatter: parsed?.data ?? null, links: extractLinks(parsed?.body ?? '') };
     } catch (error) {
       return { file, docsPath, readError: `Frontmatter tidak bisa dibaca: ${(error as Error).message.split('\n')[0]}` };
     }
@@ -101,7 +104,9 @@ export async function loadProject(root: string, options: LoadOptions = {}): Prom
   };
 }
 
-type KnownTech = { slug: string; domain: string; template?: Template };
+const withoutHash = (url: string): string => url.replace(/#.*$/, '');
+
+type KnownTech = { slug: string; domain: string; versioned: boolean; template?: Template };
 type KnownPage = { file: string; tech: string; relPath: string; slug: string; meta: PageMeta };
 
 function parseList<T>(
@@ -171,7 +176,8 @@ export function validateProject(project: Project, now: Date): Problem[] {
     if (!domainIds.has(domain)) {
       error(raw.file, `domain "${domain}" tidak ada di src/data/domains.yaml`);
     }
-    techs.set(slug, { slug, domain, template: templates.find((template) => template.id === fields.template) });
+    const versioned = fields.latestVersion !== undefined;
+    techs.set(slug, { slug, domain, versioned, template: templates.find((template) => template.id === fields.template) });
     references.push({ file: raw.file, slug, requires: fields.requires, alternatives: fields.alternatives });
   }
 
@@ -240,6 +246,11 @@ export function validateProject(project: Project, now: Date): Problem[] {
       }
     }
 
+    // Topik tanpa versi (kebanyakan konsep) tidak punya seri untuk disebut.
+    if (tech.versioned && meta.techVersion === undefined) {
+      error(page.file, `techVersion wajib karena data "${tech.slug}" punya latestVersion`);
+    }
+
     const relPath = docsPath.slice(folder.length);
     const slug = pageSlug(relPath);
     (locale === DEFAULT_LOCALE ? known : translated).push({ file: page.file, tech: tech.slug, relPath, slug, meta });
@@ -251,6 +262,11 @@ export function validateProject(project: Project, now: Date): Problem[] {
           page.file,
           `index adalah halaman Ringkasan: wajib chapter: 1 dan level: umum (ditemukan chapter: ${meta.chapter}, level: ${meta.level})`,
         );
+      }
+      // Pemeriksa fakta hanya membuka `sources`, jadi tautan di luar itu tidak pernah diperiksa.
+      const sources = new Set(meta.sources.map(withoutHash));
+      for (const url of page.links ?? []) {
+        if (!sources.has(withoutHash(url))) error(page.file, `Tautan ${url} belum ada di \`sources\``);
       }
       continue;
     }
