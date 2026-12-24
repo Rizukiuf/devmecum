@@ -1,0 +1,154 @@
+---
+title: HTML
+description: Pengenalan HTML, bahasa markup yang memberi struktur dan makna pada isi halaman web, dari judul dan paragraf sampai formulir.
+tech: html
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://html.spec.whatwg.org/multipage/
+  - https://html.spec.whatwg.org/multipage/introduction.html
+  - https://whatwg.org/faq
+  - https://www.w3.org/html/
+  - https://www.rfc-editor.org/rfc/rfc1866.html
+  - https://developer.mozilla.org/en-US/docs/Web/HTML
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
+  - https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model
+  - https://developer.mozilla.org/en-US/docs/Glossary/Semantics
+  - https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction
+  - https://spec.commonmark.org/0.31.2/
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+  - https://w3techs.com/technologies/details/ml-html5
+codeTested: true
+tags: [markup, struktur, semantik, browser]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+HTML memberi tahu browser bagian mana yang judul, mana yang paragraf, dan mana yang tautan. Ia mengurus struktur dan makna, sedangkan tampilannya diserahkan ke CSS. Kepanjangannya HyperText Markup Language.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Menyusun isi halaman:** judul, paragraf, daftar, tabel, gambar, dan tautan.
+- **Formulir:** menerima masukan dari pengunjung.
+- **Hasil kerja server:** di situs dinamis, server mengisi templat HTML dengan data dari database, lalu mengirimkannya ke browser.
+
+## Popularitas dan status
+
+- **Di web:** HTML5 dipakai 96,4% situs yang bahasa markup-nya diketahui, menurut W3Techs per 24 Desember 2026.
+- **Di kalangan developer:** Stack Overflow Developer Survey 2026 menggabungkannya dengan CSS. Hasilnya 58,2% responden.
+- **Status:** WHATWG merawatnya sebagai Living Standard, yaitu standar yang terus diperbarui. Pembaruan terakhir yang kami lihat bertanggal 21 Desember 2026.
+
+HTML sudah dipakai di web sejak 1990. Spesifikasi HTML 2.0 menyusul pada November 1995.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak perlu dikompilasi. Simpan berkasnya, buka di browser, selesai.
+- Halaman lama tetap bisa dibuka, karena teknologi web baru dirancang supaya tidak merusak situs yang sudah ada.
+- Elemen seperti tombol dan tautan langsung bisa dipakai dengan keyboard, tanpa kode tambahan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Salah tulis tidak menghentikan halaman. Browser menebak maksudmu, dan tebakannya bisa keliru.
+- Situs dengan banyak halaman serupa merepotkan kalau ditulis satu per satu. Satu perubahan struktur berarti menyunting setiap berkas.
+- Pemeriksaan formulir di HTML mudah dilewati, jadi server tetap harus memeriksa datanya lagi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** memberi struktur pada apa pun yang dibuka di browser. Pilih elemen menurut maknanya, misalnya `<button>` untuk tombol, bukan `<div>` yang dibuat mirip tombol.
+- **Pakai CSS:** untuk warna, ukuran, dan tata letak.
+- **Pakai JavaScript:** untuk interaksi yang rumit, misalnya mengambil data baru tanpa memuat ulang halaman.
+
+## Contoh minimal
+
+Simpan sebagai `index.html`, lalu buka di browser:
+
+```html title="index.html"
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Warung Bu Sri</title>
+  </head>
+  <body>
+    <h1>Menu hari ini</h1>
+    <ul>
+      <li>Soto ayam</li>
+      <li>Nasi rames</li>
+    </ul>
+    <p>Pesan lewat <a href="https://example.com">halaman ini</a>.</p>
+  </body>
+</html>
+```
+
+"Warung Bu Sri" muncul di tab browser. Halamannya berisi satu judul, daftar dua menu, dan sebuah kalimat dengan tautan.
+
+Perhatikan pembagiannya: `<head>` memuat keterangan tentang halaman, sedangkan `<body>` memuat isi yang tampil.
+
+## Konsep kunci
+
+- **Elemen:** bagian isi yang diberi makna, misalnya sebuah judul.
+- **Tag:** penanda awal dan akhir elemen, seperti `<h1>` dan `</h1>`.
+- **Atribut:** keterangan tambahan pada elemen, misalnya `href="..."` pada tautan.
+- **Void element:** elemen yang tidak punya isi, misalnya `<br>`.
+- **Nesting:** elemen di dalam elemen lain. Yang dibuka terakhir ditutup lebih dulu.
+- **Doctype:** baris `<!doctype html>` di paling atas. Wajib ditulis, meski sekarang tinggal peninggalan sejarah.
+- **HTML semantik:** kebiasaan memilih elemen menurut maknanya. Ini membantu screen reader dan mesin pencari.
+- **DOM:** pohon berisi elemen dan teks yang dibuat browser dari HTML.
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat khusus. Kamu cukup bisa mengelola berkas, memakai editor kode, dan membuka browser.
+
+Sesudah ini, lanjut ke [CSS](/web-frontend/css/) untuk tampilan, lalu [JavaScript](/languages/javascript/) untuk interaksi.
+
+## Alternatif
+
+Dua format ini dekat dengan HTML, tetapi kegunaannya berbeda:
+
+- **Markdown:** format teks yang mudah dibaca apa adanya dan boleh disisipi HTML.
+- **XML:** tag-nya kamu tentukan sendiri, untuk menyusun data.
+
+## Sumber resmi
+
+- [HTML Living Standard](https://html.spec.whatwg.org/multipage/)
+- [HTML Living Standard: pengantar](https://html.spec.whatwg.org/multipage/introduction.html)
+- [Tanya jawab WHATWG](https://whatwg.org/faq)
+- [Halaman HTML di W3C](https://www.w3.org/html/)
+- [RFC 1866: HTML 2.0](https://www.rfc-editor.org/rfc/rfc1866.html)
+- [MDN: HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)
+- [MDN: menyusun isi dengan HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)
+- [MDN: sintaks dasar HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax)
+- [MDN: isi `<head>`](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata)
+- [MDN: mencari kesalahan HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML)
+- [MDN: HTML dan aksesibilitas](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML)
+- [MDN: validasi formulir](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation)
+- [MDN: hubungan klien dan server](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview)
+- [MDN: model standar web](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model)
+- [MDN: semantik](https://developer.mozilla.org/en-US/docs/Glossary/Semantics)
+- [MDN: pengantar XML](https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction)
+- [Spesifikasi CommonMark](https://spec.commonmark.org/0.31.2/)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
+- [W3Techs: HTML5](https://w3techs.com/technologies/details/ml-html5)
