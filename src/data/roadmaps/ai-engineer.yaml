@@ -1,0 +1,80 @@
+id: ai-engineer
+name: AI/LLM engineer
+description: Membangun aplikasi di atas model bahasa besar, dari prompt pertama sampai agen yang layak dipakai orang lain.
+order: 5
+line: data
+after: [beginner]
+stages:
+  - title: Siapkan Python dan API
+    description: Programnya akan kamu tulis dengan Python, dan modelnya kamu panggil lewat API.
+    items:
+      - { need: wajib, tech: python }
+      - { need: wajib, tech: package-manager }
+      - { need: wajib, tech: rest-api-design }
+      - { need: opsional, tech: uv }
+    translations:
+      en:
+        title: Get Python and APIs ready
+        description: You will write your programs in Python and call the model through an API.
+  - title: Pahami cara model bekerja
+    description: Baca gambaran besarnya secara berurutan. Kamu tidak perlu bisa melatih model sendiri untuk melanjutkan.
+    items:
+      - { need: wajib, tech: math-for-ml }
+      - { need: wajib, tech: machine-learning-fundamentals }
+      - { need: wajib, tech: deep-learning-fundamentals }
+      - { need: wajib, tech: transformer-architecture }
+      - { need: wajib, tech: how-llms-work }
+    translations:
+      en:
+        title: Learn how models work
+        description: Read the big picture in order. You do not need to be able to train a model yourself to move on.
+  - title: Bangun aplikasi pertama
+    description: Panggil satu model lewat API-nya, lalu buat jawabannya konsisten dan mudah diolah program.
+    items:
+      - { need: wajib, tech: prompt-engineering }
+      - { need: pilih, tech: [claude-api, openai-api, gemini-api] }
+      - { need: wajib, tech: structured-output-llm }
+      - { need: wajib, tech: context-engineering }
+    translations:
+      en:
+        title: Build your first app
+        description: Call one model through its API, then make its answers consistent and easy for a program to use.
+  - title: Hubungkan dengan datamu
+    description: Buat model menjawab dari dokumenmu sendiri, lengkap dengan sumbernya.
+    items:
+      - { need: wajib, tech: database-fundamentals }
+      - { need: wajib, tech: embeddings-vector-search }
+      - { need: wajib, tech: rag }
+      - { need: pilih, tech: [chroma, qdrant, pinecone] }
+      - { need: opsional, tech: llamaindex }
+    translations:
+      en:
+        title: Connect it to your data
+        description: Have the model answer from your own documents, sources included.
+  - title: Buat agen
+    description: Beri model alat untuk bertindak. Coba tulis satu agen sederhana sendiri sebelum memakai framework.
+    items:
+      - { need: wajib, tech: ai-agents }
+      - { need: wajib, tech: model-context-protocol }
+      - { need: opsional, tech: pydantic }
+      - { need: pilih, tech: [claude-agent-sdk, openai-agents-sdk, langgraph, pydantic-ai] }
+    translations:
+      en:
+        title: Build agents
+        description: Give the model tools to act with. Write one simple agent yourself before using a framework.
+  - title: Buat layak dipakai
+    description: Ukur mutu jawabannya, tutup celah keamanannya, lalu jalankan sebagai layanan.
+    items:
+      - { need: wajib, tech: llm-evaluation }
+      - { need: wajib, tech: llm-security }
+      - { need: wajib, tech: fastapi }
+      - { need: opsional, tech: open-weight-models }
+      - { need: opsional, tech: fine-tuning-llm }
+    translations:
+      en:
+        title: Make it dependable
+        description: Measure answer quality, close the security gaps, then run it as a service.
+translations:
+  en:
+    name: AI/LLM engineer
+    description: Build apps on large language models, from the first prompt to agents other people can rely on.

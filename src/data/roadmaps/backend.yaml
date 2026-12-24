@@ -1,0 +1,80 @@
+id: backend
+name: Backend developer
+description: Membangun server, API, dan database di balik aplikasi.
+order: 3
+line: app
+after: [beginner]
+stages:
+  - title: Dalami satu bahasa
+    description: Teruskan bahasa yang sudah kamu kenal, atau pilih yang banyak dipakai di tempat kerja incaranmu.
+    items:
+      - { need: pilih, tech: [javascript, python, java, csharp, php, go] }
+      - { need: wajib, tech: package-manager }
+      - { need: opsional, tech: oop }
+    translations:
+      en:
+        title: Go deep on one language
+        description: Continue with the language you already know, or pick the one used where you want to work.
+  - title: Simpan data
+    description: Pelajari cara merancang tabel dan menulis SQL dengan tangan sebelum memakai ORM.
+    items:
+      - { need: wajib, tech: database-fundamentals }
+      - { need: wajib, tech: sql }
+      - { need: pilih, tech: [postgresql, mysql] }
+      - { need: opsional, tech: mongodb }
+    translations:
+      en:
+        title: Store data
+        description: Learn to design tables and write SQL by hand before reaching for an ORM.
+  - title: Bangun API
+    description: Rancang API-nya, lalu buat dengan framework yang sesuai bahasamu. Node.js hanya untuk jalur JavaScript, .NET hanya untuk C#.
+    items:
+      - { need: wajib, tech: rest-api-design }
+      - { need: opsional, tech: nodejs }
+      - { need: opsional, tech: dotnet }
+      - { need: pilih, tech: [express, fastapi, django, spring-boot, aspnet-core, laravel, gin] }
+      - { need: opsional, tech: graphql }
+    translations:
+      en:
+        title: Build an API
+        description: Design the API, then build it with a framework for your language. Node.js is only for the JavaScript path, .NET only for C#.
+  - title: Amankan
+    description: Kenali serangan yang umum dan cara mengurus login sebelum aplikasimu dipakai orang lain.
+    items:
+      - { need: wajib, tech: information-security-fundamentals }
+      - { need: wajib, tech: owasp-top-10 }
+      - { need: wajib, tech: oauth2-oidc }
+      - { need: opsional, tech: jwt }
+    translations:
+      en:
+        title: Secure it
+        description: Know the common attacks and how sign-in works before other people use your app.
+  - title: Uji dan jalankan di server
+    description: Otomatiskan pengujian, kemas aplikasimu, lalu jalankan di Linux.
+    items:
+      - { need: wajib, tech: sdlc }
+      - { need: wajib, tech: testing-pyramid }
+      - { need: wajib, tech: linux }
+      - { need: wajib, tech: docker }
+      - { need: wajib, tech: ci-cd }
+    translations:
+      en:
+        title: Test it and run it on a server
+        description: Automate your tests, package the app, then run it on Linux.
+  - title: Layani lebih banyak pengguna
+    description: Pelajari tahap ini saat aplikasimu benar-benar membutuhkannya.
+    items:
+      - { need: wajib, tech: caching }
+      - { need: wajib, tech: observability }
+      - { need: opsional, tech: redis }
+      - { need: opsional, tech: message-queue }
+      - { need: opsional, tech: system-design }
+      - { need: opsional, tech: monoliths-and-microservices }
+    translations:
+      en:
+        title: Serve more users
+        description: Take on this stage once your app truly needs it.
+translations:
+  en:
+    name: Backend developer
+    description: Build the servers, APIs, and databases behind an app.
