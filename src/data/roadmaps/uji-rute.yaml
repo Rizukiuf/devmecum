@@ -7,19 +7,19 @@ order: 90
 line: infra
 stages:
   - title: Tahap pertama
-    description: Memuat topik wajib dan opsional.
+    description: Memuat topik wajib.
     items:
       - { need: wajib, tech: how-computers-work }
       - { need: wajib, tech: operating-systems }
       - { need: wajib, tech: terminal-and-shell }
-      - { need: opsional, tech: uji-terdaftar }
     translations:
-      en: { title: First stage, description: Has required and optional topics. }
+      en: { title: First stage, description: Has required topics. }
   - title: Tahap kedua
-    description: Memuat pilihan.
+    description: Memuat pilihan dan topik opsional.
     items:
       - { need: pilih, tech: [python, uji-komponen] }
+      - { need: opsional, tech: uji-terdaftar }
     translations:
-      en: { title: Second stage, description: Has a choice. }
+      en: { title: Second stage, description: Has a choice and an optional topic. }
 translations:
   en: { name: Route Test, description: Testing how one roadmap looks. }

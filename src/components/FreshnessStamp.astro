@@ -3,14 +3,14 @@
 // Lencana "Perlu ditinjau" dihitung saat build; situs dibangun ulang tiap minggu
 // supaya lencana ini tetap sesuai tanggal.
 import { getDomain, getTech } from '../lib/data.ts';
-import { isStale, today } from '../lib/freshness.ts';
+import { isStale, reviewMonths, today } from '../lib/freshness.ts';
 import { useI18n } from '../lib/i18n.ts';
 
-const { tech: techSlug, techVersion, lastVerified, codeTested } = Astro.locals.starlightRoute.entry.data;
+const { tech: techSlug, chapter, techVersion, lastVerified, codeTested } = Astro.locals.starlightRoute.entry.data;
 const tech = techSlug === undefined ? undefined : await getTech(techSlug);
 const domain = tech === undefined ? undefined : await getDomain(tech.domain);
 const stale =
-  lastVerified !== undefined && isStale(lastVerified, domain?.freshnessMonths ?? 6, today());
+  lastVerified !== undefined && isStale(lastVerified, reviewMonths(domain?.freshnessMonths ?? 6, chapter), today());
 const { t, date } = useI18n(Astro);
 ---
 

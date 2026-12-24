@@ -1,0 +1,74 @@
+/* "Lanjut ke" di akhir halaman Ringkasan. Warna jalur (--line) dipasang di peta.css. */
+.dm-next {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+}
+.dm-next h2 {
+  font-size: var(--sl-text-2xl);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--sl-color-white);
+}
+.dm-next ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.1rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dm-next li {
+  position: relative;
+  padding-inline-start: 1.9rem;
+}
+.dm-next li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-start: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+}
+/* Titik penuh: topiknya sudah punya halaman di Devmecum. */
+.dm-next li:not(:has(.dm-route-external))::before {
+  background: var(--line);
+}
+.dm-next a {
+  font-weight: 700;
+  color: var(--sl-color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+.dm-next a:hover {
+  text-decoration-color: currentColor;
+}
+.dm-next a.dm-route-external {
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+}
+.dm-next small {
+  margin-inline-start: 0.5rem;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+.dm-next p {
+  margin-top: 0.15rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.45;
+  color: var(--sl-color-gray-2);
+}
+.dm-next details {
+  margin-top: 1.25rem;
+}
+.dm-next summary {
+  width: fit-content;
+  padding-block: 0.25rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  cursor: pointer;
+}

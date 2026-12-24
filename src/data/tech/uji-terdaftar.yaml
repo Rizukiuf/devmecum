@@ -7,7 +7,7 @@ domain: foundations
 template: C
 website: https://example.com
 docs: https://example.com/docs
-requires: []
+requires: [uji-komponen]
 alternatives: []
 tags: [uji]
 adoption: mapan # data uji

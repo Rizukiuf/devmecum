@@ -1,0 +1,42 @@
+---
+// "Lanjut ke": topik yang mensyaratkan teknologi halaman ini, dihitung dari
+// `requires` di file data. Tidak tampil bila belum ada topik lanjutannya.
+import { getNextTopics } from '../lib/data.ts';
+import { useI18n } from '../lib/i18n.ts';
+import { NEXT_TOPICS_SHOWN } from '../lib/next-topics.ts';
+import RoadmapStop from './RoadmapStop.astro';
+
+interface Props {
+  tech: string;
+}
+const { locale, t } = useI18n(Astro);
+const topics = await getNextTopics(Astro.props.tech, locale);
+const rest = topics.slice(NEXT_TOPICS_SHOWN);
+---
+
+{
+  topics.length > 0 && (
+    <nav class="dm-next not-content" aria-labelledby="next-topics" data-pagefind-ignore>
+      <h2 id="next-topics">{t('dm.next.title')}</h2>
+      <ul>
+        {topics.slice(0, NEXT_TOPICS_SHOWN).map((tech) => (
+          <li data-line={tech.line}>
+            <RoadmapStop tech={tech} />
+          </li>
+        ))}
+      </ul>
+      {rest.length > 0 && (
+        <details>
+          <summary>{t('dm.next.more', { total: rest.length })}</summary>
+          <ul>
+            {rest.map((tech) => (
+              <li data-line={tech.line}>
+                <RoadmapStop tech={tech} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </nav>
+  )
+}

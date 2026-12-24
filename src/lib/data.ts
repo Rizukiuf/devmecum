@@ -11,6 +11,7 @@ import { buildCatalog, type CatalogEntry } from './catalog.ts';
 import { DEFAULT_LOCALE, localized, localizePath, splitLocale } from './locales.ts';
 import { readMetricsFile, type TechMetrics } from './metrics.ts';
 import type { Line } from './enums.ts';
+import { nextTopics } from './next-topics.ts';
 import { itemTechs } from './roadmap.ts';
 import { isFixtureTech, type Domain, type GlossaryTerm, type Roadmap, type Tech, type Template } from './schemas.ts';
 
@@ -164,6 +165,11 @@ export function getCatalog(locale = DEFAULT_LOCALE): Promise<CatalogEntry[]> {
     }
     return buildCatalog({ techs, domains: await getAllDomains(locale), stages, hrefs, locale });
   });
+}
+
+/** Topik yang mensyaratkan `slug`, untuk "Lanjut ke" di halaman Ringkasan. */
+export async function getNextTopics(slug: string, locale = DEFAULT_LOCALE): Promise<CatalogEntry[]> {
+  return nextTopics(slug, await getAllTech(locale), await getCatalog(locale));
 }
 
 export type RoadmapRef = { name: string; line: Line; href: string };

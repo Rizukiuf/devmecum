@@ -30,6 +30,14 @@ export function addMonths(date: Date, months: number): Date {
   return new Date(Date.UTC(year, month, Math.min(date.getUTCDate(), lastDayOfTarget)));
 }
 
+/**
+ * Umur verifikasi yang diizinkan. Ringkasan (bab 1) mendapat dua kali batas
+ * domainnya karena isinya lebih stabil daripada bab mendalam (rancangan §9).
+ */
+export function reviewMonths(domainMonths: number, chapter: number | undefined): number {
+  return chapter === 1 ? domainMonths * 2 : domainMonths;
+}
+
 /** Halaman usang bila `now` sudah melewati `lastVerified` + `months`. */
 export function isStale(lastVerified: Date, months: number, now: Date): boolean {
   return now.getTime() > addMonths(lastVerified, months).getTime();
