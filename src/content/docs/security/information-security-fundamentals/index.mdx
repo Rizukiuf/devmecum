@@ -1,0 +1,129 @@
+---
+title: Dasar keamanan informasi
+description: Pengenalan keamanan informasi, dari kerahasiaan, integritas, dan ketersediaan sampai cara menilai dampaknya.
+tech: information-security-fundamentals
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csrc.nist.gov/pubs/sp/800/12/r1/final
+  - https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf
+  - https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf
+  - https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+  - https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+  - https://www.nist.gov/cyberframework/faqs
+  - https://csrc.nist.gov/glossary/term/risk
+  - https://csrc.nist.gov/glossary/term/threat
+  - https://csrc.nist.gov/glossary/term/vulnerability
+  - https://csrc.nist.gov/glossary/term/least_privilege
+  - https://www.cisecurity.org/controls/cis-controls-list
+  - https://committee.iso.org/isoiec-27001-information-security.html
+codeTested: tidak-berlaku
+tags: [cia, risiko, nist]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Coba pikirkan rekening bankmu. Isinya tidak boleh dilihat orang lain, angkanya tidak boleh berubah sendiri, dan harus bisa dibuka saat kamu perlu. Tiga hal itulah yang dijaga keamanan informasi: kerahasiaan, integritas, dan ketersediaan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menentukan informasi mana yang perlu perlindungan lebih.
+- Memilih perlindungan yang sepadan dengan risikonya.
+- Membicarakan risiko keamanan dengan pimpinan memakai istilah yang sama.
+
+Tanggung jawabnya tidak hanya di tim keamanan. Administrator sistem ikut berperan, begitu juga pengguna, misalnya dengan melaporkan hal yang janggal.
+
+## Popularitas dan status
+
+Dua dokumen NIST, lembaga standar Amerika Serikat, bisa jadi pegangan:
+
+- **SP 800-12 Rev. 1:** pengantar keamanan informasi untuk pemula, terbit Juni 2017.
+- **Cybersecurity Framework (CSF) 2.0:** kerangka mengelola risiko keamanan siber, terbit 26 Februari 2024. CSF wajib bagi lembaga federal Amerika Serikat dan sukarela bagi kebanyakan organisasi lain.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Biaya dan tenaga tidak terbuang untuk perlindungan yang berlebihan.
+- Keamanan yang dipikirkan sejak awal jauh lebih murah daripada yang ditambahkan belakangan.
+- Beberapa lapis pengaman memperkecil peluang serangan berhasil.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Risiko tidak bisa dihilangkan sepenuhnya.
+- Pengaman yang berlebihan membuat sistem lebih sulit dipakai dan dirawat.
+- Keamanan cenderung menurun seiring waktu, jadi perlu terus dipantau.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** saat mulai merancang sistem baru.
+- **Cocok:** saat harus memilih risiko mana yang ditangani lebih dulu.
+- **Belum cukup:** kalau butuh langkah teknis yang rinci. Pakai panduan yang lebih khusus.
+- **Belum cukup:** untuk semua urusan privasi. Masalah privasi bisa muncul walaupun tidak ada insiden keamanan.
+
+## Contoh minimal
+
+Standar FIPS 199 dari NIST menilai seberapa besar kerugiannya kalau keamanan sebuah informasi jebol: rendah, sedang, atau tinggi. Ini contohnya untuk sistem pengadaan barang:
+
+| Informasi | Kerahasiaan | Integritas | Ketersediaan |
+|---|---|---|---|
+| Kontrak | Sedang | Sedang | Rendah |
+| Administrasi harian | Rendah | Rendah | Rendah |
+| **Sistem** | **Sedang** | **Sedang** | **Rendah** |
+
+Nilai sistem diambil dari yang tertinggi di tiap kolom. Jadi walaupun data administrasinya bernilai rendah, sistem ini tetap harus dijaga setingkat data kontrak.
+
+## Konsep kunci
+
+- **Confidentiality (kerahasiaan):** informasi hanya terbuka bagi yang berhak.
+- **Integrity (integritas):** informasi tidak diubah atau dirusak secara tidak semestinya.
+- **Availability (ketersediaan):** informasi bisa dipakai saat dibutuhkan.
+- **Threat (ancaman):** hal yang berpotensi merugikan. Bisa penyerang, bisa juga bencana alam atau kesalahan kerja.
+- **Vulnerability (kerentanan):** kelemahan yang bisa dimanfaatkan ancaman.
+- **Risk (risiko):** gabungan antara kemungkinan kejadian buruk dan besar dampaknya.
+- **Least privilege:** hak akses diberikan sebatas yang diperlukan untuk tugasnya.
+- **Defense in depth:** memasang beberapa lapis pengaman, tidak bergantung pada satu saja.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [jaringan komputer](/foundations/computer-networks/) dan [sistem operasi](/foundations/operating-systems/).
+
+Sesudah ini, kamu bisa lanjut ke OWASP Top 10, threat modeling, kriptografi terapan, atau keamanan jaringan.
+
+## Alternatif
+
+Konsep di halaman ini bisa diterapkan lewat beberapa kerangka:
+
+- **NIST CSF 2.0:** menjelaskan hasil yang ingin dicapai, tanpa menetapkan caranya.
+- **CIS Controls v8.1:** daftar berisi 18 kontrol keamanan.
+- **ISO/IEC 27001:** standar sistem manajemen keamanan informasi. Organisasi bisa mendapat sertifikatnya.
+
+## Sumber resmi
+
+- [NIST SP 800-12 Rev. 1](https://csrc.nist.gov/pubs/sp/800/12/r1/final)
+- [Isi lengkap SP 800-12 Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf)
+- [FIPS 199](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf)
+- [NIST CSF 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)
+- [Isi lengkap CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
+- [Tanya jawab CSF](https://www.nist.gov/cyberframework/faqs)
+- [NIST: definisi risiko](https://csrc.nist.gov/glossary/term/risk)
+- [NIST: definisi ancaman](https://csrc.nist.gov/glossary/term/threat)
+- [NIST: definisi kerentanan](https://csrc.nist.gov/glossary/term/vulnerability)
+- [NIST: definisi least privilege](https://csrc.nist.gov/glossary/term/least_privilege)
+- [CIS Controls](https://www.cisecurity.org/controls/cis-controls-list)
+- [ISO/IEC 27001](https://committee.iso.org/isoiec-27001-information-security.html)
