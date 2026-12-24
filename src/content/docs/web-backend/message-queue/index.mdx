@@ -1,0 +1,187 @@
+---
+title: Message queue
+description: Pengenalan message queue, antrean pesan yang membuat pekerjaan berat bisa diproses belakangan oleh program lain.
+tech: message-queue
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://aws.amazon.com/message-queue/
+  - https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+  - https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers
+  - https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber
+  - https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging
+  - https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication
+  - https://learn.microsoft.com/en-us/azure/well-architected/design-guides/background-jobs
+  - https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-overview
+  - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html
+  - https://www.oasis-open.org/standard/amqp/
+  - https://www.rabbitmq.com/docs/amqp
+  - https://www.rabbitmq.com/docs/queues
+  - https://www.rabbitmq.com/docs/reliability
+  - https://www.rabbitmq.com/tutorials/tutorial-one-python
+  - https://www.rabbitmq.com/tutorials/tutorial-two-python
+  - https://kafka.apache.org/intro
+  - https://docs.python.org/3/library/queue.html
+codeTested: true
+tags: [antrean, asinkron, messaging]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Diagram from '@components/Diagram.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Di kedai yang ramai, kasir tidak menunggu kopimu jadi. Ia menempelkan pesanan di papan, lalu melayani orang berikutnya. Message queue adalah papan itu untuk program: satu program menaruh pesan, program lain mengambil dan mengerjakannya saat siap.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Pekerjaan latar belakang:** mengirim email atau mengecilkan gambar, tanpa membuat pengguna menunggu.
+- **Memisahkan layanan:** pengirim tetap bisa menaruh pesan walau penerimanya sedang mati.
+- **Meredam lonjakan:** permintaan yang datang sekaligus ditampung dulu, lalu diproses dengan laju yang lebih rata.
+
+Pola ini dipakai di microservices dan aplikasi serverless. Contoh produknya RabbitMQ, Amazon SQS, dan Azure Service Bus.
+
+## Popularitas dan status
+
+- **Standar:** AMQP 1.0, salah satu protokol untuk bertukar pesan, menjadi OASIS Standard pada Oktober 2012. ISO juga menerbitkannya sebagai ISO/IEC 19464:2014.
+- **Tempat dipakai:** RabbitMQ mendukung AMQP 1.0 secara native sejak versi 4.0, dan Azure Service Bus memakainya sebagai protokol utama.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pengguna mendapat jawaban lebih cepat, karena pekerjaan beratnya dikerjakan belakangan.
+- Gangguan sesaat di penerima tidak langsung membuat permintaan gagal, berbeda dengan panggilan API biasa.
+- Kalau antrean menumpuk, kamu bisa menambah worker.
+- Kapasitas server cukup disiapkan untuk beban rata-rata, bukan puncaknya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Pesan yang sama bisa datang lebih dari sekali, jadi penerimanya harus siap.
+- Urutan pesan bisa berubah kalau worker-nya lebih dari satu.
+- Pengirim tidak langsung tahu hasilnya. Kalau butuh jawaban, perlu jalur balasan tersendiri.
+- Ada komponen tambahan yang harus dipasang dan dipantau.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Message queue cocok untuk:
+
+- Pekerjaan yang hasilnya tidak perlu ditunggu pengguna.
+- Beban yang kadang melonjak tajam.
+- Tugas yang bisa dikerjakan sendiri-sendiri secara paralel.
+
+Pertimbangkan cara lain kalau:
+
+- Pemanggil butuh jawaban saat itu juga. Panggilan API biasa lebih pas.
+- Bebannya selalu ringan dan stabil, sehingga tambahan komponennya kurang sepadan.
+- Tugasnya harus berjalan berurutan.
+
+## Contoh minimal
+
+<Diagram title="Alur pesan dari pengirim ke worker lewat antrean" code={`flowchart LR
+  A[Producer] -->|kirim pesan| B[(Antrean)]
+  B -->|ambil pesan| C[Worker 1]
+  B -->|ambil pesan| D[Worker 2]`} />
+
+Modul `queue` di Python cukup untuk memperagakan polanya. Simpan sebagai `antrean.py`:
+
+```python title="antrean.py"
+import queue
+import threading
+
+antrean = queue.Queue()
+
+
+def worker():
+    while True:
+        pesan = antrean.get()
+        print(f"Mengirim email untuk {pesan}")
+        antrean.task_done()
+
+
+for nomor in (101, 102, 103):
+    antrean.put(f"pesanan {nomor}")
+    print(f"Pesanan {nomor} diterima")
+
+threading.Thread(target=worker, daemon=True).start()
+antrean.join()
+print("Antrean kosong")
+```
+
+Jalankan dengan `python antrean.py`:
+
+```text
+Pesanan 101 diterima
+Pesanan 102 diterima
+Pesanan 103 diterima
+Mengirim email untuk pesanan 101
+Mengirim email untuk pesanan 102
+Mengirim email untuk pesanan 103
+Antrean kosong
+```
+
+Semua pesanan diterima dulu, baru emailnya dikirim satu per satu. `task_done()` memberi tahu antrean bahwa satu pesan sudah selesai.
+
+Antrean ini hanya hidup di dalam satu program. RabbitMQ bisa mengantar pesan antarprogram, termasuk yang berjalan di komputer berbeda.
+
+## Konsep kunci
+
+- **Producer:** program yang mengirim pesan.
+- **Consumer:** program yang menerima dan mengerjakan pesan. Bisa juga disebut worker.
+- **Broker:** perantara yang menyimpan pesan dan meneruskannya ke consumer.
+- **FIFO:** yang masuk lebih dulu, keluar lebih dulu.
+- **Acknowledgement (ack):** tanda dari consumer bahwa pesannya sudah selesai dan boleh dihapus.
+- **At-least-once:** pesan dijamin sampai, tetapi bisa datang lebih dari sekali.
+- **At-most-once:** pesan tidak pernah dobel, tetapi bisa hilang.
+- **Dead-letter queue:** antrean khusus untuk pesan yang terus gagal, supaya bisa diperiksa.
+- **Durability:** pesan disimpan supaya tidak hilang saat broker dinyalakan ulang.
+
+:::tip
+Buat consumer yang <Term id="idempotent">idempotent</Term>: kalau pesan yang sama datang dua kali, hasilnya tetap sama. Dengan begitu pelanggan tidak ditagih dua kali.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu gambaran [jaringan komputer](/foundations/computer-networks/), karena broker biasanya berjalan di komputer lain.
+
+Sesudah itu, ikuti [tutorial pertama RabbitMQ](https://www.rabbitmq.com/tutorials/tutorial-one-python) untuk mengirim pesan antarprogram. Tutorial keduanya membahas ack dan cara membagi kerja ke beberapa worker.
+
+## Alternatif
+
+- **Panggilan API langsung:** pemanggil menunggu jawabannya. Polanya sudah lebih umum dipahami.
+- **Publish/subscribe:** setiap pesan diterima semua pelanggannya, bukan hanya satu worker.
+- **Event streaming:** di Apache Kafka, event tidak dihapus sesudah dibaca, jadi bisa dibaca ulang.
+
+## Sumber resmi
+
+- [Message queue menurut AWS](https://aws.amazon.com/message-queue/)
+- [Pola meredam beban dengan antrean](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
+- [Pola competing consumers](https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers)
+- [Pola publisher-subscriber](https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber)
+- [Pilihan messaging](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/messaging)
+- [Komunikasi antarlayanan](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication)
+- [Pekerjaan latar belakang](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/background-jobs)
+- [AMQP di Azure Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-overview)
+- [Amazon SQS: antrean standar](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html)
+- [Standar AMQP 1.0](https://www.oasis-open.org/standard/amqp/)
+- [AMQP di RabbitMQ](https://www.rabbitmq.com/docs/amqp)
+- [Antrean di RabbitMQ](https://www.rabbitmq.com/docs/queues)
+- [Keandalan di RabbitMQ](https://www.rabbitmq.com/docs/reliability)
+- [Tutorial RabbitMQ 1](https://www.rabbitmq.com/tutorials/tutorial-one-python)
+- [Tutorial RabbitMQ 2](https://www.rabbitmq.com/tutorials/tutorial-two-python)
+- [Pengenalan Apache Kafka](https://kafka.apache.org/intro)
+- [Modul `queue` di Python](https://docs.python.org/3/library/queue.html)

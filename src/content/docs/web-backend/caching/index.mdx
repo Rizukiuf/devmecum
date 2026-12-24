@@ -1,0 +1,168 @@
+---
+title: Caching
+description: Pengenalan caching, cara menyimpan salinan data supaya permintaan berikutnya lebih cepat dijawab.
+tech: caching
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.rfc-editor.org/rfc/rfc9111.html
+  - https://www.rfc-editor.org/info/rfc9111/
+  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+  - https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+  - https://redis.io/docs/latest/develop/reference/eviction/
+  - https://docs.memcached.org/
+  - https://developers.cloudflare.com/cache/
+  - https://docs.python.org/3/library/functools.html
+  - https://www.postgresql.org/docs/current/rules-materializedviews.html
+  - https://almanac.httparchive.org/en/2024/sustainability
+codeTested: true
+tags: [cache, performa, http]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BestPractice from '@components/BestPractice.astro';
+
+## Sekilas
+
+Kalau seratus orang menanyakan harga yang sama, kenapa database harus mencarinya seratus kali? Dengan caching, jawaban pertama disimpan di tempat yang cepat diakses, lalu dipakai lagi untuk pertanyaan berikutnya. Yang sulit adalah menentukan kapan salinan itu harus diperbarui.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Cache bisa dipasang di beberapa tempat:
+
+- **Browser:** menyimpan gambar, CSS, dan berkas lain di perangkat pengguna.
+- **Jaringan di antara pengguna dan server:** Cloudflare, misalnya, menyimpan salinan konten di pusat data yang lebih dekat ke pengguna.
+- **Aplikasi dan database:** Redis atau Memcached menyimpan hasil query di memori.
+- **Di dalam program:** Python punya `functools.lru_cache` untuk mengingat hasil sebuah function.
+
+## Popularitas dan status
+
+- **Status:** aturan cache di HTTP ditulis dalam RFC 9111, terbit Juni 2022 dan berstatus Internet Standard.
+- **Pemakaian:** sekitar tiga dari empat situs di Web Almanac 2024 mengirim header `Cache-Control` (74,7% di desktop, 74,5% di mobile).
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Respons lebih cepat, terutama kalau cache-nya dekat dengan pengguna.
+- Server tidak perlu mengulang query atau membuat halaman yang sama.
+- Kalau isinya ternyata belum berubah, server cukup menjawab `304` tanpa mengirim ulang isinya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Data di cache bisa basi, karena aslinya sudah berubah.
+- Saat datanya belum ada di cache, permintaan justru lebih lambat: cek cache, ambil dari database, lalu simpan.
+- Salinan yang sudah tersebar sulit ditarik kembali, apalagi yang masa simpannya panjang.
+- Pengaturan yang salah bisa membuat data pribadi tersimpan di cache bersama.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Caching cocok untuk:
+
+- Data yang sering dibaca tetapi jarang berubah.
+- Berkas statis yang namanya memuat versi atau hash.
+- Perhitungan mahal yang sering diulang dengan masukan yang sama.
+
+Hindari atau pikirkan ulang kalau:
+
+- Datanya sensitif. Ambil langsung dari sumber utamanya.
+- Datanya harus selalu yang terbaru.
+- Kebanyakan permintaan mencari data yang berbeda-beda, jadi cache jarang terpakai.
+
+## Contoh minimal
+
+Program ini memakai dictionary sebagai "database" dan sebagai cache. Simpan sebagai `harga.py`:
+
+```python title="harga.py"
+harga_db = {"kopi": 12000}
+cache = {}
+
+
+def ambil_harga(produk):
+    if produk in cache:
+        return "hit", cache[produk]
+    cache[produk] = harga_db[produk]
+    return "miss", cache[produk]
+
+
+def ubah_harga(produk, harga):
+    harga_db[produk] = harga
+    cache.pop(produk, None)
+
+
+print(ambil_harga("kopi"))
+print(ambil_harga("kopi"))
+
+harga_db["kopi"] = 13000
+print(ambil_harga("kopi"), "<- basi")
+
+ubah_harga("kopi", 14000)
+print(ambil_harga("kopi"))
+```
+
+Jalankan dengan `python harga.py`:
+
+```text
+('miss', 12000)
+('hit', 12000)
+('hit', 12000) <- basi
+('miss', 14000)
+```
+
+Baris ketiga menunjukkan masalahnya: harga di database sudah 13000, tetapi cache masih menjawab 12000. `ubah_harga` mengatasinya dengan memperbarui database dulu, baru menghapus salinan di cache.
+
+## Konsep kunci
+
+- **Hit dan miss:** hit berarti data ditemukan di cache, miss berarti harus diambil dari sumbernya.
+- **TTL:** lama sebuah salinan boleh dipakai sebelum kedaluwarsa.
+- **Fresh dan stale:** salinan yang masih dalam masa pakainya, dan yang sudah lewat.
+- **Invalidasi:** menghapus salinan lama atau menandainya supaya dicek ulang.
+- **Eviction:** mengeluarkan data saat cache penuh. Salah satu caranya LRU: yang dibuang adalah data yang paling lama tidak diakses.
+- **Cache-aside:** aplikasi mengecek cache dulu, lalu mengisinya sendiri kalau miss. Contoh di atas memakai pola ini.
+- **Write-through:** cache ikut diperbarui setiap kali database ditulis.
+- **`Cache-Control`:** header HTTP yang mengatur cache. `max-age` menentukan umurnya dalam detik.
+- **`no-cache` dan `no-store`:** `no-cache` boleh disimpan tetapi harus dicek ulang ke server. `no-store` melarang penyimpanan.
+- **`ETag`:** penanda versi dari server, dipakai untuk bertanya apakah salinannya masih berlaku.
+
+<BestPractice>Untuk halaman yang berisi data pribadi, kirim `Cache-Control: no-cache, private` supaya cache bersama tidak menyimpannya.</BestPractice>
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [HTTP](/foundations/http/), terutama header dan kode status.
+
+Sesudah ini, buka tab Network di developer tools browser dan lihat header `Cache-Control` dari situs yang sering kamu kunjungi. Lalu coba [Redis](/database/redis/) sebagai cache untuk aplikasimu, lengkap dengan TTL-nya.
+
+## Alternatif
+
+Pilihan yang bisa kamu bandingkan:
+
+- **Cache di tiap server atau cache bersama:** cache di memori masing-masing server bisa berisi data yang berbeda. Cache bersama seperti Redis mencegahnya.
+- **Materialized view:** PostgreSQL bisa menyimpan hasil query di dalam database. Isinya juga perlu disegarkan.
+
+## Sumber resmi
+
+- [RFC 9111: HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [Status RFC 9111](https://www.rfc-editor.org/info/rfc9111/)
+- [Caching HTTP di MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
+- [Pola cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+- [Strategi caching dari AWS](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
+- [Eviction di Redis](https://redis.io/docs/latest/develop/reference/eviction/)
+- [Memcached](https://docs.memcached.org/)
+- [Cache Cloudflare](https://developers.cloudflare.com/cache/)
+- [`functools` di Python](https://docs.python.org/3/library/functools.html)
+- [Materialized view PostgreSQL](https://www.postgresql.org/docs/current/rules-materializedviews.html)
+- [Web Almanac 2024](https://almanac.httparchive.org/en/2024/sustainability)

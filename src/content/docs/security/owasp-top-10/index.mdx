@@ -1,0 +1,194 @@
+---
+title: OWASP Top 10
+description: Pengenalan OWASP Top 10, daftar sepuluh kelompok risiko keamanan aplikasi web yang perlu dikenal pengembang.
+tech: owasp-top-10
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://owasp.org/projects/top-ten
+  - https://top10.owasp.org/2025/
+  - https://top10.owasp.org/2025/0x00_2025-Introduction
+  - https://top10.owasp.org/2025/0x01_2025-About_OWASP
+  - https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program
+  - https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/
+  - https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/
+  - https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/
+  - https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/
+  - https://top10.owasp.org/2025/A05_2025-Injection
+  - https://top10.owasp.org/2025/A06_2025-Insecure_Design/
+  - https://top10.owasp.org/2025/A07_2025-Authentication_Failures/
+  - https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/
+  - https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+  - https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+  - https://top10.owasp.org/2021/A00_2021_Introduction/
+  - https://raw.githubusercontent.com/OWASP/Top10/master/README.md
+  - https://devguide.owasp.org/en/02-foundations/05-top-ten/
+  - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+  - https://cheatsheetseries.owasp.org/IndexTopTen.html
+  - https://www.zaproxy.org/docs/guides/zapping-the-top-10-2025/
+  - https://asvs.owasp.org/
+  - https://cwe.mitre.org/top25/
+  - https://api-security.owasp.org/editions/2023/en/0x03-introduction
+  - https://genai.owasp.org/llm-top-10/
+  - https://docs.python.org/3/library/sqlite3.html
+codeTested: true
+tags: [owasp, web, kerentanan]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BestPractice from '@components/BestPractice.astro';
+
+## Sekilas
+
+Mau mengamankan aplikasi web, tapi bingung mulai dari mana? OWASP Top 10 memberi titik awalnya: sepuluh kelompok risiko yang paling kritis di aplikasi web, lengkap dengan cara mencegahnya. Edisi terbarunya tahun 2025.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Daftar ini ditujukan untuk pengembang dan tim keamanan. OWASP menyarankannya untuk:
+
+- mengenalkan risiko keamanan ke tim;
+- bahan pelatihan tingkat pemula;
+- batas minimum saat meninjau kode atau menguji keamanan.
+
+Alat pemindai ZAP menandai aturan pemindaiannya dengan kategori dari edisi 2025.
+
+## Popularitas dan status
+
+- **Pembuat:** OWASP Foundation, organisasi nirlaba yang hampir semua orangnya relawan.
+- **Sejarah:** pertama kali terbit pada 2003.
+- **Masih dirawat?** Ya. Edisi 2025 menggantikan edisi 2021, dan disusun dengan data dari lebih dari 2,8 juta aplikasi.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pendek dan terarah, jadi cocok sebagai bacaan keamanan pertama.
+- Disusun dari data pengujian ditambah survei komunitas, supaya risiko yang belum banyak terlihat di data tetap masuk.
+- Setiap kategori punya halaman sendiri berisi contoh dan langkah pencegahan.
+- Gratis, dan OWASP tidak berafiliasi dengan perusahaan teknologi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Hanya titik awal. Lolos dari sepuluh risiko ini belum berarti aplikasimu aman.
+- Tidak semua kategori mudah diuji. Rancangan yang tidak aman, misalnya, sulit ditemukan lewat pengujian.
+- Nomor kategorinya bisa berganti di edisi baru. Injection adalah A03 di edisi 2021 dan A05 di edisi 2025.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+OWASP Top 10 cocok untuk:
+
+- Belajar mengenali risiko keamanan web.
+- Menyusun daftar periksa pertama untuk code review.
+
+Lengkapi dengan yang lain kalau:
+
+- Kamu butuh persyaratan yang bisa diuji satu per satu. OWASP menyarankan ASVS untuk itu.
+- Aplikasimu berupa API. Ada daftar terpisah bernama API Security Top 10.
+- Aplikasimu memakai LLM. Ada juga daftar khususnya.
+
+## Contoh minimal
+
+Contoh ini tentang A05, Injection. Apa jadinya kalau nama pengguna mengandung tanda kutip? Simpan sebagai `cari_nama.py`:
+
+```python title="cari_nama.py" {10,14}
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE pengguna (nama TEXT)")
+con.execute("INSERT INTO pengguna VALUES (?)", ("Ma'ruf",))
+
+nama = "Ma'ruf"
+
+try:
+    con.execute(f"SELECT nama FROM pengguna WHERE nama = '{nama}'")
+except sqlite3.OperationalError as galat:
+    print("Teks disambung:", galat)
+
+hasil = con.execute("SELECT nama FROM pengguna WHERE nama = ?", (nama,))
+print("Parameter:", hasil.fetchone()[0])
+```
+
+Jalankan dengan `python cari_nama.py`:
+
+```text
+Teks disambung: near "ruf": syntax error
+Parameter: Ma'ruf
+```
+
+Cara pertama menyambung nama ke dalam perintah SQL, sehingga tanda kutipnya ikut dibaca sebagai bagian dari perintah. Nama biasa saja sudah merusaknya, apalagi masukan yang sengaja dibuat jahat. Cara kedua mengirim nama sebagai data terpisah, jadi isinya tidak pernah dijalankan.
+
+<BestPractice>Selalu pakai parameter untuk nilai di dalam query. Nama tabel atau kolom tidak bisa dikirim sebagai parameter, jadi cocokkan dengan daftar yang kamu izinkan.</BestPractice>
+
+## Konsep kunci
+
+Sepuluh kategori di edisi 2025:
+
+- **A01 Broken Access Control:** pengguna bisa melakukan hal di luar izinnya, misalnya membuka data akun lain.
+- **A02 Security Misconfiguration:** pengaturan yang tidak aman, misalnya akun bawaan yang masih aktif.
+- **A03 Software Supply Chain Failures:** masalah dari dependensi atau proses pembuatan software.
+- **A04 Cryptographic Failures:** data tidak dienkripsi, enkripsinya lemah, atau kuncinya bocor.
+- **A05 Injection:** masukan pengguna ikut dijalankan sebagai perintah.
+- **A06 Insecure Design:** perlindungannya memang tidak ada sejak dirancang.
+- **A07 Authentication Failures:** sistem menerima orang yang salah sebagai pengguna sah.
+- **A08 Software or Data Integrity Failures:** kode atau data dipercaya tanpa diperiksa keasliannya.
+- **A09 Security Logging and Alerting Failures:** serangan tidak ketahuan karena log atau peringatannya kurang.
+- **A10 Mishandling of Exceptional Conditions:** aplikasi tidak siap menghadapi keadaan yang tidak biasa.
+
+Satu istilah lagi yang sering muncul di sana: **CWE**, daftar jenis kelemahan software. Setiap kategori memuat beberapa CWE.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [HTTP](/foundations/http/) dan [dasar keamanan informasi](/security/information-security-fundamentals/).
+
+Sesudah itu, baca halaman A01 sampai A10 satu per satu sambil memeriksa aplikasimu sendiri. OWASP Cheat Sheet Series berisi panduan praktis untuk tiap topiknya. Indeksnya masih memakai nomor edisi 2021 (per 24 Desember 2026).
+
+## Alternatif
+
+Daftar berikut lebih pas disebut pelengkap:
+
+- **OWASP ASVS:** persyaratan keamanan yang bisa diperiksa satu per satu.
+- **CWE Top 25:** daftar kelemahan software secara umum, tidak hanya di web.
+- **OWASP API Security Top 10:** risiko khusus untuk API.
+- **OWASP Top 10 for LLM Applications:** risiko khusus untuk aplikasi yang memakai LLM.
+
+## Sumber resmi
+
+- [Proyek OWASP Top 10](https://owasp.org/projects/top-ten)
+- [OWASP Top 10:2025](https://top10.owasp.org/2025/)
+- [Pengantar edisi 2025](https://top10.owasp.org/2025/0x00_2025-Introduction)
+- [Tentang OWASP](https://top10.owasp.org/2025/0x01_2025-About_OWASP)
+- [Menyusun program keamanan](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program)
+- [A01](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)
+- [A02](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)
+- [A03](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)
+- [A04](https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/)
+- [A05](https://top10.owasp.org/2025/A05_2025-Injection)
+- [A06](https://top10.owasp.org/2025/A06_2025-Insecure_Design/)
+- [A07](https://top10.owasp.org/2025/A07_2025-Authentication_Failures/)
+- [A08](https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/)
+- [A09](https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/)
+- [A10](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)
+- [Pengantar edisi 2021](https://top10.owasp.org/2021/A00_2021_Introduction/)
+- [Status tiap edisi](https://raw.githubusercontent.com/OWASP/Top10/master/README.md)
+- [OWASP Developer Guide](https://devguide.owasp.org/en/02-foundations/05-top-ten/)
+- [Mencegah SQL injection](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [Indeks Cheat Sheet Series](https://cheatsheetseries.owasp.org/IndexTopTen.html)
+- [ZAP dan OWASP Top 10](https://www.zaproxy.org/docs/guides/zapping-the-top-10-2025/)
+- [OWASP ASVS](https://asvs.owasp.org/)
+- [CWE Top 25](https://cwe.mitre.org/top25/)
+- [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x03-introduction)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [Modul `sqlite3` di Python](https://docs.python.org/3/library/sqlite3.html)

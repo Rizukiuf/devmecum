@@ -1,0 +1,193 @@
+---
+title: PHP
+description: Pengenalan PHP, bahasa sisi server yang bisa ditulis langsung di dalam HTML dan dipakai WordPress.
+tech: php
+chapter: 1
+level: umum
+status: terbit
+techVersion: "8.6"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.php.net/manual/en/introduction.php
+  - https://www.php.net/ChangeLog-8.php
+  - https://www.php.net/releases/8.6/en.php
+  - https://www.php.net/supported-versions.php
+  - https://www.php.net/manual/en/language.basic-syntax.phptags.php
+  - https://www.php.net/manual/en/language.variables.basics.php
+  - https://www.php.net/manual/en/language.variables.superglobals.php
+  - https://www.php.net/manual/en/language.types.array.php
+  - https://www.php.net/manual/en/language.types.string.php
+  - https://www.php.net/manual/en/language.types.type-juggling.php
+  - https://www.php.net/manual/en/language.types.declarations.php
+  - https://www.php.net/manual/en/language.operators.comparison.php
+  - https://www.php.net/manual/en/tutorial.forms.php
+  - https://www.php.net/manual/en/tutorial.whatsnext.php
+  - https://www.php.net/manual/en/features.commandline.webserver.php
+  - https://www.php.net/manual/en/install.fpm.php
+  - https://www.php.net/manual/en/book.opcache.php
+  - https://getcomposer.org/doc/00-intro.md
+  - https://wordpress.org/about/requirements/
+  - https://www.mediawiki.org/wiki/Manual:What_is_MediaWiki%3F
+  - https://docs.python.org/3/faq/general.html
+  - https://www.ruby-lang.org/en/about/
+  - https://nodejs.org/en/about
+  - https://w3techs.com/technologies/details/pl-php
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [web, backend, scripting, cms]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BestPractice from '@components/BestPractice.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Pernah mengurus situs WordPress? Di belakangnya ada PHP. Kode PHP berjalan di server, bisa diselipkan langsung di dalam HTML, dan yang sampai ke browser hanya hasil jadinya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Situs dinamis:** mengolah formulir, mengisi halaman dari database, dan mengatur cookie.
+- **API:** keluarannya tidak harus HTML, bisa juga JSON.
+- **Skrip terminal:** misalnya tugas terjadwal, tanpa web server dan browser.
+
+WordPress membutuhkan PHP di servernya. MediaWiki, perangkat lunak di balik Wikipedia, juga memakainya.
+
+## Popularitas dan status
+
+- **W3Techs, 24 Desember 2026:** dipakai 67,3% situs yang bahasa sisi servernya diketahui.
+- **Stack Overflow Developer Survey 2026:** dipakai 17,7% responden, peringkat 13. Tahun 2025 angkanya 18,9%.
+- **Masih aktif dikembangkan?** Ya. Versi 8.6 terbit pada 19 November 2026, dan 8.6.1 menyusul pada 17 Desember 2026.
+
+Kenapa kedua angka itu jauh berbeda? W3Techs menghitung situs, sedangkan Stack Overflow menghitung orang yang mengisi survei.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa ditulis langsung di dalam HTML, jadi halaman dinamis pertama cukup satu file.
+- Ada web server bawaan untuk mencoba di komputer sendiri, tanpa memasang Apache atau nginx.
+- Berjalan di Linux, Windows, dan macOS, serta mendukung banyak web server dan database.
+- Bebas memilih gaya: prosedural, OOP, atau campuran.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Perbandingan dengan `==` bisa mengejutkan, karena tipe datanya disesuaikan dulu. `"10" == "1e1"` hasilnya benar.
+- Tipe pada parameter function secara bawaan tidak ketat. Kamu harus menulis `declare(strict_types=1)` di tiap file.
+- Teks dihitung per byte, jadi huruf di luar ASCII butuh fungsi khusus seperti dari ekstensi mbstring.
+- Tiap seri hanya didukung empat tahun, dan dua tahun terakhirnya khusus perbaikan keamanan kritis.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+PHP cocok untuk:
+
+- Situs yang halamannya dibuat di server.
+- Situs yang memakai WordPress.
+- Skrip kecil yang dijalankan terjadwal.
+
+Pertimbangkan yang lain kalau:
+
+- Kodenya harus berjalan di browser. Itu wilayah [JavaScript](/languages/javascript/).
+- Timmu sudah nyaman dengan bahasa lain di server.
+
+## Contoh minimal
+
+Contoh ini membuat daftar menu dari sebuah array. Simpan sebagai `menu.php`:
+
+```php title="menu.php"
+<?php
+$menu = ['Kopi tubruk' => 12000, 'Teh & susu' => 9000];
+?>
+<h1>Menu kedai</h1>
+<ul>
+<?php foreach ($menu as $nama => $harga): ?>
+  <li><?= htmlspecialchars($nama) ?>: Rp<?= number_format($harga, 0, ',', '.') ?></li>
+<?php endforeach; ?>
+</ul>
+```
+
+Jalankan dengan `php menu.php`:
+
+```html
+<h1>Menu kedai</h1>
+<ul>
+  <li>Kopi tubruk: Rp12.000</li>
+  <li>Teh &amp; susu: Rp9.000</li>
+</ul>
+```
+
+Tidak ada kode PHP yang tersisa di hasilnya. Mau melihatnya di browser? Jalankan `php -S localhost:8000` di folder yang sama, lalu buka `http://localhost:8000/menu.php`.
+
+<BestPractice>Pakai `htmlspecialchars()` setiap kali menampilkan data dari pengguna. Tag yang diketik orang akan tampil sebagai teks biasa, tidak ikut dijalankan browser.</BestPractice>
+
+## Konsep kunci
+
+- **Tag PHP:** `<?php` dan `?>` menandai awal dan akhir kode. `<?=` adalah singkatan dari `<?php echo`.
+- **Variabel:** selalu diawali `$`, misalnya `$nama`.
+- **Array:** dipakai untuk daftar biasa maupun pasangan kunci dan nilai.
+- **Type juggling:** penyesuaian tipe otomatis saat nilai dipakai. Pakai `===` kalau tipenya juga harus sama.
+- **Superglobal:** variabel bawaan yang bisa diakses dari mana saja, seperti `$_GET` dan `$_POST`.
+- **PHP-FPM:** pengelola proses PHP yang dipakai bersama web server.
+- **OPcache:** tempat PHP menyimpan hasil kompilasi skrip, supaya request berikutnya tinggal memakainya.
+- **Composer:** alat untuk memasang library yang dibutuhkan proyek.
+
+<VersionNote version="8.0">
+Sejak PHP 8, `0 == "a"` hasilnya salah. Di PHP 7 hasilnya benar, jadi hati-hati saat memindahkan kode lama.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Tidak ada prasyarat wajib, tetapi [HTML](/web-frontend/html/) dasar dan gambaran tentang [HTTP](/foundations/http/) akan sangat membantu.
+
+Sesudah menu sederhana ini, coba olah data dari formulir. Lanjutkan dengan mengambil data dari database lewat PDO, lalu kenali Composer sebelum memilih framework.
+
+:::caution
+Web server bawaan (`php -S`) hanya untuk pengembangan. Jangan memakainya di jaringan publik.
+:::
+
+## Alternatif
+
+- **Python:** bahasa serbaguna yang tidak khusus untuk web, dengan library standar yang besar.
+- **Ruby:** semua nilainya adalah objek, termasuk angka.
+- **JavaScript:** lewat Node.js, bahasa yang sama bisa dipakai di browser dan di server.
+
+## Sumber resmi
+
+- [Pengenalan PHP](https://www.php.net/manual/en/introduction.php)
+- [Catatan perubahan PHP 8](https://www.php.net/ChangeLog-8.php)
+- [Rilis 8.6](https://www.php.net/releases/8.6/en.php)
+- [Versi yang didukung](https://www.php.net/supported-versions.php)
+- [Tag PHP](https://www.php.net/manual/en/language.basic-syntax.phptags.php)
+- [Variabel](https://www.php.net/manual/en/language.variables.basics.php)
+- [Superglobal](https://www.php.net/manual/en/language.variables.superglobals.php)
+- [Array](https://www.php.net/manual/en/language.types.array.php)
+- [String](https://www.php.net/manual/en/language.types.string.php)
+- [Type juggling](https://www.php.net/manual/en/language.types.type-juggling.php)
+- [Deklarasi tipe](https://www.php.net/manual/en/language.types.declarations.php)
+- [Perbandingan](https://www.php.net/manual/en/language.operators.comparison.php)
+- [Formulir dan `htmlspecialchars()`](https://www.php.net/manual/en/tutorial.forms.php)
+- [Langkah berikutnya menurut manual](https://www.php.net/manual/en/tutorial.whatsnext.php)
+- [Web server bawaan](https://www.php.net/manual/en/features.commandline.webserver.php)
+- [PHP-FPM](https://www.php.net/manual/en/install.fpm.php)
+- [OPcache](https://www.php.net/manual/en/book.opcache.php)
+- [Composer](https://getcomposer.org/doc/00-intro.md)
+- [Syarat WordPress](https://wordpress.org/about/requirements/)
+- [Apa itu MediaWiki](https://www.mediawiki.org/wiki/Manual:What_is_MediaWiki%3F)
+- [Tanya jawab Python](https://docs.python.org/3/faq/general.html)
+- [Tentang Ruby](https://www.ruby-lang.org/en/about/)
+- [Tentang Node.js](https://nodejs.org/en/about)
+- [W3Techs: PHP](https://w3techs.com/technologies/details/pl-php)
+- [Stack Overflow Developer Survey 2026: bahasa](https://survey.stackoverflow.co/2026/technology/data/languages)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)

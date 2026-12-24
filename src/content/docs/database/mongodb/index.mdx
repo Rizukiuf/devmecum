@@ -1,0 +1,217 @@
+---
+title: MongoDB
+description: Pengenalan MongoDB, database dokumen yang menyimpan data dalam bentuk mirip JSON tanpa skema tabel yang kaku.
+tech: mongodb
+chapter: 1
+level: umum
+status: terbit
+techVersion: "9.0"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://www.mongodb.com/docs/manual/
+  - https://www.mongodb.com/docs/manual/core/document/
+  - https://www.mongodb.com/docs/manual/reference/limits/
+  - https://www.mongodb.com/docs/manual/data-modeling/
+  - https://www.mongodb.com/docs/manual/data-modeling/embedding/
+  - https://www.mongodb.com/docs/manual/data-modeling/best-practices/
+  - https://www.mongodb.com/docs/manual/core/schema-validation/
+  - https://www.mongodb.com/docs/manual/core/transactions/
+  - https://www.mongodb.com/docs/manual/sharding/
+  - https://www.mongodb.com/docs/manual/replication/
+  - https://www.mongodb.com/docs/manual/indexes/
+  - https://www.mongodb.com/docs/manual/core/aggregation-pipeline/
+  - https://www.mongodb.com/docs/manual/core/authorization/
+  - https://www.mongodb.com/docs/manual/reference/operator/query/gt/
+  - https://www.mongodb.com/docs/manual/tutorial/query-embedded-documents/
+  - https://www.mongodb.com/docs/mongodb-shell/
+  - https://www.mongodb.com/docs/drivers/
+  - https://www.mongodb.com/solutions/use-cases
+  - https://www.mongodb.com/solutions/customer-case-studies/forbes
+  - https://www.mongodb.com/docs/manual/release-notes/9.0/
+  - https://www.mongodb.com/docs/mongodb-versions/
+  - https://www.mongodb.com/legal/licensing/server-side-public-license/faq
+  - https://www.mongodb.com/docs/manual/administration/install-community-docker/
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+  - https://www.postgresql.org/docs/current/ddl-constraints.html
+  - https://www.postgresql.org/docs/current/datatype-json.html
+  - https://firebase.google.com/docs/firestore
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [dokumen, nosql, bson]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Data di program biasanya berbentuk objek: ada isian, daftar, dan objek lain di dalamnya. MongoDB menyimpannya hampir seperti itu, sebagai dokumen mirip JSON. Dua dokumen di tempat yang sama boleh punya isian berbeda.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Katalog produk:** tiap jenis barang boleh punya keterangan sendiri.
+- **Konten situs:** menyimpan dan menampilkan berbagai jenis konten. Forbes memakai MongoDB Atlas untuk sistem kontennya.
+- **Aplikasi JavaScript:** ada driver resmi untuk Node.js, dan shell-nya juga memakai JavaScript.
+
+Driver resmi juga tersedia untuk Python, Java, Go, PHP, dan beberapa bahasa lain.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 19,0% responden, peringkat 7 di antara database.
+- **Stack Overflow Developer Survey 2025:** 24%.
+- **Masih aktif dikembangkan?** Ya. Seri 9.0 terbit pada 28 September 2026, dan versi 9.0.9 pada 8 Desember 2026. Setiap versi major didukung lima tahun.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Isian baru bisa ditambahkan tanpa mengubah dokumen lama. Di database relasional, struktur tabelnya harus ditentukan dulu.
+- Data yang selalu dibaca bersama bisa disimpan dalam satu dokumen, jadi cukup sekali baca.
+- Struktur tetap bisa diwajibkan lewat schema validation.
+- Pembagian data ke banyak server (sharding) sudah tersedia.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- <Term id="foreign-key">Foreign key</Term> tidak ditegakkan. Aplikasimu yang harus menjaga hubungan antardata.
+- Menyimpan data yang sama di beberapa dokumen berarti semuanya harus ikut diperbarui.
+- Ukuran satu dokumen dibatasi 16 MiB.
+- Lisensinya SSPL, yang tidak diakui OSI sebagai open source.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+MongoDB cocok untuk:
+
+- Data yang bentuknya beragam atau sering berubah.
+- Data yang biasa dibaca sebagai satu kesatuan, misalnya artikel beserta tag-nya.
+
+Pertimbangkan yang lain kalau:
+
+- Hubungan antardata harus dijaga oleh database. [PostgreSQL](/database/postgresql/) menegakkan foreign key.
+- Hampir setiap perubahan menyentuh banyak dokumen sekaligus. MongoDB mendukung transaksi, tetapi biayanya umumnya lebih besar daripada mengubah satu dokumen.
+
+## Contoh minimal
+
+Contoh ini menyimpan tiga menu yang bentuknya berbeda, lalu mencarinya. Simpan sebagai `menu.js`:
+
+```js title="menu.js"
+db.menu.insertMany([
+  { _id: 1, nama: 'Kopi tubruk', harga: 12000, ukuran: ['kecil', 'besar'] },
+  { _id: 2, nama: 'Teh manis', harga: 6000 },
+  { _id: 3, nama: 'Roti bakar', harga: 15000, topping: { cokelat: 3000, keju: 4000 } },
+]);
+
+print('Di atas 10000:');
+print(db.menu.find({ harga: { $gt: 10000 } }).toArray());
+
+const menu = db.menu.findOne({ 'topping.keju': { $exists: true } });
+print('Punya topping keju:', menu.nama);
+```
+
+Jalankan servernya lewat Docker, tunggu beberapa detik, lalu kirim filenya:
+
+```sh
+docker run -d --name mongo-coba mongodb/mongodb-community-server:9.0-ubi9-slim
+docker cp menu.js mongo-coba:/tmp/menu.js
+docker exec mongo-coba mongosh --quiet kedai /tmp/menu.js
+```
+
+```text
+Di atas 10000:
+[
+  {
+    _id: 1,
+    nama: 'Kopi tubruk',
+    harga: 12000,
+    ukuran: [ 'kecil', 'besar' ]
+  },
+  {
+    _id: 3,
+    nama: 'Roti bakar',
+    harga: 15000,
+    topping: { cokelat: 3000, keju: 4000 }
+  }
+]
+Punya topping keju: Roti bakar
+```
+
+`$gt` artinya lebih besar dari. Tulisan `'topping.keju'` dengan titik menunjuk ke isian di dalam objek `topping`.
+
+Kalau sudah selesai, hapus server percobaan ini dengan `docker rm -f mongo-coba`.
+
+:::caution
+Server contoh ini tidak memakai password, karena pembatasan akses di MongoDB tidak aktif secara bawaan. Aktifkan sebelum memakainya di luar komputermu sendiri.
+:::
+
+## Konsep kunci
+
+- **Dokumen:** satu data berisi pasangan isian dan nilai. Nilainya boleh daftar atau dokumen lain.
+- **Collection:** kumpulan dokumen, mirip tabel.
+- **BSON:** bentuk biner dari JSON dengan tipe data tambahan.
+- **`_id`:** pengenal unik setiap dokumen. Kalau tidak diisi, MongoDB membuatkan nilai bertipe ObjectId.
+- **Embedding:** menyimpan data terkait di dalam satu dokumen.
+- **Referencing:** menyimpan data terkait di collection lain, lalu merujuknya.
+- **Indeks:** membantu pencarian tanpa membaca seluruh collection, tetapi memperlambat penulisan.
+- **Aggregation pipeline:** pengolahan data bertahap. Hasil satu tahap diteruskan ke tahap berikutnya.
+- **Replica set:** beberapa server yang menyimpan data yang sama.
+- **`mongosh`:** shell untuk mengirim perintah ke MongoDB.
+- **Atlas:** layanan MongoDB di cloud yang dikelola pembuatnya.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [dasar database](/database/database-fundamentals/) dan [JSON](/foundations/json/). Contoh di atas juga butuh [Docker](/devops/docker/).
+
+Sesudah itu, pelajari cara memodelkan data: kapan digabung dalam satu dokumen, kapan dipisah. Lanjutkan dengan indeks dan aggregation pipeline.
+
+## Alternatif
+
+- **PostgreSQL:** database relasional yang juga bisa menyimpan JSON di kolom `jsonb`.
+- **Firestore:** database dokumen di Google Cloud, dengan SDK langsung untuk aplikasi mobile dan web.
+- **DynamoDB:** layanan database NoSQL dari AWS. Satu datanya paling besar 400 KB.
+
+## Sumber resmi
+
+- [Pengenalan MongoDB](https://www.mongodb.com/docs/manual/)
+- [Dokumen dan BSON](https://www.mongodb.com/docs/manual/core/document/)
+- [Batas ukuran](https://www.mongodb.com/docs/manual/reference/limits/)
+- [Pemodelan data](https://www.mongodb.com/docs/manual/data-modeling/)
+- [Embedding](https://www.mongodb.com/docs/manual/data-modeling/embedding/)
+- [Saran pemodelan data](https://www.mongodb.com/docs/manual/data-modeling/best-practices/)
+- [Schema validation](https://www.mongodb.com/docs/manual/core/schema-validation/)
+- [Transaksi](https://www.mongodb.com/docs/manual/core/transactions/)
+- [Sharding](https://www.mongodb.com/docs/manual/sharding/)
+- [Replica set](https://www.mongodb.com/docs/manual/replication/)
+- [Indeks](https://www.mongodb.com/docs/manual/indexes/)
+- [Aggregation pipeline](https://www.mongodb.com/docs/manual/core/aggregation-pipeline/)
+- [Pembatasan akses](https://www.mongodb.com/docs/manual/core/authorization/)
+- [`$gt`](https://www.mongodb.com/docs/manual/reference/operator/query/gt/)
+- [Mencari isian di dalam objek](https://www.mongodb.com/docs/manual/tutorial/query-embedded-documents/)
+- [`mongosh`](https://www.mongodb.com/docs/mongodb-shell/)
+- [Driver resmi](https://www.mongodb.com/docs/drivers/)
+- [Kasus pakai](https://www.mongodb.com/solutions/use-cases)
+- [Forbes](https://www.mongodb.com/solutions/customer-case-studies/forbes)
+- [Catatan rilis 9.0](https://www.mongodb.com/docs/manual/release-notes/9.0/)
+- [Masa dukungan versi](https://www.mongodb.com/docs/mongodb-versions/)
+- [Lisensi SSPL](https://www.mongodb.com/legal/licensing/server-side-public-license/faq)
+- [Memasang lewat Docker](https://www.mongodb.com/docs/manual/administration/install-community-docker/)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)
+- [Constraint di PostgreSQL](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [JSON di PostgreSQL](https://www.postgresql.org/docs/current/datatype-json.html)
+- [Firestore](https://firebase.google.com/docs/firestore)
+- [DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
+- [Batas DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
