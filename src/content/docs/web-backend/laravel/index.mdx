@@ -1,0 +1,197 @@
+---
+title: Laravel
+description: Pengenalan Laravel, framework PHP yang sudah membawa rute, akses database, antrean, dan login untuk aplikasi web.
+tech: laravel
+chapter: 1
+level: umum
+status: terbit
+techVersion: "13.x"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://github.com/laravel/docs/blob/13.x/installation.md
+  - https://github.com/laravel/docs/blob/13.x/releases.md
+  - https://github.com/laravel/framework/blob/13.x/README.md
+  - https://github.com/laravel/framework/releases
+  - https://github.com/laravel/docs/blob/13.x/routing.md
+  - https://github.com/laravel/docs/blob/13.x/controllers.md
+  - https://github.com/laravel/docs/blob/13.x/middleware.md
+  - https://github.com/laravel/docs/blob/13.x/blade.md
+  - https://github.com/laravel/docs/blob/13.x/frontend.md
+  - https://github.com/laravel/docs/blob/13.x/starter-kits.md
+  - https://github.com/laravel/docs/blob/13.x/eloquent.md
+  - https://github.com/laravel/docs/blob/13.x/eloquent-relationships.md
+  - https://github.com/laravel/docs/blob/13.x/migrations.md
+  - https://github.com/laravel/docs/blob/13.x/artisan.md
+  - https://github.com/laravel/docs/blob/13.x/container.md
+  - https://github.com/laravel/docs/blob/13.x/queues.md
+  - https://github.com/laravel/docs/blob/13.x/octane.md
+  - https://github.com/laravel/docs/blob/13.x/deployment.md
+  - https://docs.djangoproject.com/en/stable/ref/contrib/admin/
+  - https://docs.djangoproject.com/en/stable/faq/general/
+  - https://guides.rubyonrails.org/getting_started.html
+  - https://wordpress.org/about/
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+  - https://survey.stackoverflow.co/2025/technology
+  - https://www.php.net/manual/en/pdo.installation.php
+  - https://www.php.net/manual/en/ref.pdo-sqlite.php
+codeTested: true
+tags: [php, full-stack, orm]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Dengan Laravel, alamat halaman, akses database, dan login tidak perlu kamu susun dari nol. Semuanya tersedia dalam satu framework PHP, lengkap dengan susunan folder yang jelas. Kamu tinggal mengisi bagian yang khas dari aplikasimu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi web utuh:** halaman dibuat di server lewat Blade, atau memakai React, Vue, dan Svelte lewat Inertia.
+- **Backend API:** melayani aplikasi mobile atau frontend JavaScript yang terpisah.
+- **Pekerjaan di belakang layar:** tugas yang lama, seperti mengolah file unggahan, dipindah ke antrean supaya halaman tetap cepat dijawab.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 7,6% penjawab pertanyaan framework web, peringkat 16. Tahun 2025 angkanya 8,9%.
+- **Masih aktif dikembangkan?** Ya. Laravel 13 terbit pada 17 Maret 2026, dan versi 13.49.0 menyusul pada 22 Desember 2026.
+- **Dukungan:** celah keamanan di sebuah versi mayor masih ditambal sampai 2 tahun sesudah terbit. Untuk bug biasa, batasnya 18 bulan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Rute, session, cache, migrasi database, dan antrean sudah tersedia di framework.
+- Starter kit resminya sudah berisi login, registrasi, dan reset password. Kodenya masuk ke proyekmu, jadi bebas diubah.
+- Bawaannya memakai SQLite, jadi kamu bisa mulai tanpa memasang server database.
+- Perlindungan dasar sudah aktif, misalnya teks di Blade di-escape dan form tanpa token CSRF ditolak.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Octane bisa mempercepat aplikasi dengan menahannya di memori, tetapi kamu jadi harus waspada terhadap kebocoran memori.
+- Eloquent bisa diam-diam menjalankan banyak query. Contoh di dokumentasinya: 26 query untuk 25 buku, padahal cukup 2.
+- Versi mayor terbit kira-kira setahun sekali, jadi upgrade perlu dijadwalkan rutin.
+- Antrean butuh proses worker yang terus menyala dan harus dimulai ulang saat deploy.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Laravel cocok untuk:
+
+- Aplikasi web dengan halaman yang dibuat di server.
+- Backend API untuk aplikasi mobile atau frontend terpisah.
+- Tim PHP yang ingin antarmuka interaktif tanpa banyak menulis JavaScript, lewat Livewire.
+
+Pertimbangkan yang lain kalau:
+
+- Servermu masih memakai PHP di bawah 8.3. Laravel 13 tidak bisa berjalan di sana.
+- Kamu cuma ingin situs konten yang langsung jadi. WordPress lebih dekat ke kebutuhan itu.
+
+## Contoh minimal
+
+Pastikan PHP dan Composer sudah terpasang, lalu buat proyek baru:
+
+```sh
+composer create-project laravel/laravel kedai
+cd kedai
+```
+
+Tambahkan rute ini di akhir `routes/web.php`:
+
+```php title="routes/web.php"
+Route::get('/kedai/{nama}', function (string $nama) {
+    return view('menu', [
+        'nama' => $nama,
+        'menu' => ['Kopi tubruk' => 12000, 'Teh manis' => 6000],
+    ]);
+});
+```
+
+Lalu buat tampilannya:
+
+```blade title="resources/views/menu.blade.php"
+<h1>Menu {{ $nama }}</h1>
+<ul>
+@foreach ($menu as $item => $harga)
+    <li>{{ $item }}: Rp{{ number_format($harga, 0, ',', '.') }}</li>
+@endforeach
+</ul>
+```
+
+Jalankan `php artisan serve` dan buka `http://localhost:8000/kedai/Budi`. HTML yang dikirim ke browser:
+
+```html
+<h1>Menu Budi</h1>
+<ul>
+    <li>Kopi tubruk: Rp12.000</li>
+    <li>Teh manis: Rp6.000</li>
+</ul>
+```
+
+Bagian `{nama}` di alamat masuk sebagai parameter function. Tanda `{{ }}` menampilkan nilai sekaligus meng-escape-nya.
+
+Proyek baru langsung memakai SQLite, jadi PHP-mu butuh driver `pdo_sqlite`. Kalau belum aktif, nyalakan di `php.ini`.
+
+## Konsep kunci
+
+- **Route:** pasangan antara alamat URL dan kode yang menjawabnya.
+- **Controller:** kelas tempat mengumpulkan kode penanganan request yang berkaitan.
+- **Middleware:** pemeriksa yang dilewati request sebelum sampai ke kodemu, misalnya untuk mengecek login.
+- **Eloquent:** cara Laravel mengakses database lewat kelas PHP. Satu tabel diwakili satu kelas model.
+- **Migration:** file yang mencatat perubahan struktur database, dijalankan dengan `php artisan migrate`.
+- **Blade:** bahasa template Laravel, dengan akhiran file `.blade.php`.
+- **Artisan:** perintah terminal bawaan Laravel.
+- **Service container:** tempat Laravel menyiapkan objek yang dibutuhkan sebuah kelas.
+- **Queue:** antrean tugas yang dikerjakan di belakang layar.
+
+:::caution
+Di server sungguhan, pastikan `APP_DEBUG` bernilai `false`. Kalau tidak, konfigurasi yang sensitif bisa terlihat pengunjung.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [PHP](/languages/php/) dan pahami [HTTP](/foundations/http/), karena rute dan middleware bekerja dengan request. [SQL](/languages/sql/) akan membantu saat kamu mulai memakai Eloquent.
+
+Sesudah contoh ini, buat satu tabel lewat migration dan tampilkan isinya dengan Eloquent. Lalu coba starter kit untuk melihat bagaimana login disusun.
+
+## Alternatif
+
+- **Django:** framework web Python. Halaman admin untuk pemakaian internal dibuat otomatis dari modelnya.
+- **Ruby on Rails:** framework web Ruby yang mengutamakan kesepakatan daripada konfigurasi.
+- **WordPress:** sama-sama memakai PHP, tetapi tujuannya menerbitkan konten dan bisa langsung dipakai.
+
+## Sumber resmi
+
+- [Memasang Laravel](https://github.com/laravel/docs/blob/13.x/installation.md)
+- [Catatan rilis dan masa dukungan](https://github.com/laravel/docs/blob/13.x/releases.md)
+- [README framework Laravel](https://github.com/laravel/framework/blob/13.x/README.md)
+- [Daftar rilis Laravel](https://github.com/laravel/framework/releases)
+- [Routing](https://github.com/laravel/docs/blob/13.x/routing.md)
+- [Controller](https://github.com/laravel/docs/blob/13.x/controllers.md)
+- [Middleware](https://github.com/laravel/docs/blob/13.x/middleware.md)
+- [Blade](https://github.com/laravel/docs/blob/13.x/blade.md)
+- [Frontend](https://github.com/laravel/docs/blob/13.x/frontend.md)
+- [Starter kit](https://github.com/laravel/docs/blob/13.x/starter-kits.md)
+- [Eloquent](https://github.com/laravel/docs/blob/13.x/eloquent.md)
+- [Relasi dan eager loading](https://github.com/laravel/docs/blob/13.x/eloquent-relationships.md)
+- [Migration](https://github.com/laravel/docs/blob/13.x/migrations.md)
+- [Artisan](https://github.com/laravel/docs/blob/13.x/artisan.md)
+- [Service container](https://github.com/laravel/docs/blob/13.x/container.md)
+- [Queue](https://github.com/laravel/docs/blob/13.x/queues.md)
+- [Octane](https://github.com/laravel/docs/blob/13.x/octane.md)
+- [Deployment](https://github.com/laravel/docs/blob/13.x/deployment.md)
+- [Admin di Django](https://docs.djangoproject.com/en/stable/ref/contrib/admin/)
+- [Tanya jawab Django](https://docs.djangoproject.com/en/stable/faq/general/)
+- [Mulai memakai Rails](https://guides.rubyonrails.org/getting_started.html)
+- [Tentang WordPress](https://wordpress.org/about/)
+- [Stack Overflow Developer Survey 2026: framework web](https://survey.stackoverflow.co/2026/technology/data/web-framework)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)

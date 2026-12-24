@@ -1,0 +1,193 @@
+---
+title: LangGraph
+description: Pengenalan LangGraph, framework untuk menyusun alur agen AI sebagai graf yang bisa dijeda dan dilanjutkan.
+tech: langgraph
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.3"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://docs.langchain.com/oss/python/langgraph/overview
+  - https://docs.langchain.com/oss/python/langgraph/graph-api
+  - https://docs.langchain.com/oss/python/langgraph/use-graph-api
+  - https://docs.langchain.com/oss/python/langgraph/interrupts
+  - https://docs.langchain.com/oss/python/langgraph/persistence
+  - https://docs.langchain.com/oss/python/langgraph/checkpointers
+  - https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api
+  - https://docs.langchain.com/oss/python/langgraph/case-studies
+  - https://docs.langchain.com/oss/python/concepts/products
+  - https://docs.langchain.com/oss/python/release-policy
+  - https://docs.langchain.com/oss/javascript/langgraph/overview
+  - https://pypi.org/project/langgraph/
+  - https://openai.github.io/openai-agents-python/
+  - https://pydantic.dev/docs/ai/overview/
+  - https://survey.stackoverflow.co/2026/ai/data/ai-orch
+  - https://survey.stackoverflow.co/2025/ai
+codeTested: true
+tags: [python, agen, graf, orkestrasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan agen yang mengurus refund. Yang kecil boleh langsung diproses, tetapi yang besar harus menunggu persetujuan orang. Dengan LangGraph, kamu menggambar alur seperti itu sebagai graf: ada langkah, ada jalur antarlangkah, dan ada data yang dibawa sepanjang jalan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Alur campuran:** langkah yang pasti dan langkah yang ditentukan LLM berada dalam satu graf.
+- **Persetujuan manusia:** agen berhenti, menunggu jawaban, lalu lanjut.
+- **Proses panjang:** kemajuannya disimpan, jadi bisa diteruskan setelah gagal.
+
+Klarna, Replit, Uber, dan LinkedIn ada di daftar studi kasus resminya. Selain Python, LangGraph tersedia untuk JavaScript dan TypeScript.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** 18,8% dari 4.400 penjawab pertanyaan orkestrasi agen memakainya, peringkat 4. Tahun 2025 angkanya 16,2%, dengan daftar pilihan yang berbeda.
+- **Masih aktif dikembangkan?** Ya. Versi 1.3.6 terbit pada 22 Desember 2026.
+- **Dukungan:** seri 1.x didukung aktif sampai versi 2.0 terbit, lalu dipelihara minimal setahun lagi.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kamu mengatur sendiri alur dan datanya, tidak diserahkan seluruhnya ke LLM.
+- Agen bisa dijeda tanpa batas waktu, lalu dilanjutkan dari data yang tersimpan.
+- Data yang disimpan juga dipakai untuk mengingat percakapan dan pulih dari kegagalan.
+- Hasil bisa ditampilkan bertahap selama graf masih berjalan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Prompt dan rancangan agennya kamu buat sendiri. Kalau mau yang siap pakai, dokumentasinya mengarahkan ke LangChain.
+- Sesudah jeda, langkahnya diulang dari awal function. Kode sebelum titik jeda akan jalan dua kali.
+- Penyimpan bawaannya memakai RAM, jadi isinya hilang saat program dimulai ulang.
+- Data yang tersimpan menumpuk di percakapan panjang dan perlu dipangkas berkala.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+LangGraph cocok untuk:
+
+- Alur rumit yang langkahnya ingin kamu kendalikan.
+- Agen yang harus menunggu keputusan orang di tengah jalan.
+
+Pertimbangkan yang lain kalau:
+
+- Agennya sederhana, atau kamu ingin cepat mulai. LangChain lebih pas.
+- Kamu ingin agen dengan perencanaan dan subagen bawaan. Itu disediakan Deep Agents.
+
+## Contoh minimal
+
+Contoh ini tidak memanggil LLM, jadi tidak butuh kunci API. Pasang dengan `pip install langgraph`, lalu simpan sebagai `refund.py`:
+
+```python title="refund.py" {15}
+from typing import TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
+
+
+class Refund(TypedDict):
+    jumlah: int
+    status: str
+
+
+def pilih_jalur(state: Refund):
+    return "tanya_orang" if state["jumlah"] > 100_000 else "otomatis"
+
+def tanya_orang(state: Refund):
+    setuju = interrupt(f"Refund Rp{state['jumlah']}, setuju?")
+    return {"status": "disetujui" if setuju else "ditolak"}
+
+def otomatis(state: Refund):
+    return {"status": "disetujui otomatis"}
+
+
+graf = StateGraph(Refund)
+graf.add_node(tanya_orang)
+graf.add_node(otomatis)
+graf.add_conditional_edges(START, pilih_jalur, ["tanya_orang", "otomatis"])
+graf.add_edge("tanya_orang", END)
+graf.add_edge("otomatis", END)
+app = graf.compile(checkpointer=InMemorySaver())
+
+kecil = app.invoke({"jumlah": 20_000}, {"configurable": {"thread_id": "a"}})
+print(kecil["status"])
+
+besar = {"configurable": {"thread_id": "b"}}
+jeda = app.invoke({"jumlah": 500_000}, besar)
+print(jeda["__interrupt__"][0].value)
+
+hasil = app.invoke(Command(resume=True), besar)
+print(hasil["status"])
+```
+
+Jalankan dengan `python refund.py`:
+
+```text
+disetujui otomatis
+Refund Rp500000, setuju?
+disetujui
+```
+
+Refund pertama lewat jalur otomatis. Refund kedua berhenti di `interrupt()`, dan baru selesai setelah `Command(resume=True)` membawa jawabannya. `thread_id` yang sama membuat LangGraph tahu proses mana yang dilanjutkan.
+
+## Konsep kunci
+
+- **State:** data bersama yang dibaca dan diperbarui tiap langkah.
+- **Node:** satu langkah, berupa function yang menerima state dan mengembalikan perubahannya.
+- **Edge:** jalur ke langkah berikutnya. Bisa tetap, bisa juga bersyarat.
+- **START dan END:** titik masuk dan titik akhir graf.
+- **Compile:** tahap yang memeriksa susunan graf sebelum bisa dijalankan.
+- **Checkpoint:** potret state yang disimpan selama graf berjalan.
+- **Checkpointer:** penyimpan checkpoint, misalnya di memori atau di Postgres.
+- **Thread:** satu rangkaian proses yang dikenali lewat `thread_id`.
+- **Interrupt:** jeda di dalam node sampai ada jawaban dari luar.
+- **Reducer:** aturan menggabungkan perubahan ke state. Tanpa reducer, nilai lama ditimpa.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [Python](/languages/python/) dan kenali cara kerja [agen AI](/genai/ai-agents/), terutama peran model dan tool.
+
+Sesudah contoh ini, ganti salah satu node dengan panggilan LLM sungguhan. Lalu pelajari cara menyimpan checkpoint secara permanen. [Panduan merancang graf](https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api) membantu memecah masalah menjadi langkah-langkah.
+
+:::caution
+Kalau sebuah node punya jeda, letakkan aksi seperti mengirim uang atau email sesudah jedanya. Aksi yang ditulis sebelum `interrupt()` akan terulang saat proses dilanjutkan.
+:::
+
+## Alternatif
+
+- **OpenAI Agents SDK:** konsep intinya sedikit, dan perulangan agen diurus oleh SDK, bukan digambar sebagai graf.
+- **Pydantic AI:** SDK Python bertipe dengan perulangan agen bawaan. Graf tersedia untuk kasus yang lebih rumit.
+- **LangChain:** dari pembuat yang sama, tingkatnya lebih tinggi, dan dibangun di atas LangGraph.
+
+## Sumber resmi
+
+- [Gambaran umum LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
+- [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [Memakai Graph API](https://docs.langchain.com/oss/python/langgraph/use-graph-api)
+- [Interrupt](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [Checkpointer](https://docs.langchain.com/oss/python/langgraph/checkpointers)
+- [Merancang graf](https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api)
+- [Studi kasus](https://docs.langchain.com/oss/python/langgraph/case-studies)
+- [Memilih LangChain, LangGraph, atau Deep Agents](https://docs.langchain.com/oss/python/concepts/products)
+- [Kebijakan rilis](https://docs.langchain.com/oss/python/release-policy)
+- [LangGraph untuk JavaScript](https://docs.langchain.com/oss/javascript/langgraph/overview)
+- [LangGraph di PyPI](https://pypi.org/project/langgraph/)
+- [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
+- [Pydantic AI](https://pydantic.dev/docs/ai/overview/)
+- [Stack Overflow Developer Survey 2026: orkestrasi agen](https://survey.stackoverflow.co/2026/ai/data/ai-orch)
+- [Stack Overflow Developer Survey 2025: AI](https://survey.stackoverflow.co/2025/ai)
