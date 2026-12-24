@@ -1,0 +1,193 @@
+---
+title: Ruff
+description: Pengenalan Ruff, linter dan formatter Python dalam satu alat.
+tech: ruff
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.17"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://docs.astral.sh/ruff/
+  - https://docs.astral.sh/ruff/tutorial/
+  - https://docs.astral.sh/ruff/installation/
+  - https://docs.astral.sh/ruff/linter/
+  - https://docs.astral.sh/ruff/formatter/
+  - https://docs.astral.sh/ruff/configuration/
+  - https://docs.astral.sh/ruff/rules/
+  - https://docs.astral.sh/ruff/preview/
+  - https://docs.astral.sh/ruff/faq/
+  - https://docs.astral.sh/ruff/versioning/
+  - https://docs.astral.sh/ruff/editors/
+  - https://docs.astral.sh/ruff/integrations/
+  - https://github.com/astral-sh/ruff
+  - https://pypi.org/pypi/ruff/0.17.8/json
+  - https://astral.sh/blog/announcing-astral-the-company-behind-ruff
+  - https://astral.sh/blog/openai
+  - https://api.github.com/repos/astral-sh/ruff
+  - https://flake8.pycqa.org/en/latest/
+  - https://black.readthedocs.io/en/stable/
+  - https://raw.githubusercontent.com/pylint-dev/pylint/main/README.rst
+  - https://pypistats.org/api/packages/ruff/overall?mirrors=false
+  - https://pypistats.org/api/packages/black/overall?mirrors=false
+  - https://pypistats.org/api/packages/flake8/overall?mirrors=false
+codeTested: true
+tags: [linter, formatter, python]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Satu alat untuk mencari kesalahan, satu lagi untuk mengurutkan import, satu lagi untuk merapikan format. Ruff menggabungkan pekerjaan itu untuk kode Python. Alat ini ditulis dengan Rust oleh Astral, pembuat [uv](/tools/uv/).
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menemukan masalah di kode Python, misalnya import yang tidak dipakai.
+- Memperbaiki sebagian masalah itu secara otomatis.
+- Merapikan format kode, seperti Black.
+
+pandas, FastAPI, dan Apache Airflow termasuk proyek open source yang memakainya.
+
+## Popularitas dan status
+
+- **Unduhan:** sekitar 438 juta kali dari PyPI pada November 2026. Di bulan yang sama, Black sekitar 108 juta dan Flake8 sekitar 41 juta.
+- **Asal:** dibuat Charlie Marsh pada 2022.
+- **Versi:** 0.17.8 terbit pada 17 Desember 2026.
+- **Pemilik:** pada Maret 2026, Astral mengumumkan kesepakatan bergabung dengan OpenAI.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa menggantikan Flake8, Black, dan isort sekaligus.
+- Pembuatnya mengklaim Ruff 10 sampai 100 kali lebih cepat dari Flake8 dan Black.
+- Punya lebih dari 900 aturan bawaan.
+- Secara bawaan, `--fix` hanya menerapkan perbaikan yang dianggap aman.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak menerima plugin pihak ketiga, berbeda dengan Flake8.
+- Tidak memeriksa tipe. Untuk itu tetap perlu alat seperti mypy.
+- Versinya masih 0.x. Kenaikan angka minor boleh membawa perubahan yang tidak kompatibel.
+- Mengurutkan import dan merapikan format masih dua perintah terpisah.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Ruff cocok kalau kamu ingin satu alat untuk lint dan format, baik di editor maupun di CI.
+
+Ruff saja belum cukup kalau:
+
+- Timmu bergantung pada aturan buatan sendiri.
+- Kamu butuh pemeriksaan tipe.
+- Kamu butuh analisis yang lebih dalam seperti Pylint, misalnya mencocokkan jumlah argumen di pemanggilan fungsi.
+
+## Contoh minimal
+
+Pasang Ruff di <Term id="virtual-environment">virtual environment</Term>:
+
+```sh
+python -m pip install ruff
+```
+
+Simpan kode ini:
+
+```python title="belanja.py"
+import os
+
+
+def total(harga, jumlah):
+    pajak = 0.11
+    return harga*jumlah
+```
+
+Jalankan pemeriksaan dengan keluaran ringkas:
+
+```sh
+ruff check --output-format concise belanja.py
+```
+
+```text
+belanja.py:1:8: F401 [*] `os` imported but unused
+belanja.py:5:5: F841 Local variable `pajak` is assigned to but never used
+Found 2 errors.
+[*] 1 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).
+```
+
+Tanda `[*]` berarti masalahnya bisa diperbaiki otomatis. Coba perbaiki, lalu rapikan formatnya:
+
+```sh
+ruff check --fix belanja.py
+ruff format belanja.py
+```
+
+Hasilnya:
+
+```python title="belanja.py"
+def total(harga, jumlah):
+    pajak = 0.11
+    return harga * jumlah
+```
+
+Import yang tidak dipakai sudah hilang, dan ada spasi di sekitar tanda `*`. Variabel `pajak` dibiarkan, karena menghapusnya termasuk perbaikan yang belum tentu aman.
+
+## Konsep kunci
+
+- **`ruff check`:** menjalankan linter.
+- **`ruff format`:** menjalankan formatter.
+- **Kode aturan:** nama pendek sebuah aturan, misalnya `F401` untuk import yang tidak dipakai.
+- **`select` dan `ignore`:** pengaturan untuk memilih aturan yang aktif dan yang dilewati.
+- **Safe fix dan unsafe fix:** unsafe fix bisa mengubah perilaku program, jadi tidak diterapkan kecuali kamu memintanya, misalnya lewat `--unsafe-fixes`.
+- **`# noqa`:** komentar untuk melewati satu baris, misalnya `# noqa: F401`.
+- **`pyproject.toml`:** salah satu tempat menyimpan pengaturan Ruff, di bagian `[tool.ruff]`.
+- **Preview mode:** pilihan untuk mencoba aturan dan fitur yang belum stabil.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu dasar [Python](/languages/python/). Baca juga [analisis statis](/testing/static-analysis/) supaya tahu batas kemampuan alat seperti ini.
+
+Sesudah itu, pasang Ruff di editor dan di CI. Kalau proyekmu punya gaya sendiri, lanjutkan ke pengaturan aturan.
+
+## Alternatif
+
+- **Flake8:** linter Python yang bisa ditambah plugin.
+- **Black:** formatter dengan sedikit pilihan gaya. Format Ruff mengikuti gaya Black, dengan beberapa perbedaan yang disengaja.
+- **Pylint:** analisisnya lebih dalam, tetapi lebih lambat. Bisa dipakai berdampingan dengan Ruff.
+
+## Sumber resmi
+
+- [Dokumentasi Ruff](https://docs.astral.sh/ruff/)
+- [Tutorial](https://docs.astral.sh/ruff/tutorial/)
+- [Instalasi](https://docs.astral.sh/ruff/installation/)
+- [Linter](https://docs.astral.sh/ruff/linter/)
+- [Formatter](https://docs.astral.sh/ruff/formatter/)
+- [Konfigurasi](https://docs.astral.sh/ruff/configuration/)
+- [Daftar aturan](https://docs.astral.sh/ruff/rules/)
+- [Preview mode](https://docs.astral.sh/ruff/preview/)
+- [Tanya jawab](https://docs.astral.sh/ruff/faq/)
+- [Kebijakan versi](https://docs.astral.sh/ruff/versioning/)
+- [Integrasi editor](https://docs.astral.sh/ruff/editors/)
+- [Integrasi CI](https://docs.astral.sh/ruff/integrations/)
+- [Repositori Ruff](https://github.com/astral-sh/ruff)
+- [Rilis Ruff 0.17.8 di PyPI](https://pypi.org/pypi/ruff/0.17.8/json)
+- [Pendirian Astral](https://astral.sh/blog/announcing-astral-the-company-behind-ruff)
+- [Astral bergabung dengan OpenAI](https://astral.sh/blog/openai)
+- [Data repositori Ruff](https://api.github.com/repos/astral-sh/ruff)
+- [Dokumentasi Flake8](https://flake8.pycqa.org/en/latest/)
+- [Dokumentasi Black](https://black.readthedocs.io/en/stable/)
+- [README Pylint](https://raw.githubusercontent.com/pylint-dev/pylint/main/README.rst)
+- [Unduhan ruff di PyPI](https://pypistats.org/api/packages/ruff/overall?mirrors=false)
+- [Unduhan black di PyPI](https://pypistats.org/api/packages/black/overall?mirrors=false)
+- [Unduhan flake8 di PyPI](https://pypistats.org/api/packages/flake8/overall?mirrors=false)

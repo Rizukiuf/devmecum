@@ -1,0 +1,190 @@
+---
+title: pip
+description: Pengenalan pip, alat standar untuk memasang paket Python.
+tech: pip
+chapter: 1
+level: umum
+status: terbit
+techVersion: "26.3"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://pip.pypa.io/en/stable/
+  - https://pip.pypa.io/en/stable/getting-started/
+  - https://pip.pypa.io/en/stable/installation/
+  - https://pip.pypa.io/en/stable/user_guide/
+  - https://pip.pypa.io/en/stable/news/
+  - https://pip.pypa.io/en/stable/topics/workflow/
+  - https://pip.pypa.io/en/stable/topics/secure-installs/
+  - https://pip.pypa.io/en/stable/topics/repeatable-installs/
+  - https://pip.pypa.io/en/stable/cli/pip_check/
+  - https://pip.pypa.io/en/stable/cli/pip_lock/
+  - https://pypi.org/pypi/pip/26.3.1/json
+  - https://www.pypa.io/en/latest/history/
+  - https://docs.python.org/3/installing/index.html
+  - https://docs.python.org/3/library/venv.html
+  - https://docs.python.org/3/tutorial/venv.html
+  - https://packaging.python.org/en/latest/guides/tool-recommendations/
+  - https://packaging.python.org/en/latest/glossary/
+  - https://packaging.python.org/en/latest/tutorials/installing-packages/
+  - https://packaging.python.org/en/latest/specifications/externally-managed-environments/
+  - https://docs.astral.sh/uv/
+  - https://pipx.pypa.io/stable/
+  - https://python-poetry.org/docs/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [python, pypi, dependensi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+
+## Sekilas
+
+Butuh pustaka Python buatan orang lain? pip mengunduhnya dari PyPI, lalu memasangnya supaya bisa kamu `import`. Alat ini biasanya sudah ikut terpasang bersama Python.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memasang, memperbarui, dan menghapus paket Python.
+- Memasang semua paket yang tercatat di `requirements.txt`.
+- Memasang paket dari repositori Git atau dari proyek di komputermu sendiri.
+
+## Popularitas dan status
+
+- **Pemakaian:** 42,1% responden di Stack Overflow Developer Survey 2026. Di tabel yang sama, uv 23,3% dan Poetry 7,4%.
+- **Asal:** dibuat Ian Bicking pada 2008. Sejak 2011 dirawat oleh kelompok Python Packaging Authority (PyPA).
+- **Versi:** 26.3.1 terbit pada 10 Desember 2026 dan butuh Python 3.10 ke atas.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Panduan resmi Python menyebutnya alat standar untuk memasang paket dari PyPI.
+- <Term id="virtual-environment">Virtual environment</Term> baru dari `venv` secara bawaan sudah berisi pip.
+- Bisa memasang paket siap pakai (wheel), jadi tidak perlu membangunnya dari kode sumber.
+- Bisa memeriksa hash paket, supaya unduhan yang diubah orang lain ketahuan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak membuat virtual environment. Itu tugas `venv` atau alat lain.
+- Memasang satu paket bisa membuat paket lama tidak cocok lagi. Jalankan `pip check` untuk memeriksanya.
+- Perintah pembuat lockfile-nya, `pip lock`, masih eksperimental.
+- Memasang paket bisa menjalankan kode dari paket itu. Periksa namanya sebelum memasang.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+pip cocok untuk memasang pustaka di virtual environment, terutama kalau kamu ingin alat yang sudah ikut bersama Python.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu ingin memasang aplikasi terminal dari PyPI. Panduan resminya menyarankan pipx.
+- Kamu ingin satu alat yang juga mengatur environment dan versi Python. Lihat [uv](/tools/uv/).
+
+Python yang dikelola sistem operasi bisa diberi penanda `EXTERNALLY-MANAGED`. Kalau penanda itu ada, pip menolak memasang paket ke sana. Kalau itu terjadi, buat virtual environment, lalu pasang paketnya di sana.
+
+## Contoh minimal
+
+Buat virtual environment di folder proyek:
+
+```sh
+python -m venv .venv
+```
+
+Aktifkan dengan `.venv\Scripts\activate` di Windows, atau `source .venv/bin/activate` di macOS dan Linux. Lalu pasang satu paket:
+
+```sh
+python -m pip install tabulate
+```
+
+Baris terakhir pemasangannya:
+
+```text
+Successfully installed tabulate-0.10.0
+```
+
+Sekarang paket itu bisa dipakai:
+
+```python title="menu.py"
+from tabulate import tabulate
+
+menu = [["Kopi", 15000], ["Teh", 8000]]
+print(tabulate(menu, headers=["Menu", "Harga"]))
+```
+
+```text
+Menu      Harga
+------  -------
+Kopi      15000
+Teh        8000
+```
+
+Catat versi paketnya supaya orang lain bisa memasang yang sama:
+
+```sh
+python -m pip freeze > requirements.txt
+```
+
+```text title="requirements.txt"
+tabulate==0.10.0
+```
+
+Di komputer lain, jalankan `python -m pip install -r requirements.txt`.
+
+## Konsep kunci
+
+- **PyPI:** tempat paket Python diterbitkan dan diunduh.
+- **Wheel:** paket yang siap dipasang.
+- **Source distribution (sdist):** paket berisi kode sumber yang harus dibangun dulu.
+- **Requirements file:** daftar paket yang akan dipasang, biasanya bernama `requirements.txt`.
+- **Pinning:** mengunci versi persis dengan `==`.
+- **Version specifier:** aturan versi yang boleh dipasang, misalnya `>=1,<2`.
+- **`python -m pip`:** cara menjalankan pip milik Python tertentu, jadi jelas paketnya masuk ke mana.
+- **`pip check`:** memeriksa apakah paket yang terpasang saling cocok.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [Python](/languages/python/) yang sudah terpasang. Pahami juga fungsi [package manager](/tools/package-manager/) secara umum.
+
+Sesudah itu, biasakan memakai virtual environment di setiap proyek. Kalau proyekmu mulai besar, pelajari cara mengunci semua versi paket.
+
+## Alternatif
+
+- **[uv](/tools/uv/):** mengelola paket, environment, dan versi Python sekaligus, serta punya lockfile.
+- **pipx:** khusus aplikasi terminal. Setiap aplikasi mendapat environment sendiri.
+- **Poetry:** mengelola dependensi proyek dan penerbitan paket, juga dengan lockfile.
+
+## Sumber resmi
+
+- [Dokumentasi pip](https://pip.pypa.io/en/stable/)
+- [Memulai](https://pip.pypa.io/en/stable/getting-started/)
+- [Instalasi](https://pip.pypa.io/en/stable/installation/)
+- [Panduan pemakai](https://pip.pypa.io/en/stable/user_guide/)
+- [Changelog](https://pip.pypa.io/en/stable/news/)
+- [Ruang lingkup pip](https://pip.pypa.io/en/stable/topics/workflow/)
+- [Pemasangan yang aman](https://pip.pypa.io/en/stable/topics/secure-installs/)
+- [Pemasangan yang bisa diulang](https://pip.pypa.io/en/stable/topics/repeatable-installs/)
+- [pip check](https://pip.pypa.io/en/stable/cli/pip_check/)
+- [pip lock](https://pip.pypa.io/en/stable/cli/pip_lock/)
+- [Rilis 26.3.1 di PyPI](https://pypi.org/pypi/pip/26.3.1/json)
+- [Sejarah PyPA](https://www.pypa.io/en/latest/history/)
+- [Memasang modul Python](https://docs.python.org/3/installing/index.html)
+- [Modul venv](https://docs.python.org/3/library/venv.html)
+- [Tutorial virtual environment](https://docs.python.org/3/tutorial/venv.html)
+- [Rekomendasi alat dari PyPA](https://packaging.python.org/en/latest/guides/tool-recommendations/)
+- [Istilah packaging](https://packaging.python.org/en/latest/glossary/)
+- [Tutorial memasang paket](https://packaging.python.org/en/latest/tutorials/installing-packages/)
+- [Python yang dikelola sistem](https://packaging.python.org/en/latest/specifications/externally-managed-environments/)
+- [Dokumentasi uv](https://docs.astral.sh/uv/)
+- [Dokumentasi pipx](https://pipx.pypa.io/stable/)
+- [Dokumentasi Poetry](https://python-poetry.org/docs/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
