@@ -1,0 +1,189 @@
+---
+title: Playwright
+description: Pengenalan Playwright, framework untuk menguji aplikasi web di Chromium, Firefox, dan WebKit.
+tech: playwright
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.66"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://playwright.dev/
+  - https://playwright.dev/docs/intro
+  - https://playwright.dev/docs/writing-tests
+  - https://playwright.dev/docs/running-tests
+  - https://playwright.dev/docs/best-practices
+  - https://playwright.dev/docs/browsers
+  - https://playwright.dev/docs/locators
+  - https://playwright.dev/docs/actionability
+  - https://playwright.dev/docs/browser-contexts
+  - https://playwright.dev/docs/pages
+  - https://playwright.dev/docs/test-fixtures
+  - https://playwright.dev/docs/test-projects
+  - https://playwright.dev/docs/emulation
+  - https://playwright.dev/docs/test-snapshots
+  - https://playwright.dev/docs/trace-viewer-intro
+  - https://playwright.dev/docs/codegen-intro
+  - https://playwright.dev/docs/ci-intro
+  - https://playwright.dev/docs/languages
+  - https://playwright.dev/docs/library
+  - https://api.github.com/repos/microsoft/playwright/releases/tags/v1.0.0
+  - https://api.github.com/repos/microsoft/playwright/releases/tags/v1.66.1
+  - https://registry.npmjs.org/@playwright/test/latest
+  - https://vitest.dev/guide/comparisons
+  - https://docs.cypress.io/app/get-started/why-cypress
+  - https://docs.cypress.io/app/references/trade-offs
+  - https://docs.cypress.io/app/references/launching-browsers
+  - https://www.selenium.dev/documentation/webdriver/
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+codeTested: true
+tags: [e2e, browser, otomasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Setiap fungsi di tokomu sudah lolos tes, tetapi apakah pembeli benar-benar bisa menekan tombol beli? Playwright menjalankan browser sungguhan, mengeklik dan mengisi seperti pengguna, lalu memeriksa hasilnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menguji alur pengguna di Chromium, Firefox, dan WebKit.
+- Meniru layar dan sentuhan ponsel.
+- Membandingkan tampilan halaman dengan tangkapan layar acuan.
+- Mengotomasi browser di luar urusan tes.
+
+Beranda Playwright mencantumkan VS Code, Bing, Adobe, dan Material UI sebagai pemakainya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 24,9% responden pertanyaan alat pengujian di Stack Overflow Developer Survey 2026. Selenium 12% dan Cypress 8,2%.
+- **Asal:** dikembangkan Microsoft. Versi 1.0 terbit pada 6 Mei 2020.
+- **Versi:** rilis terbarunya 1.66.1, pada 18 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Sebelum mengeklik, Playwright menunggu sampai elemennya terlihat dan siap. Kamu tidak perlu menulis jeda sendiri.
+- Setiap tes mendapat cookie dan penyimpanan sendiri, jadi tidak saling mengganggu.
+- Tersedia untuk JavaScript, TypeScript, Python, Java, dan .NET.
+- Trace Viewer memutar ulang rekaman tes langkah demi langkah, lengkap dengan isi halamannya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Browsernya makan tempat. Di macOS, Chromium saja sekitar 281 MB setelah terpasang.
+- Setelah memperbarui Playwright, browsernya mungkin perlu diunduh lagi.
+- Tidak bisa menguji Safari dan Firefox yang asli. Yang dipakai adalah build milik Playwright.
+- Tangkapan layar acuan bisa berbeda antarkomputer, jadi buat dan uji di lingkungan yang sama.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Playwright cocok untuk menguji perilaku yang dilihat pengguna, dan untuk aplikasi yang harus jalan di beberapa browser.
+
+Pertimbangkan cara lain kalau:
+
+- Kamu hanya ingin memeriksa satu fungsi. Tes unit dengan [Vitest](/testing/vitest/) sudah cukup.
+- Halamannya milik pihak ketiga. Tiru saja responsnya, karena kamu tidak mengendalikan isinya.
+- Kamu harus memastikan hasilnya di Safari asli.
+
+## Contoh minimal
+
+Kamu perlu [Node.js](/web-backend/nodejs/) 22 ke atas. Di folder kosong, pasang Playwright dan satu browser:
+
+```sh
+npm init -y
+npm install -D @playwright/test
+npx playwright install chromium
+```
+
+Simpan tes ini. Halamannya ditulis langsung di dalam tes supaya kamu tidak perlu menyiapkan situs:
+
+```js title="tests/keranjang.spec.js"
+import { test, expect } from '@playwright/test';
+
+test('tombol menambah isi keranjang', async ({ page }) => {
+  await page.setContent(`
+    <p>Isi keranjang: <output>0</output></p>
+    <button onclick="document.querySelector('output').value++">Tambah</button>
+  `);
+
+  await page.getByRole('button', { name: 'Tambah' }).click();
+
+  await expect(page.getByText('Isi keranjang: 1')).toBeVisible();
+});
+```
+
+Jalankan `npx playwright test`. Keluarannya diakhiri dengan jumlah tes yang lolos. Waktunya akan berbeda di komputermu:
+
+```text
+  1 passed (2.3s)
+```
+
+Browsernya tidak terlihat karena berjalan tanpa jendela. Tambahkan `--headed` kalau ingin menontonnya.
+
+## Konsep kunci
+
+- **Locator:** cara menunjuk elemen, misalnya `getByRole()` yang mencari berdasarkan perannya.
+- **Auto-waiting:** pemeriksaan otomatis sebelum sebuah aksi. Kalau elemennya tidak siap sampai batas waktu, tes gagal.
+- **Web-first assertion:** pemeriksaan yang diulang sampai benar atau waktunya habis, seperti `toBeVisible()`.
+- **Browser context:** ruang terpisah di dalam browser, mirip jendela penyamaran.
+- **Page:** satu tab di dalam context.
+- **Fixture:** perlengkapan yang disiapkan untuk tes, seperti `page` di contoh.
+- **Project:** kelompok tes dengan pengaturan yang sama, misalnya satu untuk setiap browser.
+- **Headless:** browser berjalan tanpa jendela.
+- **Trace:** rekaman jalannya tes untuk mencari penyebab gagal.
+- **Codegen:** merekam klik dan isianmu menjadi kode tes.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu perlu [JavaScript](/languages/javascript/), termasuk `async` dan `await`, dan [HTML](/web-frontend/html/). Baca juga [testing pyramid](/testing/testing-pyramid/) supaya tahu posisi tes end-to-end di antara jenis tes lain.
+
+Untuk proyek sungguhan, mulai dengan `npm init playwright@latest`. Sesudah itu, coba Codegen dan Trace Viewer, lalu jalankan tesnya di [CI/CD](/devops/ci-cd/). Trace bisa memuat token atau kata sandi, jadi jangan unggah ke tempat terbuka.
+
+## Alternatif
+
+- **Cypress:** kode tesnya berjalan di dalam browser, bersama aplikasinya. Bahasanya hanya JavaScript, dan dukungan WebKit masih eksperimental.
+- **Selenium:** memakai WebDriver, standar W3C. Bahasanya juga mencakup Ruby dan Kotlin.
+
+## Sumber resmi
+
+- [Situs Playwright](https://playwright.dev/)
+- [Pemasangan](https://playwright.dev/docs/intro)
+- [Menulis tes](https://playwright.dev/docs/writing-tests)
+- [Menjalankan tes](https://playwright.dev/docs/running-tests)
+- [Praktik yang disarankan](https://playwright.dev/docs/best-practices)
+- [Browser](https://playwright.dev/docs/browsers)
+- [Locator](https://playwright.dev/docs/locators)
+- [Auto-waiting](https://playwright.dev/docs/actionability)
+- [Isolasi dengan browser context](https://playwright.dev/docs/browser-contexts)
+- [Page](https://playwright.dev/docs/pages)
+- [Fixture](https://playwright.dev/docs/test-fixtures)
+- [Project](https://playwright.dev/docs/test-projects)
+- [Emulasi](https://playwright.dev/docs/emulation)
+- [Perbandingan tampilan](https://playwright.dev/docs/test-snapshots)
+- [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro)
+- [Codegen](https://playwright.dev/docs/codegen-intro)
+- [Menjalankan di CI](https://playwright.dev/docs/ci-intro)
+- [Bahasa yang didukung](https://playwright.dev/docs/languages)
+- [Playwright sebagai library](https://playwright.dev/docs/library)
+- [Rilis 1.0.0](https://api.github.com/repos/microsoft/playwright/releases/tags/v1.0.0)
+- [Rilis 1.66.1](https://api.github.com/repos/microsoft/playwright/releases/tags/v1.66.1)
+- [Data paket di npm](https://registry.npmjs.org/@playwright/test/latest)
+- [Vitest dan alat lain](https://vitest.dev/guide/comparisons)
+- [Alasan memakai Cypress](https://docs.cypress.io/app/get-started/why-cypress)
+- [Batasan Cypress](https://docs.cypress.io/app/references/trade-offs)
+- [Browser di Cypress](https://docs.cypress.io/app/references/launching-browsers)
+- [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/code-test)
