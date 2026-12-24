@@ -1,0 +1,159 @@
+---
+title: Matematika untuk ML
+description: Pengenalan matematika di balik machine learning, dari aljabar linear dan kalkulus sampai probabilitas.
+tech: math-for-ml
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://csed.acm.org/
+  - https://csed.acm.org/knowledge-areas/
+  - https://mml-book.github.io/
+  - https://d2l.ai/chapter_preface/index.html
+  - https://d2l.ai/chapter_preliminaries/index.html
+  - https://d2l.ai/chapter_preliminaries/linear-algebra.html
+  - https://d2l.ai/chapter_preliminaries/calculus.html
+  - https://d2l.ai/chapter_preliminaries/probability.html
+  - https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/index.html
+  - https://www.deeplearningbook.org/contents/linear_algebra.html
+  - https://developers.google.com/machine-learning/crash-course/prereqs-and-prework
+  - https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  - https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
+  - https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+  - https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html
+  - https://numpy.org/
+codeTested: true
+tags: [aljabar-linear, kalkulus, probabilitas]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Model machine learning belajar dengan menebak, mengukur kesalahannya, lalu memperbaiki diri sedikit demi sedikit. Setiap langkah itu adalah hitungan matematika.
+
+Tiga cabang yang dibahas di sini: aljabar linear untuk mengolah data, kalkulus untuk memperbaiki model, dan probabilitas untuk menghadapi ketidakpastian.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Melatih model:** kalkulus menunjukkan ke arah mana parameter harus digeser supaya kesalahannya mengecil.
+- **Menulis hitungan dengan ringkas:** perhitungan satu lapisan jaringan bisa ditulis sebagai satu persamaan matriks.
+- **Menilai hasil:** probabilitas membantu membedakan peningkatan yang nyata dari kebetulan.
+
+Salah satu buku yang mengajarkannya, *Dive into Deep Learning*, ditujukan untuk mahasiswa, software engineer, dan peneliti.
+
+## Popularitas dan status
+
+Matematika dan statistika adalah satu dari 17 bidang di CS2023, panduan kurikulum ilmu komputer dari ACM, IEEE-CS, dan AAAI. Buku *Mathematics for Machine Learning* membahas topik ini secara khusus, dan PDF-nya gratis dibaca.
+
+## Keunggulan dan kelemahan
+
+Yang ditimbang di sini adalah manfaat dan biaya mempelajarinya.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kamu bisa mencari penyebab pelatihan yang gagal, bukan sekadar mencoba-coba pengaturan.
+- Kamu bisa memilih ukuran kesalahan yang cocok. Mean squared error, misalnya, lebih terpengaruh data pencilan daripada mean absolute error.
+- Kamu lebih siap membaca buku machine learning yang penuh rumus.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Cakupannya luas. Lampiran matematika di buku *Dive into Deep Learning* saja terdiri atas enam bab.
+- Turunan jarang perlu dihitung sendiri, karena pustaka seperti PyTorch menghitungnya otomatis.
+- Tidak menggantikan keterampilan lain. Kamu tetap perlu bisa memprogram.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Dalami:** kalau ingin membuat metode baru atau mencari tahu kenapa pelatihan model gagal.
+- **Cukup dasarnya:** kalau baru mulai. Machine Learning Crash Course dari Google menandai kalkulus sebagai opsional.
+
+## Contoh minimal
+
+Contoh ini mencari angka `w` supaya `w * x` mendekati `y`. Dari datanya, jawabannya jelas 2. Bisakah program menemukannya sendiri?
+
+```python title="turunan.py"
+data = [(1, 2), (2, 4), (3, 6)]
+
+
+def galat(w):
+    return sum((w * x - y) ** 2 for x, y in data) / len(data)
+
+
+def gradien(w):
+    return sum(2 * (w * x - y) * x for x, y in data) / len(data)
+
+
+w = 0.0
+for langkah in range(1, 6):
+    w = w - 0.05 * gradien(w)
+    print(langkah, round(w, 3), round(galat(w), 3))
+```
+
+Jalankan dengan `python turunan.py`:
+
+```text
+1 0.933 5.31
+2 1.431 1.51
+3 1.697 0.43
+4 1.838 0.122
+5 1.914 0.035
+```
+
+Kolom kedua adalah `w`, kolom ketiga adalah kesalahannya. Di setiap langkah, `w` makin dekat ke 2 dan kesalahannya mengecil. Cara ini disebut gradient descent.
+
+## Konsep kunci
+
+- **Vektor:** deretan angka, misalnya tinggi dan berat satu orang.
+- **Matriks:** angka yang disusun dalam baris dan kolom, misalnya data banyak orang.
+- **Tensor:** susunan angka yang jumlah dimensinya bisa lebih dari dua.
+- **Dot product:** kalikan angka yang posisinya sama, lalu jumlahkan semuanya.
+- **Turunan:** seberapa cepat hasil fungsi berubah saat masukannya digeser sedikit.
+- **Gradien:** kumpulan turunan untuk semua parameter.
+- **Loss:** angka yang menunjukkan seberapa jauh tebakan model meleset.
+- **Learning rate:** besar langkah setiap kali parameter digeser. Di contoh tadi nilainya 0,05.
+- **Distribusi probabilitas:** gambaran seberapa mungkin tiap nilai muncul.
+- **Teorema Bayes:** cara memperbarui dugaan saat ada bukti baru.
+
+## Prasyarat dan langkah berikutnya
+
+Mulailah dari aljabar dasar: variabel, fungsi, dan persamaan linear. Untuk menjalankan contohnya, kamu perlu [Python](/languages/python/).
+
+Sesudah ini, lanjut ke [dasar machine learning](/ai-ml/machine-learning-fundamentals/). Kenali juga [NumPy](/data/numpy/), yang menyediakan fungsi aljabar linear untuk Python.
+
+## Alternatif
+
+Yang bisa dipilih adalah cara belajarnya:
+
+- **Matematika dulu:** *Mathematics for Machine Learning* membahas fondasinya, baru kemudian metode machine learning.
+- **Sambil jalan:** *Dive into Deep Learning* mengenalkan matematika saat dibutuhkan, dan rinciannya ada di lampiran.
+
+## Sumber resmi
+
+- [CS2023: panduan kurikulum](https://csed.acm.org/)
+- [CS2023: daftar bidang](https://csed.acm.org/knowledge-areas/)
+- [Mathematics for Machine Learning](https://mml-book.github.io/)
+- [Dive into Deep Learning: kata pengantar](https://d2l.ai/chapter_preface/index.html)
+- [Dive into Deep Learning: bekal awal](https://d2l.ai/chapter_preliminaries/index.html)
+- [Dive into Deep Learning: aljabar linear](https://d2l.ai/chapter_preliminaries/linear-algebra.html)
+- [Dive into Deep Learning: kalkulus](https://d2l.ai/chapter_preliminaries/calculus.html)
+- [Dive into Deep Learning: probabilitas](https://d2l.ai/chapter_preliminaries/probability.html)
+- [Dive into Deep Learning: lampiran matematika](https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/index.html)
+- [Deep Learning, bab aljabar linear](https://www.deeplearningbook.org/contents/linear_algebra.html)
+- [Google: bekal Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course/prereqs-and-prework)
+- [Google: loss](https://developers.google.com/machine-learning/crash-course/linear-regression/loss)
+- [Google: gradient descent](https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent)
+- [Google: hyperparameter](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters)
+- [PyTorch: autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
+- [Situs resmi NumPy](https://numpy.org/)
