@@ -1,0 +1,222 @@
+---
+title: MySQL
+description: Pengenalan MySQL, database relasional client/server yang bisa dipakai WordPress dan aplikasi PHP.
+tech: mysql
+chapter: 1
+level: umum
+status: terbit
+techVersion: "26.10"
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html
+  - https://dev.mysql.com/doc/refman/26.10/en/mysql-releases.html
+  - https://dev.mysql.com/downloads/mysql/
+  - https://dev.mysql.com/doc/relnotes/mysql/26.10/en/news-26-10-0.html
+  - https://dev.mysql.com/doc/relnotes/mysql/26.10/en/news-26-10-0-1.html
+  - https://dev.mysql.com/doc/refman/26.10/en/innodb-introduction.html
+  - https://dev.mysql.com/doc/refman/26.10/en/storage-engines.html
+  - https://dev.mysql.com/doc/refman/26.10/en/commit.html
+  - https://dev.mysql.com/doc/refman/26.10/en/implicit-commit.html
+  - https://dev.mysql.com/doc/refman/26.10/en/ansi-diff-foreign-keys.html
+  - https://dev.mysql.com/doc/refman/26.10/en/json.html
+  - https://dev.mysql.com/doc/refman/26.10/en/replication.html
+  - https://dev.mysql.com/doc/refman/26.10/en/mysql-indexes.html
+  - https://dev.mysql.com/doc/refman/26.10/en/example-auto-increment.html
+  - https://dev.mysql.com/doc/refman/26.10/en/tutorial.html
+  - https://dev.mysql.com/doc/refman/26.10/en/glossary.html
+  - https://www.mysql.com/customers/
+  - https://www.mysql.com/about/legal/licensing/oem/
+  - https://raw.githubusercontent.com/mysql/mysql-server/trunk/LICENSE
+  - https://hub.docker.com/_/mysql
+  - https://wordpress.org/about/requirements/
+  - https://www.php.net/manual/en/mysqlinfo.api.choosing.php
+  - https://www.sqlite.org/whentouse.html
+  - https://www.postgresql.org/docs/current/sql-createtable.html
+  - https://www.postgresql.org/about/
+  - https://www.postgresql.org/about/licence/
+  - https://mariadb.org/about/
+  - https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/migrating-to-mariadb/moving-from-mysql/mysql-to-mariadb-compatibility-matrix
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: false
+tags: [relasional, sql, oracle]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Kalau kamu memasang WordPress, salah satu yang diminta adalah database, dan MySQL termasuk pilihannya. MySQL berjalan sebagai server yang menyimpan data dalam tabel. Aplikasimu terhubung ke sana dan mengirim perintah SQL.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Situs WordPress:** WordPress menyarankan MySQL atau MariaDB.
+- **Aplikasi PHP:** PHP punya dua ekstensi untuk terhubung ke MySQL, yaitu `mysqli` dan PDO.
+- **Data bertransaksi:** beberapa perubahan bisa disimpan bersama atau dibatalkan bersama.
+
+Halaman pelanggan MySQL menyebut GitHub memakainya sebagai penyimpan data utama. Booking.com juga ada di daftar itu.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 35,1% responden, peringkat 3 di bawah PostgreSQL dan SQLite.
+- **Stack Overflow Developer Survey 2025:** 40,5%. Di kelompok yang sedang belajar koding, MySQL yang tertinggi dengan 47,7%.
+- **Masih aktif dikembangkan?** Ya. Versi 26.10.0 terbit pada 20 Oktober 2026, lalu pembaruan keamanan 26.10.0.1 menyusul pada 24 November 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Transaksi dan <Term id="foreign-key">foreign key</Term> sudah tersedia di storage engine bawaannya, InnoDB.
+- Data bisa disalin ke server lain lewat replikasi, sehingga pembacaan bisa dibagi.
+- Banyak pengguna bisa menulis bersamaan, sedangkan SQLite hanya mengizinkan satu penulis per file.
+- Ada jalur LTS dengan dukungan panjang untuk yang tidak ingin sering pindah versi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Mengubah struktur tabel langsung menyimpan transaksi yang sedang berjalan, jadi perubahan sebelumnya tidak bisa dibatalkan lagi.
+- Foreign key selalu diperiksa saat itu juga. PostgreSQL bisa menundanya sampai akhir transaksi.
+- Kolom JSON tidak bisa diindeks langsung.
+- Lisensinya GPLv2. Menyertakan MySQL dalam aplikasi berkode tertutup butuh lisensi komersial dari Oracle.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+MySQL cocok untuk:
+
+- Situs WordPress atau aplikasi PHP.
+- Aplikasi web dengan banyak pengguna yang membaca dan menulis data.
+- Tim yang sudah terbiasa merawat server MySQL.
+
+Pertimbangkan yang lain kalau:
+
+- Datanya hanya disimpan di satu perangkat. [SQLite](/database/sqlite/) tidak butuh server.
+- Kamu butuh foreign key yang bisa ditunda. [PostgreSQL](/database/postgresql/) mendukungnya.
+
+## Contoh minimal
+
+Contoh ini mencatat stok kedai, lalu mencoba membatalkan sebuah perubahan. Simpan sebagai `kedai.sql`:
+
+```sql title="kedai.sql"
+CREATE DATABASE kedai;
+USE kedai;
+
+CREATE TABLE stok (
+    id     INT AUTO_INCREMENT PRIMARY KEY,
+    nama   VARCHAR(50) NOT NULL,
+    jumlah INT NOT NULL
+);
+
+INSERT INTO stok (nama, jumlah) VALUES ('Kopi', 20), ('Teh', 15), ('Gula', 8);
+
+SELECT * FROM stok WHERE jumlah > 10 ORDER BY jumlah;
+
+START TRANSACTION;
+UPDATE stok SET jumlah = jumlah - 5 WHERE nama = 'Kopi';
+SELECT nama, jumlah AS sebelum_batal FROM stok WHERE nama = 'Kopi';
+ROLLBACK;
+
+SELECT nama, jumlah AS sesudah_batal FROM stok WHERE nama = 'Kopi';
+```
+
+Jalankan servernya lewat Docker. Server baru menerima koneksi sesudah selesai menyiapkan diri, jadi ulangi perintah terakhir kalau koneksinya masih ditolak. Saat diminta password, ketik `rahasia`.
+
+```sh
+docker run -d --name mysql-coba -e MYSQL_ROOT_PASSWORD=rahasia mysql:26.10
+docker cp kedai.sql mysql-coba:/kedai.sql
+docker exec -it mysql-coba sh -c "mysql -uroot -p -t < /kedai.sql"
+```
+
+```text
++----+------+--------+
+| id | nama | jumlah |
++----+------+--------+
+|  2 | Teh  |     15 |
+|  1 | Kopi |     20 |
++----+------+--------+
++------+---------------+
+| nama | sebelum_batal |
++------+---------------+
+| Kopi |            15 |
++------+---------------+
++------+---------------+
+| nama | sesudah_batal |
++------+---------------+
+| Kopi |            20 |
++------+---------------+
+```
+
+Sesudah `ROLLBACK`, stok kopi kembali ke 20. Kalau yang ditulis `COMMIT`, angka 15 akan tersimpan.
+
+Kalau sudah selesai, hapus server percobaan ini dengan `docker rm -f mysql-coba`.
+
+## Konsep kunci
+
+- **Client dan server:** server menyimpan data, sedangkan client mengirim perintah. Program `mysql` adalah client untuk terminal.
+- **Storage engine:** bagian yang mengurus penyimpanan tabel. Bawaannya InnoDB.
+- **Transaksi:** sekumpulan perubahan yang disimpan semua atau dibatalkan semua.
+- **Autocommit:** pengaturan bawaan yang langsung menyimpan setiap perintah di luar transaksi.
+- **`AUTO_INCREMENT`:** membuat nomor urut otomatis untuk baris baru.
+- **Indeks:** membantu menemukan baris tanpa membaca seluruh tabel.
+- **Replikasi:** menyalin data dari satu server ke server lain.
+- **LTS dan Innovation:** dua jalur rilis. LTS untuk kestabilan, Innovation untuk fitur terbaru.
+
+<VersionNote version="26.10">
+26.10 termasuk jalur Innovation, yang hanya didukung sampai rilis Innovation berikutnya. Untuk server yang dipakai lama, pilih jalur LTS seperti 9.7 atau 8.4. Lompatan nomornya terjadi karena sejak 26.7 MySQL memakai tahun dan bulan sebagai nomor versi.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [dasar database](/database/database-fundamentals/) dan [SQL](/languages/sql/). Contoh di atas juga butuh [Docker](/devops/docker/).
+
+Sesudah itu, coba hubungkan MySQL ke aplikasi, misalnya dari [PHP](/languages/php/) lewat PDO. Lalu pelajari indeks dan transaksi lebih dalam.
+
+## Alternatif
+
+- **MariaDB:** dibuat oleh para pengembang asli MySQL. Sekarang ada perbedaan di antara keduanya, misalnya cara menyimpan JSON.
+- **PostgreSQL:** tipe data dan function-nya bisa ditambah sendiri, dan lisensinya lebih longgar.
+- **SQLite:** berjalan di dalam aplikasi tanpa server.
+
+## Sumber resmi
+
+- [Apa itu MySQL](https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html)
+- [Jalur rilis MySQL](https://dev.mysql.com/doc/refman/26.10/en/mysql-releases.html)
+- [Unduhan MySQL](https://dev.mysql.com/downloads/mysql/)
+- [Catatan rilis 26.10.0](https://dev.mysql.com/doc/relnotes/mysql/26.10/en/news-26-10-0.html)
+- [Catatan rilis 26.10.0.1](https://dev.mysql.com/doc/relnotes/mysql/26.10/en/news-26-10-0-1.html)
+- [InnoDB](https://dev.mysql.com/doc/refman/26.10/en/innodb-introduction.html)
+- [Storage engine](https://dev.mysql.com/doc/refman/26.10/en/storage-engines.html)
+- [Transaksi dan autocommit](https://dev.mysql.com/doc/refman/26.10/en/commit.html)
+- [Commit otomatis oleh perintah tertentu](https://dev.mysql.com/doc/refman/26.10/en/implicit-commit.html)
+- [Foreign key dan SQL standar](https://dev.mysql.com/doc/refman/26.10/en/ansi-diff-foreign-keys.html)
+- [Tipe JSON](https://dev.mysql.com/doc/refman/26.10/en/json.html)
+- [Replikasi](https://dev.mysql.com/doc/refman/26.10/en/replication.html)
+- [Indeks](https://dev.mysql.com/doc/refman/26.10/en/mysql-indexes.html)
+- [`AUTO_INCREMENT`](https://dev.mysql.com/doc/refman/26.10/en/example-auto-increment.html)
+- [Tutorial](https://dev.mysql.com/doc/refman/26.10/en/tutorial.html)
+- [Glosarium MySQL](https://dev.mysql.com/doc/refman/26.10/en/glossary.html)
+- [Pelanggan MySQL](https://www.mysql.com/customers/)
+- [Lisensi untuk distributor](https://www.mysql.com/about/legal/licensing/oem/)
+- [Berkas lisensi](https://raw.githubusercontent.com/mysql/mysql-server/trunk/LICENSE)
+- [Image Docker](https://hub.docker.com/_/mysql)
+- [Syarat WordPress](https://wordpress.org/about/requirements/)
+- [Memilih API MySQL di PHP](https://www.php.net/manual/en/mysqlinfo.api.choosing.php)
+- [Kapan memakai SQLite](https://www.sqlite.org/whentouse.html)
+- [`CREATE TABLE` di PostgreSQL](https://www.postgresql.org/docs/current/sql-createtable.html)
+- [Tentang PostgreSQL](https://www.postgresql.org/about/)
+- [Lisensi PostgreSQL](https://www.postgresql.org/about/licence/)
+- [Tentang MariaDB](https://mariadb.org/about/)
+- [Perbedaan MySQL dan MariaDB](https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/migrating-to-mariadb/moving-from-mysql/mysql-to-mariadb-compatibility-matrix)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
