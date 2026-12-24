@@ -37,6 +37,7 @@ tags: [relasional, sql, embedded, satu-berkas]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 import VersionNote from '@components/VersionNote.astro';
 
@@ -76,7 +77,7 @@ Kemungkinan besar kamu sudah memakainya. Menurut daftar pemakai di situs resminy
 
 - Hanya ada satu penulis pada satu waktu untuk setiap file database, walau pembacanya boleh banyak.
 - Tipe kolom longgar secara bawaan. Teks `'wxyz'` bisa masuk ke kolom `INTEGER` tanpa protes.
-- Foreign key tidak ditegakkan sampai kamu menyalakannya di setiap koneksi dengan `PRAGMA foreign_keys = ON;`.
+- <Term id="foreign-key">Foreign key</Term> tidak ditegakkan sampai kamu menyalakannya di setiap koneksi dengan `PRAGMA foreign_keys = ON;`.
 - Tidak punya `GRANT` dan `REVOKE`. Siapa yang boleh membuka data ditentukan oleh izin file di sistem operasi.
 - Berisiko kalau filenya ditaruh di filesystem jaringan, karena penguncian file di sana sering bermasalah dan bisa merusak database.
 

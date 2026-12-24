@@ -30,6 +30,7 @@ tags: [kontainer, image, dockerfile]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 
 ## Sekilas
@@ -65,7 +66,7 @@ Pernah dengar "di laptop saya jalan, kok"? Docker membantu mengatasinya. Aplikas
 </Fragment>
 <Fragment slot="kelemahan">
 
-- Isolasinya lebih lemah daripada mesin virtual, karena semua kontainer berbagi kernel.
+- Isolasinya lebih lemah daripada mesin virtual, karena semua kontainer berbagi <Term id="kernel">kernel</Term>.
 - Daemon Docker memakai hak root secara bawaan, jadi hanya orang tepercaya yang boleh mengendalikannya.
 - Docker Desktop berbayar untuk pemakaian kerja di perusahaan besar.
 

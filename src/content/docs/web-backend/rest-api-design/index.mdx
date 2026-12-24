@@ -29,6 +29,7 @@ tags: [api, http, backend]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 
 ## Sekilas
@@ -62,7 +63,7 @@ Istilahnya dipakai longgar. Menurut RFC 9205, API di atas HTTP kadang disebut "R
 <Fragment slot="keunggulan">
 
 - Memakai HTTP, jadi klien, server, dan alat yang sudah ada bisa langsung dimanfaatkan.
-- Jawaban bisa disimpan di cache berdasarkan alamatnya.
+- Jawaban bisa disimpan di <Term id="cache">cache</Term> berdasarkan alamatnya.
 - Server tidak perlu mengingat permintaan sebelumnya. Setiap permintaan sudah lengkap, sehingga server lebih mudah diperbanyak.
 
 </Fragment>

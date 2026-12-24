@@ -28,6 +28,7 @@ tags: [dependensi, registri, lockfile]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 
 ## Sekilas
@@ -77,7 +78,7 @@ Bidang ini masih bergerak. Python, misalnya, baru menyetujui format lockfile ber
 - **Cocok:** proyek yang memakai pustaka orang lain, apalagi kalau dikerjakan bersama atau dipasang otomatis di server.
 - **Pikir dulu:** sebelum menambah paket, tanyakan apakah kamu memang membutuhkannya. Periksa juga apakah paket itu masih dirawat.
 - **Jangan dicampur:** pakai satu alat saja dalam satu proyek, misalnya npm atau Yarn, tidak keduanya.
-- **Hati-hati di Linux:** Python bawaan sistem bisa menolak `pip install`. Buat virtual environment untuk proyekmu.
+- **Hati-hati di Linux:** Python bawaan sistem bisa menolak `pip install`. Buat <Term id="virtual-environment">virtual environment</Term> untuk proyekmu.
 
 ## Contoh minimal
 
