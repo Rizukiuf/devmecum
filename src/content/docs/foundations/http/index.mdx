@@ -29,6 +29,7 @@ tags: [web, protokol, api, ietf]
 ---
 
 import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
 import ProsCons from '@components/ProsCons.astro';
 import VersionNote from '@components/VersionNote.astro';
 
@@ -173,7 +174,7 @@ HTTP/3 memakai QUIC di atas UDP, bukan TCP. Kalau jaringan memblokir UDP, klien 
 
 ## Prasyarat dan langkah berikutnya
 
-Cukup paham gambaran besar jaringan komputer: apa itu klien, server, alamat, dan port. Port bawaan `http` adalah 80, sedangkan `https` 443.
+Cukup paham gambaran besar jaringan komputer: apa itu klien, server, alamat, dan <Term id="port">port</Term>. Port bawaan `http` adalah 80, sedangkan `https` 443.
 
 Sesudah ini, buka tab Network di developer tools browser dan amati request yang lewat. Lalu lanjut ke TLS, caching, dan desain REST API.
 
