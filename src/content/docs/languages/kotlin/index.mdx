@@ -1,0 +1,179 @@
+---
+title: Kotlin
+description: Pengenalan Kotlin, bahasa bertipe statis dari JetBrains untuk aplikasi Android, backend di JVM, dan kode bersama lintas platform.
+tech: kotlin
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.5"
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://kotlinlang.org/docs/faq.html
+  - https://kotlinlang.org/docs/releases.html
+  - https://kotlinlang.org/docs/whatsnew25.html
+  - https://kotlinlang.org/docs/kotlin-tour-welcome.html
+  - https://kotlinlang.org/docs/kotlin-tour-hello-world.html
+  - https://kotlinlang.org/docs/getting-started.html
+  - https://kotlinlang.org/docs/command-line.html
+  - https://kotlinlang.org/docs/kotlin-ide.html
+  - https://kotlinlang.org/docs/basic-syntax.html
+  - https://kotlinlang.org/docs/null-safety.html
+  - https://kotlinlang.org/docs/data-classes.html
+  - https://kotlinlang.org/docs/extensions.html
+  - https://kotlinlang.org/docs/coroutines-overview.html
+  - https://kotlinlang.org/docs/comparison-to-java.html
+  - https://kotlinlang.org/docs/java-interop.html
+  - https://kotlinlang.org/docs/server-overview.html
+  - https://kotlinlang.org/docs/native-target-support.html
+  - https://kotlinlang.org/docs/multiplatform/supported-platforms.html
+  - https://kotlinlang.org/case-studies/
+  - https://developer.android.com/kotlin/first
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html
+  - https://www.swift.org/about/
+  - https://dart.dev/overview
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [jvm, android, multiplatform, tipe-statis]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Punya proyek Java dan ingin bahasa yang lebih ringkas, tanpa menulis ulang semuanya? Kotlin bisa memanggil kode Java, begitu juga sebaliknya, jadi keduanya bisa hidup dalam satu proyek. Bahasa buatan JetBrains ini bertipe statis dan bisa dikompilasi untuk JVM, Android, JavaScript, Wasm, dan kode native.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi Android:** Google merancang pustaka dan dokumentasi Android dengan Kotlin sebagai bahasa utama. Aplikasi Google Maps, Drive, dan Messages juga memakainya.
+- **Backend:** misalnya dengan Spring atau Ktor. Atlassian, ING, dan DoorDash ada di daftar studi kasusnya.
+- **Kode bersama:** lewat Kotlin Multiplatform, logika aplikasi bisa dipakai bersama di Android, iOS, desktop, dan server. Contoh pemakainya Duolingo dan Netflix.
+
+## Popularitas dan status
+
+- **Pemakaian:** 10,8% responden Stack Overflow Developer Survey 2026, peringkat ke-15.
+- **Versi terbaru:** 2.5.0, rilis pada 2 Desember 2026.
+- **Jadwal rilis:** versi bahasa seperti 2.4.0 dan 2.5.0 keluar kira-kira enam bulan sekali.
+
+Proyeknya dimulai pada 2010, dan versi 1.0 keluar pada Februari 2016.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tipe biasa tidak bisa berisi `null`. Kesalahan yang di Java baru muncul saat program berjalan bisa ketahuan saat kompilasi.
+- Pindah dari Java bisa bertahap: mulai dari kode baru atau tes, sisanya tetap Java.
+- Coroutine membuat kode asinkron bisa ditulis berurutan, tanpa memblokir thread selagi menunggu.
+- Data class, extension function, dan named argument tersedia langsung di bahasanya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Nilai yang datang dari kode Java tidak dijaga seketat itu, jadi `NullPointerException` masih bisa terjadi.
+- Berkas akhir untuk iOS dan platform Apple lain hanya bisa dibuat di macOS. Sejak 2.5.0, Mac-nya harus memakai Apple silicon.
+- Dukungan editor penuh ada di IntelliJ IDEA dan Android Studio. Ekstensi resmi untuk VS Code masih Alpha.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi Android baru, atau backend yang memakai pustaka Java.
+- **Cocok:** proyek Java yang ingin pindah sedikit demi sedikit.
+- **Pertimbangkan Swift:** kalau aplikasimu hanya untuk platform Apple.
+- **Cek statusnya dulu:** untuk watchOS dan tvOS, dukungan Kotlin Multiplatform masih Beta.
+
+## Contoh minimal
+
+Unduh kompilatornya dari GitHub, atau pasang dengan `brew install kotlin` di macOS. Kamu juga perlu JDK 17 atau yang lebih baru. Simpan ini sebagai `warung.kt`:
+
+```kotlin title="warung.kt" {1}
+data class Menu(val nama: String, val harga: Int, val catatan: String? = null)
+
+fun main() {
+    val pesanan = listOf(
+        Menu("Soto ayam", 15000, "tanpa seledri"),
+        Menu("Es teh", 4000),
+    )
+
+    for (menu in pesanan) {
+        println("${menu.nama}: Rp${menu.harga} (${menu.catatan ?: "tanpa catatan"})")
+    }
+
+    println("Total: Rp${pesanan.sumOf { it.harga }}")
+}
+```
+
+Kompilasi menjadi berkas JAR, lalu jalankan dengan Java:
+
+```sh
+kotlinc warung.kt -include-runtime -d warung.jar
+java -jar warung.jar
+```
+
+```text
+Soto ayam: Rp15000 (tanpa seledri)
+Es teh: Rp4000 (tanpa catatan)
+Total: Rp19000
+```
+
+Tanda `?` pada `String?` berarti catatan boleh kosong. Operator `?:` memberi nilai cadangan saat catatannya `null`.
+
+Belum mau memasang apa-apa? Tur resmi Kotlin bisa dijalankan langsung di browser.
+
+## Konsep kunci
+
+- **`val` dan `var`:** `val` hanya bisa diisi sekali, `var` bisa diisi ulang.
+- **String template:** `$nama` atau `${...}` menyisipkan nilai ke dalam teks.
+- **Nullable type:** tipe berakhiran `?`, yang boleh berisi `null`.
+- **Safe call (`?.`):** membaca anggota objek, atau menghasilkan `null` kalau objeknya `null`.
+- **Elvis operator (`?:`):** memberi nilai cadangan kalau sisi kirinya `null`.
+- **Smart cast:** sesudah sebuah `val` diperiksa tipenya dengan `is`, nilainya langsung bisa dipakai sebagai tipe tersebut.
+- **Data class:** class untuk menyimpan data. Kompilator membuatkan `equals()`, `toString()`, dan `copy()`.
+- **Extension function:** fungsi tambahan untuk tipe yang sudah ada, tanpa mengubah class-nya.
+- **Suspending function:** fungsi bertanda `suspend` yang bisa berhenti sementara, lalu lanjut lagi.
+
+## Prasyarat dan langkah berikutnya
+
+Mulailah dari tur resminya. Kalau targetmu backend di JVM, kenali juga [Java](/languages/java/), karena Kotlin bisa memakai framework dan pustakanya.
+
+Sesudah tur, pasang IntelliJ IDEA atau Android Studio, lalu pilih jalurmu: Android, backend, atau multiplatform.
+
+## Alternatif
+
+- **Java:** punya checked exception, yaitu kesalahan yang penanganannya diperiksa kompilator. Kotlin tidak punya itu, tetapi sistem tipenya menjaga dari `null`.
+- **Swift:** juga menuntut nilai yang mungkin kosong ditangani dengan jelas. Jalan di platform Apple, Linux, Windows, dan Android.
+- **Dart:** sama-sama menjaga dari `null`, dan menjadi dasar Flutter.
+
+## Sumber resmi
+
+- [Tanya jawab Kotlin](https://kotlinlang.org/docs/faq.html)
+- [Jadwal dan daftar rilis](https://kotlinlang.org/docs/releases.html)
+- [Yang baru di Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html)
+- [Tur Kotlin](https://kotlinlang.org/docs/kotlin-tour-welcome.html)
+- [Tur Kotlin: Hello world](https://kotlinlang.org/docs/kotlin-tour-hello-world.html)
+- [Mulai dengan Kotlin](https://kotlinlang.org/docs/getting-started.html)
+- [Kompilator command line](https://kotlinlang.org/docs/command-line.html)
+- [Dukungan editor](https://kotlinlang.org/docs/kotlin-ide.html)
+- [Sintaks dasar](https://kotlinlang.org/docs/basic-syntax.html)
+- [Null safety](https://kotlinlang.org/docs/null-safety.html)
+- [Data class](https://kotlinlang.org/docs/data-classes.html)
+- [Extension](https://kotlinlang.org/docs/extensions.html)
+- [Coroutine](https://kotlinlang.org/docs/coroutines-overview.html)
+- [Perbandingan dengan Java](https://kotlinlang.org/docs/comparison-to-java.html)
+- [Memanggil Java dari Kotlin](https://kotlinlang.org/docs/java-interop.html)
+- [Kotlin untuk server](https://kotlinlang.org/docs/server-overview.html)
+- [Target Kotlin/Native](https://kotlinlang.org/docs/native-target-support.html)
+- [Platform yang didukung Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/supported-platforms.html)
+- [Studi kasus Kotlin](https://kotlinlang.org/case-studies/)
+- [Android: Kotlin lebih dulu](https://developer.android.com/kotlin/first)
+- [Spesifikasi bahasa Java: exception](https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html)
+- [Tentang Swift](https://www.swift.org/about/)
+- [Ikhtisar Dart](https://dart.dev/overview)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)

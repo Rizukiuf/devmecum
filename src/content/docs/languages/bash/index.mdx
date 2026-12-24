@@ -1,0 +1,166 @@
+---
+title: Bash
+description: Pengenalan Bash, shell sekaligus bahasa scripting untuk mengetik perintah dan mengotomatiskan pekerjaan di Linux dan sistem mirip Unix.
+tech: bash
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://tiswww.case.edu/php/chet/bash/bashref.html
+  - https://tiswww.case.edu/php/chet/bash/bash.html
+  - https://tiswww.case.edu/php/chet/bash/bashtop.html
+  - https://tiswww.case.edu/php/chet/bash/NEWS
+  - https://tiswww.case.edu/php/chet/bash/article.pdf
+  - https://lists.gnu.org/archive/html/info-gnu/2025-07/msg00001.html
+  - https://ftp.gnu.org/gnu/bash/bash-5.3-patches/
+  - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  - https://learn.microsoft.com/en-us/windows/wsl/about
+  - https://learn.microsoft.com/en-us/powershell/scripting/overview
+  - https://gitforwindows.org/
+  - https://support.apple.com/en-us/102360
+  - https://wiki.debian.org/Shell
+  - https://docs.python.org/3/tutorial/appetite.html
+  - https://zsh.sourceforge.io/Intro/intro_1.html
+  - https://www.shellcheck.net/
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [shell, scripting, linux, otomasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Setiap hari mengetik lima perintah yang sama? Simpan ke satu berkas, dan Bash akan menjalankannya berurutan. Bash adalah shell, yaitu program yang membaca perintahmu di terminal, sekaligus bahasa untuk menulis skrip.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Dipakai langsung di terminal:** Bash adalah shell bawaan untuk akun pengguna biasa di Debian.
+- **Skrip otomasi:** misalnya memindahkan berkas atau mengolah teks.
+- **CI/CD:** GitHub Actions memakai Bash sebagai shell bawaan di runner Linux dan macOS.
+
+Di Windows, Bash tersedia lewat WSL atau Git Bash.
+
+## Popularitas dan status
+
+- **Pemakaian:** 51,3% responden Stack Overflow Developer Survey 2026, peringkat kelima. Angka ini mencakup semua shell, bukan Bash saja.
+- **Versi terbaru:** 5.3, diumumkan pada 5 Juli 2025. Perbaikannya masih terbit sampai September 2026.
+
+Bash dibuat oleh Brian Fox untuk proyek GNU, dan sekarang dipelihara oleh Chet Ramey. Shell `sh` yang lebih tua adalah karya Stephen Bourne. Dari situlah lelucon di balik nama Bash, "Bourne-Again SHell".
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Perintah yang kamu ketik di terminal bisa langsung dipindahkan ke skrip.
+- Dibanding `sh` yang lama, ada riwayat perintah, pelengkapan otomatis, dan array.
+- Hampir kompatibel dengan `sh`.
+- Tersedia di berbagai sistem mirip Unix, termasuk Linux, macOS, dan BSD.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Variabel yang lupa diberi tanda kutip bisa pecah menjadi beberapa kata, misalnya saat nama berkasnya mengandung spasi.
+- Kegagalan di tengah pipeline mudah terlewat, karena status akhirnya diambil dari perintah terakhir. Nyalakan `pipefail` untuk mengubahnya.
+- Lebih lambat dan lebih boros memori daripada Dash, menurut wiki Debian. Di Debian, `/bin/sh` mengarah ke Dash, bukan Bash.
+- Versinya bisa jauh berbeda. macOS masih membawa Bash 3.2, sedangkan array asosiatif baru ada sejak 4.0.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** merangkai beberapa program, memindahkan berkas, dan mengolah teks.
+- **Kurang cocok:** aplikasi dengan tampilan grafis atau game.
+- **Pertimbangkan Python:** kalau skripnya terus membesar dan butuh struktur yang lebih rapi.
+
+## Contoh minimal
+
+Simpan ini sebagai `warung.sh`:
+
+```bash title="warung.sh" {2,8}
+#!/usr/bin/env bash
+set -euo pipefail
+
+total=0
+
+while IFS=, read -r nama harga; do
+  echo "$nama: Rp$harga"
+  total=$((total + harga))
+done <<'DATA'
+Soto ayam,15000
+Es teh,4000
+DATA
+
+echo "Total: Rp$total"
+```
+
+Jalankan:
+
+```sh
+bash warung.sh
+```
+
+```text
+Soto ayam: Rp15000
+Es teh: Rp4000
+Total: Rp19000
+```
+
+Perulangannya membaca data baris demi baris, lalu memisahkannya di tanda koma. Baris `set -euo pipefail` membuat skrip berhenti pada sebagian besar kesalahan, termasuk saat ada variabel yang belum diisi.
+
+:::tip
+Biasakan menulis `"$nama"` dengan tanda kutip ganda. Isinya akan tetap utuh walau mengandung spasi.
+:::
+
+## Konsep kunci
+
+- **Shebang:** baris pertama `#!` yang menentukan program untuk menjalankan skrip.
+- **Exit status:** angka yang dikembalikan perintah. Nol berarti berhasil.
+- **Quoting:** kutip tunggal menjaga isinya apa adanya, sedangkan kutip ganda tetap memproses `$`.
+- **Expansion:** penggantian variabel dan pola oleh shell sebelum perintah dijalankan.
+- **Word splitting:** pemecahan hasil expansion menjadi beberapa kata kalau tidak diberi kutip.
+- **Pipeline:** perintah yang disambung dengan `|`.
+- **Redirection:** mengarahkan masukan atau keluaran, misalnya ke berkas dengan `>`.
+- **Builtin:** perintah yang dijalankan shell sendiri, contohnya `cd`.
+- **`~/.bashrc`:** berkas pengaturan untuk Bash yang dibuka secara interaktif. Shell login membaca berkas lain, misalnya `~/.bash_profile`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [terminal dan shell](/foundations/terminal-and-shell/).
+
+Sesudah itu, pelajari quoting dan expansion lebih dulu, supaya nama berkas berspasi tidak merusak skripmu. Pasang juga ShellCheck, alat pihak ketiga yang mencari bug di skrip shell.
+
+## Alternatif
+
+- **[PowerShell](/languages/powershell/):** meneruskan objek antarperintah, bukan teks.
+- **[Python](/languages/python/):** menawarkan struktur yang lebih lengkap untuk program besar.
+- **Zsh:** shell bawaan macOS sejak versi 10.15, dan mengambil banyak fitur Bash.
+
+## Sumber resmi
+
+- [Manual Bash](https://tiswww.case.edu/php/chet/bash/bashref.html)
+- [Halaman man Bash](https://tiswww.case.edu/php/chet/bash/bash.html)
+- [Situs pemelihara Bash](https://tiswww.case.edu/php/chet/bash/bashtop.html)
+- [Catatan perubahan Bash](https://tiswww.case.edu/php/chet/bash/NEWS)
+- [Artikel Chet Ramey tentang Bash](https://tiswww.case.edu/php/chet/bash/article.pdf)
+- [Pengumuman Bash 5.3](https://lists.gnu.org/archive/html/info-gnu/2025-07/msg00001.html)
+- [Perbaikan untuk Bash 5.3](https://ftp.gnu.org/gnu/bash/bash-5.3-patches/)
+- [GitHub Actions: sintaks workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Tentang WSL](https://learn.microsoft.com/en-us/windows/wsl/about)
+- [Ikhtisar PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/overview)
+- [Git for Windows](https://gitforwindows.org/)
+- [Apple: zsh sebagai shell bawaan](https://support.apple.com/en-us/102360)
+- [Debian: shell](https://wiki.debian.org/Shell)
+- [Tutorial Python: kenapa Python](https://docs.python.org/3/tutorial/appetite.html)
+- [Pengantar Zsh](https://zsh.sourceforge.io/Intro/intro_1.html)
+- [ShellCheck](https://www.shellcheck.net/)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)

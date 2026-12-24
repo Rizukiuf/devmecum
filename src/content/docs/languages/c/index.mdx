@@ -1,0 +1,219 @@
+---
+title: C
+description: Pengenalan C, bahasa berstandar ISO untuk kernel, perangkat embedded, dan pustaka yang dipanggil dari bahasa lain.
+tech: c
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-25
+factChecked: 2026-12-25
+sources:
+  - https://www.open-std.org/jtc1/sc22/wg14/www/projects
+  - https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3280.htm
+  - https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3710.htm
+  - https://webstore.iec.ch/en/publication/102886
+  - https://computerhistory.org/profile/dennis-ritchie/
+  - https://docs.kernel.org/process/programming-language.html
+  - https://docs.kernel.org/process/deprecated.html
+  - https://docs.python.org/3/reference/introduction.html
+  - https://docs.python.org/3/extending/index.html
+  - https://sqlite.org/whyc.html
+  - https://sourceware.org/glibc/manual/latest/html_node/Memory-Allocation-and-C.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
+  - https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+  - https://gcc.gnu.org/onlinedocs/cpp/Overview.html
+  - https://clang.llvm.org/docs/AddressSanitizer.html
+  - https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
+  - https://learn.microsoft.com/en-us/cpp/c-language/type-int
+  - https://learn.microsoft.com/en-us/cpp/c-language/pointer-declarations
+  - https://learn.microsoft.com/en-us/cpp/c-language/c-string-literals
+  - https://learn.microsoft.com/en-us/cpp/c-language/structure-declarations
+  - https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/malloc
+  - https://learn.microsoft.com/en-us/cpp/c-runtime-library/find-memory-leaks-using-the-crt-library
+  - https://code.visualstudio.com/docs/cpp/config-linux
+  - https://code.visualstudio.com/docs/cpp/config-clang-mac
+  - https://code.visualstudio.com/docs/cpp/config-mingw
+  - https://isocpp.org/wiki/faq/c
+  - https://rust-lang.org/
+  - https://ziglang.org/learn/overview/
+  - https://survey.stackoverflow.co/2026/technology/data/languages
+codeTested: true
+tags: [sistem, tingkat-rendah, iso, embedded]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kernel Linux, SQLite, dan CPython punya satu kesamaan: ketiganya ditulis dengan C. Bahasa ini kecil, dekat dengan perangkat keras, dan menyerahkan urusan memori ke tanganmu. Aturannya ditetapkan oleh standar ISO.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Sistem operasi:** kernel Linux adalah contohnya.
+- **Perangkat embedded:** C bisa dipakai untuk program yang mengendalikan perangkat keras secara langsung.
+- **Pustaka lintas bahasa:** SQLite memilih C karena pustakanya bisa dipanggil dari banyak bahasa lain.
+- **Runtime bahasa lain:** CPython, implementasi asli Python, ditulis dengan C.
+
+## Popularitas dan status
+
+- **Pemakaian:** 21,8% responden Stack Overflow Developer Survey 2026, peringkat ke-11.
+- **Standar terbaru:** C23, terbit pada 31 Oktober 2024 dengan nama ISO/IEC 9899:2024.
+- **Berikutnya:** edisi baru, disebut C2y, sedang disusun.
+
+C dibuat oleh Dennis Ritchie di Bell Labs pada awal 1970-an.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bahasanya sengaja dijaga kecil dan sederhana oleh komite standarnya.
+- Kebutuhannya bisa sangat sedikit. Versi minimal SQLite hanya memakai beberapa fungsi dari pustaka standar C.
+- Pustaka yang ditulis dengan C bisa dipanggil dari banyak bahasa lain.
+- Kode lama dijaga: komite berusaha agar sebagian besar program lama tetap diterima di edisi baru.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Memori yang kamu minta harus kamu lepas sendiri. Kalau lupa, memorinya bocor.
+- Beberapa fungsi lama tidak memeriksa ukuran tujuan. `strcpy`, misalnya, bisa menulis melewati batas.
+- Sebagian kesalahan berujung undefined behavior: standar tidak menjamin apa yang akan terjadi.
+- Ukuran `int` bisa berbeda antar platform, jadi program yang menganggapnya tetap bisa bermasalah saat dipindah.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kernel dan perangkat embedded yang butuh akses langsung ke perangkat keras.
+- **Cocok:** pustaka kecil yang akan dipanggil dari banyak bahasa.
+- **Tidak perlu:** kalau kamu cuma ingin memanggil pustaka C dari Python. Dokumentasi Python menyarankan `ctypes` atau `cffi`.
+- **Pertimbangkan Rust:** kalau keamanan memori harus dijamin sejak kompilasi.
+
+## Contoh minimal
+
+Siapkan kompilatornya dulu:
+
+- **Ubuntu:** `sudo apt-get install build-essential`
+- **macOS:** `xcode-select --install`
+- **Windows:** pasang GCC lewat MSYS2
+
+Simpan ini sebagai `warung.c`:
+
+```c title="warung.c" {12,30}
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Menu {
+    const char *nama;
+    int harga;
+};
+
+int main(void)
+{
+    int jumlah = 2;
+    struct Menu *pesanan = malloc(jumlah * sizeof(struct Menu));
+
+    if (pesanan == NULL) {
+        return 1;
+    }
+
+    pesanan[0] = (struct Menu){"Soto ayam", 15000};
+    pesanan[1] = (struct Menu){"Es teh", 4000};
+
+    int total = 0;
+
+    for (int i = 0; i < jumlah; i++) {
+        printf("%s: Rp%d\n", pesanan[i].nama, pesanan[i].harga);
+        total += pesanan[i].harga;
+    }
+
+    printf("Total: Rp%d\n", total);
+
+    free(pesanan);
+    return 0;
+}
+```
+
+Kompilasi, lalu jalankan:
+
+```sh
+gcc -Wall -Wextra warung.c -o warung
+./warung
+```
+
+```text
+Soto ayam: Rp15000
+Es teh: Rp4000
+Total: Rp19000
+```
+
+`malloc` meminta tempat untuk dua menu, dan `free` mengembalikannya. `-Wall` dan `-Wextra` meminta kompilator menampilkan lebih banyak peringatan.
+
+:::tip
+Di Linux dan macOS, tambahkan `-fsanitize=address` saat kompilasi untuk menangkap kesalahan memori. Programnya jadi lebih lambat, jadi pakai saat menguji saja.
+:::
+
+## Konsep kunci
+
+- **Header:** berkas `.h` berisi deklarasi yang dipakai bersama oleh beberapa berkas `.c`.
+- **Preprocessor:** tahap yang mengolah `#include` dan makro sebelum kompilasi.
+- **Linking:** tahap akhir yang menggabungkan hasil kompilasi menjadi satu program.
+- **Pointer:** variabel yang menyimpan alamat memori.
+- **String:** deretan karakter yang ditutup dengan karakter null.
+- **`struct`:** kumpulan data dengan tipe yang boleh berbeda-beda.
+- **`malloc` dan `free`:** meminta memori saat program berjalan, lalu mengembalikannya.
+- **Undefined behavior:** keadaan yang hasilnya tidak diatur oleh standar.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [cara kerja komputer](/foundations/how-computers-work/), terutama soal memori. Itu akan membuat pointer lebih mudah dibayangkan.
+
+Sesudah lancar dengan pointer dan `malloc`, coba buat struktur data sendiri, misalnya linked list. Kalau tertarik ke perangkat keras, lanjutkan ke pemrograman embedded.
+
+## Alternatif
+
+- **[C++](/languages/cpp/):** berangkat dari C, lalu menambahkan pemrograman berorientasi objek, generic programming, dan pemeriksaan tipe yang lebih ketat.
+- **Rust:** menjamin keamanan memori lewat aturan kepemilikan, tanpa garbage collector.
+- **Zig:** tidak punya preprocessor maupun makro. Fungsi yang butuh memori menerima allocator secara terbuka.
+
+## Sumber resmi
+
+- [Komite C: daftar edisi standar](https://www.open-std.org/jtc1/sc22/wg14/www/projects)
+- [Komite C: prinsip penyusunan standar](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3280.htm)
+- [Komite C: tentang undefined behavior](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3710.htm)
+- [ISO/IEC 9899:2024 di IEC](https://webstore.iec.ch/en/publication/102886)
+- [Computer History Museum: Dennis Ritchie](https://computerhistory.org/profile/dennis-ritchie/)
+- [Kernel Linux: bahasa pemrograman](https://docs.kernel.org/process/programming-language.html)
+- [Kernel Linux: fungsi yang dihindari](https://docs.kernel.org/process/deprecated.html)
+- [Python: implementasi](https://docs.python.org/3/reference/introduction.html)
+- [Python: memperluas dengan C](https://docs.python.org/3/extending/index.html)
+- [Kenapa SQLite memakai C](https://sqlite.org/whyc.html)
+- [glibc: alokasi memori](https://sourceware.org/glibc/manual/latest/html_node/Memory-Allocation-and-C.html)
+- [GCC: tahap kompilasi](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html)
+- [GCC: opsi peringatan](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html)
+- [GCC: opsi sanitizer](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)
+- [Preprocessor: header](https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html)
+- [Preprocessor: ikhtisar](https://gcc.gnu.org/onlinedocs/cpp/Overview.html)
+- [Clang: AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html)
+- [Clang: UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)
+- [Microsoft: tipe `int`](https://learn.microsoft.com/en-us/cpp/c-language/type-int)
+- [Microsoft: pointer](https://learn.microsoft.com/en-us/cpp/c-language/pointer-declarations)
+- [Microsoft: string](https://learn.microsoft.com/en-us/cpp/c-language/c-string-literals)
+- [Microsoft: `struct`](https://learn.microsoft.com/en-us/cpp/c-language/structure-declarations)
+- [Microsoft: `malloc`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/malloc)
+- [Microsoft: mencari kebocoran memori](https://learn.microsoft.com/en-us/cpp/c-runtime-library/find-memory-leaks-using-the-crt-library)
+- [VS Code: C dan C++ di Linux](https://code.visualstudio.com/docs/cpp/config-linux)
+- [VS Code: Clang di macOS](https://code.visualstudio.com/docs/cpp/config-clang-mac)
+- [VS Code: GCC lewat MSYS2](https://code.visualstudio.com/docs/cpp/config-mingw)
+- [FAQ C++: hubungannya dengan C](https://isocpp.org/wiki/faq/c)
+- [Situs Rust](https://rust-lang.org/)
+- [Ikhtisar Zig](https://ziglang.org/learn/overview/)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/languages)
