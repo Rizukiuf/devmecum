@@ -1,0 +1,160 @@
+---
+title: GitHub
+description: Pengenalan GitHub, platform untuk menyimpan proyek Git di cloud, meninjau perubahan, dan berkolaborasi.
+tech: github
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-24
+factChecked: 2026-12-24
+sources:
+  - https://github.com/about
+  - https://docs.github.com/en/get-started/start-your-journey/what-is-github
+  - https://docs.github.com/en/get-started/using-github/hello-world
+  - https://docs.github.com/en/get-started/using-github/github-flow
+  - https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+  - https://docs.github.com/en/get-started/learning-about-github/github-glossary
+  - https://docs.github.com/en/pull-requests/reference/pull-requests
+  - https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project
+  - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  - https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+  - https://docs.github.com/en/get-started/learning-to-code/storing-your-secrets-safely
+  - https://docs.github.com/en/get-started/git-basics/about-remote-repositories
+  - https://git-scm.com/docs/git-clone
+  - https://docs.github.com/en/actions/get-started/understand-github-actions
+  - https://docs.github.com/en/enterprise-server@latest/admin/overview/about-github-enterprise-server
+  - https://blog.github.com/news-insights/the-library/we-launched/
+  - https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/
+  - https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  - https://docs.gitlab.com/subscriptions/choosing_subscription/
+  - https://docs.gitlab.com/user/project/merge_requests/
+  - https://codeberg.org/forgejo/forgejo
+  - https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-cloud/
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [hosting-kode, pull-request, kolaborasi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Git mencatat riwayat kode di komputermu. Lalu bagaimana supaya teman satu tim bisa ikut mengerjakannya? GitHub menyimpan proyek Git di cloud, lalu menambahkan tempat untuk berdiskusi, meninjau perubahan, dan mengatur pekerjaan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyimpan kode beserta riwayatnya.
+- Meninjau perubahan sebelum digabungkan.
+- Ikut menyumbang ke proyek open source.
+- Mencatat tugas dan rencana kerja.
+- Menjalankan tes dan deploy otomatis.
+- Menerbitkan situs statis.
+
+Dokumentasinya menyebut pelajar, developer, manajer proyek, dan data scientist sebagai pemakainya.
+
+## Popularitas dan status
+
+- **Pemakaian:** 81,1% responden Stack Overflow Developer Survey 2025 rutin memakainya sebagai alat kolaborasi. GitLab 35,6%.
+- **Pengguna:** lebih dari 225 juta developer menurut GitHub sendiri, dan 6,34 juta di antaranya di Indonesia per September 2026.
+- **Asal:** diluncurkan 10 April 2008. Microsoft menyelesaikan pembeliannya pada 26 Oktober 2018.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Paket gratisnya memberi repositori publik dan privat tanpa batas jumlah.
+- Diskusi, tinjauan, dan hasil tes sebuah perubahan terkumpul di satu pull request.
+- Kamu bisa mengusulkan perubahan ke proyek orang lain tanpa izin menulis, lewat fork.
+- Tutorial pertamanya bisa diikuti dari browser, tanpa memasang Git.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Untuk repositori privat, sebagian fitur butuh paket berbayar, misalnya protected branch dan GitHub Pages.
+- Berkas di atas 100 MiB ditolak, kecuali lewat Git LFS.
+- Kodenya berada di layanan milik GitHub. Untuk server sendiri, ada produk terpisah bernama GitHub Enterprise Server.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+GitHub cocok kalau kamu bekerja bersama orang lain, ingin perubahan ditinjau dulu, atau mau ikut proyek open source.
+
+Jangan mengandalkannya untuk:
+
+- **Backup.** Git tidak dirancang untuk itu.
+- **Berkas besar.** Repositori disarankan tetap di bawah 1 GB.
+- **Kata sandi dan kunci API.** Jangan ditulis di kode. Pakai environment variable atau fitur secrets di repositori.
+
+## Contoh minimal
+
+Ambil sebuah repositori ke komputermu dengan [Git](/devops/git/). Contoh ini mengambil repositori bernama `Hello-World`:
+
+```bash
+git clone --quiet https://github.com/octocat/Hello-World.git
+cat Hello-World/README
+```
+
+```text
+Hello World!
+```
+
+`git clone` menyalin isi repositori, dan `--quiet` menyembunyikan laporan kemajuannya.
+
+## Konsep kunci
+
+- **Repository:** tempat semua berkas sebuah proyek.
+- **Clone:** salinan repositori di komputermu.
+- **Fork:** salinan repositori orang lain di akunmu.
+- **Branch:** jalur perubahan yang terpisah dari versi utama.
+- **Pull request:** usulan perubahan yang bisa dibahas sebelum digabungkan.
+- **Review:** tanggapan orang lain atas isi pull request.
+- **Issue:** catatan tentang tugas, usulan perbaikan, atau pertanyaan.
+- **Protected branch:** branch dengan aturan khusus, misalnya wajib ditinjau dulu.
+- **Personal access token:** pengganti kata sandi saat Git meminta login lewat HTTPS.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [Git](/devops/git/): <Term id="commit">commit</Term>, branch, dan push. Kamu juga perlu akun GitHub.
+
+Sesudah itu, latih alurnya: buat branch, kirim perubahan, buka pull request, lalu gabungkan. Kalau sudah lancar, lanjut ke [CI/CD](/devops/ci-cd/) dengan GitHub Actions.
+
+## Alternatif
+
+- **GitLab:** bisa dipakai sebagai layanan atau dipasang di server sendiri. Pull request di sana bernama merge request.
+- **Forgejo:** perangkat lunak bebas yang kamu pasang sendiri, dengan issue, pull request, dan wiki.
+- **Bitbucket Cloud:** layanan dari Atlassian yang bisa dihubungkan ke Jira.
+
+## Sumber resmi
+
+- [Tentang GitHub](https://github.com/about)
+- [Apa itu GitHub](https://docs.github.com/en/get-started/start-your-journey/what-is-github)
+- [Tutorial Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+- [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
+- [Paket GitHub](https://docs.github.com/en/get-started/learning-about-github/githubs-plans)
+- [Glosarium GitHub](https://docs.github.com/en/get-started/learning-about-github/github-glossary)
+- [Pull request](https://docs.github.com/en/pull-requests/reference/pull-requests)
+- [Menyumbang ke proyek](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project)
+- [Protected branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [Berkas besar](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+- [Menyimpan rahasia](https://docs.github.com/en/get-started/learning-to-code/storing-your-secrets-safely)
+- [Remote dan login Git](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)
+- [Perintah git clone](https://git-scm.com/docs/git-clone)
+- [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@latest/admin/overview/about-github-enterprise-server)
+- [Pengumuman peluncuran 2008](https://blog.github.com/news-insights/the-library/we-launched/)
+- [Microsoft menyelesaikan akuisisi](https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/)
+- [Octoverse 2026](https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [Pilihan layanan GitLab](https://docs.gitlab.com/subscriptions/choosing_subscription/)
+- [Merge request di GitLab](https://docs.gitlab.com/user/project/merge_requests/)
+- [Forgejo](https://codeberg.org/forgejo/forgejo)
+- [Bitbucket Cloud](https://support.atlassian.com/bitbucket-cloud/docs/get-started-with-bitbucket-cloud/)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
