@@ -1,0 +1,222 @@
+---
+title: Amazon EC2
+description: Pengenalan Amazon EC2, layanan AWS untuk menyewa server virtual, beserta cara mencoba instance metadata di laptop tanpa akun AWS.
+tech: amazon-ec2
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
+  - https://aws.amazon.com/ec2/
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html
+  - https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html
+  - https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+  - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  - https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html
+  - https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+  - https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html
+  - https://docs.aws.amazon.com/cli/latest/reference/ec2/terminate-instances.html
+  - https://aws.amazon.com/compliance/shared-responsibility-model/
+  - https://aws.amazon.com/compute/sla/
+  - https://aws.amazon.com/vpc/pricing/
+  - https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta
+  - https://aws.amazon.com/about-aws/whats-new/2008/10/23/amazon-ec2-exits-beta-and-now-offers-a-service-level-agreement/
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/
+  - https://aws.amazon.com/solutions/case-studies/netflix-aws-local-zones-case-study/
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@aws-sdk/client-ec2
+  - https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@aws-sdk/client-ec2
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@google-cloud/compute
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@azure/arm-compute
+  - https://github.com/aws/amazon-ec2-metadata-mock
+  - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+  - https://docs.cloud.google.com/compute/docs/overview
+codeTested: true
+tags: [server-virtual, aws, iaas]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+## Sekilas
+
+Aplikasimu butuh komputer yang menyala terus dan bisa diakses dari internet, tetapi kamu tidak mau membeli server fisik. Amazon EC2 adalah layanan AWS untuk menyewa server virtual, yang disebut instance. Kamu memilih instance type, yang menentukan CPU, memori, jaringan, dan penyimpanannya, lalu menambah atau mengurangi jumlah server sesuai kebutuhan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Server virtual biasa:** jaringan, aturan keamanan, dan penyimpanannya kamu atur sendiri.
+- **Kapasitas tambahan sementara:** untuk pekerjaan berat yang datang berkala atau lonjakan trafik, lalu dikurangi lagi sesudahnya.
+- **Machine learning dan HPC:** ada instance khusus untuk training dan inference model, juga untuk komputasi berkinerja tinggi.
+- **Aplikasi Apple:** Mac instance dipakai untuk membangun, menguji, dan menandatangani aplikasi platform Apple.
+- **Contoh pemakai:** workstation jarak jauh untuk studio VFX Netflix berjalan di EC2.
+
+## Popularitas dan status
+
+- **Pemakaian:** paket npm `@aws-sdk/client-ec2` diunduh 24.716.410 kali pada November 2026, naik dari 5.519.826 kali pada November 2025. Pada November 2026 itu juga, `@google-cloud/compute` diunduh 3.669.531 kali dan `@azure/arm-compute` 1.257.948 kali. Angka unduhan bukan jumlah pengguna.
+- **Status:** versi beta EC2 diumumkan 24 Agustus 2006, lalu keluar dari beta 23 Oktober 2008. Layanannya masih aktif dikembangkan; pada Desember 2026, misalnya, AWS mengumumkan instance I9g dan I9ge.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pilihan hardware-nya banyak. Panduan keputusan AWS menyebut lebih dari 750 instance type, dan prosesornya bisa Intel, AMD, atau Arm.
+- Sistem operasi, instance type, dan seluruh perangkat lunak di atasnya ada di tanganmu.
+- On-Demand ditagih per detik dengan minimum 60 detik, tanpa komitmen.
+- SLA-nya 99,99% untuk instance yang tersebar di dua Availability Zone atau lebih, dan 99,5% untuk satu instance.
+- EC2 Auto Scaling bisa menambah, mengurangi, dan mengganti instance yang bermasalah. Fiturnya tidak dikenai biaya; yang kamu bayar hanya resource-nya.
+- Kalau mau berkomitmen atau bisa memakai kapasitas sisa, ada cara hemat: AWS menyebut potongan sampai 72% lewat Savings Plans dan sampai 90% lewat Spot.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Patch sistem operasi dan perangkat lunak di dalam instance menjadi tanggung jawabmu, begitu pula konfigurasi firewall seperti security group.
+- Instance yang di-stop tidak ditagih pemakaiannya, tetapi volume EBS-nya tetap ditagih.
+- Alamat IPv4 publik ditagih USD 0,005 per jam, baik dipakai maupun menganggur.
+- Sesudah di-stop lalu di-start lagi, instance biasanya mendapat alamat IPv4 publik baru.
+- Data di instance store hilang saat instance di-stop, di-hibernate, atau di-terminate.
+- Ada kuota per Region, termasuk batas vCPU untuk On-Demand. Kalau butuh lebih, kamu harus mengajukan kenaikan.
+- Launch atau start bisa gagal dengan galat `InsufficientInstanceCapacity` saat AWS sedang tidak punya cukup kapasitas On-Demand.
+- Spot Instance bisa diambil kembali oleh AWS kapan saja.
+- Koneksi keluar ke port 25 di alamat publik diblokir secara bawaan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu butuh kendali atas sistem operasi, instance type, dan tumpukan perangkat lunaknya.
+- **Cocok:** bebanmu butuh GPU atau accelerator lain, CPU kuat, atau memori besar, misalnya database besar atau cache in-memory.
+- **Cocok (Spot):** pekerjaan yang waktunya fleksibel dan boleh terputus.
+- **Pilih yang lain:** kalau cukup menjalankan kode tanpa mengurus server, pakai [AWS Lambda](/cloud/aws-lambda/).
+- **Pilih yang lain:** untuk menjalankan container tanpa mengurus server atau cluster, pakai Fargate.
+- **Pilih yang lain:** untuk website atau aplikasi web sederhana dengan harga bulanan yang mudah ditebak, pakai Lightsail.
+
+## Contoh minimal
+
+Membuat instance sungguhan butuh akun AWS. Yang bisa kamu coba tanpa akun adalah instance metadata: data tentang instance itu sendiri, seperti ID dan tipenya, yang bisa dibaca dari dalam instance untuk mengatur atau mengelolanya. Alat resmi AWS bernama Amazon EC2 Metadata Mock meniru layanan metadata itu di komputermu. Siapkan [Docker](/devops/docker/).
+
+Di terminal pertama, jalankan tiruannya dan biarkan terminal ini terbuka:
+
+```sh
+docker run -it --rm -p 1338:1338 public.ecr.aws/aws-ec2/amazon-ec2-metadata-mock:v1.13.0
+```
+
+Di terminal kedua, tanyakan ID instance:
+
+<Tabs syncKey="shell">
+<TabItem label="Linux/macOS">
+
+```sh
+curl localhost:1338/latest/meta-data/instance-id
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+curl.exe localhost:1338/latest/meta-data/instance-id
+```
+
+</TabItem>
+</Tabs>
+
+```text
+i-1234567890abcdef0
+```
+
+Ganti ujung alamatnya menjadi `instance-type`, dan jawabannya `m4.xlarge`. Nilai-nilai ini contoh bawaan alat tiruan, bukan milik instance sungguhan. Tekan Ctrl+C di terminal pertama untuk menghentikannya.
+
+:::caution
+Di akun AWS sungguhan, instance dibuat dengan `aws ec2 run-instances` dan dihapus permanen dengan `aws ec2 terminate-instances`. Instance yang berjalan ditagih, begitu pula volume EBS dan alamat IPv4 publiknya, jadi terminate instance latihan begitu selesai. Sesudah terminate, periksa juga volume EBS-nya: tergantung pengaturan masing-masing volume, sebagian bisa tetap ada dan tetap ditagih. Free Tier hanya berlaku untuk sebagian instance type, misalnya `t3.micro` dan `t4g.micro`.
+:::
+
+## Konsep kunci
+
+- **Instance:** satu server virtual.
+- **Instance type:** paket ukuran hardware. Pada `c7gn.2xlarge`, `c` adalah seri, `7` generasi, `gn` opsi tambahan, dan `2xlarge` ukurannya.
+- **Keluarga instance:** general purpose, compute optimized, memory optimized, storage optimized, accelerated computing, dan HPC. Seri T bersifat burstable: punya baseline CPU dan bisa melonjak memakai CPU credit.
+- **AMI:** image berisi perangkat lunak untuk mem-boot instance. AMI terikat pada Region, sistem operasi, dan arsitektur prosesor.
+- **Region dan Availability Zone:** Region adalah area geografis yang terpisah, dan tiap Region punya beberapa lokasi terisolasi bernama Availability Zone. Region Jakarta (`ap-southeast-3`) punya tiga Availability Zone dan harus diaktifkan dulu sebelum dipakai.
+- **EBS dan instance store:** EBS adalah volume penyimpanan yang datanya bertahan, sedangkan instance store penyimpanan sementara.
+- **Key pair:** AWS menyimpan public key, kamu menyimpan private key. Kalau private key hilang, AWS tidak bisa memulihkannya.
+- **Security group:** firewall virtual yang stateful untuk instance, tanpa biaya tambahan.
+- **User data:** skrip atau konfigurasi cloud-init yang dikirim saat launch. Secara bawaan ia hanya berjalan pada boot pertama, dan ukurannya maksimal 16 KB.
+- **IAM role untuk instance:** aplikasi di dalam instance mendapat kredensial sementara, jadi kamu tidak perlu menyimpan access key di sana.
+- **Status instance:** `pending`, `running`, `stopping`, `stopped`, `shutting-down`, dan `terminated`.
+- **Cara bayar:** On-Demand, Savings Plans dan Reserved Instance (komitmen 1 atau 3 tahun), Spot, Dedicated Host atau Dedicated Instance, dan Capacity Reservation.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [AWS](/cloud/aws/) secara umum dan dasar [Linux](/devops/linux/), karena kamu yang akan mengurus sistem operasi di dalam instance.
+
+Sesudah itu, ikuti tutorial resmi pertama: launch instance, sambungkan lewat SSH (Linux) atau RDP (Windows), lalu terminate. Tutorial itu membuka akses dari `0.0.0.0/0`, dan dokumentasinya sendiri memperingatkan bahwa cara ini tidak aman untuk produksi. Lanjutkan dengan praktik terbaik EC2, yaitu IAM role, aturan security group yang ketat, patching, snapshot EBS, dan penyebaran ke beberapa Availability Zone, lalu pelajari EC2 Auto Scaling.
+
+## Alternatif
+
+- **[AWS Lambda](/cloud/aws-lambda/):** serverless; administrasi server dan sistem operasinya diurus AWS.
+- **AWS Fargate:** menjalankan container lewat ECS, EKS, atau Batch tanpa mengurus server.
+- **Amazon Lightsail:** untuk website dan aplikasi web, dengan harga bulanan rendah yang mudah ditebak.
+- **Azure Virtual Machines:** VM di Azure. Patching sistem operasinya juga tugasmu.
+- **Google Compute Engine:** VM dan bare metal di Google Cloud. Sebagian seri mendukung custom machine type, jadi jumlah CPU dan memorinya bisa kamu tentukan sendiri.
+
+## Sumber resmi
+
+- [Apa itu Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html)
+- [Halaman produk Amazon EC2](https://aws.amazon.com/ec2/)
+- [Tutorial memulai EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
+- [Siklus hidup instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
+- [Pilihan pembelian instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html)
+- [Free Tier EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html)
+- [Praktik terbaik EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html)
+- [Kuota EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html)
+- [Masalah saat launch](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html)
+- [Interupsi Spot](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html)
+- [Mac instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html)
+- [AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html)
+- [Region dan Availability Zone](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
+- [Key pair](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html)
+- [Security group](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html)
+- [User data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html)
+- [IAM role untuk EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+- [Instance type](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html)
+- [Daftar Region AWS](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)
+- [Memilih layanan komputasi AWS](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html)
+- [EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)
+- [AWS CLI: run-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/run-instances.html)
+- [AWS CLI: terminate-instances](https://docs.aws.amazon.com/cli/latest/reference/ec2/terminate-instances.html)
+- [Shared responsibility model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [SLA EC2](https://aws.amazon.com/compute/sla/)
+- [Harga VPC dan IPv4 publik](https://aws.amazon.com/vpc/pricing/)
+- [Pengumuman beta EC2 (2006)](https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta)
+- [EC2 keluar dari beta (2008)](https://aws.amazon.com/about-aws/whats-new/2008/10/23/amazon-ec2-exits-beta-and-now-offers-a-service-level-agreement/)
+- [Instance I9g dan I9ge](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/)
+- [Studi kasus Netflix](https://aws.amazon.com/solutions/case-studies/netflix-aws-local-zones-case-study/)
+- [npm: @aws-sdk/client-ec2, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@aws-sdk/client-ec2)
+- [npm: @aws-sdk/client-ec2, November 2025](https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@aws-sdk/client-ec2)
+- [npm: @google-cloud/compute, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@google-cloud/compute)
+- [npm: @azure/arm-compute, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@azure/arm-compute)
+- [Amazon EC2 Metadata Mock](https://github.com/aws/amazon-ec2-metadata-mock)
+- [Amazon ECS dan Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)
+- [Azure Virtual Machines](https://learn.microsoft.com/en-us/azure/virtual-machines/overview)
+- [Google Compute Engine](https://docs.cloud.google.com/compute/docs/overview)

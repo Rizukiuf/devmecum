@@ -1,0 +1,186 @@
+---
+title: Cloudflare Workers
+description: Pengenalan Cloudflare Workers, platform serverless yang menjalankan JavaScript dan TypeScript di jaringan Cloudflare, beserta cara membuat Worker pertama di laptop tanpa login.
+tech: cloudflare-workers
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://developers.cloudflare.com/workers/
+  - https://developers.cloudflare.com/workers/reference/how-workers-works/
+  - https://developers.cloudflare.com/workers/reference/security-model/
+  - https://developers.cloudflare.com/workers/platform/limits/
+  - https://developers.cloudflare.com/workers/platform/pricing/
+  - https://developers.cloudflare.com/workers/platform/storage-options/
+  - https://developers.cloudflare.com/workers/configuration/placement/
+  - https://developers.cloudflare.com/workers/configuration/compatibility-dates/
+  - https://developers.cloudflare.com/workers/local-development/
+  - https://developers.cloudflare.com/workers/static-assets/
+  - https://developers.cloudflare.com/workers/languages/
+  - https://developers.cloudflare.com/workers/runtime-apis/bindings/
+  - https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/
+  - https://developers.cloudflare.com/workers/runtime-apis/nodejs/
+  - https://developers.cloudflare.com/workers/runtime-apis/web-standards/
+  - https://developers.cloudflare.com/containers/
+  - https://developers.cloudflare.com/kv/concepts/how-kv-works/
+  - https://developers.cloudflare.com/cf/get-started/first-worker/
+  - https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/
+  - https://github.com/cloudflare/workerd
+  - https://github.com/cloudflare/workers-sdk/releases/tag/create-cloudflare%403.0.0
+  - https://docs.npmjs.com/cli/v11/commands/npm-init
+  - https://blog.cloudflare.com/introducing-cloudflare-workers/
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/wrangler
+  - https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/wrangler
+  - https://registry.npmjs.org/cf/latest
+  - https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+  - https://aws.amazon.com/lambda/faqs/
+codeTested: true
+tags: [serverless, edge, javascript]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan kode backend-mu ikut tersebar seperti salinan berkas di CDN, lalu dijalankan di pusat data yang paling dekat dengan pengunjung. Itulah Cloudflare Workers: platform serverless di jaringan global Cloudflare. Kodenya tidak dijalankan di VM atau container per fungsi, tetapi di V8 isolate, ruang eksekusi ringan dengan memori yang terpisah satu sama lain.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Front-end dan aset statis:** HTML, CSS, dan gambar ikut diunggah bersama Worker. Kodemu tidak perlu turun tangan untuk menyajikannya: secara bawaan, permintaan ke salah satu berkas itu dilayani langsung.
+- **API back-end:** endpoint ringan yang menjawab dari lokasi dekat pengguna.
+- **Pekerjaan latar belakang:** tugas terjadwal (Cron Triggers), antrean, dan workflow.
+- **Inferensi AI** lewat Workers AI.
+
+## Popularitas dan status
+
+- **Pemakaian:** `wrangler`, CLI lama untuk Workers, diunduh 197.253.078 kali dari npm pada November 2026, naik dari 8.780.282 kali pada November 2025. Angka unduhan bukan jumlah pengguna.
+- **Status:** Workers diumumkan 29 September 2017 dan masih aktif dikembangkan. Sejak 8 Desember 2026, Cloudflare menjadikan CLI `cf` sebagai CLI bawaan yang disarankan, menggantikan Wrangler.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Isolate dibuat di dalam runtime yang sudah berjalan, sehingga menghindari cold start gaya VM.
+- Secara bawaan, Worker dijalankan di pusat data terdekat dari tempat permintaan masuk.
+- Tidak ada biaya data transfer (egress) atau bandwidth.
+- Waktu menunggu jaringan atau database tidak dihitung sebagai waktu CPU.
+- Pengembangan lokal memakai `workerd`, runtime open source yang sama dengan produksi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Memori dibatasi 128 MB per isolate, jauh di bawah AWS Lambda yang bisa sampai 10.240 MB.
+- Di paket gratis, waktu CPU hanya 10 ms per request dan jumlahnya 100.000 request per hari.
+- `eval()` dan `new Function` tidak boleh dipakai, dan binary native tidak bisa diunggah.
+- Tidak semua API Node.js berfungsi. Sebagian hanya parsial, sebagian lain bisa diimpor tetapi tidak bekerja, misalnya `node:child_process`.
+- Variabel global tidak bisa diandalkan untuk menyimpan state, karena isolate bisa dibuang dan permintaan bisa masuk ke instance mana pun.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** API dan aplikasi full-stack yang melayani pengguna langsung, termasuk dengan aset statis.
+- **Cocok:** tugas terjadwal ringan lewat Cron Triggers.
+- **Pilih yang lain:** butuh banyak core CPU, memori atau disk besar, atau lingkungan mirip Linux. Cloudflare mengarahkan kasus ini ke Containers.
+- **Hati-hati:** data yang butuh transaksi jangan disimpan di KV. Perubahan di KV bisa butuh 60 detik atau lebih untuk terlihat di lokasi lain.
+
+## Contoh minimal
+
+Kamu bisa membuat dan menjalankan Worker di laptop tanpa login; akun baru diperlukan saat deploy. Siapkan Node.js 22.19 atau yang lebih baru, lalu pasang CLI `cf`:
+
+```sh
+npm install --global cf
+cf init my-worker --package-manager npm
+cd my-worker
+cf dev
+```
+
+`cf init` membuat proyek dan memasang dependensinya. `cf dev` menjalankan Worker secara lokal di `http://localhost:5173/`. Isi `src/index.ts` hasil templatnya:
+
+```ts title="src/index.ts"
+import { env } from "cloudflare:workers";
+
+export default {
+	fetch(): Response {
+		return new Response(`Hello ${env.WORLD}!`);
+	},
+} satisfies ExportedHandler;
+```
+
+Nilai `env.WORLD` diambil dari binding di `cloudflare.config.ts`, yaitu `WORLD: bindings.text("World")`. Buka alamat tadi di browser, atau panggil dari terminal lain:
+
+```sh
+curl http://localhost:5173/
+```
+
+```text
+Hello World!
+```
+
+:::note
+Kalau kamu menemukan `npm create cloudflare` di tutorial lain, perintah itu sudah tidak membuat proyek. `npm create` adalah alias `npm init`, yang menjalankan paket `create-cloudflare`, dan sejak versi 3.0.0 paket itu hanya menampilkan pemberitahuan migrasi.
+:::
+
+:::caution
+`cf deploy` butuh akun Cloudflare. Paket gratis punya batas harian; paket berbayar mulai 5 dolar AS per akun per bulan.
+:::
+
+## Konsep kunci
+
+- **Handler `fetch()`:** fungsi yang menerima `Request` dan mengembalikan `Response`.
+- **Isolate:** ruang eksekusi ringan milik V8. Satu runtime menampung banyak isolate.
+- **Binding:** izin sekaligus API untuk memakai suatu sumber daya, misalnya KV atau R2, dari dalam Worker lewat objek `env`.
+- **Compatibility date:** tanggal yang menentukan perubahan perilaku runtime mana yang berlaku untuk Worker-mu.
+- **`workerd`:** runtime JavaScript dan WebAssembly open source di balik Workers.
+- **Waktu CPU dan wall time:** waktu CPU menghitung saat prosesor benar-benar bekerja; wall time menghitung semuanya, termasuk menunggu.
+- **KV, R2, dan D1:** KV untuk data yang sering dibaca dan jarang berubah, R2 untuk berkas besar, D1 untuk data relasional.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [JavaScript](/languages/javascript/), terutama `fetch`, `Request`, dan `Response`. Pahami juga konsep [serverless](/cloud/serverless/) dan cara [Cloudflare](/cloud/cloudflare/) berdiri di depan situs.
+
+Sesudah itu, pelajari binding dan pilihan penyimpanan (KV, R2, D1). Selain JavaScript dan TypeScript, Workers juga mendukung Python dan Rust.
+
+## Alternatif
+
+- **[AWS Lambda](/cloud/aws-lambda/):** satu pemanggilan bisa berjalan sampai 30 menit dengan memori sampai 10.240 MB. Fungsinya diisolasi di microVM, bukan isolate.
+
+## Sumber resmi
+
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- [Cara kerja Workers](https://developers.cloudflare.com/workers/reference/how-workers-works/)
+- [Model keamanan](https://developers.cloudflare.com/workers/reference/security-model/)
+- [Batas](https://developers.cloudflare.com/workers/platform/limits/)
+- [Harga](https://developers.cloudflare.com/workers/platform/pricing/)
+- [Pilihan penyimpanan](https://developers.cloudflare.com/workers/platform/storage-options/)
+- [Placement](https://developers.cloudflare.com/workers/configuration/placement/)
+- [Compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/)
+- [Pengembangan dan pengujian](https://developers.cloudflare.com/workers/local-development/)
+- [Aset statis](https://developers.cloudflare.com/workers/static-assets/)
+- [Bahasa yang didukung](https://developers.cloudflare.com/workers/languages/)
+- [Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/)
+- [Handler fetch](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/)
+- [API Node.js](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)
+- [Standar web](https://developers.cloudflare.com/workers/runtime-apis/web-standards/)
+- [Containers](https://developers.cloudflare.com/containers/)
+- [Cara kerja KV](https://developers.cloudflare.com/kv/concepts/how-kv-works/)
+- [Worker pertama dengan cf](https://developers.cloudflare.com/cf/get-started/first-worker/)
+- [Pengumuman cf 1.0](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+- [workerd](https://github.com/cloudflare/workerd)
+- [Rilis create-cloudflare 3.0.0](https://github.com/cloudflare/workers-sdk/releases/tag/create-cloudflare%403.0.0)
+- [npm: perintah npm init](https://docs.npmjs.com/cli/v11/commands/npm-init)
+- [Pengumuman Workers (2017)](https://blog.cloudflare.com/introducing-cloudflare-workers/)
+- [npm: wrangler, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/wrangler)
+- [npm: wrangler, November 2025](https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/wrangler)
+- [npm: paket cf](https://registry.npmjs.org/cf/latest)
+- [AWS Lambda: kuota dan batas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)
+- [AWS Lambda: FAQ](https://aws.amazon.com/lambda/faqs/)

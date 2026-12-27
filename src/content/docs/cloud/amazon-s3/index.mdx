@@ -1,0 +1,213 @@
+---
+title: Amazon S3
+description: Pengenalan Amazon S3, layanan object storage AWS untuk menyimpan berkas dalam bucket, beserta cara membaca dataset publik di S3 tanpa akun.
+tech: amazon-s3
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-append.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html
+  - https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html
+  - https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html
+  - https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html
+  - https://registry.opendata.aws/noaa-ghcn/
+  - https://aws.amazon.com/s3/pricing/
+  - https://aws.amazon.com/about-aws/whats-new/2006/03/announcing-amazon-s3---simple-storage-service
+  - https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-maximum-object-size-50-tb/
+  - https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@aws-sdk/client-s3
+  - https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@aws-sdk/client-s3
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@google-cloud/storage
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@azure/storage-blob
+  - https://docs.cloud.google.com/storage/docs/introduction
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction
+  - https://developers.cloudflare.com/r2/
+  - https://developers.cloudflare.com/r2/api/s3/api/
+codeTested: true
+tags: [object-storage, aws, berkas]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+## Sekilas
+
+Foto profil pengguna, video, cadangan database: semuanya perlu disimpan di suatu tempat yang tidak hilang saat server mati. Amazon S3 adalah object storage milik AWS. Setiap berkas disimpan sebagai object di dalam wadah bernama bucket, dan diakses lewat HTTP, CLI, atau SDK.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Situs web dan aplikasi mobile:** tempat menyimpan gambar, video, dan berkas yang diunduh pengguna.
+- **Backup dan arsip:** dengan kelas penyimpanan yang disesuaikan seberapa sering datanya dibuka.
+- **Data lake dan analitik:** data mentah dalam jumlah besar yang nanti diolah layanan lain.
+- **Dataset publik:** data terbuka bisa dibagikan lewat bucket yang boleh dibaca siapa saja, seperti data cuaca NOAA di contoh di bawah.
+
+## Popularitas dan status
+
+- **Pemakaian:** paket npm `@aws-sdk/client-s3` diunduh 315.214.499 kali dari npm pada November 2026, naik dari 53.060.887 kali pada November 2025. Pada November 2026 itu juga, `@google-cloud/storage` diunduh 117.544.893 kali dan `@azure/storage-blob` 64.337.511 kali. Angka unduhan bukan jumlah pengguna.
+- **Status:** S3 diluncurkan Maret 2006 dan masih aktif dikembangkan. Ukuran object maksimum naik dari 5 TB ke 50 TB pada Desember 2025, dan pada November 2026 laju baca per partitioned prefix naik dari 5.500 menjadi setidaknya 11.000 request GET/HEAD per detik.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- S3 Standard dirancang untuk durabilitas 99,999999999% per tahun. Kecuali kelas One Zone, data disimpan di minimal tiga Availability Zone.
+- Begitu sebuah upload berhasil, pembacaan berikutnya langsung mendapat data terbaru, termasuk di daftar object.
+- Ukuran bucket dan jumlah object di dalamnya tidak dibatasi.
+- Bayar sesuai pemakaian tanpa biaya minimum, jadi kapasitas tidak perlu dipesan di muka.
+- Bucket baru privat secara bawaan, Block Public Access aktif, dan object baru otomatis dienkripsi di server.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Mengganti nama object berarti menyalinnya lalu menghapus yang lama. Metadata juga hanya bisa diubah dengan menyalin object.
+- Di bucket biasa, kamu tidak bisa menambahkan data ke ujung object (append); itu hanya bisa di S3 Express One Zone.
+- Latency untuk object kecil sekitar 100 sampai 200 ms. Untuk latency satu digit milidetik, AWS menyarankan cache seperti CloudFront.
+- Tagihannya punya banyak komponen: penyimpanan, request, transfer data, sampai fitur manajemen.
+- Kelas yang lebih murah punya syarat. Standard-IA, misalnya, mengenakan biaya tiap kali data diambil.
+- Website endpoint S3 tidak mendukung HTTPS; kamu perlu CloudFront atau Amplify Hosting di depannya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** berkas yang tidak berbentuk tabel tetapi harus tersimpan awet, misalnya aset situs dan unduhan, atau bahan analitik dan machine learning.
+- **Cocok:** berbagi unduhan atau menerima upload berbatas waktu tanpa membuka bucket, lewat presigned URL.
+- **Pilih yang lain:** disk untuk database atau server yang butuh latency rendah. Panduan AWS mengarahkannya ke block storage seperti EBS.
+- **Pilih yang lain:** file system yang dibaca dan ditulis banyak mesin sebagai tempat utama data. Pakai EFS atau FSx.
+
+## Contoh minimal
+
+Kamu bisa membaca bucket S3 publik tanpa akun AWS. Contoh ini memakai dataset cuaca GHCN dari NOAA di bucket publik `noaa-ghcn-pds`. Siapkan [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html).
+
+Lihat satu object di bucket itu. `--no-sign-request` berarti permintaannya dikirim tanpa kredensial:
+
+```sh
+aws s3 ls --no-sign-request s3://noaa-ghcn-pds/ghcnd-states.txt
+```
+
+```text
+2023-02-03 22:32:29       1086 ghcnd-states.txt
+```
+
+Kolomnya: tanggal dan jam object terakhir diubah, ukuran dalam byte, lalu key-nya.
+
+Unduh object itu ke folder saat ini:
+
+```sh
+aws s3 cp --no-sign-request s3://noaa-ghcn-pds/ghcnd-states.txt .
+```
+
+```text
+download: s3://noaa-ghcn-pds/ghcnd-states.txt to ./ghcnd-states.txt
+```
+
+Intip tiga baris pertamanya:
+
+<Tabs syncKey="shell">
+<TabItem label="Linux/macOS">
+
+```sh
+head -n 3 ghcnd-states.txt
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+Get-Content ghcnd-states.txt -TotalCount 3
+```
+
+</TabItem>
+</Tabs>
+
+```text
+AB ALBERTA
+AK ALASKA
+AL ALABAMA
+```
+
+Object yang sama juga bisa dibuka langsung di browser lewat `https://noaa-ghcn-pds.s3.amazonaws.com/ghcnd-states.txt`.
+
+:::caution
+Membuat bucket sendiri butuh akun AWS. Penyimpanan, request, dan transfer data di akunmu ditagih, jadi hapus object dan bucket latihan begitu selesai.
+:::
+
+## Konsep kunci
+
+- **Bucket:** wadah object. Nama dan region-nya tidak bisa diubah setelah dibuat.
+- **Object:** sebuah berkas beserta metadata-nya.
+- **Key:** nama unik object di dalam bucket, misalnya `foto/2026/kucing.jpg`.
+- **Prefix:** awalan key. Strukturnya sebenarnya datar; "folder" di console hanyalah tafsiran dari prefix dan tanda `/`.
+- **Region:** lokasi bucket. Selama tidak kamu replikasi atau pindahkan sendiri, object tetap tinggal di region tempat bucket-nya dibuat.
+- **Storage class:** pilihan kelas penyimpanan per object, dengan harga dan syarat berbeda. Bawaannya S3 Standard.
+- **Versioning:** menyimpan beberapa versi object. Tiap versi disimpan utuh dan ditagih sendiri.
+- **Bucket policy:** aturan izin dalam JSON yang dipasang pada bucket.
+- **Presigned URL:** tautan berbatas waktu untuk mengunduh atau mengunggah object. Siapa pun yang memegangnya mendapat akses itu.
+- **Multipart upload:** mengunggah object besar dalam beberapa bagian yang bisa dikirim paralel.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [AWS](/cloud/aws/) secara umum, terutama IAM, karena akses ke bucket diatur lewat izin.
+
+Sesudah itu, ikuti urutan di panduan resmi S3: buat bucket, unggah object, unduh, salin, lalu hapus. Setelah itu pelajari kontrol akses dan pemakaian S3 dari SDK.
+
+## Alternatif
+
+- **Google Cloud Storage:** object juga disimpan dalam bucket, dengan kelas Standard, Nearline, Coldline, Archive, dan Rapid.
+- **Azure Blob Storage:** hierarkinya storage account, container, lalu blob. Ada append blob untuk data yang terus ditambah.
+- **Cloudflare R2:** tanpa biaya egress. R2 memakai S3 API, tetapi sejumlah operasinya belum ada, misalnya bucket policy dan versioning.
+
+## Sumber resmi
+
+- [Apa itu Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+- [Memulai S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html)
+- [Key object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html)
+- [Batasan bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketRestrictions.html)
+- [Durabilitas data](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html)
+- [Kelas penyimpanan](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
+- [Performa](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html)
+- [Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+- [Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+- [Mengunggah object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html)
+- [Menyalin object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html)
+- [Append di directory bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-append.html)
+- [Presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
+- [Website endpoint](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)
+- [Memilih layanan penyimpanan AWS](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-storage-service.html)
+- [AWS CLI: s3 ls](https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html)
+- [AWS CLI: perintah s3](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html)
+- [Dataset NOAA GHCN](https://registry.opendata.aws/noaa-ghcn/)
+- [Harga S3](https://aws.amazon.com/s3/pricing/)
+- [Pengumuman S3 (2006)](https://aws.amazon.com/about-aws/whats-new/2006/03/announcing-amazon-s3---simple-storage-service)
+- [Object sampai 50 TB](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-maximum-object-size-50-tb/)
+- [Kenaikan laju baca](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/)
+- [npm: @aws-sdk/client-s3, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@aws-sdk/client-s3)
+- [npm: @aws-sdk/client-s3, November 2025](https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@aws-sdk/client-s3)
+- [npm: @google-cloud/storage, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@google-cloud/storage)
+- [npm: @azure/storage-blob, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@azure/storage-blob)
+- [Google Cloud Storage](https://docs.cloud.google.com/storage/docs/introduction)
+- [Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction)
+- [Cloudflare R2](https://developers.cloudflare.com/r2/)
+- [Cloudflare R2: dukungan S3 API](https://developers.cloudflare.com/r2/api/s3/api/)
