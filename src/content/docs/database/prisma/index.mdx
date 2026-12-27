@@ -1,0 +1,227 @@
+---
+title: Prisma
+description: Pengenalan Prisma ORM, ORM untuk TypeScript yang membuat tipe kueri dari berkas contract berisi model data.
+tech: prisma
+chapter: 1
+level: umum
+status: terbit
+techVersion: "8.0"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://www.prisma.io/docs/orm/core-concepts.md
+  - https://www.prisma.io/docs/prisma-orm/from-scratch.md
+  - https://www.prisma.io/docs/orm/contract-authoring/psl-syntax.md
+  - https://www.prisma.io/docs/orm/fundamentals/reading-data.md
+  - https://www.prisma.io/docs/orm/fundamentals/writing-data.md
+  - https://www.prisma.io/docs/orm/fundamentals/types.md
+  - https://www.prisma.io/docs/orm/migrations/generating-a-migration.md
+  - https://www.prisma.io/docs/orm/supported-databases.md
+  - https://www.prisma.io/docs/orm/release-status.md
+  - https://registry.npmjs.org/prisma/latest
+  - https://orm.drizzle.team/docs/sql-schema-declaration
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prisma
+  - https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/prisma
+  - https://hub.docker.com/_/postgres
+  - https://kysely.dev/docs/intro
+codeTested: true
+tags: [orm, typescript, postgresql]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Prisma ORM adalah <Term id="orm">ORM</Term> untuk [TypeScript](/languages/typescript/). Model datanya kamu tulis di berkas contract: `contract.prisma`, atau `contract.ts` kalau ingin menulisnya dalam TypeScript. Contoh di halaman ini memakai `contract.prisma`. Dari contract itu, Prisma membuat dua hal: `contract.json` yang menggambarkan model, dan `contract.d.ts` yang berisi tipe TypeScript. Tipe inilah yang membuat kuerimu diperiksa saat kode ditulis, dan hasil kueri juga sudah bertipe.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Prisma dipakai developer TypeScript yang menyimpan data di database, untuk:
+
+- Menulis model data di satu tempat, lalu membuat tabelnya di database dari model itu.
+- Membaca dan menulis baris lewat method seperti `create`, `where`, dan `all`, dengan hasil yang bertipe.
+- Membuat migration saat model berubah, lalu menerapkannya ke database.
+
+## Popularitas dan status
+
+- **Unduhan npm:** paket `prisma` diunduh 108.812.865 kali pada November 2026. Pada November 2025 angkanya 27.410.294.
+- **Masih aktif dikembangkan?** Ya. Prisma ORM 8 adalah versi yang sekarang, dan rilis terbarunya 8.0.1.
+
+Paket `prisma` berlisensi Apache-2.0. Prisma ORM 7 masih mendapat perbaikan bug dan keamanan selama 18 bulan sejak 8.0 terbit, yaitu sampai 22 Juni 2028.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tipe TypeScript dibuat dari contract, jadi hasil setiap kueri sudah bertipe.
+- Satu berkas contract menjadi sumber model sekaligus dasar pembuatan tabel dan migration.
+- Di PostgreSQL, filter ditulis sebagai fungsi dengan method pembanding seperti `.lt`, `.gte`, `.like`, dan `.in`.
+- `create` mengembalikan baris yang baru disimpan, termasuk nilai yang dibuat database seperti `id`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Di Prisma ORM 8, baru PostgreSQL yang berstatus Generally Available. MySQL, MariaDB, SQLite, dan MongoDB masih Early Access.
+- SQL Server dan CockroachDB belum punya pustaka Prisma ORM 8, jadi kamu tetap harus memakai Prisma ORM 7.
+- Banyak hal berubah dari versi 7. `schema.prisma` diganti `contract.prisma`, dan `prisma generate` diganti `prisma contract emit`.
+- Setiap kali contract diubah, `prisma contract emit` harus dijalankan lagi. Kalau lupa, editor masih menampilkan tipe dari contract yang lama.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Prisma cocok untuk:
+
+- Aplikasi TypeScript di atas [PostgreSQL](/database/postgresql/), yang dukungannya sudah GA di versi 8.
+- Proyek yang ingin skema dan tipe datanya diturunkan dari satu berkas model.
+
+Pertimbangkan jalan lain kalau:
+
+- Database-mu SQL Server atau CockroachDB. Pakai Prisma ORM 7, atau ORM lain.
+- Kamu lebih suka query builder SQL yang type-safe daripada ORM. Contohnya Kysely.
+
+## Contoh minimal
+
+Contoh ini memakai PostgreSQL 18 di [Docker](/devops/docker/) dan Node.js. Prisma ORM 8 butuh TypeScript 5.9 ke atas. Untuk Node.js, pakai 26 ke atas, atau minimal 24.11 kalau kamu di seri 24, atau minimal 22.18 kalau di seri 22.
+
+```sh
+docker run -d --name pg-prisma -e POSTGRES_PASSWORD=coba -p 5433:5432 postgres:18
+```
+
+Lalu siapkan proyeknya:
+
+```sh
+mkdir toko && cd toko
+npm init -y
+npm pkg set type=module
+npm install @prisma/orm-postgres @prisma/orm-framework @prisma/orm-family-sql @prisma/orm-target-postgres @prisma/orm-toolchain pg @types/pg temporal-polyfill dotenv
+npm install --save-dev prisma tsx typescript
+```
+
+Buat tiga berkas berikut. Alamat database disimpan di `.env`, jadi masukkan `.env` ke `.gitignore`.
+
+```sh title=".env"
+DATABASE_URL="postgresql://postgres:coba@localhost:5433/postgres"
+```
+
+```ts title="prisma.config.ts"
+import "dotenv/config";
+import { definePrismaConfig } from "prisma/config";
+import { defineConfig as ormConfig } from "@prisma/orm-postgres/config";
+
+export default definePrismaConfig({
+  orm: ormConfig({
+    contract: "./prisma/contract.prisma",
+    db: {
+      connection: process.env["DATABASE_URL"]!,
+    },
+  }),
+});
+```
+
+```prisma title="prisma/contract.prisma"
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Produk {
+  id    Int    @id @default(autoincrement())
+  nama  String
+  harga Int
+}
+```
+
+Buat `contract.json` dan `contract.d.ts` dari contract, lalu buat tabelnya di database:
+
+```sh
+npx prisma contract emit
+npx prisma db init
+```
+
+Sekarang tulis skrip yang menyimpan dua produk dan mencari yang harganya di bawah 20.000:
+
+```ts title="index.ts"
+import "dotenv/config";
+import postgres from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
+import type { Contract } from "./prisma/contract.d.js";
+import contractJson from "./prisma/contract.json" with { type: "json" };
+
+const contract = contractFromJson<Contract>(contractJson);
+const db = postgres({ contract, url: process.env["DATABASE_URL"]! });
+
+await db.orm.public.Produk.create({ nama: "Kopi", harga: 25000 });
+await db.orm.public.Produk.create({ nama: "Teh", harga: 15000 });
+
+const murah = await db.orm.public.Produk
+  .where((p) => p.harga.lt(20000))
+  .all();
+console.log(murah);
+
+await db.close();
+```
+
+Jalankan dengan `npx tsx index.ts` di database yang masih kosong:
+
+```text
+[ { harga: 15000, id: 2, nama: 'Teh' } ]
+```
+
+`p.harga.lt(20000)` berarti "harga lebih kecil dari 20000". Coba salah ketik `harga` menjadi `hargaa`, lalu periksa dengan `npx tsc --noEmit`. TypeScript menolaknya dengan galat `Property 'hargaa' does not exist`, karena tipe model datang dari `contract.d.ts`. Kalau sudah selesai, hapus container-nya dengan `docker rm -f pg-prisma`.
+
+Contoh ini diuji dengan `prisma` dan `@prisma/orm-postgres` 8.0.1, Node.js 26, dan image `postgres:18`.
+
+<VersionNote version="8.0">
+Prisma ORM 8 tidak memakai `schema.prisma` dan `@prisma/client` lagi. Kalau kamu membaca tutorial lama yang memakai `prisma generate` atau `migrate dev`, itu cara Prisma ORM 7.
+</VersionNote>
+
+## Konsep kunci
+
+- **Contract:** berkas yang memuat model data, berupa `contract.prisma` atau `contract.ts`. Berkas `.prisma` harus diawali baris `// use prisma-8`.
+- **Capabilities:** blok di contract yang menyebut fitur database dan koneksi yang dibutuhkan, misalnya `+postgres18`.
+- **Model:** definisi satu tabel beserta kolomnya.
+- **Emit:** `prisma contract emit` membuat `contract.json` dan `contract.d.ts`. Perintah ini menggantikan `prisma generate`.
+- **`db init`:** membuat apa yang dibutuhkan contract tetapi belum ada di database. Perintah ini hanya menambah.
+- **Migration:** `prisma migration plan` menulis migration untuk perubahan contract tanpa menerapkannya. `prisma db migrate` yang menerapkannya.
+- **Filter callback:** di PostgreSQL, `where` menerima fungsi yang memakai method pembanding seperti `.eq`, `.lt`, dan `.gte`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [TypeScript](/languages/typescript/) dan [SQL](/languages/sql/). Contoh di atas juga memakai [PostgreSQL](/database/postgresql/) dan Docker.
+
+Sesudah itu, pelajari cara membaca dan menulis data dengan lebih lengkap, sintaks contract, dan alur migration. Masing-masing punya halaman sendiri di dokumentasi Prisma.
+
+## Alternatif
+
+- **[Drizzle ORM](/database/drizzle/):** skema tabel dideklarasikan sebagai kode TypeScript.
+- **Kysely:** query builder SQL untuk TypeScript yang type-safe.
+
+## Sumber resmi
+
+- [Konsep inti Prisma ORM](https://www.prisma.io/docs/orm/core-concepts.md)
+- [Memulai dari nol](https://www.prisma.io/docs/prisma-orm/from-scratch.md)
+- [Sintaks contract](https://www.prisma.io/docs/orm/contract-authoring/psl-syntax.md)
+- [Membaca data](https://www.prisma.io/docs/orm/fundamentals/reading-data.md)
+- [Menulis data](https://www.prisma.io/docs/orm/fundamentals/writing-data.md)
+- [Tipe](https://www.prisma.io/docs/orm/fundamentals/types.md)
+- [Membuat migration](https://www.prisma.io/docs/orm/migrations/generating-a-migration.md)
+- [Database yang didukung](https://www.prisma.io/docs/orm/supported-databases.md)
+- [Status rilis](https://www.prisma.io/docs/orm/release-status.md)
+- [Paket `prisma` di npm](https://registry.npmjs.org/prisma/latest)
+- [Deklarasi skema Drizzle](https://orm.drizzle.team/docs/sql-schema-declaration)
+- [Unduhan npm November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prisma)
+- [Unduhan npm November 2025](https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/prisma)
+- [Image Docker PostgreSQL](https://hub.docker.com/_/postgres)
+- [Kysely](https://kysely.dev/docs/intro)
