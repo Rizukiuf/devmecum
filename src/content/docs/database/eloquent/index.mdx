@@ -1,0 +1,214 @@
+---
+title: Eloquent
+description: Pengenalan Eloquent, ORM bawaan Laravel yang memetakan setiap tabel database ke sebuah class model PHP.
+tech: eloquent
+chapter: 1
+level: umum
+status: terbit
+techVersion: "13.49"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://raw.githubusercontent.com/laravel/docs/13.x/eloquent.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-relationships.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-collections.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-mutators.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-serialization.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-factories.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/database.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/queries.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/migrations.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/artisan.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/releases.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/upgrade.md
+  - https://raw.githubusercontent.com/laravel/docs/13.x/mongodb.md
+  - https://raw.githubusercontent.com/laravel/docs/12.x/eloquent.md
+  - https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Database/README.md
+  - https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Database/composer.json
+  - https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Database/Eloquent/Concerns/GuardsAttributes.php
+  - https://github.com/laravel/framework/releases/tag/v13.49.0
+  - https://packagist.org/packages/laravel/framework
+  - https://packagist.org/packages/laravel/framework/stats.json
+  - https://packagist.org/packages/illuminate/database
+  - https://packagist.org/packages/illuminate/database/stats.json
+  - https://packagist.org/packages/doctrine/orm/stats.json
+  - https://www.doctrine-project.org/projects/doctrine-orm/en/current/tutorials/getting-started.html
+  - https://www.php.net/manual/en/ref.pdo-sqlite.php
+codeTested: true
+tags: [orm, php, laravel]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Eloquent adalah <Term id="orm">ORM</Term> bawaan [Laravel](/web-backend/laravel/). Setiap tabel database punya satu class "model", dan lewat model itu kamu mengambil, menambah, mengubah, dan menghapus data. Gayanya ActiveRecord: objek model sekaligus tahu cara menyimpan dirinya sendiri, misalnya lewat `$produk->save()`.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Eloquent dipakai developer aplikasi Laravel untuk:
+
+- Membaca dan menulis data lewat class PHP, tanpa menulis SQL untuk operasi dasar seperti `find`, `where`, `create`, dan `delete`.
+- Mengelola relasi antartabel: one to one, one to many, many to many, sampai relasi polymorphic.
+- Mengubah model menjadi array atau JSON, misalnya untuk respons API.
+
+Di Laravel, database bisa diakses dengan SQL mentah, query builder, atau Eloquent. Di luar Laravel, Eloquent bisa dipakai di PHP biasa lewat `Capsule` dari paket `illuminate/database`.
+
+## Popularitas dan status
+
+- **Unduhan Packagist:** `laravel/framework` diunduh 34.032.729 kali sebulan (28 Desember 2026). Angka ini untuk seluruh framework, bukan Eloquent saja. Paket `illuminate/database`, yang memuat Eloquent dan bisa dipasang terpisah, 1.370.089 kali sebulan. Sebagai pembanding, Doctrine ORM 9.362.440 kali sebulan.
+- **Masih aktif dikembangkan?** Ya. Laravel 13.49.0 terbit pada 22 Desember 2026.
+
+Laravel 13 rilis pada 17 Maret 2026 dan mendapat perbaikan keamanan sampai 17 Maret 2028. Eloquent ada di paket `illuminate/database`, yang berlisensi MIT dan butuh PHP 8.3 ke atas.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Konvensinya mengurangi konfigurasi. Model `Flight` otomatis memakai tabel `flights`, primary key `id`, serta kolom `created_at` dan `updated_at`. Semuanya bisa diganti.
+- Setiap model juga berfungsi sebagai query builder, jadi `where` dan `orderBy` bisa dirangkai.
+- Relasi ditulis sebagai method di model, lalu diakses seperti properti.
+- Perlindungan mass assignment aktif secara bawaan. Field tak terduga dari request, misalnya `is_admin`, tidak ikut tersimpan lewat `create`.
+- Ada soft delete, event dan observer, scope, cast, dan factory untuk data tes.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Secara bawaan, relasi baru dimuat saat diakses (lazy loading). Mengambil 25 buku beserta penulisnya tanpa `with` menghasilkan 26 kueri. Ini yang disebut masalah N+1.
+- `all` atau `get` pada puluhan ribu baris bisa menghabiskan memori. Dokumentasinya menyarankan `chunk`, `lazy`, atau `cursor`.
+- Update atau delete massal lewat kueri tidak memicu event model, karena modelnya tidak pernah diambil.
+- Saat mass assignment, kolom di luar daftar fillable dilewati tanpa pesan galat. Perilaku ini bisa diubah lewat `Model::preventSilentlyDiscardingAttributes()`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Eloquent cocok untuk:
+
+- Aplikasi Laravel yang butuh CRUD dan relasi antartabel.
+- Database MariaDB, MySQL, PostgreSQL, SQLite, atau SQL Server. MongoDB juga bisa lewat paket resmi `mongodb/laravel-mongodb`.
+
+Pertimbangkan jalan lain kalau:
+
+- Kamu hanya butuh baris data tanpa model. Query builder Laravel mengembalikan objek `stdClass` biasa.
+- Kamu ingin menulis SQL sendiri. Facade `DB` menjalankannya dengan parameter binding.
+- Kamu tidak ingin class domain mewarisi class dari ORM. Doctrine ORM memakai pola Data Mapper.
+
+## Contoh minimal
+
+Di aplikasi Laravel, model dibuat dengan `php artisan make:model`. Supaya bisa dicoba tanpa membuat aplikasi, contoh ini memakai Eloquent di PHP biasa lewat `Capsule`, dengan SQLite di memori. Kamu butuh PHP 8.3 ke atas, Composer, dan ekstensi `pdo_sqlite`, yaitu driver PDO untuk SQLite.
+
+```sh
+composer require illuminate/database
+```
+
+```php title="toko.php"
+<?php
+require __DIR__.'/vendor/autoload.php';
+
+use Illuminate\Database\Capsule\Manager as Capsule;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+
+$capsule = new Capsule;
+$capsule->addConnection(['driver' => 'sqlite', 'database' => ':memory:']);
+$capsule->setAsGlobal();
+$capsule->bootEloquent();
+
+Capsule::schema()->create('produks', function ($table) {
+    $table->id();
+    $table->string('nama');
+    $table->integer('harga');
+    $table->timestamps();
+});
+
+#[Fillable(['nama', 'harga'])]
+class Produk extends Model
+{
+}
+
+Produk::create(['nama' => 'Kopi', 'harga' => 25000]);
+Produk::create(['nama' => 'Teh', 'harga' => 15000]);
+
+$kueri = Produk::where('harga', '<', 20000);
+echo $kueri->toSql(), PHP_EOL;
+
+foreach ($kueri->get() as $p) {
+    echo "{$p->id}: {$p->nama}, Rp{$p->harga}", PHP_EOL;
+}
+```
+
+Jalankan dengan `php toko.php`:
+
+```text
+select * from "produks" where "harga" < ?
+2: Teh, Rp15000
+```
+
+Class `Produk` tidak menyebut nama tabel, jadi Eloquent memakai bentuk jamak dari nama class, yaitu `produks`. Karena itu tabelnya dibuat dengan nama tersebut. `#[Fillable]` menentukan kolom yang boleh diisi lewat `create`. Baris pertama keluaran adalah SQL yang dibuat Eloquent. Nilai `20000` tidak tertulis di situ, melainkan muncul sebagai `?`.
+
+Contoh ini diuji dengan PHP 8.4 dan `illuminate/database` 13.49.0.
+
+<VersionNote version="13.49">
+Dokumentasi Laravel 13 menulis kolom fillable dengan attribute `#[Fillable]`. Dokumentasi 12.x masih memakai properti `protected $fillable`, dan properti itu tetap didukung di kode 13.x.
+</VersionNote>
+
+## Konsep kunci
+
+- **Model:** class yang mewakili satu tabel.
+- **Konvensi nama tabel:** bentuk jamak snake_case dari nama class, kecuali kamu menentukannya sendiri.
+- **Migration:** definisi skema database yang ikut disimpan di version control.
+- **Mass assignment:** mengisi banyak atribut sekaligus dari array, dibatasi oleh daftar fillable atau guarded.
+- **Relationship:** method di model yang menghubungkannya ke model lain.
+- **Lazy dan eager loading:** data relasi diambil saat diakses, atau diambil sekaligus di awal dengan `with`.
+- **Collection:** hasil kueri yang berisi banyak model.
+- **Soft delete:** baris tidak dibuang, hanya diberi tanggal di kolom `deleted_at`.
+- **Scope:** batasan kueri yang bisa dipakai ulang, atau diterapkan ke semua kueri sebuah model.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Laravel](/web-backend/laravel/) dan [SQL](/languages/sql/). Di dalam aplikasi Laravel, kamu bisa mencoba model secara interaktif lewat `php artisan tinker`.
+
+Sesudah itu, pelajari relasi, collection, cast dan mutator, serialisasi, dan factory. Masing-masing punya halaman sendiri di dokumentasi Laravel.
+
+## Alternatif
+
+- **Doctrine ORM:** memakai pola Data Mapper. Entity adalah class PHP biasa yang tidak wajib mewarisi class dasar, dan perubahan disimpan lewat `EntityManager`.
+- **Query builder Laravel:** antarmuka berantai tanpa model, dengan hasil berupa `stdClass`.
+
+## Sumber resmi
+
+- [Eloquent: memulai](https://raw.githubusercontent.com/laravel/docs/13.x/eloquent.md)
+- [Eloquent: relasi](https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-relationships.md)
+- [Eloquent: collection](https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-collections.md)
+- [Eloquent: cast dan mutator](https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-mutators.md)
+- [Eloquent: serialisasi](https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-serialization.md)
+- [Eloquent: factory](https://raw.githubusercontent.com/laravel/docs/13.x/eloquent-factories.md)
+- [Database di Laravel](https://raw.githubusercontent.com/laravel/docs/13.x/database.md)
+- [Query builder](https://raw.githubusercontent.com/laravel/docs/13.x/queries.md)
+- [Migration](https://raw.githubusercontent.com/laravel/docs/13.x/migrations.md)
+- [Artisan dan Tinker](https://raw.githubusercontent.com/laravel/docs/13.x/artisan.md)
+- [Rilis Laravel](https://raw.githubusercontent.com/laravel/docs/13.x/releases.md)
+- [Panduan upgrade ke 13](https://raw.githubusercontent.com/laravel/docs/13.x/upgrade.md)
+- [MongoDB di Laravel](https://raw.githubusercontent.com/laravel/docs/13.x/mongodb.md)
+- [Eloquent di dokumentasi 12.x](https://raw.githubusercontent.com/laravel/docs/12.x/eloquent.md)
+- [README illuminate/database](https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Database/README.md)
+- [composer.json illuminate/database](https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Database/composer.json)
+- [GuardsAttributes.php](https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Database/Eloquent/Concerns/GuardsAttributes.php)
+- [Rilis v13.49.0](https://github.com/laravel/framework/releases/tag/v13.49.0)
+- [Packagist: laravel/framework](https://packagist.org/packages/laravel/framework)
+- [Statistik laravel/framework](https://packagist.org/packages/laravel/framework/stats.json)
+- [Packagist: illuminate/database](https://packagist.org/packages/illuminate/database)
+- [Statistik illuminate/database](https://packagist.org/packages/illuminate/database/stats.json)
+- [Statistik doctrine/orm](https://packagist.org/packages/doctrine/orm/stats.json)
+- [Doctrine ORM: memulai](https://www.doctrine-project.org/projects/doctrine-orm/en/current/tutorials/getting-started.html)
+- [Driver PDO_SQLITE](https://www.php.net/manual/en/ref.pdo-sqlite.php)
