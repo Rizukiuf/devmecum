@@ -1,0 +1,199 @@
+---
+title: AWS Lambda
+description: Pengenalan AWS Lambda, layanan serverless AWS yang menjalankan kodemu saat ada event, beserta cara mengujinya di laptop dengan Docker tanpa akun.
+tech: aws-lambda
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/concepts-basics.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/concepts-application-design.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/python-image.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html
+  - https://aws.amazon.com/lambda/
+  - https://aws.amazon.com/lambda/pricing/
+  - https://aws.amazon.com/lambda/faqs/
+  - https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/
+  - https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html
+  - https://github.com/aws/aws-lambda-runtime-interface-emulator
+  - https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@types/aws-lambda
+  - https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@types/aws-lambda
+  - https://developers.cloudflare.com/workers/reference/how-workers-works/
+  - https://developers.cloudflare.com/workers/platform/limits/
+codeTested: true
+tags: [serverless, faas, aws, event]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+## Sekilas
+
+Setiap kali ada berkas yang diunggah, kamu ingin memprosesnya. Kamu tidak butuh server yang menyala 24 jam untuk itu. Dengan Lambda, kamu cukup menulis satu fungsi, menghubungkannya ke event "berkas baru di S3", lalu AWS yang menjalankannya setiap kali event itu terjadi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi berbasis event:** bereaksi pada berkas baru di S3, perubahan di DynamoDB, atau pesan di antrean.
+- **Backend API:** menjawab request HTTP tanpa mengurus server.
+- **Tugas terjadwal** yang berjalan pada waktu tertentu.
+- **Pemrosesan data stream** secara real-time.
+
+Pemakainya menurut AWS antara lain Scania untuk telemetri kendaraan dan Capital One. Angka hasil yang dikutip di halaman produknya adalah klaim AWS sendiri.
+
+## Popularitas dan status
+
+- **Pemakaian:** AWS menyebut Lambda dipakai lebih dari 2 juta pelanggan aktif, tanpa tanggal datanya. Paket npm `@types/aws-lambda` diunduh 125.220.942 kali dari npm pada November 2026, naik dari 32.172.118 kali pada November 2025. Angka unduhan ini hanya petunjuk tidak langsung.
+- **Status:** masih aktif dikembangkan. Pada 19 November 2026, AWS menaikkan batas waktu event function on-demand menjadi 30 menit.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Dibanding mengelola server sendiri, kapasitas, scaling, dan patching diurus AWS.
+- Kamu membayar per request dan durasi. Kuota gratisnya 1 juta request dan 400.000 GB-detik per bulan.
+- Dibanding Fargate, integrasi dengan event dari banyak layanan AWS sudah tersedia.
+- Isolasinya kuat: kernel, memori, dan file system tiap execution environment terpisah, karena masing-masing punya microVM Firecracker sendiri.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Cold start menambah latency: AWS mencatat durasinya dari di bawah 100 ms sampai lebih dari 1 detik. Waktu inisialisasinya juga ikut ditagih.
+- Satu pemanggilan event function on-demand paling lama 30 menit, dan memorinya 128 sampai 10.240 MB. CPU ikut naik mengikuti memori, tidak diatur terpisah.
+- Payload pemanggilan sinkron dibatasi 6 MB.
+- Fungsi harus stateless. Data yang perlu bertahan antarpemanggilan harus disimpan di layanan lain.
+- Untuk beban tinggi yang stabil, AWS menilai Fargate cenderung lebih hemat karena biaya Lambda naik sebanding jumlah request.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** tugas berbasis event dan beban yang sulit ditebak.
+- **Cocok:** API kecil yang tidak perlu server menyala terus.
+- **Pilih yang lain:** proses yang terus berjalan atau butuh koneksi persisten. Panduan AWS mengarahkannya ke Fargate.
+- **Hati-hati:** workflow rumit jangan dirakit sendiri di dalam fungsi. AWS menyarankan Step Functions atau durable functions.
+
+## Contoh minimal
+
+Kamu bisa menjalankan fungsi Lambda di laptop dengan [Docker](/devops/docker/). Base image resmi AWS sudah membawa Runtime Interface Emulator, yang meniru cara Lambda memanggil fungsimu. Image-nya ada di Amazon ECR Public, yang bisa ditarik tanpa login, jadi langkah ini tidak butuh akun AWS.
+
+Buat folder baru berisi dua berkas:
+
+```python title="lambda_function.py"
+def handler(event, context):
+    nama = event.get("nama", "dunia")
+    return {"pesan": f"Halo, {nama}!"}
+```
+
+```dockerfile title="Dockerfile"
+FROM public.ecr.aws/lambda/python:3.14
+COPY lambda_function.py ${LAMBDA_TASK_ROOT}
+CMD [ "lambda_function.handler" ]
+```
+
+`handler` menerima `event` berupa data JSON, lalu nilai yang dikembalikannya diubah lagi menjadi JSON. Build image-nya dan jalankan di terminal pertama:
+
+```sh
+docker build -t halo-lambda .
+docker run --rm -p 9000:8080 halo-lambda
+```
+
+Di terminal kedua, kirim sebuah event:
+
+<Tabs syncKey="shell">
+<TabItem label="Linux/macOS">
+
+```sh
+curl "http://localhost:9000/2015-03-31/functions/function/invocations" -d '{"nama":"Devmecum"}'
+```
+
+```text
+{"pesan": "Halo, Devmecum!"}
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://localhost:9000/2015-03-31/functions/function/invocations" -Body '{"nama":"Devmecum"}'
+```
+
+```text
+pesan
+-----
+Halo, Devmecum!
+```
+
+</TabItem>
+</Tabs>
+
+Kirim `{}` dan hasilnya `{"pesan": "Halo, dunia!"}`. Emulator ini tidak meniru semuanya, misalnya izin dan integrasi dengan layanan AWS lain, jadi tetap uji di AWS sebelum rilis.
+
+:::caution
+Langkah berikutnya di dokumentasi AWS, yaitu mengunggah image ke Amazon ECR dan membuat fungsi sungguhan, butuh akun AWS dan bisa ditagih. Hapus fungsi, log group, dan execution role latihan begitu selesai.
+:::
+
+## Konsep kunci
+
+- **Function:** kode yang berjalan sebagai respons terhadap event.
+- **Handler:** fungsi pintu masuk yang menerima dan memproses event.
+- **Event:** data JSON yang diterima fungsi.
+- **Context:** objek berisi informasi tentang pemanggilan dan lingkungannya.
+- **Trigger:** penghubung antara sumber event dan fungsi.
+- **Execution environment:** lingkungan terisolasi tempat fungsi berjalan, yang bisa dipakai ulang untuk pemanggilan berikutnya.
+- **Runtime:** lingkungan khusus bahasa, misalnya Python 3.14 atau Node.js 24, yang meneruskan event ke kodemu.
+- **Cold start:** pemanggilan yang harus menyiapkan execution environment baru lebih dulu.
+- **Execution role:** IAM role yang menentukan layanan apa saja yang boleh diakses fungsimu. Setiap fungsi wajib punya satu.
+- **Timeout:** batas lama fungsi boleh berjalan. Bawaannya 3 detik.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [AWS](/cloud/aws/) secara umum, terutama IAM, dan konsep [serverless](/cloud/serverless/) seperti event dan cold start. Kamu juga perlu menguasai satu bahasa; tutorial pertama AWS memakai Python atau Node.js.
+
+Sesudah itu, ikuti urutan di dokumentasi Lambda: deploy fungsi beserta dependensinya, pasang trigger S3, lalu hubungkan ke API Gateway atau database. Pelajari juga cara membuat fungsi yang idempotent, karena event yang sama bisa datang lebih dari sekali.
+
+## Alternatif
+
+- **[Cloudflare Workers](/cloud/cloudflare-workers/):** kodenya berjalan di V8 isolate, bukan microVM. Di paket gratisnya, satu request HTTP mendapat 10 ms waktu CPU, dan memori dibatasi 128 MB per isolate.
+- **AWS Fargate:** menjalankan container tanpa mengurus server, tanpa batas waktu keras. Cocok untuk proses yang berjalan lama.
+
+## Sumber resmi
+
+- [Apa itu AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+- [Konsep dasar Lambda](https://docs.aws.amazon.com/lambda/latest/dg/concepts-basics.html)
+- [Runtime Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)
+- [Execution environment](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)
+- [Kuota dan batas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)
+- [Timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
+- [Merancang aplikasi Lambda](https://docs.aws.amazon.com/lambda/latest/dg/concepts-application-design.html)
+- [Tutorial pertama](https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html)
+- [Handler Python](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html)
+- [Container image Python](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html)
+- [Riwayat dokumen Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html)
+- [Halaman produk Lambda](https://aws.amazon.com/lambda/)
+- [Harga Lambda](https://aws.amazon.com/lambda/pricing/)
+- [FAQ Lambda](https://aws.amazon.com/lambda/faqs/)
+- [Pengumuman batas 30 menit](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/)
+- [Memilih Fargate atau Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html)
+- [Runtime Interface Emulator](https://github.com/aws/aws-lambda-runtime-interface-emulator)
+- [Kuota Amazon ECR Public](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html)
+- [npm: @types/aws-lambda, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@types/aws-lambda)
+- [npm: @types/aws-lambda, November 2025](https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/@types/aws-lambda)
+- [Cloudflare Workers: cara kerja](https://developers.cloudflare.com/workers/reference/how-workers-works/)
+- [Cloudflare Workers: batas](https://developers.cloudflare.com/workers/platform/limits/)
