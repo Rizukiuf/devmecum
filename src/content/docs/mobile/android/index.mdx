@@ -1,0 +1,183 @@
+---
+title: Android
+description: Pengenalan Android sebagai platform aplikasi, sistem operasi open source berbasis Linux dari Google untuk ponsel, tablet, jam tangan, TV, dan mobil.
+tech: android
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://developer.android.com/get-started/overview
+  - https://developer.android.com/guide/platform
+  - https://developer.android.com/guide/components/fundamentals
+  - https://developer.android.com/guide/practices/compatibility
+  - https://developer.android.com/guide/topics/manifest/uses-sdk-element
+  - https://developer.android.com/kotlin/first
+  - https://developer.android.com/develop/ui/compose/first
+  - https://developer.android.com/develop/ui/compose/tutorial
+  - https://developer.android.com/courses/android-basics-compose/course
+  - https://developer.android.com/studio/install
+  - https://developer.android.com/studio/run/emulator
+  - https://developer.android.com/build/building-cmdline
+  - https://developer.android.com/tools/adb
+  - https://developer.android.com/wear
+  - https://developer.android.com/tv
+  - https://developer.android.com/cars
+  - https://android-developers.googleblog.com/2008/09/announcing-android-10-sdk-release-1.html
+  - https://android-developers.googleblog.com/2026/06/Android-17.html
+  - https://developer.android.com/blog/posts/the-first-beta-of-android-18
+  - https://source.android.com/docs/setup/about
+  - https://source.android.com/docs/setup/about/licenses
+  - https://support.google.com/android/answer/7680439
+  - https://support.google.com/googleplay/android-developer/answer/6112435
+  - https://support.google.com/googleplay/android-developer/answer/14151465
+  - https://gs.statcounter.com/os-market-share/mobile/worldwide
+  - https://gs.statcounter.com/os-market-share/mobile/indonesia
+  - https://developer.apple.com/support/xcode/
+  - https://docs.flutter.dev/resources/faq
+  - https://kotlinlang.org/docs/multiplatform/kmp-overview.html
+codeTested: false
+tags: [mobile, sistem-operasi, kotlin, jetpack-compose]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau membuat aplikasi untuk ponsel? Bagi developer, Android adalah platform: sistem operasi open source berbasis Linux yang dipimpin Google, lengkap dengan alat dan API untuk membuat aplikasinya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Ponsel dan tablet:** aplikasi Android berjalan di ponsel, tablet, foldable, sampai perangkat XR.
+- **Jam tangan dan TV:** lewat Wear OS dan Android TV.
+- **Mobil:** Android Automotive OS memasang aplikasi langsung di sistem infotainment, sedangkan Android Auto menampilkan aplikasi dari ponsel ke layar mobil.
+- **Produsen perangkat:** kode sumbernya bisa di-port ke perangkat keras sendiri lewat Android Open Source Project.
+
+Aplikasinya ditulis dengan Kotlin, Java, atau C++. Android SDK 1.0 dirilis 23 September 2008.
+
+## Popularitas dan status
+
+- **Pangsa pasar:** menurut StatCounter, Android memegang 72,06% pasar sistem operasi ponsel dunia pada November 2026, dan 78,86% di Indonesia.
+- **Versi terbaru:** Android 17 (API level 37), dirilis 16 Juni 2026. Android 18 masih beta, dengan Beta 1 keluar 4 Desember 2026.
+- **Arah pengembangan:** sejak 2019 Android Kotlin-first, dan antarmukanya kini Compose-first. Toolkit View yang lama hanya menerima perbaikan yang sangat kritis.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kode sumbernya terbuka. Siapa pun boleh memakainya untuk tujuan apa pun yang sah.
+- Android Studio tersedia untuk Windows, macOS, Linux, dan ChromeOS. Xcode untuk aplikasi iOS, sebagai pembanding, butuh macOS.
+- Aplikasi bisa dicoba tanpa perangkat fisik lewat Android Emulator, termasuk bentuk jam tangan, TV, dan mobil.
+- Aplikasi yang memakai API terdokumentasi umumnya tetap jalan di versi Android yang lebih baru.
+- Akun Google Play Console cukup dibayar sekali, US$25.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Jadwal pembaruan sistem berbeda menurut perangkat, produsen, dan operator, jadi tidak semua pengguna memakai versi terbaru.
+- Perangkatnya beragam: aplikasi harus memeriksa fitur yang tersedia dan punya tampilan yang menyesuaikan ukuran layar.
+- Akun developer pribadi yang dibuat setelah 13 November 2023 harus menjalankan pengujian tertutup dengan minimal 12 penguji selama 14 hari sebelum bisa merilis.
+- Android Studio butuh minimal 8 GB RAM, atau 16 GB bila dipakai bersama emulator.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** sasaranmu pengguna ponsel di Indonesia, tempat Android memegang 78,86% pangsa pasar menurut StatCounter.
+- **Cocok:** aplikasi butuh akses perangkat keras atau library native C/C++ lewat NDK.
+- **Cocok:** membuat aplikasi untuk jam tangan, TV, atau mobil berbasis Android.
+- **Pertimbangkan Flutter atau Kotlin Multiplatform:** kalau aplikasinya juga harus jalan di iOS dan kamu ingin berbagi kode.
+
+## Contoh minimal
+
+Pasang Android Studio, lalu buat proyek baru dengan templat **Empty Activity**. Buka `MainActivity.kt` dan ganti isinya dengan kode ini, tapi biarkan baris `package` di paling atas:
+
+```kotlin title="MainActivity.kt" {9}
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.material3.Text
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            Text("Hello world!")
+        }
+    }
+}
+```
+
+Jalankan dari Android Studio, atau dari terminal di folder proyek untuk membangun APK dan memasangnya ke emulator atau ponsel yang tersambung:
+
+```sh
+./gradlew installDebug
+```
+
+Aplikasinya menampilkan teks "Hello world!". Di Command Prompt Windows, perintahnya `gradlew installDebug` tanpa `./`.
+
+Perhatikan, tidak ada fungsi `main()`. Aplikasi Android memang tidak punya satu titik masuk seperti program biasa.
+
+## Konsep kunci
+
+- **AOSP:** Android Open Source Project, tempat kode sumber dan dokumentasi Android.
+- **API level:** angka penanda revisi API di setiap versi Android. Android 17 adalah API level 37.
+- **`minSdkVersion` dan `targetSdkVersion`:** API level terendah agar aplikasi bisa dipasang, dan API level yang disasar aplikasi.
+- **APK dan AAB:** APK adalah berkas yang dipasang di perangkat. AAB adalah format untuk diunggah ke toko aplikasi, tidak bisa dipasang langsung.
+- **Manifest:** berkas `AndroidManifest.xml` yang mendaftarkan komponen, izin, dan kebutuhan aplikasi.
+- **Activity:** satu layar dengan antarmuka. Komponen lainnya adalah service, broadcast receiver, dan content provider.
+- **Intent:** pesan untuk menyalakan komponen lain, misalnya meminta aplikasi kamera memotret.
+- **Jetpack Compose:** toolkit antarmuka deklaratif. Fungsi antarmukanya ditandai `@Composable`.
+- **adb:** alat baris perintah untuk berkomunikasi dengan perangkat, misalnya memasang aplikasi.
+
+## Prasyarat dan langkah berikutnya
+
+Kursus resmi "Android Basics with Compose" hanya meminta kemampuan dasar komputer dan matematika, dan mengajarkan Kotlin di unit pertamanya. Kalau sudah kenal [Kotlin](/languages/kotlin/), kamu bisa langsung fokus ke Android-nya.
+
+Sesudah aplikasi pertama, lanjutkan urutan kursusnya: antarmuka dan state, daftar, navigasi, mengambil data dari internet, lalu menyimpan data.
+
+## Alternatif
+
+- **iOS:** platform Apple. Pengembangannya memakai Xcode, yang butuh macOS, dan bahasa Swift.
+- **Flutter:** framework Google berbahasa Dart untuk membuat aplikasi Android, iOS, web, dan desktop dari satu kode. Ini lapisan di atas platform, bukan pengganti Android.
+- **Kotlin Multiplatform:** berbagi kode Kotlin antara Android, iOS, desktop, web, dan server.
+
+## Sumber resmi
+
+- [Ikhtisar Android untuk developer](https://developer.android.com/get-started/overview)
+- [Arsitektur platform](https://developer.android.com/guide/platform)
+- [Dasar-dasar aplikasi](https://developer.android.com/guide/components/fundamentals)
+- [Kompatibilitas perangkat](https://developer.android.com/guide/practices/compatibility)
+- [Elemen uses-sdk dan API level](https://developer.android.com/guide/topics/manifest/uses-sdk-element)
+- [Android Kotlin-first](https://developer.android.com/kotlin/first)
+- [Android Compose-first](https://developer.android.com/develop/ui/compose/first)
+- [Tutorial Jetpack Compose](https://developer.android.com/develop/ui/compose/tutorial)
+- [Kursus Android Basics with Compose](https://developer.android.com/courses/android-basics-compose/course)
+- [Memasang Android Studio](https://developer.android.com/studio/install)
+- [Android Emulator](https://developer.android.com/studio/run/emulator)
+- [Build dari command line](https://developer.android.com/build/building-cmdline)
+- [Android Debug Bridge](https://developer.android.com/tools/adb)
+- [Wear OS](https://developer.android.com/wear)
+- [Android TV](https://developer.android.com/tv)
+- [Android untuk mobil](https://developer.android.com/cars)
+- [Pengumuman Android 1.0 SDK](https://android-developers.googleblog.com/2008/09/announcing-android-10-sdk-release-1.html)
+- [Android 17](https://android-developers.googleblog.com/2026/06/Android-17.html)
+- [Beta pertama Android 18](https://developer.android.com/blog/posts/the-first-beta-of-android-18)
+- [Tentang AOSP](https://source.android.com/docs/setup/about)
+- [Lisensi AOSP](https://source.android.com/docs/setup/about/licenses)
+- [Pembaruan sistem Android](https://support.google.com/android/answer/7680439)
+- [Mendaftar akun Play Console](https://support.google.com/googleplay/android-developer/answer/6112435)
+- [Syarat pengujian akun pribadi baru](https://support.google.com/googleplay/android-developer/answer/14151465)
+- [StatCounter: OS ponsel dunia](https://gs.statcounter.com/os-market-share/mobile/worldwide)
+- [StatCounter: OS ponsel Indonesia](https://gs.statcounter.com/os-market-share/mobile/indonesia)
+- [Xcode](https://developer.apple.com/support/xcode/)
+- [Tanya jawab Flutter](https://docs.flutter.dev/resources/faq)
+- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)
