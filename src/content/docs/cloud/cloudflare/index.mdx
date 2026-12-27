@@ -1,0 +1,193 @@
+---
+title: Cloudflare
+description: Pengenalan Cloudflare, jaringan yang berdiri di depan situsmu sebagai DNS, reverse proxy, CDN, dan pelindung serangan, beserta cara melihat jejaknya di header respons.
+tech: cloudflare
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/
+  - https://developers.cloudflare.com/directory/
+  - https://developers.cloudflare.com/dns/concepts/
+  - https://developers.cloudflare.com/dns/proxy-status/
+  - https://developers.cloudflare.com/dns/zone-setups/partial-setup/
+  - https://developers.cloudflare.com/fundamentals/reference/network-ports/
+  - https://developers.cloudflare.com/fundamentals/reference/connection-limits/
+  - https://developers.cloudflare.com/fundamentals/reference/http-headers/
+  - https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/
+  - https://developers.cloudflare.com/fundamentals/manage-domains/add-site/
+  - https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+  - https://developers.cloudflare.com/cache/concepts/cache-responses/
+  - https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/
+  - https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/
+  - https://developers.cloudflare.com/ddos-protection/
+  - https://developers.cloudflare.com/waf/
+  - https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/
+  - https://developers.cloudflare.com/china-network/
+  - https://developers.cloudflare.com/r2/pricing/
+  - https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/
+  - https://www.cloudflare.com/plans/network-cdn.md
+  - https://www.cloudflare.com/service-specific-terms-application-services/
+  - https://www.cloudflare.com/our-story/
+  - https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+  - https://survey.stackoverflow.co/2025/technology
+  - https://w3techs.com/technologies/details/cn-cloudflare
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  - https://vercel.com/docs
+  - https://docs.netlify.com/get-started/
+codeTested: true
+tags: [cdn, dns, edge, keamanan]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+## Sekilas
+
+Bayangkan resepsionis di depan kantormu: semua tamu lewat dia dulu, tamu yang mencurigakan ditolak, dan pertanyaan yang jawabannya sudah ia hafal langsung dijawab tanpa mengganggumu. Cloudflare memainkan peran itu untuk situs web. Ia duduk di antara pengunjung dan servermu sebagai DNS otoritatif dan reverse proxy, lengkap dengan CDN dan perlindungan dari serangan. Di luar itu, Cloudflare juga menyediakan platform pengembang seperti Workers, R2, D1, dan KV.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **DNS:** mengelola record DNS domainmu lewat dashboard atau API.
+- **Di depan server asal:** menyimpan salinan respons di dekat pengunjung, menyeimbangkan beban, dan menangani enkripsi SSL/TLS.
+- **Keamanan:** perlindungan DDoS di layer 3/4 dan layer 7, serta WAF yang menyaring permintaan web dan API dengan ruleset.
+- **Menyambungkan server tanpa IP publik:** lewat Cloudflare Tunnel.
+- **Skala pemakai:** laporan tahunan perusahaan mencatat sekitar 332.000 pelanggan berbayar per 31 Desember 2025.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, Cloudflare dipakai 24,6% responden, urutan ketiga di antara platform cloud setelah AWS (41,8%) dan Azure (25,1%). Di survei 2025 angkanya 20,1%.
+- **Di web:** menurut W3Techs, pada Desember 2026 Cloudflare dipakai 31,3% dari semua situs web.
+- **Jaringan:** laporan tahunan perusahaan menyebut jaringannya ada di lebih dari 330 kota di lebih dari 125 negara.
+- **Status:** Cloudflare diluncurkan ke publik pada 27 September 2010 dan masih aktif dikembangkan. Pada 8 Desember 2026, misalnya, CLI barunya, `cf`, mencapai versi 1.0.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Paket Free seharga US$0 sudah mencakup DNS, perlindungan DDoS tanpa batas pemakaian, CDN, Universal SSL, dan WAF dengan managed ruleset.
+- Sertifikat Universal SSL diterbitkan dan diperpanjang otomatis setelah domainmu aktif.
+- Untuk record yang proxied, DNS menjawab dengan IP anycast Cloudflare, jadi IP server asalmu tidak terlihat dari jawaban DNS.
+- Object storage R2 tidak mengenakan biaya egress.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Proxy-nya hanya meneruskan HTTP dan HTTPS di port tertentu. Untuk layanan lain seperti SSH, kamu perlu jalan lain, misalnya record DNS-only, Spectrum, atau Cloudflare Tunnel. Spectrum untuk semua port TCP/UDP hanya ada di Enterprise.
+- Ukuran upload lewat proxy dibatasi 100 MB di paket Free dan Pro.
+- Kalau server asal tidak menjawab dalam 125 detik, pengunjung mendapat error 524. Hanya pelanggan Enterprise yang bisa mengubah batas ini.
+- HTML dan JSON tidak di-cache secara bawaan. Kamu perlu Cache Rule untuk itu.
+- Di luar Enterprise, menyajikan video dan berkas besar lewat CDN harus memakai layanan berbayar tertentu, seperti Stream atau Images.
+- IP server asal masih bisa bocor, misalnya lewat record DNS-only, email yang dikirim dari server yang sama, atau riwayat DNS lama.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** proyek pribadi atau hobi yang tidak kritis bagi bisnis. Cloudflare sendiri mengarahkan kebutuhan ini ke paket Free.
+- **Cocok:** server yang tidak ingin diberi IP publik, dengan Cloudflare Tunnel.
+- **Pikirkan dulu:** kalau DNS domainmu harus tetap di penyedia lama. Setup CNAME (partial) hanya ada di paket Business dan Enterprise.
+- **Pikirkan dulu:** pengunjung di Tiongkok daratan. China Network adalah langganan terpisah khusus Enterprise dan butuh filing atau lisensi ICP.
+
+## Contoh minimal
+
+Kamu bisa melihat jejak Cloudflare di respons situs yang memakainya, tanpa akun. Coba minta header dari situs dokumentasi Cloudflare sendiri:
+
+<Tabs syncKey="shell">
+<TabItem label="Linux/macOS">
+
+```sh
+curl -sI https://developers.cloudflare.com/
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+curl.exe -sI https://developers.cloudflare.com/
+```
+
+</TabItem>
+</Tabs>
+
+Keluarannya panjang. Ini potongannya:
+
+```text
+CF-Cache-Status: HIT
+Server: cloudflare
+CF-RAY: a70a2dd47d41f92c-SIN
+```
+
+Nilai `CF-RAY` dan `CF-Cache-Status` bisa berbeda saat kamu mencobanya. `HIT` berarti respons diambil dari cache Cloudflare, sedangkan `MISS` berarti Cloudflare mengambilnya dulu dari server asal.
+
+Untuk mencoba platform pengembangnya di laptop, lihat [Cloudflare Workers](/cloud/cloudflare-workers/).
+
+:::caution
+Memasang domainmu sendiri butuh akun Cloudflare, dan pada setup penuh kamu mengganti nameserver di registrar. Matikan DNSSEC di registrar sebelum mengganti nameserver, karena domainmu bisa tidak terjangkau. Paket Free tidak berbayar, tetapi pemakaian R2 di atas kuota gratisnya ditagih.
+:::
+
+## Konsep kunci
+
+- **Zone:** batas administratif untuk record DNS sebuah domain beserta subdomainnya.
+- **Nameserver otoritatif:** server yang memegang record resmi sebuah domain dan memberi jawaban akhirnya.
+- **Reverse proxy:** perantara di depan web server yang menerima permintaan lalu meneruskannya.
+- **Origin server:** servermu sendiri, tempat aplikasi aslinya berjalan.
+- **Proxied dan DNS-only:** hanya record A, AAAA, dan CNAME yang bisa proxied. Record DNS-only mengembalikan IP aslimu apa adanya.
+- **Anycast:** record proxied mendapat IP anycast, sehingga trafiknya tersebar ke jaringan Cloudflare.
+- **`CF-Cache-Status`:** header yang memberi tahu nasib cache, misalnya `HIT`, `MISS`, atau `DYNAMIC` (tidak layak di-cache).
+- **`CF-Connecting-IP`:** header berisi IP pengunjung yang diteruskan ke server asal. Jangan dipakai sebagai alat autentikasi.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [DNS](/foundations/dns/), [HTTP](/foundations/http/), dan [CDN](/cloud/cdn/), karena Cloudflare bekerja di ketiganya.
+
+Untuk memasang domain, ikuti urutan resminya: tambahkan domain, pilih paket, periksa record DNS hasil impor, ganti ke dua nameserver Cloudflare, lalu atur SSL/TLS. Kalau server asalmu punya sertifikat yang valid, pilih mode Full (strict). Sesudah itu, lindungi server asal, misalnya dengan record proxied, allowlist IP Cloudflare, Authenticated Origin Pulls, atau Tunnel.
+
+## Alternatif
+
+- **Amazon CloudFront:** CDN milik [AWS](/cloud/aws/). Kamu membuat distribution yang menunjuk ke origin seperti bucket S3 atau server HTTP, dan tagihannya dihitung dari transfer data keluar dan jumlah request.
+- **Vercel:** platform deploy aplikasi web dari Git, dengan Functions, CDN, WAF, dan domain.
+- **Netlify:** platform deploy dan hosting situs atau aplikasi web lewat Git, CLI, atau API.
+
+## Sumber resmi
+
+- [Cara kerja Cloudflare](https://developers.cloudflare.com/fundamentals/concepts/how-cloudflare-works/)
+- [Direktori produk](https://developers.cloudflare.com/directory/)
+- [Konsep DNS](https://developers.cloudflare.com/dns/concepts/)
+- [Status proxy](https://developers.cloudflare.com/dns/proxy-status/)
+- [Partial (CNAME) setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/)
+- [Port jaringan](https://developers.cloudflare.com/fundamentals/reference/network-ports/)
+- [Batas koneksi](https://developers.cloudflare.com/fundamentals/reference/connection-limits/)
+- [Header HTTP Cloudflare](https://developers.cloudflare.com/fundamentals/reference/http-headers/)
+- [Melindungi server asal](https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/)
+- [Menambahkan domain](https://developers.cloudflare.com/fundamentals/manage-domains/add-site/)
+- [Perilaku cache bawaan](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+- [Status cache](https://developers.cloudflare.com/cache/concepts/cache-responses/)
+- [Mode SSL/TLS](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/)
+- [Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/)
+- [Perlindungan DDoS](https://developers.cloudflare.com/ddos-protection/)
+- [WAF](https://developers.cloudflare.com/waf/)
+- [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)
+- [China Network](https://developers.cloudflare.com/china-network/)
+- [Harga R2](https://developers.cloudflare.com/r2/pricing/)
+- [CLI cf 1.0](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+- [Paket dan harga](https://www.cloudflare.com/plans/network-cdn.md)
+- [Ketentuan layanan aplikasi](https://www.cloudflare.com/service-specific-terms-application-services/)
+- [Sejarah Cloudflare](https://www.cloudflare.com/our-story/)
+- [Laporan tahunan 2025 (10-K)](https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm)
+- [Stack Overflow Developer Survey 2026: platform cloud](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [W3Techs: Cloudflare](https://w3techs.com/technologies/details/cn-cloudflare)
+- [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+- [Dokumentasi Vercel](https://vercel.com/docs)
+- [Dokumentasi Netlify](https://docs.netlify.com/get-started/)
