@@ -1,0 +1,198 @@
+---
+title: Qt
+description: Pengenalan Qt, framework C++ lintas platform untuk membuat aplikasi dan antarmuka di desktop, ponsel, dan perangkat embedded.
+tech: qt
+chapter: 1
+level: umum
+status: terbit
+techVersion: "6.12"
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://doc.qt.io/qt-6/qt-intro.html
+  - https://doc.qt.io/qt-6/supported-platforms.html
+  - https://doc.qt.io/qt-6/topics-ui.html
+  - https://doc.qt.io/qt-6/qtmodules.html
+  - https://doc.qt.io/qt-6/licensing.html
+  - https://doc.qt.io/qt-6/qt-releases.html
+  - https://doc.qt.io/qt-6/signalsandslots.html
+  - https://doc.qt.io/qt-6/objecttrees.html
+  - https://doc.qt.io/qt-6/eventsandfilters.html
+  - https://doc.qt.io/qt-6/moc.html
+  - https://doc.qt.io/qt-6/why-moc.html
+  - https://doc.qt.io/qt-6/cmake-get-started.html
+  - https://doc.qt.io/qt-6/get-and-install-qt.html
+  - https://doc.qt.io/qt-6/qt-online-installation.html
+  - https://doc.qt.io/qt-6/windows-deployment.html
+  - https://doc.qt.io/qt-6/qmlfirststeps.html
+  - https://doc.qt.io/qtcreator/
+  - https://www.qt.io/development/qt-framework
+  - https://www.qt.io/development/qt-framework/python-bindings
+  - https://www.qt.io/development/open-source-lgpl-obligations
+  - https://www.qt.io/blog/qt-6.12-released
+  - https://wiki.qt.io/About_Qt
+  - https://wiki.qt.io/Qt_History
+  - https://wiki.qt.io/Qt_6.12_Release
+  - https://kde.org/community/whatiskde/kdefreeqtfoundation/
+  - https://pypi.org/project/PySide6/
+  - https://www.gtk.org/
+  - https://www.electronjs.org/docs/latest/
+  - https://survey.stackoverflow.co/2024/technology
+codeTested: true
+tags: [desktop, lintas-platform, gui, cpp, embedded]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Layar sentuh di dasbor mobil dan aplikasi desktop yang sama di Windows dan Linux bisa saja dibangun dengan satu framework. Qt adalah framework C++ untuk membuat aplikasi dan antarmuka lintas platform: desktop, ponsel, sampai perangkat embedded.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi desktop:** satu kode untuk Windows, macOS, dan Linux.
+- **Antarmuka perangkat:** Qt juga jalan di Android, iOS, board embedded Linux, beberapa RTOS seperti QNX, dan WebAssembly.
+- **Lebih dari sekadar tampilan:** modulnya mencakup jaringan, grafis, JSON dan XML, lokalisasi, dan pengujian.
+- **Pemakai:** komunitas KDE memakai Qt untuk software-nya, dan yayasan KDE Free Qt Foundation menjaga Qt tetap tersedia sebagai software bebas. Perusahaan Qt juga menyebut industri otomotif, otomasi industri, dan teknologi medis sebagai pasarnya.
+
+Qt pertama kali dirilis untuk publik pada 20 Mei 1995 sebagai Qt 0.90. Sekarang pengembangannya digerakkan The Qt Company bersama komunitas Qt Project.
+
+## Popularitas dan status
+
+- **Pemakaian:** 7,3% responden Stack Overflow Developer Survey 2024 memilih Qt di daftar "Other frameworks and libraries".
+- **Versi terbaru:** 6.12.1, rilis 23 November 2026.
+- **Seri LTS:** 6.12 adalah rilis dukungan jangka panjang yang dipelihara lima tahun. Versi minor biasa hanya didukung satu tahun.
+- **Ritme rilis:** versi minor baru keluar dua kali setahun.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu set API untuk desktop, ponsel, dan embedded. Electron, sebagai pembanding, hanya menyasar desktop.
+- Ada dua cara membuat antarmuka: Qt Quick untuk tampilan dinamis dan layar sentuh, Qt Widgets untuk kontrol desktop klasik. Keduanya bisa digabung dalam satu aplikasi.
+- Kode tambahan dari moc tetap C++ standar, jadi bisa dikompilasi dengan compiler biasa tanpa terikat IDE tertentu.
+- Tidak mahir C++? Ada binding Python resmi, PySide6.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Lisensinya perlu dipahami. Versi open source memakai LGPLv3 atau GPL, dan sebagian modul, misalnya Qt Quick 3D dan Qt Graphs, hanya tersedia dengan GPLv3.
+- Dengan LGPL, kamu wajib memberi pengguna cara mengganti library Qt di aplikasimu. Untuk aplikasi tertutup, Qt menyarankan dynamic linking.
+- Di Windows, aplikasi yang di-link dinamis harus dikirim bersama DLL Qt, plugin, dan runtime compiler. Alat `windeployqt` membantu mengumpulkannya.
+- Qt Widgets mengasumsikan mouse dan keyboard, jadi dukungan sentuhnya terbatas dibanding Qt Quick.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi desktop besar dan kompleks, dengan Qt Widgets.
+- **Cocok:** antarmuka sentuh atau perangkat embedded, dengan Qt Quick.
+- **Cek lisensinya dulu:** aplikasi tertutup yang harus di-link statis atau berjalan di perangkat terkunci, tanpa membeli lisensi komersial.
+- **Pertimbangkan Electron:** kalau timmu terbiasa dengan teknologi web dan targetnya hanya desktop.
+
+## Contoh minimal
+
+Bahasa utama Qt adalah C++, tetapi contoh ini memakai PySide6 supaya bisa langsung dicoba tanpa menyiapkan compiler. Pasang dengan `pip install PySide6` (butuh Python 3.10 sampai 3.15), lalu simpan sebagai `termometer.py`:
+
+```python title="termometer.py" {5,14,24}
+from PySide6.QtCore import QObject, Signal, qVersion
+
+
+class Termometer(QObject):
+    suhu_berubah = Signal(int)
+
+    def __init__(self):
+        super().__init__()
+        self._suhu = 25
+
+    def setel(self, suhu):
+        if suhu != self._suhu:
+            self._suhu = suhu
+            self.suhu_berubah.emit(suhu)
+
+
+def tampilkan(suhu):
+    print(f"Suhu sekarang {suhu} derajat")
+
+
+print("Qt", qVersion())
+termometer = Termometer()
+termometer.suhu_berubah.connect(tampilkan)
+termometer.setel(30)
+termometer.setel(30)
+termometer.setel(18)
+```
+
+```sh
+python termometer.py
+```
+
+```text
+Qt 6.12.1
+Suhu sekarang 30 derajat
+Suhu sekarang 18 derajat
+```
+
+`Termometer` mengirim signal `suhu_berubah` setiap kali suhunya berganti, dan `connect()` menyambungkan signal itu ke fungsi `tampilkan`. Pemanggilan `setel(30)` yang kedua tidak mencetak apa-apa, karena suhunya tidak berubah. Di C++, polanya sama: class-nya diberi macro `Q_OBJECT`, dan moc membuatkan kode untuk signal-nya.
+
+## Konsep kunci
+
+- **Qt Widgets:** kumpulan elemen antarmuka C++ untuk aplikasi desktop klasik.
+- **Qt Quick:** modul untuk antarmuka yang dinamis dan ditulis secara deklaratif.
+- **QML:** bahasa untuk menulis antarmuka Qt Quick, dengan logika JavaScript.
+- **Signal:** pemberitahuan yang dikirim objek saat keadaannya berubah.
+- **Slot:** fungsi yang dipanggil saat signal yang tersambung dikirim.
+- **`Q_OBJECT`:** macro di class turunan `QObject` yang mengaktifkan signal dan slot.
+- **moc (Meta-Object Compiler):** alat yang membaca header C++ dan membuat kode tambahan untuk signal, slot, dan property.
+- **Object tree:** objek yang dibuat dengan induk ikut dihapus saat induknya dihapus.
+- **Event loop:** perulangan yang mengantarkan event, seperti klik dan ketikan, ke objek tujuannya.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [C++](/languages/cpp/). Qt 6 butuh compiler yang mendukung C++17, dan proyeknya disusun dengan CMake.
+
+Pasang Qt lewat Online Installer (butuh akun Qt) atau lewat package manager di macOS dan Linux. Sesudah itu coba Qt Creator, IDE resminya, lalu buat jendela pertamamu dengan Qt Widgets atau berkas QML pertamamu dengan Qt Quick.
+
+## Alternatif
+
+- **GTK:** toolkit antarmuka dari ekosistem GNOME, ditulis dalam C dan berlisensi LGPL. Jalan di Linux, Windows, dan macOS.
+- **[Electron](/desktop/electron/):** aplikasi desktop dengan JavaScript, HTML, dan CSS, yang membawa Chromium dan Node.js. Hanya untuk desktop.
+
+## Sumber resmi
+
+- [Pengenalan Qt](https://doc.qt.io/qt-6/qt-intro.html)
+- [Platform yang didukung](https://doc.qt.io/qt-6/supported-platforms.html)
+- [Teknologi antarmuka Qt](https://doc.qt.io/qt-6/topics-ui.html)
+- [Daftar modul Qt](https://doc.qt.io/qt-6/qtmodules.html)
+- [Lisensi Qt](https://doc.qt.io/qt-6/licensing.html)
+- [Rilis Qt](https://doc.qt.io/qt-6/qt-releases.html)
+- [Signal dan slot](https://doc.qt.io/qt-6/signalsandslots.html)
+- [Object tree](https://doc.qt.io/qt-6/objecttrees.html)
+- [Event dan event filter](https://doc.qt.io/qt-6/eventsandfilters.html)
+- [Meta-Object Compiler](https://doc.qt.io/qt-6/moc.html)
+- [Kenapa Qt memakai moc](https://doc.qt.io/qt-6/why-moc.html)
+- [Memulai dengan CMake](https://doc.qt.io/qt-6/cmake-get-started.html)
+- [Memasang Qt](https://doc.qt.io/qt-6/get-and-install-qt.html)
+- [Online Installer Qt](https://doc.qt.io/qt-6/qt-online-installation.html)
+- [Deployment di Windows](https://doc.qt.io/qt-6/windows-deployment.html)
+- [Langkah pertama QML](https://doc.qt.io/qt-6/qmlfirststeps.html)
+- [Qt Creator](https://doc.qt.io/qtcreator/)
+- [Qt Framework](https://www.qt.io/development/qt-framework)
+- [Qt for Python](https://www.qt.io/development/qt-framework/python-bindings)
+- [Kewajiban LGPL](https://www.qt.io/development/open-source-lgpl-obligations)
+- [Qt 6.12 dirilis](https://www.qt.io/blog/qt-6.12-released)
+- [Tentang Qt](https://wiki.qt.io/About_Qt)
+- [Sejarah Qt](https://wiki.qt.io/Qt_History)
+- [Rilis Qt 6.12](https://wiki.qt.io/Qt_6.12_Release)
+- [KDE Free Qt Foundation](https://kde.org/community/whatiskde/kdefreeqtfoundation/)
+- [PySide6 di PyPI](https://pypi.org/project/PySide6/)
+- [GTK](https://www.gtk.org/)
+- [Dokumentasi Electron](https://www.electronjs.org/docs/latest/)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)

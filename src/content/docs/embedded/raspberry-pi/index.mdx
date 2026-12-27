@@ -1,0 +1,164 @@
+---
+title: Raspberry Pi
+description: Pengenalan Raspberry Pi, komputer kecil berbiaya rendah yang menjalankan Linux dan bisa mengendalikan elektronika lewat pin GPIO.
+tech: raspberry-pi
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://www.raspberrypi.com/about/
+  - https://www.raspberrypi.com/documentation/computers/getting-started.html
+  - https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+  - https://www.raspberrypi.com/documentation/computers/os.html
+  - https://www.raspberrypi.com/documentation/computers/remote-access.html
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+  - https://www.raspberrypi.com/software/operating-systems/
+  - https://www.raspberrypi.com/products/raspberry-pi-5/
+  - https://www.raspberrypi.com/news/raspberry-jams-celebrate-8th-birthday/
+  - https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/
+  - https://www.raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/
+  - https://investors.raspberrypi.com/
+  - https://gpiozero.readthedocs.io/en/stable/installing.html
+  - https://gpiozero.readthedocs.io/en/stable/recipes.html
+  - https://gpiozero.readthedocs.io/en/stable/api_pins.html
+  - https://raw.githubusercontent.com/raspberrypilearning/physical-computing-with-python/master/analogue.md
+  - https://github.com/arduino/docs-content/blob/main/content/hardware/uno/boards/uno-rev3/features.md
+  - https://www.espressif.com/en/products/socs/esp32
+  - https://survey.stackoverflow.co/2024/technology
+codeTested: true
+tags: [single-board-computer, linux, gpio, iot]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan komputer Linux lengkap yang seri klasiknya kira-kira seukuran kartu kredit, dengan deretan pin untuk menyalakan lampu atau membaca tombol. Itulah Raspberry Pi: keluarga komputer berbiaya rendah berprosesor Arm, yang bisa dipakai sebagai komputer kecil sekaligus pengendali elektronika.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Belajar dan mengajar:** perusahaannya menyebut pengajar ilmu komputer dan penghobi sebagai pemakainya.
+- **Server kecil di rumah:** berbagi berkas lewat Samba atau NFS, akses terminal lewat SSH, atau web server.
+- **Elektronika:** mengendalikan LED, tombol, dan sensor lewat pin GPIO dengan pustaka Python gpiozero.
+- **Produk industri:** varian Compute Module tidak punya konektor di papannya dan dipasang ke papan dasar terpisah. Dari penjualan komputer papan tunggal dan Compute Module tahun buku 2025, 75% untuk industri dan embedded.
+
+Merek yang sama juga menjual Pico. Bedanya, Pico adalah papan mikrokontroler yang tidak menjalankan Linux.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2024, Raspberry Pi dipilih 38,6% dari 27.921 responden yang menjawab pertanyaan teknologi embedded, tertinggi di daftar itu.
+- **Penjualan:** lebih dari 73 juta unit, menurut situs investor Raspberry Pi.
+- **Rilis pertama:** Raspberry Pi 1 Model B, 29 Februari 2012, seharga $35.
+- **Masih aktif:** Raspberry Pi OS 64-bit terbaru rilis 24 Desember 2026, berbasis Debian 13 (trixie) dengan kernel 6.18. Raspberry Pi 5 dijanjikan tetap diproduksi sedikitnya sampai Januari 2036.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Menjalankan Linux penuh. Raspberry Pi OS bisa memasang lebih dari 69.000 paket Debian lewat APT, sesuatu yang tidak bisa dilakukan papan mikrokontroler seperti Pico.
+- Python 3 dan gpiozero sudah terpasang, jadi kamu bisa langsung menulis program untuk pin GPIO.
+- Komputer dan pin pengendali elektronika ada di satu papan, lewat header GPIO 40 pin.
+- Bisa disiapkan tanpa monitor: nama pengguna, Wi-Fi, dan SSH diatur di Raspberry Pi Imager sebelum kartu ditulis.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Pin GPIO hanya digital. Untuk membaca sensor analog seperti potensiometer, kamu butuh chip ADC tambahan.
+- Pin GPIO bekerja di 3,3 V dan tidak tahan 5 V. Salah sambung bisa merusak chip-nya secara permanen.
+- Bisa panas. Dalam uji perusahaannya, Raspberry Pi 5 tanpa pendingin mengalami throttling saat bebannya terus-menerus.
+- Raspberry Pi 5 butuh catu daya USB-C 5 V 5 A untuk kemampuan penuh. Dengan 3 A, arus untuk perangkat USB dibatasi 600 mA.
+- Harganya ikut naik saat memori mahal: Raspberry Pi 5 16 GB menjadi $385 per 2 November 2026.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** butuh Linux dan paket-paketnya di perangkat kecil, misalnya server berbagi berkas di rumah.
+- **Cocok:** proyek elektronika yang logikanya ingin kamu tulis dengan Python.
+- **Pilih mikrokontroler:** untuk kendali real-time dan proyek embedded ringan, perusahaannya sendiri menyebut Pico sebagai pilihan yang pas.
+- **Pertimbangkan ESP32:** kalau proyeknya harus sangat hemat daya. ESP32 memang dirancang untuk konsumsi daya sangat rendah.
+- **Pertimbangkan Arduino UNO:** kalau intinya membaca sensor analog, karena papan itu punya input analog bawaan.
+
+## Contoh minimal
+
+Tidak punya Raspberry Pi? Pustaka gpiozero punya pin tiruan, jadi kodenya bisa dicoba di komputer mana pun. Pasang dulu dengan `pip install gpiozero`, sebaiknya di dalam <Term id="virtual-environment">virtual environment</Term>. Lalu simpan ini sebagai `led.py`:
+
+```python title="led.py" {4}
+from gpiozero import Device, LED
+from gpiozero.pins.mock import MockFactory
+
+Device.pin_factory = MockFactory()
+
+led = LED(17)
+print("Awal:", led.value)
+led.on()
+print("Sesudah on():", led.value)
+led.toggle()
+print("Sesudah toggle():", led.value)
+```
+
+```sh
+python led.py
+```
+
+```text
+Awal: 0
+Sesudah on(): 1
+Sesudah toggle(): 0
+```
+
+Baris yang disorot mengganti pin asli dengan pin tiruan. Di Raspberry Pi sungguhan, hapus baris itu dan baris impor `MockFactory`, lalu sambungkan LED ke GPIO17. Angka 17 adalah nomor GPIO, bukan nomor urut pin di papan.
+
+## Konsep kunci
+
+- **Raspberry Pi OS:** sistem operasi resminya, berbasis Debian. Edisi Lite hanya punya baris perintah.
+- **Raspberry Pi Imager:** aplikasi untuk menulis sistem operasi ke kartu microSD. Isi kartu lama akan terhapus.
+- **GPIO:** pin serbaguna untuk membaca dan mengendalikan komponen elektronika.
+- **Headless:** memakai Raspberry Pi tanpa monitor dan keyboard, lewat jaringan.
+- **SSH:** akses aman ke terminal dari komputer lain. Di Raspberry Pi OS, SSH mati secara bawaan.
+- **Raspberry Pi Connect:** akses jarak jauh lewat browser, tanpa perlu tahu alamat IP perangkatnya.
+- **Compute Module:** varian untuk produk industri yang dipasang ke papan dasar terpisah.
+
+## Prasyarat dan langkah berikutnya
+
+Biasakan dulu dengan perintah [Linux](/devops/linux/) di terminal, misalnya `sudo apt update` untuk memperbarui daftar paket. Siapkan kartu microSD (minimal 32 GB untuk edisi desktop, 8 GB untuk Lite), catu daya yang sesuai modelnya, dan komputer lain untuk menjalankan Imager.
+
+Sesudah sistemnya menyala, coba akses dari laptop lewat SSH. Lalu lanjut ke resep gpiozero: LED berkedip, membaca tombol, dan seterusnya.
+
+## Alternatif
+
+- **[Arduino](/embedded/arduino/):** papan mikrokontroler. Arduino UNO Rev3 punya enam input analog bawaan.
+- **ESP32:** mikrokontroler dengan Wi-Fi dan Bluetooth bawaan, dirancang untuk konsumsi daya sangat rendah.
+- **Raspberry Pi Pico:** mikrokontroler dari merek yang sama. Tidak menjalankan Linux, diprogram dengan MicroPython, C, atau C++.
+
+## Sumber resmi
+
+- [Tentang Raspberry Pi](https://www.raspberrypi.com/about/)
+- [Memulai dengan Raspberry Pi](https://www.raspberrypi.com/documentation/computers/getting-started.html)
+- [Dokumentasi perangkat keras](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
+- [Raspberry Pi OS](https://www.raspberrypi.com/documentation/computers/os.html)
+- [Akses jarak jauh](https://www.raspberrypi.com/documentation/computers/remote-access.html)
+- [Seri Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+- [Unduh Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/)
+- [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/)
+- [Ulang tahun ke-8 Raspberry Pi](https://www.raspberrypi.com/news/raspberry-jams-celebrate-8th-birthday/)
+- [Panas dan pendinginan Raspberry Pi 5](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/)
+- [Kenaikan harga produk 16 GB](https://www.raspberrypi.com/news/price-rises-for-some-16gb-raspberry-pi-products/)
+- [Situs investor Raspberry Pi](https://investors.raspberrypi.com/)
+- [Memasang gpiozero](https://gpiozero.readthedocs.io/en/stable/installing.html)
+- [Resep gpiozero](https://gpiozero.readthedocs.io/en/stable/recipes.html)
+- [Pin tiruan gpiozero](https://gpiozero.readthedocs.io/en/stable/api_pins.html)
+- [Membaca input analog dengan Raspberry Pi](https://raw.githubusercontent.com/raspberrypilearning/physical-computing-with-python/master/analogue.md)
+- [Fitur Arduino UNO Rev3](https://github.com/arduino/docs-content/blob/main/content/hardware/uno/boards/uno-rev3/features.md)
+- [ESP32](https://www.espressif.com/en/products/socs/esp32)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)

@@ -1,0 +1,208 @@
+---
+title: iOS
+description: Pengenalan iOS sebagai platform aplikasi, sistem operasi Apple untuk iPhone, beserta alat dan aturan untuk membuat aplikasinya.
+tech: ios
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://developer.apple.com/ios/
+  - https://developer.apple.com/news/releases/
+  - https://support.apple.com/en-us/100100
+  - https://www.apple.com/os/ios/
+  - https://www.apple.com/newsroom/2008/03/06Apple-Announces-iPhone-2-0-Software-Beta/
+  - https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/
+  - https://www.apple.com/newsroom/2019/06/the-new-ipados-powers-unique-experiences-designed-for-ipad/
+  - https://developer.apple.com/xcode/system-requirements/
+  - https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes
+  - https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app
+  - https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices
+  - https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases
+  - https://developer.apple.com/documentation/swiftui
+  - https://developer.apple.com/documentation/swiftui/app
+  - https://developer.apple.com/documentation/uikit
+  - https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources
+  - https://developer.apple.com/documentation/bundleresources/information-property-list
+  - https://developer.apple.com/tutorials/swiftui/creating-and-combining-views
+  - https://developer.apple.com/tutorials/develop-in-swift/
+  - https://developer.apple.com/swift/
+  - https://developer.apple.com/programs/whats-included/
+  - https://developer.apple.com/help/account/basics/about-your-developer-account
+  - https://developer.apple.com/support/app-store/
+  - https://developer.apple.com/app-store/review/guidelines/
+  - https://developer.apple.com/distribute/app-review/
+  - https://developer.apple.com/distribute/
+  - https://developer.apple.com/testflight/
+  - https://support.apple.com/guide/security/security-of-runtime-process-sec15bfe098e/web
+  - https://support.apple.com/guide/security/app-code-signing-process-sec7c917bf14/web
+  - https://gs.statcounter.com/os-market-share/mobile/worldwide
+  - https://gs.statcounter.com/os-market-share/mobile/indonesia
+  - https://gs.statcounter.com/faq
+  - https://developer.android.com/studio
+  - https://reactnative.dev/docs/set-up-your-environment
+  - https://reactnative.dev/
+  - https://docs.flutter.dev/platform-integration/ios/setup
+  - https://docs.flutter.dev/resources/faq
+codeTested: false
+tags: [mobile, sistem-operasi, apple, swift]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau aplikasimu ada di iPhone? Berarti kamu membuatnya untuk iOS, sistem operasi Apple untuk iPhone. Sebagai platform, iOS datang dengan SDK yang dibundel di Xcode, plus aturan main App Store yang perlu kamu kenal sejak awal.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi dan game iPhone:** termasuk widget, Live Activities, notifikasi, dan grafis dengan Metal.
+- **Fitur perangkat:** aplikasi bisa memakai lokasi atau kamera sesudah pengguna memberi izin.
+- **iPad:** iPad memakai iPadOS, yang dibangun di atas fondasi yang sama dengan iOS.
+
+Pada 6 Maret 2008, Apple merilis beta iPhone SDK dan memperkenalkan App Store. Waktu itu sistem operasinya masih disebut iPhone OS. Pada Juni 2010, Apple sudah memakai nama iOS 4.
+
+## Popularitas dan status
+
+- **Pangsa pasar:** menurut StatCounter, iOS memegang 27,92% pasar sistem operasi ponsel dunia pada November 2026, dan 21,11% di Indonesia. Angka StatCounter dihitung dari page view, bukan jumlah perangkat.
+- **Adopsi versi baru:** iOS 26 terpasang di 79% semua iPhone per 7 Juni 2026, diukur Apple dari perangkat yang bertransaksi di App Store.
+- **Versi terbaru:** iOS 27.3.1, rilis 21 Desember 2026. iOS 27 berjalan di iPhone 11 ke atas dan iPhone SE generasi kedua ke atas.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Perangkat lama masih kebagian: iOS 27, rilis 2026, masih berjalan di iPhone 11.
+- Semua aplikasi pihak ketiga berjalan di sandbox, jadi tidak bisa membaca atau mengubah data aplikasi lain.
+- Kode antarmuka bisa dibagi ke platform Apple lain lewat SwiftUI, yang juga jalan di iPadOS, macOS, watchOS, tvOS, dan visionOS.
+- Jalurnya satu paket dari Apple: Xcode untuk build dan Simulator, TestFlight untuk uji beta, lalu App Store.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Butuh Mac. Xcode 27 hanya bisa dipasang di Mac Apple silicon dengan macOS Tahoe 26.6 ke atas, sedangkan Android Studio, sebagai pembanding, tersedia untuk Windows, macOS, Linux, dan ChromeOS.
+- Merilis lewat TestFlight dan App Store mensyaratkan Apple Developer Program, US$99 per tahun.
+- Akun gratis terbatas: maksimal tiga perangkat, dan provisioning-nya kedaluwarsa tiap tujuh hari.
+- Aplikasi yang dikirim ke App Store harus lolos App Review. Menurut Apple, biasanya 90% kiriman selesai diperiksa dalam waktu kurang dari 48 jam.
+- Aplikasi tidak boleh mengunduh lalu menjalankan kode yang mengubah fiturnya, dengan pengecualian terbatas untuk aplikasi edukasi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** sasaranmu pengguna iPhone, dan kamu butuh fitur sistem seperti widget atau Live Activities.
+- **Siapkan Mac dulu:** dokumentasi React Native pun menyatakan Mac dibutuhkan untuk membangun proyek berkode native untuk iOS.
+- **Pikirkan ulang:** kalau isinya cuma situs web yang dibungkus. Aplikasi dengan fungsi minimum bisa ditolak App Review.
+- **Cek wilayahnya:** distribusi ke publik di luar App Store hanya ada di wilayah tertentu: Uni Eropa, Jepang, dan Brasil.
+
+## Contoh minimal
+
+Di Mac, buka Xcode lalu pilih **File > New > Project**. Pilih templat **App**, dengan antarmuka SwiftUI dan bahasa Swift. Tutorial SwiftUI resmi memakai dua berkas seperti di bawah ini. Yang pertama titik masuk aplikasi:
+
+```swift title="HaloApp.swift" {3}
+import SwiftUI
+
+@main
+struct HaloApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+```
+
+Yang kedua tampilan pertamanya:
+
+```swift title="ContentView.swift"
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Image(systemName: "globe")
+                .imageScale(.large)
+                .foregroundStyle(.tint)
+            Text("Hello, world!")
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}
+```
+
+Pilih simulator iPhone di toolbar, lalu klik **Run**. Layar menampilkan ikon globe dan teks "Hello, world!". Tanda `@main` menunjukkan titik masuk aplikasi, dan hanya boleh ada satu.
+
+## Konsep kunci
+
+- **Xcode:** alat resmi untuk menulis, menjalankan, dan mengirim aplikasi.
+- **Swift:** bahasa Apple untuk semua platformnya, bisa berdampingan dengan Objective-C dan C++.
+- **SwiftUI dan UIKit:** dua framework antarmuka. SwiftUI deklaratif, UIKit berbasis event. Keduanya bisa dicampur dalam satu aplikasi.
+- **Simulator:** tiruan iPhone di Mac. Performa dan sebagian fitur perangkat asli tidak ikut ditiru.
+- **`Info.plist`:** berkas pengaturan aplikasi berupa pasangan kunci dan nilai.
+- **Purpose string:** kalimat di `Info.plist` yang menjelaskan alasan aplikasi meminta izin, misalnya ke kamera.
+- **Code signing:** kode harus ditandatangani dengan sertifikat dari Apple supaya bisa dijalankan.
+- **TestFlight:** jalur uji beta, sampai 100 penguji internal dan 10.000 penguji eksternal.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu dasar [Swift](/languages/swift/), lalu siapkan Mac yang memenuhi syarat Xcode. iPhone fisik belum wajib karena ada Simulator, tetapi Apple menyarankan tetap menguji di perangkat asli.
+
+Sesudah itu ikuti jalur resmi "Develop in Swift": mengenal Xcode, SwiftUI, pemodelan data, sampai mendistribusikan aplikasi.
+
+## Alternatif
+
+- **[Android](/mobile/android/):** kode sumbernya terbuka lewat AOSP, dan Android Studio jalan di Windows, macOS, dan Linux.
+- **[React Native](/mobile/react-native/):** membuat aplikasi native dengan React. Membangun kode native untuk iOS tetap butuh Mac.
+- **[Flutter](/mobile/flutter/):** framework lintas platform dari Google. Langkah persiapan iOS-nya juga memakai Xcode.
+
+## Sumber resmi
+
+- [iOS untuk developer](https://developer.apple.com/ios/)
+- [Rilis terbaru Apple untuk developer](https://developer.apple.com/news/releases/)
+- [Pembaruan keamanan Apple](https://support.apple.com/en-us/100100)
+- [iOS 27](https://www.apple.com/os/ios/)
+- [Pengumuman iPhone SDK 2008](https://www.apple.com/newsroom/2008/03/06Apple-Announces-iPhone-2-0-Software-Beta/)
+- [Pengumuman iPhone 4 dan iOS 4](https://www.apple.com/newsroom/2010/06/07Apple-Presents-iPhone-4/)
+- [Pengenalan iPadOS](https://www.apple.com/newsroom/2019/06/the-new-ipados-powers-unique-experiences-designed-for-ipad/)
+- [Syarat sistem Xcode](https://developer.apple.com/xcode/system-requirements/)
+- [Catatan rilis Xcode 27](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes)
+- [Membuat proyek Xcode](https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app)
+- [Menjalankan aplikasi di simulator atau perangkat](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
+- [Distribusi beta dan rilis](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases)
+- [SwiftUI](https://developer.apple.com/documentation/swiftui)
+- [Protokol App](https://developer.apple.com/documentation/swiftui/app)
+- [UIKit](https://developer.apple.com/documentation/uikit)
+- [Meminta izin ke sumber daya terlindungi](https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources)
+- [Information property list](https://developer.apple.com/documentation/bundleresources/information-property-list)
+- [Tutorial SwiftUI: membuat dan menggabungkan view](https://developer.apple.com/tutorials/swiftui/creating-and-combining-views)
+- [Develop in Swift](https://developer.apple.com/tutorials/develop-in-swift/)
+- [Swift](https://developer.apple.com/swift/)
+- [Apple Developer Program](https://developer.apple.com/programs/whats-included/)
+- [Perbandingan keanggotaan](https://developer.apple.com/help/account/basics/about-your-developer-account)
+- [Statistik App Store](https://developer.apple.com/support/app-store/)
+- [Pedoman App Review](https://developer.apple.com/app-store/review/guidelines/)
+- [App Review](https://developer.apple.com/distribute/app-review/)
+- [Distribusi aplikasi](https://developer.apple.com/distribute/)
+- [TestFlight](https://developer.apple.com/testflight/)
+- [Keamanan proses aplikasi](https://support.apple.com/guide/security/security-of-runtime-process-sec15bfe098e/web)
+- [Code signing aplikasi](https://support.apple.com/guide/security/app-code-signing-process-sec7c917bf14/web)
+- [StatCounter: OS ponsel dunia](https://gs.statcounter.com/os-market-share/mobile/worldwide)
+- [StatCounter: OS ponsel Indonesia](https://gs.statcounter.com/os-market-share/mobile/indonesia)
+- [Tanya jawab StatCounter](https://gs.statcounter.com/faq)
+- [Android Studio](https://developer.android.com/studio)
+- [React Native: menyiapkan lingkungan](https://reactnative.dev/docs/set-up-your-environment)
+- [Situs React Native](https://reactnative.dev/)
+- [Flutter: menyiapkan iOS](https://docs.flutter.dev/platform-integration/ios/setup)
+- [Tanya jawab Flutter](https://docs.flutter.dev/resources/faq)

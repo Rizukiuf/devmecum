@@ -1,0 +1,182 @@
+---
+title: Electron
+description: Pengenalan Electron, framework untuk membuat aplikasi desktop Windows, macOS, dan Linux dengan JavaScript, HTML, dan CSS.
+tech: electron
+chapter: 1
+level: umum
+status: terbit
+techVersion: "45"
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://www.electronjs.org/
+  - https://www.electronjs.org/docs/latest/
+  - https://www.electronjs.org/docs/latest/why-electron
+  - https://www.electronjs.org/docs/latest/tutorial/tutorial-prerequisites
+  - https://www.electronjs.org/docs/latest/tutorial/tutorial-first-app
+  - https://www.electronjs.org/docs/latest/tutorial/tutorial-packaging
+  - https://www.electronjs.org/docs/latest/tutorial/process-model
+  - https://www.electronjs.org/docs/latest/tutorial/ipc
+  - https://www.electronjs.org/docs/latest/tutorial/sandbox
+  - https://www.electronjs.org/docs/latest/tutorial/security
+  - https://www.electronjs.org/docs/latest/tutorial/performance
+  - https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+  - https://www.electronjs.org/docs/latest/tutorial/application-distribution
+  - https://www.electronjs.org/docs/latest/api/auto-updater
+  - https://www.electronjs.org/docs/latest/breaking-changes
+  - https://www.electronjs.org/blog/electron
+  - https://www.electronjs.org/blog/electron-joins-openjsf
+  - https://www.electronjs.org/blog/10-years-of-electron
+  - https://releases.electronjs.org/
+  - https://releases.electronjs.org/schedule
+  - https://raw.githubusercontent.com/electron/electron/v45.8.2/README.md
+  - https://v2.tauri.app/start/
+  - https://doc.qt.io/qt-6/qt-intro.html
+  - https://survey.stackoverflow.co/2024/technology
+  - https://api.npmjs.org/downloads/point/last-week/electron
+codeTested: true
+tags: [desktop, lintas-platform, chromium, nodejs]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Sudah bisa membuat halaman web dan ingin aplikasinya bisa dipasang di laptop? Electron membungkus Chromium dan Node.js ke dalam satu aplikasi, jadi kode JavaScript, HTML, dan CSS-mu jalan sebagai aplikasi desktop di Windows, macOS, dan Linux.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Satu kode untuk tiga sistem operasi:** aplikasi macOS, Windows, dan Linux dibuat dari satu basis kode teknologi web.
+- **Fitur desktop:** dari main process kamu bisa membuat jendela, menu, dialog, dan ikon di tray.
+- **Pemakai:** situs resminya memajang Visual Studio Code, Slack, Discord, Figma, Notion, Obsidian, Postman, Signal, dan GitHub Desktop.
+
+Electron awalnya dibuat di GitHub dengan nama Atom Shell, untuk editor Atom. Sejak 2019 proyeknya dikelola OpenJS Foundation.
+
+## Popularitas dan status
+
+- **Pemakaian:** 6,5% responden Stack Overflow Developer Survey 2024 memilih Electron di daftar "Other frameworks and libraries".
+- **Unduhan npm:** paket `electron` diunduh 16.064.361 kali pada 20–26 Desember 2026.
+- **Versi terbaru:** 45.8.2, rilis 18 Desember 2026, membawa Chromium 156 dan Node.js 24.24.0.
+- **Ritme rilis:** versi mayor baru keluar kira-kira tiap delapan minggu, mengikuti Chromium. Yang didukung hanya tiga seri mayor stabil terbaru.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Mesin web ikut dibawa aplikasi, jadi tampilannya tidak bergantung pada web view bawaan sistem operasi yang pembaruannya ikut jadwal OS.
+- Paket npm bisa langsung dipakai. Kalau butuh, native addon dalam C, C++, atau Rust juga bisa ditambahkan.
+- Karena versi mayornya mengikuti Chromium, perbaikan keamanan Chromium cepat sampai ke aplikasimu.
+- Gratis dan open source berlisensi MIT, termasuk untuk aplikasi komersial.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Ukurannya besar: aplikasi yang sudah di-zip umumnya sekitar 80–100 MB, karena membawa runtime sendiri. Sebagai pembanding, aplikasi Tauri minimal yang memakai webview sistem bisa di bawah 600 KB.
+- Harus rajin upgrade. Versi lama membawa celah keamanan Chromium dan Node.js, padahal tiap seri hanya didukung sekitar setengah tahun.
+- Upgrade bisa memutus kode. Contohnya, Electron 45 menghapus `Buffer` dan `setImmediate` di preload script yang berjalan dalam sandbox.
+- Pekerjaan berat di main process membekukan seluruh aplikasi.
+- Pembaruan otomatis bawaan (`autoUpdater`) hanya untuk macOS dan Windows, tidak untuk Linux.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** tim web yang ingin membuat aplikasi desktop untuk tiga sistem operasi sekaligus.
+- **Cocok:** tampilan harus dirender dengan mesin yang sama di semua OS.
+- **Pilih yang lain:** ukuran unduhan harus kecil, atau perangkatnya sangat terbatas memori dan prosesornya.
+- **Pilih UI native:** kalau sebagian besar antarmukanya harus memakai komponen asli seperti WinUI atau SwiftUI.
+- **Bukan untuk ponsel:** Electron hanya tersedia untuk macOS, Windows, dan Linux.
+
+## Contoh minimal
+
+Kamu butuh Node.js. Buat folder baru, lalu pasang Electron sebagai dependensi pengembangan:
+
+```sh
+npm init -y
+npm install --save-dev electron
+```
+
+Simpan kode ini sebagai `main.js`:
+
+```js title="main.js" {3}
+const { app } = require('electron')
+
+app.whenReady().then(() => {
+  console.log(`Electron ${process.versions.electron}`)
+  console.log(`Chromium ${process.versions.chrome}`)
+  console.log(`Node.js ${process.versions.node}`)
+  app.quit()
+})
+```
+
+Jalankan dengan Electron:
+
+```sh
+npx electron main.js
+```
+
+```text
+Electron 45.8.2
+Chromium 156.0.8078.159
+Node.js 24.24.0
+```
+
+Angkanya mengikuti versi yang terpasang. Saat pertama dijalankan, Electron mengunduh dulu binernya. Kode ini berjalan di main process dan tidak membuat jendela, jadi tidak ada jendela yang muncul. Untuk membuka jendela, buat `BrowserWindow` lalu muat file HTML, seperti di tutorial resminya.
+
+## Konsep kunci
+
+- **Main process:** proses utama aplikasi. Jalan di Node.js dan mengatur jendela serta fitur sistem.
+- **Renderer process:** proses yang menampilkan halaman web di tiap jendela. Bawaannya tidak punya akses ke Node.js.
+- **`BrowserWindow`:** modul untuk membuat dan mengatur jendela aplikasi.
+- **Preload script:** skrip yang jalan di renderer sebelum halaman dimuat, untuk membuka fungsi tertentu ke halaman.
+- **Context isolation:** preload script dan JavaScript halaman berjalan terpisah, jadi halaman tidak bisa menyentuh isi preload.
+- **`contextBridge`:** cara aman meneruskan fungsi dari preload script ke halaman.
+- **IPC:** pesan antara main process dan renderer lewat channel bernama, dengan `ipcMain` dan `ipcRenderer`.
+- **Sandbox:** pembatasan akses renderer ke sistem. Aktif secara bawaan sejak Electron 20.
+- **ASAR:** format arsip untuk mengemas kode aplikasi menjadi `app.asar`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [Node.js](/web-backend/nodejs/) dan front-end web: [HTML](/web-frontend/html/), [CSS](/web-frontend/css/), dan [JavaScript](/languages/javascript/). Pengguna akhir tidak perlu memasang Node.js, karena Electron membawa Node.js-nya sendiri.
+
+Sesudah contoh di atas, ikuti tutorial resminya sampai membuka jendela dan memakai preload script. Baca juga daftar periksa keamanannya sebelum merilis. Untuk membuat paket instalasi, tutorialnya memakai Electron Forge.
+
+## Alternatif
+
+- **Tauri:** memakai webview bawaan sistem operasi, bukan membawa mesin browser sendiri. Backend-nya Rust, dan juga mendukung ponsel.
+- **Qt:** framework C++ dengan QML untuk antarmuka. Jangkauannya desktop, ponsel, dan perangkat embedded.
+
+## Sumber resmi
+
+- [Situs Electron](https://www.electronjs.org/)
+- [Dokumentasi Electron](https://www.electronjs.org/docs/latest/)
+- [Kenapa Electron](https://www.electronjs.org/docs/latest/why-electron)
+- [Prasyarat tutorial](https://www.electronjs.org/docs/latest/tutorial/tutorial-prerequisites)
+- [Tutorial: aplikasi pertama](https://www.electronjs.org/docs/latest/tutorial/tutorial-first-app)
+- [Tutorial: packaging](https://www.electronjs.org/docs/latest/tutorial/tutorial-packaging)
+- [Model proses](https://www.electronjs.org/docs/latest/tutorial/process-model)
+- [Komunikasi antarproses](https://www.electronjs.org/docs/latest/tutorial/ipc)
+- [Sandbox](https://www.electronjs.org/docs/latest/tutorial/sandbox)
+- [Keamanan](https://www.electronjs.org/docs/latest/tutorial/security)
+- [Performa](https://www.electronjs.org/docs/latest/tutorial/performance)
+- [Jadwal rilis Electron](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)
+- [Distribusi aplikasi](https://www.electronjs.org/docs/latest/tutorial/application-distribution)
+- [API autoUpdater](https://www.electronjs.org/docs/latest/api/auto-updater)
+- [Perubahan yang memutus kompatibilitas](https://www.electronjs.org/docs/latest/breaking-changes)
+- [Atom Shell menjadi Electron](https://www.electronjs.org/blog/electron)
+- [Electron bergabung dengan OpenJS Foundation](https://www.electronjs.org/blog/electron-joins-openjsf)
+- [Sepuluh tahun Electron](https://www.electronjs.org/blog/10-years-of-electron)
+- [Daftar rilis](https://releases.electronjs.org/)
+- [Jadwal rilis per seri](https://releases.electronjs.org/schedule)
+- [README Electron 45.8.2](https://raw.githubusercontent.com/electron/electron/v45.8.2/README.md)
+- [Tauri: mulai](https://v2.tauri.app/start/)
+- [Pengenalan Qt](https://doc.qt.io/qt-6/qt-intro.html)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Statistik unduhan npm](https://api.npmjs.org/downloads/point/last-week/electron)

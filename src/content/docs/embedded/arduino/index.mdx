@@ -1,0 +1,185 @@
+---
+title: Arduino
+description: Pengenalan Arduino, platform elektronika open source berupa papan mikrokontroler, IDE, dan bahasa pemrograman untuk membaca sensor dan menggerakkan komponen.
+tech: arduino
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://github.com/arduino/docs-content/blob/main/content/learn/01.starting-guide/00.whats-arduino/whats-arduino.md
+  - https://github.com/arduino/docs-content/blob/main/content/learn/01.starting-guide/00.getting-started-arduino/getting-started-arduino.md
+  - https://docs.arduino.cc/arduino-cli/sketch-build-process/
+  - https://docs.arduino.cc/arduino-cli/installation/
+  - https://github.com/arduino/reference-en/blob/master/Language/Functions/Time/delay.adoc
+  - https://github.com/arduino/docs-content/blob/main/content/built-in-examples/01.basics/Blink/Blink.md
+  - https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/BlinkWithoutDelay/BlinkWithoutDelay.md
+  - https://docs.arduino.cc/hardware/uno-r4-minima/
+  - https://docs.arduino.cc/hardware/uno-r4-wifi/
+  - https://docs.arduino.cc/hardware/uno-q/
+  - https://www.arduino.cc/en/software/
+  - https://www.arduino.cc/en/about/
+  - https://www.arduino.cc/qualcomm/
+  - https://www.qualcomm.com/news/releases/2025/10/qualcomm-to-acquire-arduino-accelerating-developers--access-to-i
+  - https://api.github.com/repos/arduino/arduino-ide/releases/tags/2.3.11
+  - https://api.github.com/repos/arduino/arduino-cli/releases/tags/v1.6.1
+  - https://github.com/arduino/arduino-cli/blob/master/docs/getting-started.md
+  - https://github.com/arduino/ArduinoCore-avr/blob/master/platform.txt
+  - https://github.com/arduino/arduino-examples/blob/main/examples/01.Basics/Blink/Blink.ino
+  - https://github.com/arduino/docs-content/blob/main/content/learn/03.programming/06.memory-guide/memory-guide.md
+  - https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc
+  - https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogRead.adoc
+  - https://github.com/espressif/arduino-esp32
+  - https://www.espressif.com/en/products/socs/esp32
+  - https://github.com/arduino/docs-content/blob/main/content/software/ide-v2/tutorials/getting-started/01.ide-v2-downloading-and-installing/ide-v2-downloading-and-installing.md
+  - https://www.raspberrypi.com/documentation/computers/getting-started.html
+  - https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+  - https://survey.stackoverflow.co/2024/technology
+codeTested: true
+tags: [mikrokontroler, elektronika, iot, prototipe]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Ingin membuat lampu yang menyala sendiri saat gelap, atau robot kecil yang menghindari tembok? Arduino adalah platform elektronika open source: papan berisi mikrokontroler yang membaca input dari sensor lalu mengubahnya menjadi output, misalnya menyalakan LED atau memutar motor. Programnya bisa kamu tulis di Arduino IDE.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Pendidikan:** di kelas pemrograman dan robotika, Arduino jadi titik awal. Di praktikum sains, guru dan siswa merakit alat ukur yang murah dengannya.
+- **Prototipe:** desainer dan arsitek membuat prototipe interaktif dengan cepat.
+- **Seni dan musik:** musisi dan seniman membuat instalasi dan alat musik.
+- **Produk profesional:** selain lini Maker dan Education, Arduino punya lini PRO.
+
+Sasaran pertamanya adalah mahasiswa yang belum pernah belajar elektronika maupun pemrograman: Arduino dibuat di Interaction Design Institute Ivrea, Italia, supaya mereka bisa membuat prototipe dengan cepat. Kini Arduino menjadi bagian dari Qualcomm, yang mengumumkan akuisisinya pada 7 Oktober 2025.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2024, Arduino dipilih 29,9% dari 27.921 responden yang menjawab pertanyaan teknologi embedded. Di kalangan responden yang sedang belajar coding, angkanya 38,6%, tertinggi di daftar itu.
+- **Versi perangkat lunak:** Arduino IDE 2.3.11 rilis 12 November 2026, dan Arduino CLI 1.6.1 rilis 17 Desember 2026.
+- **Masih terbuka:** saat diakuisisi, Qualcomm menyatakan Arduino tetap memakai merek dan perkakasnya sendiri, serta tetap mendukung chip dari vendor lain.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Arduino IDE jalan di Windows, macOS, dan Linux.
+- Ada ribuan library resmi dan buatan komunitas yang bisa dipasang lewat library manager.
+- Desain papannya terbuka, jadi perancang sirkuit yang berpengalaman bisa membuat versi sendiri.
+- Cara pemrograman yang sama bisa dipakai di chip lain, misalnya ESP32 lewat core buatan Espressif.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Memori papan berbasis ATmega328P seperti UNO Rev3 sangat kecil: SRAM 2 kB dan flash 32 kB. Kalau SRAM habis, program bisa berhenti mendadak walau berhasil di-compile dan di-upload.
+- `delay()` menghentikan hampir semua kegiatan lain di sketch. Tombol yang ditekan selama jeda bisa terlewat.
+- Di papan AVR, kode C++ dikompilasi dengan standar `gnu++11` dan tanpa dukungan exception, bukan standar C++ yang lebih baru.
+- Tidak semua papan punya Wi-Fi. Kalau butuh, pilih papan yang memang punya, misalnya UNO R4 WiFi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** belajar elektronika dan pemrograman, misalnya mengikuti kit langkah demi langkah.
+- **Cocok:** prototipe cepat yang membaca sensor dan menggerakkan motor atau lampu.
+- **Pilih Raspberry Pi:** kalau butuh komputer lengkap dengan sistem operasi, misalnya untuk server kecil yang diakses lewat SSH.
+- **Pilih papan yang lebih besar:** kalau datanya banyak. UNO R4 Minima, misalnya, punya SRAM 32 kB.
+
+## Contoh minimal
+
+Ini contoh Blink resmi. Kodenya menyalakan LED bawaan papan selama satu detik, lalu mematikannya satu detik, terus berulang:
+
+```cpp title="Blink/Blink.ino" {2}
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(1000);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(1000);
+}
+```
+
+Di Arduino IDE, contoh ini ada di menu **File > Examples > 01.Basics > Blink**. Kalau lebih suka terminal, pasang Arduino CLI, lalu siapkan core untuk papan UNO dan compile sketch-nya:
+
+```sh
+arduino-cli core update-index
+arduino-cli core install arduino:avr
+arduino-cli sketch new Blink
+arduino-cli compile --fqbn arduino:avr:uno Blink
+```
+
+Sebelum perintah terakhir, ganti isi `Blink/Blink.ino` dengan kode di atas. Hasil compile untuk UNO:
+
+```text
+Sketch uses 924 bytes (2%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+```
+
+Untuk mengirimnya ke papan, sambungkan UNO lewat USB lalu jalankan `arduino-cli upload -p <port> --fqbn arduino:avr:uno Blink`.
+
+## Konsep kunci
+
+- **Mikrokontroler:** "otak" papan, tempat program dimuat dan dijalankan.
+- **Sketch:** sebutan untuk program Arduino, disimpan dalam berkas `.ino`.
+- **`setup()` dan `loop()`:** `setup()` jalan sekali saat papan menyala atau di-reset, `loop()` jalan berulang terus. Keduanya wajib ada.
+- **Compile dan upload:** compile mengubah kode menjadi program biner, upload mengirimnya ke papan lewat port serial.
+- **Core:** paket yang harus dipasang supaya satu keluarga papan bisa diprogram.
+- **FQBN:** nama lengkap papan untuk Arduino CLI, misalnya `arduino:avr:uno`.
+- **Library:** kode tambahan yang dipakai lewat `#include`.
+- **PWM:** sinyal yang diatur `analogWrite()` dengan nilai 0 sampai 255, misalnya untuk meredupkan LED.
+- **Input analog:** di UNO R3, `analogRead()` mengubah tegangan 0–5 V menjadi angka 0 sampai 1023.
+
+## Prasyarat dan langkah berikutnya
+
+Bahasa Arduino berbasis C/C++, jadi dasar [C++](/languages/cpp/) akan membantu. Arduino IDE 2 butuh Windows 10 64-bit ke atas, Linux 64-bit, atau macOS 10.15 ke atas. Mau menulis kode tanpa memasang IDE? Coba Arduino Cloud Editor di browser.
+
+Sesudah Blink, coba contoh bawaan berikutnya: membaca sakelar, lalu Blink Without Delay yang mengatur waktu dengan `millis()` sehingga tidak memblokir program.
+
+## Alternatif
+
+- **ESP32:** chip dengan Wi-Fi dan Bluetooth. Lewat core Arduino-ESP32, chip ini bisa diprogram dengan cara yang sama seperti Arduino.
+- **[Raspberry Pi](/embedded/raspberry-pi/):** komputer kecil yang menjalankan sistem operasi dari kartu microSD.
+- **Raspberry Pi Pico:** papan mikrokontroler dari merek Raspberry Pi, lebih mirip UNO R3 daripada komputer Raspberry Pi.
+
+## Sumber resmi
+
+- [Apa itu Arduino](https://github.com/arduino/docs-content/blob/main/content/learn/01.starting-guide/00.whats-arduino/whats-arduino.md)
+- [Memulai dengan Arduino](https://github.com/arduino/docs-content/blob/main/content/learn/01.starting-guide/00.getting-started-arduino/getting-started-arduino.md)
+- [Proses build sketch](https://docs.arduino.cc/arduino-cli/sketch-build-process/)
+- [Memasang Arduino CLI](https://docs.arduino.cc/arduino-cli/installation/)
+- [Referensi delay()](https://github.com/arduino/reference-en/blob/master/Language/Functions/Time/delay.adoc)
+- [Contoh Blink](https://github.com/arduino/docs-content/blob/main/content/built-in-examples/01.basics/Blink/Blink.md)
+- [Contoh Blink Without Delay](https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/BlinkWithoutDelay/BlinkWithoutDelay.md)
+- [UNO R4 Minima](https://docs.arduino.cc/hardware/uno-r4-minima/)
+- [UNO R4 WiFi](https://docs.arduino.cc/hardware/uno-r4-wifi/)
+- [UNO Q](https://docs.arduino.cc/hardware/uno-q/)
+- [Unduh perangkat lunak Arduino](https://www.arduino.cc/en/software/)
+- [Tentang Arduino](https://www.arduino.cc/en/about/)
+- [Arduino dan Qualcomm](https://www.arduino.cc/qualcomm/)
+- [Qualcomm mengakuisisi Arduino](https://www.qualcomm.com/news/releases/2025/10/qualcomm-to-acquire-arduino-accelerating-developers--access-to-i)
+- [Rilis Arduino IDE 2.3.11](https://api.github.com/repos/arduino/arduino-ide/releases/tags/2.3.11)
+- [Rilis Arduino CLI 1.6.1](https://api.github.com/repos/arduino/arduino-cli/releases/tags/v1.6.1)
+- [Memulai Arduino CLI](https://github.com/arduino/arduino-cli/blob/master/docs/getting-started.md)
+- [Konfigurasi platform AVR](https://github.com/arduino/ArduinoCore-avr/blob/master/platform.txt)
+- [Kode sumber Blink](https://github.com/arduino/arduino-examples/blob/main/examples/01.Basics/Blink/Blink.ino)
+- [Panduan memori Arduino](https://github.com/arduino/docs-content/blob/main/content/learn/03.programming/06.memory-guide/memory-guide.md)
+- [Referensi analogWrite()](https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc)
+- [Referensi analogRead()](https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogRead.adoc)
+- [Arduino core untuk ESP32](https://github.com/espressif/arduino-esp32)
+- [ESP32](https://www.espressif.com/en/products/socs/esp32)
+- [Mengunduh dan memasang Arduino IDE 2](https://github.com/arduino/docs-content/blob/main/content/software/ide-v2/tutorials/getting-started/01.ide-v2-downloading-and-installing/ide-v2-downloading-and-installing.md)
+- [Raspberry Pi: memulai](https://www.raspberrypi.com/documentation/computers/getting-started.html)
+- [Raspberry Pi Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)

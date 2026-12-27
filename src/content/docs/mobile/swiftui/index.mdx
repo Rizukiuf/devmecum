@@ -1,0 +1,188 @@
+---
+title: SwiftUI
+description: Pengenalan SwiftUI, framework antarmuka deklaratif dari Apple untuk membuat aplikasi iPhone, iPad, Mac, Apple Watch, Apple TV, dan Vision Pro.
+tech: swiftui
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://developer.apple.com/documentation/swiftui
+  - https://developer.apple.com/documentation/swiftui/declaring-a-custom-view
+  - https://developer.apple.com/documentation/swiftui/configuring-views
+  - https://developer.apple.com/documentation/swiftui/state
+  - https://developer.apple.com/documentation/swiftui/managing-user-interface-state
+  - https://developer.apple.com/documentation/swiftui/binding
+  - https://developer.apple.com/documentation/swiftui/model-data
+  - https://developer.apple.com/documentation/swiftui/environment
+  - https://developer.apple.com/documentation/swiftui/app
+  - https://developer.apple.com/documentation/swiftui/previews-in-xcode
+  - https://developer.apple.com/documentation/swiftui/uikit-integration
+  - https://developer.apple.com/documentation/swiftui/uiviewrepresentable
+  - https://developer.apple.com/documentation/swiftui/navigationstack
+  - https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro
+  - https://developer.apple.com/documentation/updates/swiftui
+  - https://developer.apple.com/documentation/widgetkit/creating-a-widget-extension
+  - https://developer.apple.com/documentation/widgetkit/swiftui-views
+  - https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance
+  - https://developer.apple.com/documentation/uikit
+  - https://developer.apple.com/tutorials/develop-in-swift
+  - https://developer.apple.com/xcode/system-requirements
+  - https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app
+  - https://apps.apple.com/us/app/swift-playground/id908519492
+  - https://developer.apple.com/news/?id=tejokjnx
+  - https://www.apple.com/newsroom/2019/06/apple-unveils-groundbreaking-new-technologies-for-app-development/
+  - https://developer.android.com/compose
+  - https://docs.flutter.dev/resources/faq
+  - https://survey.stackoverflow.co/2024/technology
+codeTested: false
+tags: [mobile, apple, antarmuka, deklaratif, swift]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Daripada mengatur tombol dan label satu per satu setiap kali data berubah, bagaimana kalau kamu cukup menulis seperti apa tampilannya untuk data tertentu? Itu cara kerja SwiftUI, framework antarmuka dari Apple. Kamu mendeskripsikan susunan view, lalu SwiftUI yang menggambar dan memperbaruinya saat state berubah.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi di platform Apple:** iOS, iPadOS, macOS, watchOS, tvOS, dan visionOS memakai API yang sama.
+- **Widget:** menurut Apple, widget dibangun dengan SwiftUI.
+- **Menambah layar baru di aplikasi lama:** view SwiftUI bisa dipasang di aplikasi UIKit yang sudah ada.
+- **Pemakai:** dalam artikel yang diterbitkan Apple, Notion menceritakan migrasi bertahap aplikasi mobile-nya ke SwiftUI.
+
+Apple mengumumkan SwiftUI pada 3 Juni 2019. Versi pertamanya tersedia sejak iOS 13 dan macOS 10.15.
+
+## Popularitas dan status
+
+- **Pemakaian:** 4,3% responden Stack Overflow Developer Survey 2024 memilih SwiftUI di daftar "Other frameworks and libraries".
+- **Versi:** halaman dokumentasi API-nya mencantumkan sejak versi sistem operasi mana API itu tersedia. Contohnya, `NavigationStack` tersedia sejak iOS 16.
+- **Masih aktif:** halaman pembaruan resminya mencatat perubahan pada Juni dan September 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tampilan mengikuti data. Saat data berubah, bagian antarmuka yang terdampak diperbarui otomatis, tanpa kamu mengubah view satu per satu.
+- Satu API untuk semua platform Apple, dengan view dan control yang menyesuaikan perangkatnya.
+- Preview di Xcode tampil di samping kode dan ikut berubah saat kodenya diubah.
+- Bisa dipakai bertahap: view SwiftUI bisa masuk ke aplikasi UIKit, dan view UIKit bisa dibungkus untuk dipakai di SwiftUI.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Hanya untuk platform Apple. Flutter, sebagai pembanding, juga menjangkau Android, Windows, dan web.
+- Xcode, tempat preview SwiftUI tampil, hanya jalan di macOS. Di iPad ada Swift Playground, yang juga bisa membuat aplikasi SwiftUI.
+- API baru terikat versi sistem operasi. Misalnya, `NavigationStack` baru ada sejak iOS 16, jadi aplikasi yang masih mendukung iOS 15 tidak bisa memakainya di sana.
+- Membungkus view UIKit butuh kode tambahan, misalnya `Coordinator` untuk meneruskan perubahan dari dalam view itu.
+- Widget tidak bisa memakai semua view SwiftUI, dan tidak bisa memakai view UIKit yang dibungkus.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi baru untuk satu atau beberapa platform Apple sekaligus.
+- **Cocok:** membuat widget, atau menambah layar baru ke aplikasi UIKit yang sudah ada.
+- **Pilih Flutter:** kalau aplikasinya juga harus jalan di Android, web, atau Windows dari satu kode.
+- **Cek target sistemnya dulu:** kalau aplikasi harus mendukung versi iOS lama, pastikan API yang kamu butuhkan sudah ada di versi itu.
+
+## Contoh minimal
+
+Di Xcode, pilih **File > New > Project**, lalu templat **App** dengan antarmuka SwiftUI. Xcode otomatis membuat `ContentView` sebagai view akar aplikasi baru. Ganti isi berkasnya dengan kode ini:
+
+```swift title="ContentView.swift" {13,17}
+import SwiftUI
+
+struct PlayButton: View {
+    @Binding var isPlaying: Bool
+
+    var body: some View {
+        Button(isPlaying ? "Pause" : "Play") {
+            isPlaying.toggle()
+        }
+    }
+}
+
+struct ContentView: View {
+    @State private var isPlaying = false
+
+    var body: some View {
+        VStack {
+            PlayButton(isPlaying: $isPlaying)
+            Text(isPlaying ? "Sedang diputar" : "Berhenti")
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}
+```
+
+Karena `isPlaying` awalnya `false`, tombol berlabel "Play" dan teksnya "Berhenti". Mengetuk tombol membalik nilainya dengan `toggle()`, jadi label dan teksnya berganti menjadi "Pause" dan "Sedang diputar".
+
+`ContentView` menyimpan state `isPlaying`. Tanda `$` di `$isPlaying` membuat binding, jadi `PlayButton` bisa mengubah state milik induknya. Karena tombol dan teks membaca state yang sama, keduanya berubah bersamaan.
+
+## Konsep kunci
+
+- **View:** satu bagian antarmuka. View buatan sendiri berupa struct yang mengikuti protokol `View`.
+- **`body`:** properti berisi isi view, yang dibaca SwiftUI saat view perlu diperbarui.
+- **Modifier:** method yang membungkus view dan menghasilkan view baru, misalnya `.padding()`. Urutan pemanggilannya berpengaruh.
+- **`@State`:** data lokal milik sebuah view. Umurnya mengikuti umur view itu.
+- **`@Binding`:** sambungan dua arah ke data milik view lain.
+- **`@Observable`:** macro untuk class model, supaya perubahannya dipantau view.
+- **`@Environment`:** membaca nilai dari lingkungan view, misalnya mode terang atau gelap.
+- **`App` dan `@main`:** tipe yang mewakili struktur aplikasi, dan penanda titik masuknya.
+- **`UIViewRepresentable`:** pembungkus supaya view UIKit bisa dipakai di SwiftUI.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [Swift](/languages/swift/), terutama struct, protokol, dan closure, karena kode view banyak memakainya. Kenali juga platform [iOS](/mobile/ios/), termasuk syarat Mac dan Xcode-nya.
+
+Sesudah itu ikuti tutorial resmi "Develop in Swift": view dan layout, tombol dan state, list, lalu pemodelan data dan navigasi.
+
+## Alternatif
+
+- **UIKit:** framework antarmuka berbasis event untuk iOS, iPadOS, dan tvOS. Bisa dicampur dengan SwiftUI.
+- **Jetpack Compose:** toolkit antarmuka native yang direkomendasikan untuk Android, ditulis dengan Kotlin. Sama-sama memperbarui tampilan saat state berubah.
+- **Flutter:** framework Google berbahasa Dart untuk ponsel, web, dan desktop. Widget-nya digambar sendiri oleh engine Flutter, bukan memakai komponen bawaan sistem.
+
+## Sumber resmi
+
+- [Dokumentasi SwiftUI](https://developer.apple.com/documentation/swiftui)
+- [Membuat view sendiri](https://developer.apple.com/documentation/swiftui/declaring-a-custom-view)
+- [Mengatur view dengan modifier](https://developer.apple.com/documentation/swiftui/configuring-views)
+- [State](https://developer.apple.com/documentation/swiftui/state)
+- [Mengelola state antarmuka](https://developer.apple.com/documentation/swiftui/managing-user-interface-state)
+- [Binding](https://developer.apple.com/documentation/swiftui/binding)
+- [Model data](https://developer.apple.com/documentation/swiftui/model-data)
+- [Environment](https://developer.apple.com/documentation/swiftui/environment)
+- [Protokol App](https://developer.apple.com/documentation/swiftui/app)
+- [Preview di Xcode](https://developer.apple.com/documentation/swiftui/previews-in-xcode)
+- [Integrasi dengan UIKit](https://developer.apple.com/documentation/swiftui/uikit-integration)
+- [UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable)
+- [NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack)
+- [Pindah ke macro Observable](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro)
+- [Pembaruan SwiftUI](https://developer.apple.com/documentation/updates/swiftui)
+- [Membuat widget](https://developer.apple.com/documentation/widgetkit/creating-a-widget-extension)
+- [View SwiftUI untuk widget](https://developer.apple.com/documentation/widgetkit/swiftui-views)
+- [Performa SwiftUI](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance)
+- [UIKit](https://developer.apple.com/documentation/uikit)
+- [Develop in Swift](https://developer.apple.com/tutorials/develop-in-swift)
+- [Xcode](https://developer.apple.com/xcode/system-requirements)
+- [Membuat proyek Xcode](https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app)
+- [Swift Playground untuk iPad](https://apps.apple.com/us/app/swift-playground/id908519492)
+- [Cerita Notion pindah ke SwiftUI](https://developer.apple.com/news/?id=tejokjnx)
+- [Pengumuman SwiftUI 2019](https://www.apple.com/newsroom/2019/06/apple-unveils-groundbreaking-new-technologies-for-app-development/)
+- [Jetpack Compose](https://developer.android.com/compose)
+- [Tanya jawab Flutter](https://docs.flutter.dev/resources/faq)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
