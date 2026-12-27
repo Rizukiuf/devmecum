@@ -1,0 +1,191 @@
+---
+title: pgvector
+description: Pengenalan pgvector, ekstensi PostgreSQL untuk menyimpan vektor embedding dan mencari data yang paling mirip, misalnya untuk semantic search dan RAG.
+tech: pgvector
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.0"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://github.com/pgvector/pgvector
+  - https://github.com/pgvector/pgvector/blob/v1.0.0/README.md
+  - https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md
+  - https://github.com/pgvector/pgvector/blob/master/LICENSE
+  - https://github.com/pgvector/pgvector/blob/v1.0.0/META.json
+  - https://github.com/pgvector/pgvector-python
+  - https://www.postgresql.org/docs/current/sql-createextension.html
+  - https://www.postgresql.org/about/news/pgvector-082-released-3245/
+  - https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-use-pgvector
+  - https://learn.microsoft.com/en-us/azure/postgresql/extensions/concepts-extensions-versions
+  - https://docs.cloud.google.com/sql/docs/postgres/extensions
+  - https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-extensions.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  - https://hub.docker.com/_/postgres
+  - https://hub.docker.com/r/pgvector/pgvector
+  - https://api.github.com/repos/pgvector/pgvector
+  - https://survey.stackoverflow.co/2025/ai
+  - https://qdrant.tech/documentation/overview/
+  - https://docs.pinecone.io/guides/get-started/overview
+  - https://docs.trychroma.com/docs/overview/introduction
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+codeTested: true
+tags: [postgresql, vektor, ai]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Model AI bisa mengubah teks atau gambar menjadi deretan angka yang disebut <Term id="embedding">embedding</Term>. Teks yang maknanya mirip menghasilkan angka yang berdekatan. pgvector adalah ekstensi [PostgreSQL](/database/postgresql/) yang menambahkan tipe kolom untuk menyimpan <Term id="vektor">vektor</Term> seperti itu, beserta operator untuk mencari baris yang paling mirip. Vektornya tinggal di database yang sama dengan data lainnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+pgvector dipakai untuk semantic search dan Retrieval Augmented Generation (RAG) di PostgreSQL. Contoh lain yang disebut dokumentasi Microsoft: sistem rekomendasi, klasifikasi teks, pengenalan gambar, dan clustering.
+
+Ia bisa dipakai dari bahasa apa pun yang punya client PostgreSQL. Pustaka Python resminya mendukung antara lain Django, SQLAlchemy, Psycopg, dan asyncpg.
+
+pgvector juga tersedia di layanan PostgreSQL terkelola, seperti Amazon RDS, Google Cloud SQL, dan Azure Database for PostgreSQL. Di AWS, Aurora PostgreSQL dengan pgvector bisa menjadi tempat penyimpanan vektor untuk Knowledge Base Amazon Bedrock.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2025:** 17,9% di pertanyaan tentang penyimpanan data untuk AI agent. Pertanyaan itu hanya dijawab 3.398 responden yang memakai atau membuat AI agent, jadi bukan angka pemakaian umum.
+- **GitHub:** 24.131 bintang (28 Desember 2026).
+- **Masih aktif dikembangkan?** Ya. Versi 1.0.0 terbit pada 8 Desember 2026, setelah 0.8.2 sampai 0.8.7 sepanjang 2026.
+
+Rilis pertamanya, 0.1.0, keluar pada 20 April 2021. Pemeliharanya Andrew Kane, dan lisensinya PostgreSQL License.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Vektor tinggal bersama data relasional, jadi ikut menikmati ACID, JOIN, dan point-in-time recovery milik PostgreSQL.
+- Perubahannya dicatat di WAL, jadi replikasi PostgreSQL biasa ikut berlaku.
+- Tanpa index, pencariannya exact: semua baris dibandingkan, jadi tidak ada hasil terdekat yang terlewat.
+- Ada dua jenis index approximate untuk data besar: HNSW dan IVFFlat.
+- Ada empat tipe: `vector`, `halfvec`, `bit`, dan `sparsevec`, serta enam ukuran jarak termasuk L2, inner product, dan cosine.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Index approximate menukar sebagian ketepatan dengan kecepatan. Hasil kueri bisa berubah setelah index ditambahkan, tidak seperti index biasa.
+- Index HNSW lebih lambat dibangun dan lebih boros memori daripada IVFFlat.
+- Kolom `vector` hanya bisa diindeks sampai 2.000 dimensi. Untuk lebih dari itu ada `halfvec`, yang bisa sampai 4.000.
+- Kueri berindex bisa mengembalikan lebih sedikit baris daripada yang diminta.
+- Berkas ekstensinya harus sudah terpasang di server. Kalau penyedia hostingmu tidak menyediakannya, `CREATE EXTENSION` tidak akan berhasil.
+- Versi 1.0.0 butuh PostgreSQL 15 ke atas.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+pgvector cocok untuk:
+
+- Data aplikasimu sudah di PostgreSQL, dan vektornya perlu ikut JOIN, transaksi, dan backup yang sama.
+- Semantic search atau RAG di PostgreSQL, termasuk yang terkelola.
+- Kamu butuh hasil exact. Cukup jangan pakai index approximate.
+
+Pikirkan dulu kalau:
+
+- Server masih PostgreSQL 14 atau lebih lama.
+- Embedding-mu lebih dari 2.000 dimensi dan perlu diindeks sebagai `vector`.
+- Datanya sangat besar. README-nya menyarankan cara penskalaan PostgreSQL biasa: server yang lebih besar, replika, atau sharding.
+
+## Contoh minimal
+
+Image Docker `pgvector/pgvector` adalah image PostgreSQL yang sudah berisi pgvector. Jalankan, lalu buka `psql` di dalamnya:
+
+```sh
+docker run -d --name pgv -e POSTGRES_PASSWORD=rahasia pgvector/pgvector:pg19-trixie
+docker exec -it pgv psql -U postgres
+```
+
+Di `psql`, aktifkan ekstensinya, buat tabel dengan kolom vektor tiga dimensi, lalu cari dokumen yang paling mirip dengan sebuah vektor kueri:
+
+```sql
+CREATE EXTENSION vector;
+CREATE TABLE dokumen (id bigserial PRIMARY KEY, judul text, embedding vector(3));
+INSERT INTO dokumen (judul, embedding) VALUES
+  ('Resep nasi goreng', '[0.9,0.1,0.0]'),
+  ('Resep mi ayam', '[0.8,0.2,0.1]'),
+  ('Belajar Python', '[0.0,0.1,0.9]');
+SELECT judul, round((embedding <=> '[0.85,0.15,0.05]')::numeric, 3) AS jarak
+FROM dokumen
+ORDER BY embedding <=> '[0.85,0.15,0.05]'
+LIMIT 3;
+```
+
+```text
+       judul       | jarak 
+-------------------+-------
+ Resep nasi goreng | 0.004
+ Resep mi ayam     | 0.004
+ Belajar Python    | 0.923
+(3 rows)
+```
+
+`<=>` menghitung cosine distance: makin kecil, makin mirip. Vektor kueri di atas dekat dengan dua resep, dan jauh dari "Belajar Python". Di aplikasi sungguhan, vektornya berasal dari model embedding dan panjangnya ratusan sampai ribuan angka. Angka tiga dimensi di sini dikarang supaya mudah dibaca.
+
+Kalau sudah selesai, keluar dari `psql`, lalu hapus container-nya dengan `docker rm -f pgv`.
+
+<VersionNote version="1.0">
+Sejak 1.0.0, iterative index scan untuk HNSW aktif secara bawaan. Kalau kamu naik dari 0.8, kueri yang memfilter berdasarkan jarak bisa jadi lebih lambat. README-nya memberi jalan keluar: materialized CTE, atau mematikan `hnsw.iterative_scan`.
+</VersionNote>
+
+## Konsep kunci
+
+- **Embedding:** deretan angka yang mewakili teks, gambar, atau data lain, sehingga keterkaitannya bisa dihitung.
+- **Dimensi:** jumlah angka dalam satu vektor, ditulis di tipe kolom, misalnya `vector(3)`.
+- **Operator jarak:** `<->` untuk jarak L2, `<=>` untuk cosine distance, `<#>` untuk negative inner product, dan `<+>` untuk L1.
+- **Exact dan approximate:** membandingkan semua baris, atau memakai index yang lebih cepat dengan risiko ada hasil terdekat yang terlewat.
+- **Recall:** seberapa banyak hasil approximate yang sama dengan hasil exact.
+- **HNSW:** index berbentuk graf berlapis. Bisa dibuat di tabel kosong.
+- **IVFFlat:** saat mencari, index ini hanya memeriksa sebagian list yang paling dekat dengan vektor kueri. List itu dibentuk dengan mengelompokkan vektor. Buat index-nya setelah tabel berisi data.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [PostgreSQL](/database/postgresql/). Contoh di atas juga butuh [Docker](/devops/docker/).
+
+Sesudah itu, pelajari cara membuat embedding dari teks sungguhan. Repositori pgvector-python punya contoh dengan OpenAI, Ollama, SentenceTransformers, dan Cohere. Lalu lanjut ke index HNSW dan IVFFlat, filtering, dan hybrid search yang menggabungkan full-text search PostgreSQL.
+
+## Alternatif
+
+pgvector hidup di dalam PostgreSQL. Alternatifnya adalah produk tersendiri:
+
+- **Qdrant:** vector database client-server dengan API HTTP dan gRPC, bisa dipasang sendiri atau dipakai di cloud.
+- **Pinecone:** punya full-text, semantic, dan hybrid search.
+- **Chroma:** berlisensi Apache 2.0, bisa dijalankan lokal, dipasang sendiri, atau di Chroma Cloud.
+
+## Sumber resmi
+
+- [Repositori pgvector](https://github.com/pgvector/pgvector)
+- [README 1.0.0](https://github.com/pgvector/pgvector/blob/v1.0.0/README.md)
+- [Changelog](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md)
+- [Lisensi](https://github.com/pgvector/pgvector/blob/master/LICENSE)
+- [META.json 1.0.0](https://github.com/pgvector/pgvector/blob/v1.0.0/META.json)
+- [pgvector-python](https://github.com/pgvector/pgvector-python)
+- [PostgreSQL: `CREATE EXTENSION`](https://www.postgresql.org/docs/current/sql-createextension.html)
+- [Pengumuman pgvector 0.8.2](https://www.postgresql.org/about/news/pgvector-082-released-3245/)
+- [Azure: memakai pgvector](https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-use-pgvector)
+- [Azure: versi ekstensi](https://learn.microsoft.com/en-us/azure/postgresql/extensions/concepts-extensions-versions)
+- [Cloud SQL: ekstensi PostgreSQL](https://docs.cloud.google.com/sql/docs/postgres/extensions)
+- [Amazon RDS: ekstensi PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-extensions.html)
+- [Aurora PostgreSQL sebagai vector store](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html)
+- [Image Docker postgres](https://hub.docker.com/_/postgres)
+- [Image Docker pgvector](https://hub.docker.com/r/pgvector/pgvector)
+- [GitHub API: pgvector/pgvector](https://api.github.com/repos/pgvector/pgvector)
+- [Stack Overflow Developer Survey 2025: AI](https://survey.stackoverflow.co/2025/ai)
+- [Qdrant](https://qdrant.tech/documentation/overview/)
+- [Pinecone](https://docs.pinecone.io/guides/get-started/overview)
+- [Chroma](https://docs.trychroma.com/docs/overview/introduction)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)
