@@ -1,0 +1,190 @@
+---
+title: Microsoft Azure
+description: Pengenalan Microsoft Azure, platform cloud Microsoft untuk menjalankan aplikasi, menyimpan data, dan mengelola identitas, beserta cara mencobanya tanpa akun lewat emulator Azurite.
+tech: azure
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-azure
+  - https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-overview
+  - https://learn.microsoft.com/en-us/azure/reliability/regions-list
+  - https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree
+  - https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra
+  - https://learn.microsoft.com/en-us/dotnet/azure/intro
+  - https://learn.microsoft.com/en-us/azure/azure-arc/overview
+  - https://learn.microsoft.com/en-us/azure/architecture/aws-professional/
+  - https://learn.microsoft.com/en-us/azure/architecture/gcp-professional/
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing
+  - https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets
+  - https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/overview
+  - https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
+  - https://azure.microsoft.com/en-us/pricing/offers/hybrid-benefit
+  - https://learn.microsoft.com/en-us/azure/azure-local/overview
+  - https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite
+  - https://learn.microsoft.com/en-us/azure/storage/common/storage-install-azurite
+  - https://learn.microsoft.com/en-us/azure/storage/common/storage-connect-azurite
+  - https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
+  - https://news.microsoft.com/id-id/2025/04/15/general-availability-of-indonesia-central-cloud-region/
+  - https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [cloud, microsoft, infrastruktur]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau menyewa server, database, atau layanan login untuk aplikasimu tanpa membeli perangkat sendiri? Azure, platform cloud Microsoft, menyediakan semuanya. Kamu mengaturnya lewat portal web, CLI, atau kode.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Menjalankan aplikasi:** server virtual (Virtual Machines), web app dan API terkelola (App Service), fungsi berbasis event (Functions), Kubernetes terkelola (AKS), atau container tanpa mengurus Kubernetes (Container Apps).
+- **Aplikasi .NET:** Microsoft menyediakan Azure SDK for .NET, serta dukungan Azure di Visual Studio dan VS Code.
+- **Identitas dan akses:** Microsoft Entra ID mengatur login dan hak akses. Pelanggan Azure atau Microsoft 365 sudah otomatis punya tenant Entra.
+- **Hybrid:** Azure Arc membawa server Windows dan Linux, klaster Kubernetes, serta SQL Server yang ada di luar Azure ke pengelolaan Azure.
+
+## Popularitas dan status
+
+- **Pemakaian:** Stack Overflow Developer Survey 2026 mencatat 25,1% responden memakai Azure, di urutan kedua platform cloud setelah AWS (41,8%). Pada survei 2025 angkanya 26,3%.
+- **Skala bisnis:** pendapatan Azure melewati 100 miliar dolar AS untuk pertama kalinya pada tahun fiskal Microsoft 2026, yang berakhir 30 Juni 2026.
+- **Di Indonesia:** region Indonesia Central di Jakarta tersedia untuk umum sejak 15 April 2025, dengan tiga availability zone.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Portal, CLI, PowerShell, SDK, dan REST API semuanya lewat satu lapisan, Azure Resource Manager. Hasilnya sama, apa pun alat yang kamu pakai.
+- Resource yang saling terkait bisa dikumpulkan dalam satu resource group, lalu dihapus sekaligus saat latihan selesai.
+- Organisasi yang sudah punya lisensi Windows Server atau SQL Server dengan Software Assurance bisa menekan biaya lewat Azure Hybrid Benefit.
+- Akun gratis memberi kredit 200 dolar untuk 30 hari, sejumlah layanan gratis selama 12 bulan, dan lebih dari 65 layanan yang selalu gratis dalam kuota bulanan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- VM berstatus "Stopped", misalnya karena dimatikan dari dalam sistem operasi, tetap ditagih. Yang berhenti ditagih hanya VM berstatus "Deallocated", dan disk-nya tetap bisa berbiaya.
+- Budget tidak menghentikan resource dengan sendirinya. Ia mengirim peringatan, dan aksi otomatis harus kamu siapkan sendiri lewat action group. Data biayanya juga biasanya tersedia dalam 8 sampai 24 jam.
+- Akun pay-as-you-go tidak bisa memakai spending limit.
+- Tidak semua region punya availability zone, dan sebagian layanan hanya ada di region tertentu.
+- Ada kuota bawaan, misalnya total 20 core VM per region per subscription. Kenaikannya harus diajukan dulu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** butuh kendali penuh atas sistem operasi. Pilih Virtual Machines.
+- **Cocok:** tim ingin fokus ke kode web app atau API. App Service menekan beban operasionalnya, dan Functions cocok untuk pekerjaan berbasis event.
+- **Cocok:** organisasi yang sudah memegang lisensi Windows Server atau SQL Server yang memenuhi syarat Hybrid Benefit.
+- **Pertimbangkan ulang:** tim tanpa pengalaman Kubernetes yang ingin langsung memakai AKS. Panduan Azure menilai beban operasionalnya tinggi dan menawarkan Container Apps sebagai pilihan yang lebih ringan.
+- **Pertimbangkan ulang:** sistem yang harus tetap jalan saat koneksi internet putus atau datanya wajib ada di lokasi sendiri. Microsoft mengarahkan kasus seperti ini ke Azure Local, bukan region publik.
+
+## Contoh minimal
+
+Kamu bisa mencoba layanan penyimpanan Azure di laptop tanpa akun dan tanpa biaya, memakai **Azurite**, emulator resmi untuk Blob, Queue, dan Table Storage. Kamu butuh Node.js dan Azure CLI.
+
+Di terminal pertama, pasang lalu jalankan Azurite. `--location` menentukan folder tempat Azurite menyimpan datanya:
+
+```sh
+npm install -g azurite
+azurite --location azurite-data
+```
+
+```text
+Azurite Blob service is starting at http://127.0.0.1:10000
+Azurite Blob service is successfully listening at http://127.0.0.1:10000
+Azurite Queue service is starting at http://127.0.0.1:10001
+Azurite Queue service is successfully listening at http://127.0.0.1:10001
+Azurite Table service is starting at http://127.0.0.1:10002
+Azurite Table service is successfully listening at http://127.0.0.1:10002
+```
+
+Di terminal kedua, buat container bernama `demo`. Connection string di bawah memakai akun dan kunci bawaan emulator yang memang dipublikasikan Microsoft, bukan rahasia:
+
+```sh
+az storage container create --name demo --connection-string "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"
+```
+
+```json
+{
+  "created": true
+}
+```
+
+Jalankan perintah yang sama sekali lagi. Container `demo` sudah ada, jadi kali ini hasilnya:
+
+```json
+{
+  "created": false
+}
+```
+
+Tekan Ctrl+C di terminal pertama untuk mematikan Azurite.
+
+:::caution
+Kalau nanti mencoba di akun Azure sungguhan, kumpulkan resource latihan dalam satu resource group, supaya semuanya bisa dihapus sekaligus saat selesai.
+:::
+
+## Konsep kunci
+
+- **Resource:** apa pun yang bisa kamu kelola di Azure, misalnya VM, storage account, atau database.
+- **Resource group:** wadah untuk resource yang saling terkait. Satu resource hanya bisa ada di satu resource group.
+- **Subscription:** satuan tagihan dan kuota yang menghubungkan akunmu dengan resource. Tiap subscription terhubung ke satu tenant Entra.
+- **Management group:** wadah di atas subscription untuk mengatur akses dan kebijakan banyak subscription sekaligus.
+- **Azure Resource Manager:** layanan yang menerima semua permintaan untuk membuat, mengubah, dan menghapus resource.
+- **ARM template dan Bicep:** berkas deklaratif untuk mendefinisikan infrastruktur, dalam JSON atau bahasa Bicep.
+- **Region:** satu atau lebih datacenter yang terhubung jaringan berlatensi rendah.
+- **Availability zone:** kelompok datacenter terpisah di dalam satu region, dengan daya, pendingin, dan jaringan sendiri.
+- **Microsoft Entra ID:** layanan identitas Microsoft di cloud, tempat akun pengguna dan login diatur.
+- **Azure RBAC:** aturan siapa boleh melakukan apa terhadap resource mana.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [konsep cloud](/cloud/cloud-concepts/), karena panduan Azure mengelompokkan layanan komputasinya ke dalam IaaS, PaaS, dan FaaS.
+
+Sesudah itu, coba membuat dan menghapus satu resource group, lalu satu layanan PaaS seperti App Service. Kalau ingin sertifikat awal, Microsoft menyediakan ujian AZ-900 (Azure Fundamentals) selama 45 menit, yang juga tersedia dalam bahasa Indonesia.
+
+## Alternatif
+
+- **[AWS](/cloud/aws/):** wadah dasarnya AWS account. Menurut panduan Microsoft, padanan terdekatnya di Azure adalah subscription, walau layanan kedua platform tidak selalu sepadan satu per satu.
+- **[Google Cloud](/cloud/google-cloud/):** resource dikelompokkan dalam project. Dari sisi fungsi, panduan Microsoft menilai project lebih mirip resource group, walau urusan tagihan dan kuotanya mirip subscription.
+
+## Sumber resmi
+
+- [Apa itu Azure](https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-azure)
+- [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
+- [Region dan availability zone](https://learn.microsoft.com/en-us/azure/reliability/regions-overview)
+- [Daftar region](https://learn.microsoft.com/en-us/azure/reliability/regions-list)
+- [Memilih layanan komputasi](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree)
+- [Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra)
+- [Azure untuk developer .NET](https://learn.microsoft.com/en-us/dotnet/azure/intro)
+- [Azure Arc](https://learn.microsoft.com/en-us/azure/azure-arc/overview)
+- [Azure untuk profesional AWS](https://learn.microsoft.com/en-us/azure/architecture/aws-professional/)
+- [Azure untuk profesional Google Cloud](https://learn.microsoft.com/en-us/azure/architecture/gcp-professional/)
+- [Status VM dan tagihannya](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing)
+- [Membuat budget](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
+- [Spending limit](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit)
+- [Virtual Machines](https://learn.microsoft.com/en-us/azure/virtual-machines/overview)
+- [Akun gratis Azure](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account)
+- [Azure Hybrid Benefit](https://azure.microsoft.com/en-us/pricing/offers/hybrid-benefit)
+- [Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/overview)
+- [Azurite](https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azurite)
+- [Memasang Azurite](https://learn.microsoft.com/en-us/azure/storage/common/storage-install-azurite)
+- [Menghubungkan alat ke Azurite](https://learn.microsoft.com/en-us/azure/storage/common/storage-connect-azurite)
+- [Sertifikasi Azure Fundamentals](https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/)
+- [Region Indonesia Central](https://news.microsoft.com/id-id/2025/04/15/general-availability-of-indonesia-central-cloud-region/)
+- [Microsoft: laporan keuangan FY2026 Q4](https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast)
+- [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
