@@ -1,0 +1,217 @@
+---
+title: SQL Server
+description: Pengenalan Microsoft SQL Server, database relasional komersial yang dipakai lewat T-SQL, beserta edisi gratisnya dan cara mencobanya lewat Docker.
+tech: sql-server
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server
+  - https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2025
+  - https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025
+  - https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025
+  - https://support.microsoft.com/servicing/sql/sql-server-2025/kb5005684-build-versions
+  - https://www.microsoft.com/en-us/sql-server/sql-server-downloads
+  - https://www.microsoft.com/licensing/product-licensing/sql-server
+  - https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1989
+  - https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-release-notes
+  - https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-editions-and-components-2025
+  - https://learn.microsoft.com/en-us/sql/linux/install-upgrade/quickstart-install-docker?view=sql-server-ver17
+  - https://learn.microsoft.com/en-us/sql/connect/sql-connection-libraries
+  - https://learn.microsoft.com/en-us/sql/relational-databases/indexes/columnstore-indexes-overview
+  - https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
+  - https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property
+  - https://learn.microsoft.com/en-us/sql/t-sql/data-types/nchar-and-nvarchar-transact-sql
+  - https://learn.microsoft.com/en-us/sql/t-sql/language-reference
+  - https://learn.microsoft.com/en-us/sql/t-sql/tutorial-writing-transact-sql-statements
+  - https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/database-engine-instances-sql-server
+  - https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb
+  - https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/ownership-and-user-schema-separation
+  - https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described
+  - https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine
+  - https://learn.microsoft.com/en-us/sql/relational-databases/logs/the-transaction-log-sql-server
+  - https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode
+  - https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility
+  - https://learn.microsoft.com/en-us/ssms/sql-server-management-studio-ssms
+  - https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+  - https://hub.docker.com/r/microsoft/mssql-server
+  - https://www.microsoft.com/en/customers/story/26489-mediterranean-shipping-company-sql-server
+  - https://www.postgresql.org/about/licence/
+  - https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+codeTested: true
+tags: [relasional, sql, microsoft]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+SQL Server adalah database relasional buatan Microsoft. Aplikasi dan alat yang tersambung ke SQL Server mengirim perintah dalam T-SQL, dialek SQL milik Microsoft. Ia bisa dipasang di Windows atau Linux, atau dijalankan sebagai container Linux. Mesin database yang sama juga dipakai layanan cloud Azure SQL Database.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Inti SQL Server adalah Database Engine, layanan untuk menyimpan, memproses, dan mengamankan data, termasuk pemrosesan transaksi. Di sekitarnya ada komponen lain, misalnya Integration Services (SSIS) untuk memindahkan dan mengolah data, dan Analysis Services (SSAS) untuk analitik.
+
+Untuk aplikasi .NET, Microsoft menyediakan provider Microsoft.Data.SqlClient dan provider SQL Server untuk Entity Framework Core. Bahasa lain juga punya driver, misalnya JDBC untuk Java, mssql-python, dan go-mssqldb.
+
+Salah satu pemakainya, menurut cerita pelanggan Microsoft, adalah perusahaan pelayaran MSC. Mereka memakai SQL Server 2025 untuk analitik yang mendekati real time.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 27,1% responden di bagian database, peringkat 5.
+- **Stack Overflow Developer Survey 2025:** 30,1%. Jumlah responden 2026 jauh lebih sedikit, jadi selisihnya jangan dibaca terlalu jauh.
+- **Masih aktif dikembangkan?** Ya. SQL Server 2025 terbit pada 18 November 2025, dan pembaruannya keluar berkala. Build terbarunya 17.0.5075.4, tertanggal 8 Desember 2026.
+
+SQL Server 1.0 diumumkan pada 3 Mei 1989, hasil pengembangan bersama Ashton-Tate, Microsoft, dan Sybase. Lisensinya komersial, tetapi ada edisi gratis.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Edisi Express gratis dan boleh dipakai untuk aplikasi desktop, web, dan server kecil. Di versi 2025, batas databasenya naik menjadi 50 GB.
+- Edisi Developer gratis dan memuat semua fitur edisi berbayarnya, untuk pengembangan dan pengujian.
+- Satu produk sudah mencakup komponen untuk integrasi data dan analitik, bukan hanya mesin transaksinya.
+- Columnstore index menyimpan data per kolom, untuk gudang data dan analitik.
+- Versi 2025 menambah fungsi regular expression dan tipe data vector.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Edisi untuk produksi selain Express berbayar.
+- Express dibatasi: paling banyak 4 core, buffer pool 1.410 MB, database 50 GB, dan tanpa SQL Server Agent.
+- Rosetta 2 dan lingkungan emulasi sejenisnya tidak didukung untuk image container-nya. Dukungan resminya terbatas pada host Linux berprosesor x86-64 buatan Intel atau AMD.
+- Versi Linux tidak selengkap Windows. Analysis Services, misalnya, tidak tersedia di Linux.
+- Edisi Developer tidak boleh dipakai untuk produksi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+SQL Server cocok untuk:
+
+- Aplikasi .NET, karena ada provider resmi dan provider EF Core.
+- Pengembangan lokal di Windows. LocalDB, versi ringan dari Express, bisa dipasang lewat Visual Studio Installer.
+- Gudang data dan analitik dengan columnstore index.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu tidak mau mengurus patch dan backup sendiri. Microsoft menawarkan Azure SQL Database dan Azure SQL Managed Instance yang terkelola.
+- Kamu butuh database gratis untuk produksi, dan datanya akan melewati 50 GB.
+
+## Contoh minimal
+
+Jalankan SQL Server 2025 lewat [Docker](/devops/docker/). Kamu butuh setidaknya 2 GB RAM untuk container-nya. Buat password yang kuat untuk akun `sa`. Dari empat jenis karakter (huruf besar, huruf kecil, angka, simbol), pakai minimal tiga, dengan panjang paling sedikit delapan karakter.
+
+```sh
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Rahasia#2026" -d --name sql1 mcr.microsoft.com/mssql/server:2025-latest
+```
+
+Tunggu beberapa saat sampai server siap, lalu buka `sqlcmd` di dalam container:
+
+```sh
+docker exec -it sql1 /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Rahasia#2026" -No -W
+```
+
+Dokumentasinya menyarankan `-No` kalau koneksi gagal karena urusan enkripsi. `-W` membuang spasi di ujung kolom supaya keluarannya rapi. Di `sqlcmd`, perintah baru dijalankan setelah kamu mengetik `GO` di baris tersendiri:
+
+```sql
+CREATE TABLE dbo.Produk (Id INT IDENTITY PRIMARY KEY, Nama NVARCHAR(50), Harga INT);
+INSERT dbo.Produk (Nama, Harga) VALUES (N'Kopi', 25000), (N'Teh', 15000), (N'Susu', 18000);
+SELECT TOP (2) Nama, Harga FROM dbo.Produk ORDER BY Harga ASC;
+GO
+```
+
+```text
+(3 rows affected)
+Nama Harga
+---- -----
+Teh 15000
+Susu 18000
+
+(2 rows affected)
+```
+
+`TOP (2)` membatasi hasil menjadi dua baris. Tanpa `ORDER BY`, baris mana yang terambil tidak bisa ditebak. Karena kolomnya diberi `IDENTITY`, nilai `Id` dibuat otomatis untuk tiap baris baru, mulai dari 1 dan naik 1. Awalan `N` pada teks seperti `N'Kopi'` menandainya sebagai string Unicode.
+
+Kalau sudah selesai, keluar dari `sqlcmd` dengan `QUIT` dan hapus container-nya dengan `docker rm -f sql1`. Datanya ikut terhapus.
+
+:::note
+Dengan `ACCEPT_EULA=Y`, kamu menyetujui lisensinya. Image ini memakai edisi Developer secara bawaan, yang hanya boleh dipakai untuk pengembangan dan pengujian.
+:::
+
+## Konsep kunci
+
+- **Instance:** satu salinan Database Engine yang berjalan sebagai layanan. Satu komputer bisa menjalankan beberapa instance, tetapi SQL Server di Linux hanya mendukung satu instance bawaan per host.
+- **T-SQL:** dialek SQL milik Microsoft. Semua alat dan aplikasi berbicara dengan SQL Server lewat T-SQL.
+- **Schema:** wadah bernama untuk objek database. Schema bawaannya `dbo`.
+- **Clustered index:** menentukan urutan penyimpanan baris, dan hanya ada satu per tabel. Primary key membuatnya otomatis kalau tabel belum punya.
+- **Stored procedure:** kumpulan perintah T-SQL yang disimpan di server dan bisa menerima parameter.
+- **Transaction log:** catatan semua transaksi dan perubahan, dipakai untuk memulihkan database ke kondisi yang konsisten.
+- **Windows Authentication dan mixed mode:** login memakai akun Windows, atau ditambah login milik SQL Server sendiri seperti `sa`.
+- **`sqlcmd`:** alat baris perintah untuk menjalankan T-SQL.
+- **SSMS:** SQL Server Management Studio, aplikasi grafis untuk mengelola database dan menulis kueri.
+
+:::caution
+Aktifkan akun `sa` hanya kalau aplikasimu memang memerlukannya, dan jangan pernah memberinya password kosong atau lemah. Nama akun ini diketahui umum, jadi penyerang kerap mengincarnya.
+:::
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [dasar database](/database/database-fundamentals/) dan [SQL](/languages/sql/). Contoh di atas juga butuh Docker.
+
+Sesudah itu, ikuti tutorial T-SQL resmi: membuat dan mengkueri objek database, mengatur izin lewat login, user, view, dan stored procedure, lalu menghapus objek. Kalau kamu menulis aplikasi .NET, lanjut ke [Entity Framework Core](/database/ef-core/).
+
+## Alternatif
+
+- **PostgreSQL:** database open source dan gratis dengan lisensi permisif, mirip BSD atau MIT.
+- **MySQL:** dikembangkan Oracle, open source dengan lisensi GPL, dan juga tersedia dengan lisensi komersial.
+
+## Sumber resmi
+
+- [Apa itu SQL Server](https://learn.microsoft.com/en-us/sql/sql-server/what-is-sql-server)
+- [Edisi dan komponen SQL Server 2025](https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2025)
+- [Yang baru di SQL Server 2025](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025)
+- [Masa dukungan SQL Server 2025](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025)
+- [Daftar build SQL Server 2025](https://support.microsoft.com/servicing/sql/sql-server-2025/kb5005684-build-versions)
+- [Unduhan SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+- [Lisensi SQL Server](https://www.microsoft.com/licensing/product-licensing/sql-server)
+- [Sejarah Microsoft 1989](https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1989)
+- [Catatan rilis SQL Server di Linux](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-release-notes)
+- [Edisi dan komponen di Linux](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-editions-and-components-2025)
+- [Quickstart: SQL Server di Docker](https://learn.microsoft.com/en-us/sql/linux/install-upgrade/quickstart-install-docker?view=sql-server-ver17)
+- [Pustaka koneksi](https://learn.microsoft.com/en-us/sql/connect/sql-connection-libraries)
+- [Columnstore index](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/columnstore-indexes-overview)
+- [`TOP`](https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql)
+- [Properti `IDENTITY`](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property)
+- [`nchar` dan `nvarchar`](https://learn.microsoft.com/en-us/sql/t-sql/data-types/nchar-and-nvarchar-transact-sql)
+- [Referensi T-SQL](https://learn.microsoft.com/en-us/sql/t-sql/language-reference)
+- [Tutorial menulis perintah T-SQL](https://learn.microsoft.com/en-us/sql/t-sql/tutorial-writing-transact-sql-statements)
+- [Instance Database Engine](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/database-engine-instances-sql-server)
+- [LocalDB](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb)
+- [Schema](https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/ownership-and-user-schema-separation)
+- [Clustered dan nonclustered index](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described)
+- [Stored procedure](https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine)
+- [Transaction log](https://learn.microsoft.com/en-us/sql/relational-databases/logs/the-transaction-log-sql-server)
+- [Memilih mode autentikasi](https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode)
+- [`sqlcmd`](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility)
+- [SSMS](https://learn.microsoft.com/en-us/ssms/sql-server-management-studio-ssms)
+- [Azure SQL: IaaS atau PaaS](https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview)
+- [Image Docker SQL Server](https://hub.docker.com/r/microsoft/mssql-server)
+- [Cerita pelanggan: MSC](https://www.microsoft.com/en/customers/story/26489-mediterranean-shipping-company-sql-server)
+- [Lisensi PostgreSQL](https://www.postgresql.org/about/licence/)
+- [Apa itu MySQL](https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)
