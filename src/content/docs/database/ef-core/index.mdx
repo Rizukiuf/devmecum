@@ -1,0 +1,246 @@
+---
+title: Entity Framework Core
+description: Pengenalan Entity Framework Core, ORM untuk .NET yang memetakan class C# ke tabel database dan mengelola perubahan skema lewat migration.
+tech: ef-core
+chapter: 1
+level: umum
+status: terbit
+techVersion: "11.0"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://learn.microsoft.com/en-us/ef/core/
+  - https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app
+  - https://learn.microsoft.com/en-us/ef/core/what-is-new/
+  - https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew
+  - https://learn.microsoft.com/en-us/ef/core/providers/
+  - https://learn.microsoft.com/en-us/ef/core/providers/sqlite/limitations
+  - https://learn.microsoft.com/en-us/ef/core/miscellaneous/platforms
+  - https://learn.microsoft.com/en-us/ef/efcore-and-ef6/
+  - https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/
+  - https://learn.microsoft.com/en-us/ef/core/modeling/
+  - https://learn.microsoft.com/en-us/ef/core/change-tracking/
+  - https://learn.microsoft.com/en-us/ef/core/querying/related-data/
+  - https://learn.microsoft.com/en-us/ef/core/querying/sql-queries
+  - https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/
+  - https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying
+  - https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/
+  - https://learn.microsoft.com/en-us/ef/core/cli/dotnet
+  - https://learn.microsoft.com/en-us/ef/core/performance/
+  - https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying
+  - https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics
+  - https://learn.microsoft.com/en-us/ef/core/testing/
+  - https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity
+  - https://raw.githubusercontent.com/dotnet/eShop/main/src/Catalog.API/Catalog.API.csproj
+  - https://www.nuget.org/packages/Microsoft.EntityFrameworkCore
+  - https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/1.0.0
+  - https://azuresearch-usnc.nuget.org/query?q=packageid:Microsoft.EntityFrameworkCore&take=1
+  - https://azuresearch-usnc.nuget.org/query?q=packageid:Dapper&take=1
+  - https://github.com/dotnet/efcore
+  - https://raw.githubusercontent.com/dotnet/efcore/main/LICENSE.txt
+  - https://github.com/DapperLib/Dapper
+  - https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-overview
+  - https://hub.docker.com/r/microsoft/dotnet-sdk
+  - https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.entityframeworkqueryableextensions.toquerystring?view=efcore-11.0
+codeTested: true
+tags: [orm, dotnet, csharp, sql]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Entity Framework Core, biasa disingkat EF Core, adalah <Term id="orm">ORM</Term> untuk .NET. Kamu menulis class C# biasa, lalu EF Core yang mengurus tabelnya. Mengambil data cukup dengan kueri LINQ, dan perubahan pada objek disimpan dengan `SaveChanges`. Sebagian besar kode akses data tidak perlu kamu tulis sendiri.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+EF Core dipakai developer .NET untuk:
+
+- Membaca, menambah, mengubah, dan menghapus data lewat objek.
+- Menulis kueri dengan LINQ.
+- Migration: kalau model berubah, skema database ikut diperbarui bertahap, dan data yang sudah ada tetap aman.
+- Membuat class model dari database yang sudah ada (reverse engineering).
+
+ASP.NET Core Identity, misalnya, menyimpan data pengguna lewat `DbContext` EF Core. Di repositori dotnet/eShop, layanan katalognya memakai paket EF Core untuk PostgreSQL.
+
+## Popularitas dan status
+
+- **Unduhan NuGet:** paket `Microsoft.EntityFrameworkCore` sudah diunduh 2.935.709.514 kali (28 Desember 2026). Dapper, pembandingnya, 885.313.816 kali. Ini unduhan kumulatif, bukan jumlah pengguna.
+- **GitHub:** sekitar 14,8 ribu bintang di dotnet/efcore (28 Desember 2026).
+- **Masih aktif dikembangkan?** Ya. Versi 11.0.1 terbit pada 8 Desember 2026, dan EF Core 11.0 didukung sampai 14 November 2028. Masa dukungannya mengikuti .NET.
+
+Versi pertamanya, EF Core 1.0.0, terbit pada 27 Juni 2016. Kode sumbernya kini berlisensi MIT.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu API untuk banyak database lewat provider: SQL Server, SQLite, PostgreSQL, MySQL, Oracle, Cosmos DB, MongoDB, dan lainnya.
+- Model bisa ditulis di kode lalu dijadikan skema, atau dibuat dari database yang sudah ada.
+- Kalau kamu mengubah satu properti saja, `UPDATE` yang dikirim hanya menyentuh kolom itu, karena perubahan dilacak per properti.
+- Kalau LINQ tidak cukup, kamu bisa turun ke SQL mentah. `FromSql` dan `ExecuteSql` mengirim nilai yang disisipkan sebagai parameter.
+- Berjalan di Windows, Linux, dan macOS.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Sedikit lebih lambat daripada memakai API database tingkat rendah langsung.
+- SQL yang dijalankan tersembunyi di balik LINQ, jadi di aplikasi yang peka performa kamu perlu memeriksanya.
+- Lazy loading mudah memicu masalah N+1: satu kueri tambahan untuk setiap baris induk.
+- `DbContext` tidak thread-safe. Jangan menjalankan operasi paralel pada satu instance.
+- Provider database umumnya tidak bisa dipakai lintas versi mayor, dan provider pihak ketiga bisa terlambat menyusul versi baru.
+- EF Core 11 butuh .NET 11 dan tidak jalan di .NET Framework.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+EF Core cocok untuk:
+
+- Aplikasi .NET baru yang butuh ORM. Panduan resmi menyarankan EF Core daripada EF6, kecuali aplikasimu butuh sesuatu yang hanya ada di .NET Framework.
+- Aplikasi web ASP.NET Core, karena satu request biasanya pas dengan satu `DbContext`.
+
+Pertimbangkan yang lain kalau:
+
+- Proyekmu masih .NET Framework. Versi EF Core terakhir yang mendukungnya, 3.1, sudah tidak didukung lagi.
+- Kode EF6 yang ada sudah stabil dan tidak akan berkembang. Biarkan di EF6, karena EF Core bukan pengganti yang tinggal pasang.
+- Untuk kueri tertentu, EF Core tidak menghasilkan SQL yang kamu butuhkan. Tulis SQL sendiri untuk kueri itu saja.
+
+## Contoh minimal
+
+Kamu butuh .NET SDK 11. Contoh ini memakai SQLite, jadi tidak perlu server database. Buat proyek konsol, pasang paketnya, lalu pasang alat baris perintah `dotnet-ef`:
+
+```sh
+dotnet new console -o Toko
+cd Toko
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet tool install --global dotnet-ef
+```
+
+Ganti isi `Program.cs`:
+
+```csharp title="Program.cs"
+using Microsoft.EntityFrameworkCore;
+
+using var db = new TokoContext();
+
+db.Add(new Produk { Nama = "Kopi", Harga = 25000 });
+db.Add(new Produk { Nama = "Teh", Harga = 15000 });
+await db.SaveChangesAsync();
+
+var kueri = db.Produk.Where(p => p.Harga < 20000);
+Console.WriteLine(kueri.ToQueryString());
+
+foreach (var p in await kueri.ToListAsync())
+    Console.WriteLine($"{p.Id}: {p.Nama}, Rp{p.Harga}");
+
+public class Produk
+{
+    public int Id { get; set; }
+    public string Nama { get; set; } = "";
+    public int Harga { get; set; }
+}
+
+public class TokoContext : DbContext
+{
+    public DbSet<Produk> Produk => Set<Produk>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        => options.UseSqlite("Data Source=toko.db");
+}
+```
+
+Buat migration pertama, terapkan ke database, lalu jalankan programnya:
+
+```sh
+dotnet ef migrations add Awal
+dotnet ef database update
+dotnet run
+```
+
+Keluaran `dotnet run` yang pertama:
+
+```text
+SELECT "p"."Id", "p"."Harga", "p"."Nama"
+FROM "Produk" AS "p"
+WHERE "p"."Harga" < 20000
+2: Teh, Rp15000
+```
+
+`migrations add` menulis berkas migration di folder `Migrations`. `database update` membuat `toko.db` beserta tabel `Produk`. Tiga baris pertama keluaran berasal dari `ToQueryString()`, yang mengembalikan SQL hasil terjemahan kueri LINQ tadi.
+
+Kalau .NET SDK belum terpasang, langkah di atas juga bisa dijalankan di container image resmi `mcr.microsoft.com/dotnet/sdk:11.0`.
+
+<VersionNote version="11.0">
+Di EF Core 11, `dotnet ef database update <Nama> --add` bisa membuat dan menerapkan migration dalam satu langkah.
+</VersionNote>
+
+## Konsep kunci
+
+- **Model:** kumpulan class entity ditambah class context, yang menggambarkan pemetaan ke database.
+- **Entity:** class yang instance-nya mewakili data. Di database relasional, satu entity setara dengan satu baris.
+- **`DbContext`:** satu sesi kerja dengan database, dipakai untuk kueri dan menyimpan perubahan. Dibuat untuk satu rangkaian kerja pendek, lalu dibuang.
+- **`DbSet<T>`:** properti di context untuk tiap kumpulan entity, biasanya setara dengan satu tabel.
+- **Provider:** paket yang menghubungkan EF Core ke database tertentu, misalnya `Microsoft.EntityFrameworkCore.Sqlite`.
+- **Change tracking:** context mencatat perubahan pada entity, lalu `SaveChanges` menerjemahkannya menjadi perintah ke database.
+- **Migration:** berkas berisi perubahan skema. Migration yang sudah diterapkan dicatat di tabel riwayat di database.
+- **Eager, explicit, dan lazy loading:** data terkait diambil bersama kueri awal, diminta belakangan secara eksplisit, atau dimuat otomatis saat diakses.
+- **No-tracking query:** hasil kueri tidak dilacak, cocok untuk data yang hanya dibaca.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [C#](/languages/csharp/), [.NET](/web-backend/dotnet/), dan [SQL](/languages/sql/). Contoh di atas memakai [SQLite](/database/sqlite/).
+
+Sesudah itu, pelajari pemodelan, cara memuat data terkait, dan cara menerapkan migration di produksi. Dokumentasinya lebih menyarankan migration bundle atau skrip SQL yang ditinjau dulu daripada migration otomatis saat aplikasi start. Untuk pengujian, dokumentasinya tidak menyarankan provider in-memory karena perilakunya berbeda dari database asli.
+
+## Alternatif
+
+- **ADO.NET:** mengakses data lewat koneksi, perintah, dan hasil secara langsung. Entity Framework adalah lapisan di atasnya.
+- **Dapper:** pemeta objek sederhana berupa extension method di `DbConnection`. SQL-nya kamu tulis sendiri, dan banyak fitur ORM penuh sengaja tidak ada.
+- **EF6:** pendahulu EF Core untuk .NET Framework. Tidak lagi dikembangkan aktif, walau tetap didukung.
+
+## Sumber resmi
+
+- [Dokumentasi EF Core](https://learn.microsoft.com/en-us/ef/core/)
+- [Aplikasi pertama dengan EF Core](https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app)
+- [Rilis dan masa dukungan](https://learn.microsoft.com/en-us/ef/core/what-is-new/)
+- [Yang baru di EF Core 11](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew)
+- [Provider database](https://learn.microsoft.com/en-us/ef/core/providers/)
+- [Keterbatasan provider SQLite](https://learn.microsoft.com/en-us/ef/core/providers/sqlite/limitations)
+- [Platform yang didukung](https://learn.microsoft.com/en-us/ef/core/miscellaneous/platforms)
+- [EF Core dan EF6](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/)
+- [Konfigurasi DbContext](https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/)
+- [Pemodelan](https://learn.microsoft.com/en-us/ef/core/modeling/)
+- [Change tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/)
+- [Memuat data terkait](https://learn.microsoft.com/en-us/ef/core/querying/related-data/)
+- [Kueri SQL](https://learn.microsoft.com/en-us/ef/core/querying/sql-queries)
+- [Migration](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
+- [Menerapkan migration](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying)
+- [Reverse engineering](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/)
+- [Alat dotnet-ef](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)
+- [Performa](https://learn.microsoft.com/en-us/ef/core/performance/)
+- [Kueri yang efisien](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying)
+- [Topik performa lanjutan](https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics)
+- [Pengujian](https://learn.microsoft.com/en-us/ef/core/testing/)
+- [ASP.NET Core Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity)
+- [eShop: Catalog.API.csproj](https://raw.githubusercontent.com/dotnet/eShop/main/src/Catalog.API/Catalog.API.csproj)
+- [NuGet: Microsoft.EntityFrameworkCore](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore)
+- [NuGet: versi 1.0.0](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/1.0.0)
+- [Statistik NuGet: EF Core](https://azuresearch-usnc.nuget.org/query?q=packageid:Microsoft.EntityFrameworkCore&take=1)
+- [Statistik NuGet: Dapper](https://azuresearch-usnc.nuget.org/query?q=packageid:Dapper&take=1)
+- [Repositori dotnet/efcore](https://github.com/dotnet/efcore)
+- [Lisensi](https://raw.githubusercontent.com/dotnet/efcore/main/LICENSE.txt)
+- [Dapper](https://github.com/DapperLib/Dapper)
+- [Ikhtisar ADO.NET](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/ado-net-overview)
+- [Image .NET SDK](https://hub.docker.com/r/microsoft/dotnet-sdk)
+- [`ToQueryString`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.entityframeworkqueryableextensions.toquerystring?view=efcore-11.0)

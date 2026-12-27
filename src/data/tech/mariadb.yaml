@@ -18,4 +18,4 @@ metrics:
 useCases:
   - pengganti MySQL yang sumber terbuka
   - database aplikasi web
-  - situs WordPress dan aplikasi PHP
+  - situs WordPress

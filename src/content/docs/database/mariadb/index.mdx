@@ -1,0 +1,227 @@
+---
+title: MariaDB
+description: Pengenalan MariaDB, database relasional sumber terbuka yang bisa menjalankan sebagian besar aplikasi yang dibuat untuk MySQL.
+tech: mariadb
+chapter: 1
+level: umum
+status: terbit
+techVersion: "13.1"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://mariadb.org/about/
+  - https://mariadb.org/en/
+  - https://mariadb.org/mariadb/all-releases/
+  - https://mariadb.org/mariadb-server-13-1-is-now-stable-and-13-2-reaches-release-candidate/
+  - https://raw.githubusercontent.com/MariaDB/server/main/README.md
+  - https://mariadb.com/docs/general-resources/community/community/faq/general-questions/why-is-the-software-called-mariadb
+  - https://mariadb.com/docs/release-notes/community-server/13.1/13.1.2
+  - https://mariadb.com/docs/release-notes/community-server/12.3/mariadb-12.3-changes-and-improvements
+  - https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility
+  - https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/incompatibilities-and-feature-differences-between-mariadb-12-3-and-mysql-8-4-lts.md
+  - https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/migrating-to-mariadb/moving-from-mysql/mysql-to-mariadb-compatibility-matrix
+  - https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/inserting-loading-data/insertreturning
+  - https://mariadb.com/docs/server/reference/data-types/string-data-types/json
+  - https://mariadb.com/docs/server/reference/sql-structure/vectors/vector-overview
+  - https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
+  - https://mariadb.com/docs/server/server-usage/storage-engines/innodb
+  - https://mariadb.com/docs/server/server-usage/storage-engines/choosing-the-right-storage-engine
+  - https://mariadb.com/docs/server/server-usage/storage-engines/sequence-storage-engine
+  - https://mariadb.com/docs/galera-cluster/readme/mariadb-galera-cluster-guide
+  - https://mariadb.com/docs/galera-cluster/reference/mariadb-galera-cluster-known-limitations
+  - https://mariadb.com/docs/server/mariadb-quickstart-guides/installing-mariadb-server-guide
+  - https://mariadb.com/docs/server/clients-and-utilities/mariadb-client/mariadb-command-line-client
+  - https://mariadb.com/docs/server/server-usage/backup-and-restore/backup-and-restore-overview
+  - https://mariadb.com/docs/server/ha-and-performance/standard-replication/replication-overview
+  - https://hub.docker.com/_/mariadb
+  - https://wikitech.wikimedia.org/wiki/MariaDB
+  - https://wordpress.org/about/requirements/
+  - https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_MariaDB.html
+  - https://learn.microsoft.com/en-us/lifecycle/products/azure-database-for-mariadb
+  - https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html
+  - https://www.postgresql.org/about/
+  - https://www.postgresql.org/about/licence/
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+codeTested: true
+tags: [relasional, sql, mysql]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+MariaDB adalah database relasional yang dipakai lewat SQL. Proyek ini lahir pada 2009, ketika Michael "Monty" Widenius mem-fork [MySQL](/database/mysql/) setelah MySQL dibeli Oracle. Sebagian besar aplikasi yang dibuat untuk MySQL juga bisa memakai MariaDB.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Beberapa contoh pemakaiannya:
+
+- **Wikimedia** menjalankan situs-situs wikinya di MariaDB.
+- **WordPress** merekomendasikan MariaDB 10.11 ke atas, atau MySQL 8.4 ke atas.
+- **Amazon RDS** menyediakan MariaDB sebagai database terkelola.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 20,3% responden di bagian database, peringkat 6.
+- **Stack Overflow Developer Survey 2025:** 22,5%, peringkat 7. Jumlah responden kedua survei sangat berbeda, jadi selisih persentasenya jangan dibaca terlalu jauh.
+- **Masih aktif dikembangkan?** Ya. Versi 13.1.2 terbit pada November 2026. Seri LTS terbarunya 12.3, yang dipelihara sampai Juni 2029.
+
+Nama MariaDB diambil dari putri bungsu Monty, Maria, sedangkan MySQL dari putri pertamanya, My. Basis kodenya dijaga MariaDB Foundation, organisasi nirlaba. Lisensinya GPL versi 2.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Protokol client-nya sama dengan MySQL, jadi connector MySQL umumnya jalan tanpa diubah.
+- Punya fitur yang tidak ada di MySQL 8.4, antara lain temporal table, sequence, tipe `UUID`, `INET4`, dan `INET6`.
+- Dengan `INSERT ... RETURNING`, aplikasimu tidak perlu bolak-balik lagi ke server untuk tahu nilai auto-increment atau default dari baris yang baru masuk.
+- Pencarian vektor bawaan, stabil sejak 11.8.
+- Banyak storage engine yang bisa dipilih per tabel, termasuk ColumnStore untuk analitik.
+- Galera Cluster memungkinkan baca dan tulis di node mana saja.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Makin baru versinya, makin banyak bedanya dengan MySQL. MariaDB 12.3 tidak punya beberapa fitur MySQL 8.4, misalnya lateral derived table dan `SET PERSIST`.
+- Tipe `JSON` hanyalah `LONGTEXT` dengan pemeriksaan validitas, bukan format biner seperti di MySQL.
+- Format GTID-nya berbeda dari MySQL, jadi keduanya tidak bisa dicampur dalam replikasi berbasis GTID.
+- Di Galera, tabel perlu memakai InnoDB, karena dukungan MyISAM dan Aria masih eksperimental. Galera juga hanya ada di Linux.
+- Rilis rolling berumur pendek. Dukungan komunitas untuk seri 13.1, misalnya, berakhir pada kuartal pertama 2027.
+- Azure sudah tidak menyediakan layanan terkelolanya sejak September 2025.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+MariaDB cocok untuk:
+
+- WordPress dan aplikasi lain yang menerima MariaDB maupun MySQL.
+- Pindah dari MySQL, selama aplikasimu tidak bergantung pada fitur yang hanya ada di MySQL.
+- Kamu perlu melihat isi tabel pada waktu tertentu di masa lalu, dengan system-versioned table.
+
+Pertimbangkan yang lain kalau:
+
+- Aplikasimu bergantung pada JSON biner MySQL.
+- Kamu perlu replikasi GTID yang mencampur server MySQL dan MariaDB.
+- Kamu butuh dukungan panjang. Pilih seri LTS, jangan rolling.
+
+## Contoh minimal
+
+Jalankan MariaDB lewat [Docker](/devops/docker/), lalu buka client `mariadb` di dalamnya:
+
+```sh
+docker run -d --name mariadb-coba -e MARIADB_ROOT_PASSWORD=rahasia mariadb:13.1
+docker exec -it mariadb-coba mariadb -u root -p
+```
+
+Masukkan password `rahasia`. Tunggu beberapa detik dulu kalau server-nya baru dinyalakan. Lalu buat database dan tabel, dan masukkan dua baris:
+
+```sql
+CREATE DATABASE toko;
+USE toko;
+CREATE TABLE produk (id INT AUTO_INCREMENT PRIMARY KEY, nama VARCHAR(50), harga INT);
+INSERT INTO produk (nama, harga) VALUES ('Kopi', 25000), ('Teh', 15000) RETURNING id, nama;
+```
+
+```text
++----+------+
+| id | nama |
++----+------+
+|  1 | Kopi |
+|  2 | Teh  |
++----+------+
+```
+
+Berkat `RETURNING`, `INSERT` langsung mengembalikan `id` yang dibuat database.
+
+MariaDB juga punya storage engine Sequence, yang membuat deret angka tanpa perlu tabel:
+
+```sql
+SELECT * FROM seq_1_to_3;
+```
+
+```text
++-----+
+| seq |
++-----+
+|   1 |
+|   2 |
+|   3 |
++-----+
+```
+
+Kalau sudah selesai, keluar dengan `exit` dan hapus container-nya dengan `docker rm -f mariadb-coba`.
+
+<VersionNote version="13.1">
+Operator JSON `->` dan `->>` baru ada di 13.1. Seri LTS 12.3 belum punya.
+</VersionNote>
+
+## Konsep kunci
+
+- **Storage engine:** komponen yang menyimpan data tabel. Bisa dipilih per tabel, dan bawaannya InnoDB.
+- **InnoDB:** storage engine transaksional dengan ACID, row-level locking, dan pemulihan setelah crash.
+- **`mariadb`:** client baris perintah. Nama lama `mysql` masih tersedia.
+- **Port 3306:** port bawaan server.
+- **Binary log:** catatan semua perubahan data, yang dibaca server replica.
+- **Replikasi standar:** isi server primary disalin secara asinkron ke satu atau beberapa replica.
+- **LTS dan rolling:** LTS dipelihara bertahun-tahun, rolling terbit tiap kuartal dengan fitur terbaru.
+- **`mariadb-dump` dan `mariadb-backup`:** backup logis berupa SQL, dan backup fisik saat server tetap hidup.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [dasar database](/database/database-fundamentals/) dan [SQL](/languages/sql/). Contoh di atas juga butuh Docker.
+
+MariaDB juga bisa dipasang langsung: lewat installer `.msi` di Windows, atau `apt` dan `dnf` di Linux. Sesudah itu, pelajari backup dan restore, lalu replikasi.
+
+## Alternatif
+
+- **MySQL:** dikembangkan Oracle, tersedia dengan lisensi GPL dan lisensi komersial. Bedanya dengan MariaDB antara lain di JSON, GTID, dan plugin autentikasi bawaan.
+- **PostgreSQL:** database object-relational dengan JSONB, banyak jenis index, dan ekstensi seperti PostGIS. Lisensinya permisif, mirip BSD atau MIT.
+
+## Sumber resmi
+
+- [Tentang MariaDB Foundation](https://mariadb.org/about/)
+- [MariaDB.org](https://mariadb.org/en/)
+- [Semua rilis](https://mariadb.org/mariadb/all-releases/)
+- [Pengumuman 13.1 stabil](https://mariadb.org/mariadb-server-13-1-is-now-stable-and-13-2-reaches-release-candidate/)
+- [README MariaDB Server](https://raw.githubusercontent.com/MariaDB/server/main/README.md)
+- [Asal nama MariaDB](https://mariadb.com/docs/general-resources/community/community/faq/general-questions/why-is-the-software-called-mariadb)
+- [Catatan rilis 13.1.2](https://mariadb.com/docs/release-notes/community-server/13.1/13.1.2)
+- [Perubahan di 12.3](https://mariadb.com/docs/release-notes/community-server/12.3/mariadb-12.3-changes-and-improvements)
+- [Kompatibilitas dengan MySQL](https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility)
+- [Perbedaan MariaDB 12.3 dan MySQL 8.4](https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/incompatibilities-and-feature-differences-between-mariadb-12-3-and-mysql-8-4-lts.md)
+- [Matriks kompatibilitas MySQL ke MariaDB](https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/migrating-to-mariadb/moving-from-mysql/mysql-to-mariadb-compatibility-matrix)
+- [`INSERT ... RETURNING`](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/inserting-loading-data/insertreturning)
+- [Tipe JSON](https://mariadb.com/docs/server/reference/data-types/string-data-types/json)
+- [Vektor](https://mariadb.com/docs/server/reference/sql-structure/vectors/vector-overview)
+- [System-versioned table](https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables)
+- [InnoDB](https://mariadb.com/docs/server/server-usage/storage-engines/innodb)
+- [Memilih storage engine](https://mariadb.com/docs/server/server-usage/storage-engines/choosing-the-right-storage-engine)
+- [Storage engine Sequence](https://mariadb.com/docs/server/server-usage/storage-engines/sequence-storage-engine)
+- [Panduan Galera Cluster](https://mariadb.com/docs/galera-cluster/readme/mariadb-galera-cluster-guide)
+- [Keterbatasan Galera](https://mariadb.com/docs/galera-cluster/reference/mariadb-galera-cluster-known-limitations)
+- [Memasang MariaDB Server](https://mariadb.com/docs/server/mariadb-quickstart-guides/installing-mariadb-server-guide)
+- [Client baris perintah](https://mariadb.com/docs/server/clients-and-utilities/mariadb-client/mariadb-command-line-client)
+- [Backup dan restore](https://mariadb.com/docs/server/server-usage/backup-and-restore/backup-and-restore-overview)
+- [Replikasi](https://mariadb.com/docs/server/ha-and-performance/standard-replication/replication-overview)
+- [Image Docker](https://hub.docker.com/_/mariadb)
+- [Wikimedia: MariaDB](https://wikitech.wikimedia.org/wiki/MariaDB)
+- [Kebutuhan WordPress](https://wordpress.org/about/requirements/)
+- [Amazon RDS for MariaDB](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_MariaDB.html)
+- [Azure Database for MariaDB: masa dukungan](https://learn.microsoft.com/en-us/lifecycle/products/azure-database-for-mariadb)
+- [Apa itu MySQL](https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html)
+- [Tentang PostgreSQL](https://www.postgresql.org/about/)
+- [Lisensi PostgreSQL](https://www.postgresql.org/about/licence/)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)

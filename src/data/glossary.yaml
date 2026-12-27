@@ -651,6 +651,14 @@
     en:
       description: SQL's marker for an unknown value. Check for it with IS NULL, not an equals sign.
 
+- id: orm
+  term: ORM
+  description: Object-relational mapper. Pustaka yang memetakan tabel database ke class di kode, sehingga baris bisa dibaca dan ditulis sebagai objek.
+  tech: [sqlalchemy, ef-core, eloquent, prisma, drizzle]
+  translations:
+    en:
+      description: Object-relational mapper. A library that maps database tables to classes in code, so rows can be read and written as objects.
+
 - id: overfitting
   term: Overfitting
   description: Model yang pas dengan data latih, tetapi buruk pada data baru.

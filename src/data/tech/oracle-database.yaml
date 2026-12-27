@@ -11,6 +11,6 @@ tags: [relasional, pl-sql, enterprise, oracle]
 adoption: arus-utama # layanan terkelola di minimal dua dari AWS, Google Cloud, dan Azure: Amazon RDS for Oracle, Oracle Database@Google Cloud, dan Oracle AI Database@Azure; https://docs.cloud.google.com/oracle/database/docs/overview
 trend: stabil # SO 10,6% (2025) -> 9,4% (2026), < 2 poin; https://survey.stackoverflow.co/2025/technology , https://survey.stackoverflow.co/2026/technology/data/databases
 useCases:
-  - sistem inti bank dan perusahaan besar
-  - aplikasi ERP
-  - data transaksi berskala besar
+  - data relasional yang diolah dengan SQL dan PL/SQL
+  - beberapa pluggable database dalam satu container database
+  - belajar Oracle dengan edisi Free

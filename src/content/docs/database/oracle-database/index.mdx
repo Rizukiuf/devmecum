@@ -1,0 +1,170 @@
+---
+title: Oracle Database
+description: Pengenalan Oracle Database, database relasional dari Oracle yang edisi Free-nya bisa dicoba lewat Docker.
+tech: oracle-database
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/rnrdm/index.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/introduction-to-oracle-database.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/tables-and-table-clusters.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Types-of-SQL-Statements.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html
+  - https://docs.oracle.com/en/database/oracle/agent-memory/26.4/guide/run-locally.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/V-VERSION.html
+codeTested: true
+tags: [relasional, sql, oracle]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Oracle Database adalah database relasional dari Oracle. Dokumentasinya saat ini memakai nama Oracle AI Database 26ai. Datanya kamu olah dengan [SQL](/languages/sql/), dan untuk logika yang lebih rumit ada PL/SQL, perluasan prosedural dari SQL milik Oracle. Ada edisi gratis bernama Oracle AI Database Free, yang bisa langsung dicoba lewat container.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Oracle Database dipakai untuk menyimpan data relasional dan mengolahnya lewat SQL. Beberapa hal yang ditawarkannya:
+
+- PL/SQL untuk menulis logika prosedural yang berjalan di dalam database.
+- Arsitektur multitenant: satu container database (CDB) bisa menampung beberapa pluggable database (PDB).
+- Kolom virtual, yang nilainya dihitung dari kolom lain.
+
+## Popularitas dan status
+
+- **Masih aktif dikembangkan?** Ya. Catatan rilis Oracle AI Database 26 diperbarui pada Desember 2026.
+
+Sejarahnya panjang. Oracle V2 keluar pada 1979 dan tercatat sebagai RDBMS berbasis SQL pertama yang dijual secara komersial. Pembuatnya, Relational Software, Inc. (RSI), berawal dari konsultan Software Development Laboratories yang didirikan Larry Ellison, Bob Miner, dan Ed Oates pada 1977. Setelah 1983, perusahaannya berganti nama menjadi Oracle Corporation.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Ada edisi Free yang bisa diunduh dan dijalankan sebagai container.
+- Kolom virtual murni dihitung saat dibaca dan tidak memakan ruang disk.
+- `FETCH FIRST n ROWS ONLY` membatasi jumlah baris hasil kueri, dan bisa digabung dengan offset.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Edisi Free dibatasi: dua core CPU, RAM paling banyak 2 GB, dan data pengguna paling banyak 12 GB. Untuk memakai lebih banyak core, Oracle mengarahkan ke Enterprise Edition.
+- Butuh dua instalasi Free? Siapkan dua lingkungan terpisah, karena lisensinya hanya mengizinkan satu instalasi per host fisik, mesin virtual, atau container.
+- Teks kosong (`''`) dianggap `NULL`, padahal dokumentasinya sendiri menyarankan agar aplikasi tidak menyamakan keduanya.
+- Setiap perintah DDL seperti `CREATE TABLE` otomatis meng-commit transaksi yang sedang berjalan, sebelum dan sesudah perintah itu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Oracle Database cocok untuk:
+
+- Proyek yang sudah berjalan di atas Oracle Database.
+- Belajar dan mencoba fitur Oracle di komputer sendiri dengan edisi Free.
+
+Pertimbangkan yang lain kalau:
+
+- Datamu akan melewati 12 GB atau butuh lebih dari dua core, tetapi kamu ingin tetap memakai edisi gratis.
+- Kamu ingin teks kosong dan `NULL` diperlakukan berbeda.
+
+## Contoh minimal
+
+Jalankan Oracle AI Database Free lewat [Docker](/devops/docker/). Ganti `Coba_2026` dengan password pilihanmu.
+
+```sh
+docker run -d --name oracle-free-lite -p 1521:1521 -e ORACLE_PWD="Coba_2026" container-registry.oracle.com/database/free:latest-lite
+```
+
+Pantau lognya dengan `docker logs -f oracle-free-lite`. Database siap dipakai setelah muncul baris `DATABASE IS READY TO USE!`. Lalu buka SQL\*Plus dan masuk ke pluggable database bawaan, `FREEPDB1`:
+
+```sh
+docker exec -it oracle-free-lite sqlplus system/"Coba_2026"@FREEPDB1
+```
+
+Jalankan SQL berikut:
+
+```sql
+SET TAB OFF
+CREATE TABLE produk (
+  nama         VARCHAR2(20),
+  harga        NUMBER(10),
+  harga_diskon NUMBER(10) GENERATED ALWAYS AS (harga * 0.9) VIRTUAL
+);
+
+INSERT INTO produk (nama, harga) VALUES ('Kopi', 25000);
+INSERT INTO produk (nama, harga) VALUES ('Teh', 15000);
+INSERT INTO produk (nama, harga) VALUES ('', 18000);
+COMMIT;
+
+SELECT nama, harga, harga_diskon FROM produk ORDER BY harga FETCH FIRST 2 ROWS ONLY;
+SELECT COUNT(*) FROM produk WHERE nama IS NULL;
+```
+
+Setelah pesan `Table created.`, `1 row created.`, dan `Commit complete.`, kedua `SELECT` menghasilkan:
+
+```text
+NAMA                      HARGA HARGA_DISKON
+-------------------- ---------- ------------
+Teh                       15000        13500
+                          18000        16200
+
+  COUNT(*)
+----------
+         1
+```
+
+`harga_diskon` tidak pernah diisi, tetapi nilainya muncul karena dihitung dari `harga`. Produk ketiga diisi nama `''`, dan hasil `COUNT(*)` membuktikan bahwa Oracle menyimpannya sebagai `NULL`. Untuk mencari `NULL`, pakai `IS NULL`, bukan `= NULL`. Ketik `EXIT` untuk keluar, hentikan container-nya dengan `docker stop oracle-free-lite`, lalu hapus dengan `docker rm oracle-free-lite`.
+
+Contoh ini diuji dengan image `latest-lite` pada 28 Desember 2026. Untuk melihat rilis dan nomor versi yang kamu pakai, baca kolom `BANNER_FULL` dari view `V$VERSION` dengan `SELECT banner_full FROM v$version;`. Di uji ini, hasilnya:
+
+```text
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+```
+
+## Konsep kunci
+
+- **Database dan instance:** database adalah kumpulan file di disk yang menyimpan data. Instance adalah kumpulan struktur memori yang mengelola file-file itu. Satu server Oracle terdiri dari satu database dan setidaknya satu instance.
+- **CDB dan PDB:** container database bisa memuat beberapa pluggable database. Bagi aplikasi yang terhubung, sebuah PDB terlihat seperti database biasa.
+- **PL/SQL:** perluasan prosedural dari SQL milik Oracle.
+- **Kolom virtual:** kolom yang nilainya dihitung dari ekspresi. Kolom ini bisa tidak disimpan di disk sama sekali, atau disimpan (materialized).
+- **`NULL` dan teks kosong:** teks sepanjang nol karakter dianggap `NULL`. Uji `NULL` hanya dengan `IS NULL` dan `IS NOT NULL`, karena perbandingan seperti `= NULL` menghasilkan `UNKNOWN`.
+- **Commit implisit:** transaksi yang berjalan otomatis di-commit sebelum dan sesudah setiap perintah DDL.
+- **Row limiting:** `FETCH FIRST ... ROWS ONLY` dengan `OFFSET`. Tambahkan `ORDER BY` supaya hasilnya konsisten.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [dasar database](/database/database-fundamentals/) dan [SQL](/languages/sql/). Contoh di atas juga butuh Docker.
+
+Sesudah itu, pelajari PL/SQL dan arsitektur multitenant. Dokumentasi Oracle membahas keduanya di buku *Concepts*.
+
+## Alternatif
+
+- **[PostgreSQL](/database/postgresql/)**
+- **[SQL Server](/database/sql-server/)**
+- **[MySQL](/database/mysql/)**
+
+## Sumber resmi
+
+- [Oracle AI Database 26ai: memulai](https://docs.oracle.com/en/database/oracle/oracle-database/26/)
+- [Catatan rilis Oracle AI Database 26](https://docs.oracle.com/en/database/oracle/oracle-database/26/rnrdm/index.html)
+- [Pengantar Oracle Database (Concepts 19c)](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/introduction-to-oracle-database.html)
+- [Tabel dan kolom virtual](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/tables-and-table-clusters.html)
+- [Null](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html)
+- [SELECT dan row limiting](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
+- [Jenis perintah SQL](https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/Types-of-SQL-Statements.html)
+- [Batasan lisensi Oracle AI Database Free](https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html)
+- [Menjalankan Oracle AI Database Free secara lokal](https://docs.oracle.com/en/database/oracle/agent-memory/26.4/guide/run-locally.html)
+- [`V$VERSION`](https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/V-VERSION.html)

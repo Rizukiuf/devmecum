@@ -1,0 +1,236 @@
+---
+title: Valkey
+description: Pengenalan Valkey, database key-value di memori berlisensi BSD yang merupakan fork dari Redis, untuk cache, penghitung, antrean, dan papan peringkat.
+tech: valkey
+chapter: 1
+level: umum
+status: terbit
+techVersion: "9.2"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://valkey.io/
+  - https://valkey.io/download/
+  - https://valkey.io/topics/introduction/
+  - https://valkey.io/topics/history/
+  - https://valkey.io/topics/installation/
+  - https://valkey.io/topics/releases/
+  - https://valkey.io/topics/persistence/
+  - https://valkey.io/topics/security/
+  - https://valkey.io/topics/faq/
+  - https://valkey.io/topics/migration/
+  - https://valkey.io/topics/data-types/
+  - https://valkey.io/topics/sorted-sets/
+  - https://valkey.io/topics/keyspace/
+  - https://valkey.io/topics/lru-cache/
+  - https://valkey.io/topics/latency/
+  - https://valkey.io/topics/replication/
+  - https://valkey.io/topics/sentinel/
+  - https://valkey.io/topics/cluster-tutorial/
+  - https://valkey.io/topics/transactions/
+  - https://valkey.io/commands/expire/
+  - https://valkey.io/commands/ttl/
+  - https://valkey.io/commands/incr/
+  - https://valkey.io/commands/zrange/
+  - https://valkey.io/topics/lists/
+  - https://valkey.io/clients/
+  - https://github.com/valkey-io/valkey
+  - https://github.com/valkey-io/valkey/releases/tag/9.2.2
+  - https://github.com/valkey-io/valkey/releases/tag/7.2.5
+  - https://raw.githubusercontent.com/valkey-io/valkey/unstable/COPYING
+  - https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community
+  - https://hub.docker.com/r/valkey/valkey
+  - https://docs.cloud.google.com/memorystore/docs/valkey/product-overview
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
+  - https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html
+  - https://redis.io/legal/licenses/
+  - https://docs.memcached.org/
+  - https://docs.docker.com/reference/cli/docker/container/rm/
+  - https://survey.stackoverflow.co/2026/technology/data/databases
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [key-value, cache, in-memory]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Valkey menyimpan data di memori sebagai pasangan key dan value. Value-nya bisa berupa teks, angka, daftar, sampai kumpulan yang terurut menurut skor. Valkey adalah fork dari [Redis](/database/redis/) 7.2.4 yang dibuat sebelum Redis pindah ke lisensi source-available, dan tetap berlisensi BSD.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Valkey bisa dipakai sebagai <Term id="cache">cache</Term>, antrean pesan, atau database utama. Beberapa pekerjaan yang dicontohkan dokumentasinya:
+
+- **Papan peringkat** dengan sorted set.
+- **Pembatas laju** dengan `INCR` dan `EXPIRE`.
+- **Sesi** yang hilang sendiri setelah tidak dipakai selama waktu tertentu.
+- **Antrean kerja** untuk proses di latar belakang, dengan list.
+
+Valkey juga tersedia sebagai layanan terkelola, misalnya Amazon ElastiCache dan Memorystore for Valkey di Google Cloud.
+
+## Popularitas dan status
+
+- **Stack Overflow Developer Survey 2026:** dipakai 5,0% responden di bagian database. Redis 28,3%.
+- **Stack Overflow Developer Survey 2025:** 2,4%.
+- **GitHub:** sekitar 28,2 ribu bintang (28 Desember 2026).
+- **Masih aktif dikembangkan?** Ya. Versi 9.2.2, rilis keamanan, terbit pada 9 Desember 2026, bersamaan dengan rilis untuk seri 9.1, 9.0, 8.1, 8.0, dan 7.2.
+
+Valkey adalah proyek Linux Foundation, diumumkan pada 28 Maret 2024. Ia dimulai oleh kontributor dari Alibaba, Amazon, Ericsson, Google, Huawei, dan Tencent. Rilis stabil pertamanya 7.2.5, pada April 2024. Lisensinya BSD 3-Clause.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Lisensinya BSD. Redis 7.4 memakai RSALv2 atau SSPLv1, dan Redis 8 ke atas menawarkan pilihan RSALv2, SSPLv1, atau AGPLv3.
+- Kompatibel dengan Redis OSS 2.x sampai 7.2.x. Aplikasimu yang memakai client Redis tidak perlu diubah kodenya untuk tersambung ke Valkey.
+- Tipe datanya banyak: string, hash, list, set, sorted set, bitmap, HyperLogLog, geospatial, dan stream.
+- Penyimpanan ke disk bisa dipilih: snapshot (RDB), catatan tiap penulisan (AOF), keduanya, atau tidak sama sekali.
+- Replikasi, Sentinel, dan Cluster sudah bawaan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Semua data harus muat di memori.
+- Dengan snapshot saja, data beberapa menit terakhir bisa hilang kalau server mati mendadak.
+- Replikasinya asinkron secara bawaan, jadi tulisan yang sudah dibalas bisa hilang saat failover.
+- Perintah dieksekusi di satu thread. Satu perintah yang lambat, misalnya `KEYS` pada data besar, membuat client lain ikut menunggu.
+- Transaksinya tidak punya rollback.
+- Windows tidak didukung resmi. Untuk pengembangan, dokumentasinya menyarankan WSL.
+- Data dari Redis CE 7.4 ke atas tidak kompatibel.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Valkey cocok untuk:
+
+- Cache, dan data lain yang perlu kedaluwarsa otomatis.
+- Penghitung dan papan peringkat.
+- Kamu sudah memakai Redis OSS 7.2 atau lebih lama dan ingin pindah ke proyek berlisensi BSD.
+
+Pertimbangkan yang lain kalau:
+
+- Datamu lebih besar dari memori yang tersedia.
+- Kamu tidak boleh kehilangan tulisan sama sekali, atau butuh konsistensi kuat di Cluster.
+- Kamu butuh transaksi yang bisa di-rollback.
+
+## Contoh minimal
+
+Jalankan Valkey lewat [Docker](/devops/docker/), lalu buka `valkey-cli` di dalamnya:
+
+```sh
+docker run -d --name valkey-coba valkey/valkey:9.2
+docker exec -it valkey-coba valkey-cli
+```
+
+Ketik perintah di belakang tanda `>`. Contoh ini menyimpan kode yang berlaku lima menit, menghitung kunjungan, lalu menyusun papan peringkat:
+
+```text
+> SET kode:budi 4821 EX 300
+OK
+> GET kode:budi
+"4821"
+> TTL kode:budi
+(integer) 300
+> INCR kunjungan
+(integer) 1
+> INCR kunjungan
+(integer) 2
+> ZADD skor 120 budi 95 sari 140 dewi
+(integer) 3
+> ZRANGE skor 0 1 REV WITHSCORES
+1) "dewi"
+2) "140"
+3) "budi"
+4) "120"
+```
+
+`TTL` memperlihatkan sisa masa berlaku dalam detik. `ZRANGE … REV` mengurutkan dari skor tertinggi, dan `0 1` mengambil dua teratas.
+
+Coba juga `INFO server`. Di antara barisnya ada `redis_version:7.2.4`, `server_name:valkey`, dan `valkey_version:9.2.2`. Valkey sengaja melaporkan versi Redis 7.2.4 supaya client lama tetap mengenalinya.
+
+Kalau sudah selesai, tutup `valkey-cli` dan hapus container-nya dengan `docker rm -f valkey-coba`.
+
+:::caution
+Di image Docker resmi, protected mode dimatikan. Jangan buka port 6379 ke luar host sebelum memasang password, karena tanpa password siapa saja bisa masuk.
+:::
+
+## Konsep kunci
+
+- **Key:** nama untuk satu data. Pola penamaan yang disarankan seperti `object-type:id`.
+- **TTL:** sisa umur sebuah key. Setelah habis, key-nya dihapus otomatis.
+- **Eviction:** pembuangan key saat batas `maxmemory` tercapai, mengikuti `maxmemory-policy`.
+- **Sorted set:** kumpulan teks unik yang diurutkan menurut skor.
+- **Stream:** log yang hanya bisa ditambah, untuk merekam kejadian.
+- **RDB dan AOF:** snapshot seluruh data pada satu waktu, dan catatan setiap penulisan.
+- **Replica:** salinan dari primary yang disinkronkan secara asinkron.
+- **Sentinel:** pemantau yang menjalankan failover otomatis tanpa Cluster.
+- **Cluster:** data dibagi ke 16.384 hash slot di beberapa primary.
+- **ACL:** user bernama dengan izin terperinci, lebih disarankan daripada satu password bersama.
+
+<VersionNote version="9.2">
+Pembacaan perintah dan penulisan balasan bisa dikerjakan I/O thread, sedangkan eksekusi perintah tetap di thread utama. Implementasi I/O threading ini ditulis ulang di Valkey 8.
+</VersionNote>
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [dasar database](/database/database-fundamentals/). Contoh di atas juga butuh Docker.
+
+Sesudah itu, pelajari tipe data, pilihan penyimpanan ke disk, dan pengaturan keamanan. Untuk memakainya dari aplikasi, ada client resmi seperti Valkey GLIDE, valkey-py, iovalkey, dan valkey-go.
+
+## Alternatif
+
+- **Redis:** proyek asal Valkey. Sejak versi 8 bisa dipakai dengan AGPLv3, salah satu dari tiga pilihan lisensinya.
+- **Memcached:** cache key-value di memori yang menganggap value sebagai byte mentah. Antarservernya tidak ada replikasi.
+
+## Sumber resmi
+
+- [Valkey](https://valkey.io/)
+- [Unduhan](https://valkey.io/download/)
+- [Pengantar](https://valkey.io/topics/introduction/)
+- [Sejarah](https://valkey.io/topics/history/)
+- [Instalasi](https://valkey.io/topics/installation/)
+- [Rilis dan masa dukungan](https://valkey.io/topics/releases/)
+- [Penyimpanan ke disk](https://valkey.io/topics/persistence/)
+- [Keamanan](https://valkey.io/topics/security/)
+- [FAQ](https://valkey.io/topics/faq/)
+- [Migrasi dari Redis](https://valkey.io/topics/migration/)
+- [Tipe data](https://valkey.io/topics/data-types/)
+- [Sorted set](https://valkey.io/topics/sorted-sets/)
+- [Key dan masa berlaku](https://valkey.io/topics/keyspace/)
+- [Eviction](https://valkey.io/topics/lru-cache/)
+- [Latensi](https://valkey.io/topics/latency/)
+- [Replikasi](https://valkey.io/topics/replication/)
+- [Sentinel](https://valkey.io/topics/sentinel/)
+- [Cluster](https://valkey.io/topics/cluster-tutorial/)
+- [Transaksi](https://valkey.io/topics/transactions/)
+- [Perintah `EXPIRE`](https://valkey.io/commands/expire/)
+- [Perintah `TTL`](https://valkey.io/commands/ttl/)
+- [Perintah `INCR`](https://valkey.io/commands/incr/)
+- [Perintah `ZRANGE`](https://valkey.io/commands/zrange/)
+- [List](https://valkey.io/topics/lists/)
+- [Client](https://valkey.io/clients/)
+- [Repositori valkey-io/valkey](https://github.com/valkey-io/valkey)
+- [Rilis 9.2.2](https://github.com/valkey-io/valkey/releases/tag/9.2.2)
+- [Rilis 7.2.5](https://github.com/valkey-io/valkey/releases/tag/7.2.5)
+- [Lisensi](https://raw.githubusercontent.com/valkey-io/valkey/unstable/COPYING)
+- [Pengumuman Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community)
+- [Image Docker](https://hub.docker.com/r/valkey/valkey)
+- [Memorystore for Valkey](https://docs.cloud.google.com/memorystore/docs/valkey/product-overview)
+- [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html)
+- [ElastiCache: memilih engine](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html)
+- [Lisensi Redis](https://redis.io/legal/licenses/)
+- [Memcached](https://docs.memcached.org/)
+- [Menghapus container Docker](https://docs.docker.com/reference/cli/docker/container/rm/)
+- [Stack Overflow Developer Survey 2026: database](https://survey.stackoverflow.co/2026/technology/data/databases)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
