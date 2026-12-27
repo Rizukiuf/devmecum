@@ -1,0 +1,231 @@
+---
+title: SQLAlchemy
+description: Pengenalan SQLAlchemy, toolkit SQL dan ORM untuk Python yang dipakai untuk mengakses database relasional dari kode.
+tech: sqlalchemy
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.1"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://www.sqlalchemy.org/
+  - https://www.sqlalchemy.org/features.html
+  - https://www.sqlalchemy.org/download.html
+  - https://docs.sqlalchemy.org/en/21/intro.html
+  - https://docs.sqlalchemy.org/en/21/tutorial/index.html
+  - https://docs.sqlalchemy.org/en/21/tutorial/engine.html
+  - https://docs.sqlalchemy.org/en/21/tutorial/dbapi_transactions.html
+  - https://docs.sqlalchemy.org/en/21/tutorial/orm_data_manipulation.html
+  - https://docs.sqlalchemy.org/en/21/orm/quickstart.html
+  - https://docs.sqlalchemy.org/en/21/orm/session_basics.html
+  - https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html
+  - https://docs.sqlalchemy.org/en/21/orm/queryguide/dml.html
+  - https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html
+  - https://docs.sqlalchemy.org/en/21/core/metadata.html
+  - https://docs.sqlalchemy.org/en/21/core/pooling.html
+  - https://docs.sqlalchemy.org/en/21/dialects/index.html
+  - https://docs.sqlalchemy.org/en/21/faq/performance.html
+  - https://docs.sqlalchemy.org/en/21/changelog/migration_21.html
+  - https://docs.sqlalchemy.org/en/21/copyright.html
+  - https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/main/AUTHORS
+  - https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/main/README.rst
+  - https://pypi.org/pypi/SQLAlchemy/0.1.0/json
+  - https://alembic.sqlalchemy.org/en/latest/
+  - https://flask-sqlalchemy.readthedocs.io/en/stable/
+  - https://fastapi.tiangolo.com/tutorial/sql-databases/
+  - https://sqlmodel.tiangolo.com/
+  - https://docs.djangoproject.com/en/stable/topics/db/models/
+  - https://docs.peewee-orm.com/en/latest/
+  - https://pypistats.org/api/packages/sqlalchemy/recent
+  - https://pypistats.org/api/packages/peewee/recent
+  - https://pypistats.org/api/packages/sqlmodel/recent
+  - https://pypistats.org/faqs
+  - https://api.github.com/repos/sqlalchemy/sqlalchemy
+codeTested: true
+tags: [orm, python, sql]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Kamu menulis aplikasi Python dan datanya ada di database relasional. SQLAlchemy menyediakan dua cara untuk bicara dengan database itu. **Core** menyusun SQL dari kode Python. **ORM** memetakan class Python ke tabel, jadi baris data muncul sebagai objek. ORM dibangun di atas Core dan boleh tidak dipakai.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+SQLAlchemy dipakai developer Python untuk membaca dan menulis data di database relasional. Kamu bisa menulis SQL sendiri, menyusunnya lewat Core, atau bekerja dengan objek lewat <Term id="orm">ORM</Term>.
+
+Database yang didukung bawaan: PostgreSQL, MySQL dan MariaDB, SQLite, Oracle, dan Microsoft SQL Server. Database lain, misalnya Redshift dan Snowflake, lewat dialek dari pihak ketiga.
+
+Beberapa pustaka lain dibangun di atasnya:
+
+- **Flask-SQLAlchemy:** ekstensi Flask yang menyiapkan session, model, dan engine SQLAlchemy.
+- **SQLModel:** dibangun di atas SQLAlchemy dan Pydantic, dan dipakai di tutorial database FastAPI. FastAPI sendiri tidak mewajibkan pustaka database tertentu.
+
+## Popularitas dan status
+
+- **Unduhan PyPI:** 471.208.638 dalam sebulan terakhir (per 28 Desember 2026). Sebagai pembanding, peewee 42.682.050 dan sqlmodel 29.460.782. Angka unduhan ikut menghitung unduhan dari CI, jadi bukan jumlah pengguna.
+- **GitHub:** 12.381 bintang (28 Desember 2026).
+- **Masih aktif dikembangkan?** Ya. Seri 2.1 adalah rilis terkini, dan 2.1.10 terbit pada 4 Desember 2026. Seri 2.0 berstatus maintenance, sedangkan 1.4 ke bawah sudah tidak didukung.
+
+SQLAlchemy dibuat Michael Bayer. Versi pertamanya, 0.1.0, diunggah ke PyPI pada 14 Februari 2006. Lisensinya MIT.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- ORM-nya opsional. Kalau cukup dengan SQL yang disusun dari kode, pakai Core saja.
+- Rancangan tabel dan nama-namanya tetap kamu sendiri yang menentukan.
+- Nilai literal dikirim sebagai bind parameter, bukan ditempel ke teks SQL.
+- SQL mentah tetap bisa dijalankan lewat `text()`.
+- Connection pool sudah aktif sejak `create_engine()`.
+- Mendukung asyncio lewat ekstensi resmi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Relasi dimuat secara lazy secara bawaan. Kalau lupa memakai eager loading, kamu bisa kena masalah N+1: satu query tambahan untuk setiap baris induk.
+- Mengubah baris menjadi objek ORM ada biayanya. FAQ resminya menyarankan memilih kolom saja kalau objek penuh tidak dibutuhkan.
+- Di asyncio, lazy loading yang terjadi diam-diam akan gagal. Kamu perlu eager loading atau cara eksplisit lain.
+- Pakai satu `Session` di satu thread atau satu task asyncio saja, kecuali kamu mengatur sinkronisasinya dengan hati-hati.
+- Mengubah skema tabel yang sudah ada (ALTER) di luar cakupannya. Untuk itu ada Alembic.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+SQLAlchemy cocok untuk:
+
+- Aplikasi Python yang ingin menyusun SQL dari kode atau memetakan objek ke tabel.
+- Kamu ingin SQL tetap terlihat dan bisa dikendalikan, dengan ORM ataupun tanpa ORM.
+
+Pikirkan ulang kalau:
+
+- Masalahmu tidak butuh ORM. README resminya sendiri bilang: jangan pakai ORM kalau masalahnya tidak membutuhkannya. Core atau `text()` tetap ada.
+- Proyekmu masih memakai Python di bawah 3.11. Seri 2.1 butuh Python 3.11 ke atas.
+
+## Contoh minimal
+
+Contoh ini memakai SQLite di memori, yang sudah ada di Python, jadi tidak butuh server database. Buat virtual environment, lalu pasang SQLAlchemy:
+
+```sh
+pip install sqlalchemy
+```
+
+```python title="toko.py"
+from sqlalchemy import String, create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Produk(Base):
+    __tablename__ = "produk"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nama: Mapped[str] = mapped_column(String(50))
+    harga: Mapped[int]
+
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+
+with Session(engine) as session:
+    session.add_all([
+        Produk(nama="Kopi", harga=25000),
+        Produk(nama="Teh", harga=15000),
+    ])
+    session.commit()
+
+    stmt = select(Produk).where(Produk.harga < 20000)
+    print(stmt)
+    for p in session.scalars(stmt):
+        print(p.id, p.nama, p.harga)
+```
+
+Jalankan dengan `python toko.py`:
+
+```text
+SELECT produk.id, produk.nama, produk.harga 
+FROM produk 
+WHERE produk.harga < :harga_1
+2 Teh 15000
+```
+
+Class `Produk` menjadi tabel `produk` lewat `create_all`. Mencetak `stmt` memperlihatkan bentuk SQL-nya. Angka `20000` tidak ditempel ke teks SQL, tetapi menjadi bind parameter bernama `:harga_1`.
+
+<VersionNote version="2.1">
+Gaya `Mapped[...]` dan `mapped_column()` di atas adalah cara mendeklarasikan model yang dipakai dokumentasi SQLAlchemy 2.
+</VersionNote>
+
+## Konsep kunci
+
+- **Engine:** titik awal aplikasi, dibuat `create_engine()` dari sebuah URL. Koneksi baru dibuka saat pertama kali dipakai.
+- **Dialect:** bagian yang menyesuaikan SQLAlchemy dengan jenis database tertentu, misalnya `sqlite` di URL.
+- **DBAPI:** driver Python yang benar-benar bicara dengan database.
+- **Connection pool:** kumpulan koneksi yang disimpan untuk dipakai ulang.
+- **Session:** perantara antara objek dan database, yang membungkus pekerjaanmu dalam transaksi.
+- **Unit of work:** perubahan objek dikumpulkan dulu, lalu dikirim ke database saat dibutuhkan.
+- **Flush dan commit:** flush mengirim perubahan tanpa mengakhiri transaksi. Commit melakukan flush lalu menyelesaikan transaksi.
+- **Identity map:** di dalam satu Session, satu primary key selalu menunjuk ke satu objek Python yang sama.
+- **Lazy dan eager loading:** data relasi diambil saat diakses, atau diambil sekaligus di awal dengan `selectinload` atau `joinedload`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Python](/languages/python/) dan [SQL](/languages/sql/). Contoh di atas memakai [SQLite](/database/sqlite/).
+
+Sesudah itu, ikuti ORM Quick Start lalu Unified Tutorial di dokumentasi resmi. Tutorial itu juga membahas Core, yang tetap perlu dipahami walau kamu hanya memakai ORM. Untuk mengubah skema database dari waktu ke waktu, lanjut ke Alembic.
+
+## Alternatif
+
+- **Django ORM:** bagian dari framework Django. Model ditulis sebagai subclass `django.db.models.Model`.
+- **Peewee:** ORM yang menyebut dirinya kecil dan sederhana, untuk SQLite, MySQL, MariaDB, dan PostgreSQL.
+- **SQLModel:** lapisan di atas SQLAlchemy dan Pydantic, jadi bukan pengganti penuh.
+
+## Sumber resmi
+
+- [SQLAlchemy](https://www.sqlalchemy.org/)
+- [Fitur](https://www.sqlalchemy.org/features.html)
+- [Unduhan dan status rilis](https://www.sqlalchemy.org/download.html)
+- [Pengantar dan instalasi](https://docs.sqlalchemy.org/en/21/intro.html)
+- [Unified Tutorial](https://docs.sqlalchemy.org/en/21/tutorial/index.html)
+- [Engine](https://docs.sqlalchemy.org/en/21/tutorial/engine.html)
+- [Koneksi dan transaksi](https://docs.sqlalchemy.org/en/21/tutorial/dbapi_transactions.html)
+- [Manipulasi data dengan ORM](https://docs.sqlalchemy.org/en/21/tutorial/orm_data_manipulation.html)
+- [ORM Quick Start](https://docs.sqlalchemy.org/en/21/orm/quickstart.html)
+- [Dasar Session](https://docs.sqlalchemy.org/en/21/orm/session_basics.html)
+- [Memuat relasi](https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html)
+- [INSERT, UPDATE, dan DELETE lewat ORM](https://docs.sqlalchemy.org/en/21/orm/queryguide/dml.html)
+- [Ekstensi asyncio](https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html)
+- [Metadata skema](https://docs.sqlalchemy.org/en/21/core/metadata.html)
+- [Connection pool](https://docs.sqlalchemy.org/en/21/core/pooling.html)
+- [Dialek](https://docs.sqlalchemy.org/en/21/dialects/index.html)
+- [FAQ performa](https://docs.sqlalchemy.org/en/21/faq/performance.html)
+- [Perubahan di 2.1](https://docs.sqlalchemy.org/en/21/changelog/migration_21.html)
+- [Hak cipta dan lisensi](https://docs.sqlalchemy.org/en/21/copyright.html)
+- [Berkas AUTHORS](https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/main/AUTHORS)
+- [README](https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/main/README.rst)
+- [PyPI: SQLAlchemy 0.1.0](https://pypi.org/pypi/SQLAlchemy/0.1.0/json)
+- [Alembic](https://alembic.sqlalchemy.org/en/latest/)
+- [Flask-SQLAlchemy](https://flask-sqlalchemy.readthedocs.io/en/stable/)
+- [FastAPI: database SQL](https://fastapi.tiangolo.com/tutorial/sql-databases/)
+- [SQLModel](https://sqlmodel.tiangolo.com/)
+- [Django: model](https://docs.djangoproject.com/en/stable/topics/db/models/)
+- [Peewee](https://docs.peewee-orm.com/en/latest/)
+- [PyPI Stats: sqlalchemy](https://pypistats.org/api/packages/sqlalchemy/recent)
+- [PyPI Stats: peewee](https://pypistats.org/api/packages/peewee/recent)
+- [PyPI Stats: sqlmodel](https://pypistats.org/api/packages/sqlmodel/recent)
+- [PyPI Stats: FAQ](https://pypistats.org/faqs)
+- [GitHub API: sqlalchemy/sqlalchemy](https://api.github.com/repos/sqlalchemy/sqlalchemy)
