@@ -1,0 +1,217 @@
+---
+title: Drizzle ORM
+description: Pengenalan Drizzle ORM, ORM TypeScript dengan gaya kueri mirip SQL, skema yang ditulis di TypeScript, dan alat migrasi Drizzle Kit.
+tech: drizzle
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.45"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://orm.drizzle.team/docs/overview
+  - https://orm.drizzle.team/docs/get-started/sqlite-new
+  - https://orm.drizzle.team/docs/sql-schema-declaration
+  - https://orm.drizzle.team/docs/select
+  - https://orm.drizzle.team/docs/sql
+  - https://orm.drizzle.team/docs/goodies
+  - https://orm.drizzle.team/docs/rqb
+  - https://orm.drizzle.team/docs/transactions
+  - https://orm.drizzle.team/docs/migrations
+  - https://orm.drizzle.team/docs/kit-overview
+  - https://orm.drizzle.team/docs/drizzle-kit-push
+  - https://orm.drizzle.team/docs/upgrade-v1
+  - https://orm.drizzle.team/docs/v0-v1-changes
+  - https://orm.drizzle.team/docs/latest-releases
+  - https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6
+  - https://orm.drizzle.team/docs/sustainability
+  - https://orm.drizzle.team/drizzle-studio/overview
+  - https://raw.githubusercontent.com/drizzle-team/drizzle-orm/main/README.md
+  - https://registry.npmjs.org/drizzle-orm/latest
+  - https://registry.npmjs.org/-/package/drizzle-orm/dist-tags
+  - https://api.github.com/repos/drizzle-team/drizzle-orm
+  - https://api.github.com/repos/drizzle-team/drizzle-orm/releases/tags/0.45.4
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/drizzle-orm
+  - https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/drizzle-orm
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prisma
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/typeorm
+  - https://supabase.com/docs/guides/database/drizzle
+  - https://neon.com/docs/get-started/orms
+  - https://www.prisma.io/docs/orm
+  - https://kysely.dev/docs/intro
+codeTested: true
+tags: [orm, typescript, sql]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import Term from '@components/Term.astro';
+import VersionNote from '@components/VersionNote.astro';
+
+## Sekilas
+
+Drizzle adalah <Term id="orm">ORM</Term> untuk TypeScript. Tabel ditulis sebagai kode TypeScript, lalu definisi itu dipakai untuk kueri sekaligus migrasi. Kuerinya disusun mirip SQL: `select().from().where()`. Drizzle menyebut dirinya "headless", yaitu pustaka yang tidak mengatur struktur proyekmu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Drizzle dipakai untuk mendefinisikan skema database di TypeScript, menjalankan kueri yang bertipe, dan mengelola migrasi. Versi 0.45.4 mendukung PostgreSQL, MySQL, SQLite, SingleStore, dan Gel.
+
+Menurut README-nya, Drizzle berjalan di Node.js, Bun, Deno, Cloudflare Workers, Supabase Functions, runtime edge lain, dan browser. Beberapa penyedia database, seperti Supabase dan Neon, punya panduan resmi untuk memakainya.
+
+## Popularitas dan status
+
+- **Unduhan npm:** `drizzle-orm` diunduh 206.005.220 kali pada November 2026, naik dari 10.532.658 kali pada November 2025. Pada bulan yang sama, `prisma` diunduh 108.812.865 kali dan `typeorm` 29.572.529 kali. Angka unduhan bukan jumlah pengguna.
+- **GitHub:** sekitar 36,8 ribu bintang (28 Desember 2026).
+- **Masih aktif dikembangkan?** Ya. Versi stabil terbarunya 0.45.4, terbit 8 Oktober 2026. Versi 1.0 masih release candidate.
+
+Pembuatnya Drizzle Team, dan kode pertamanya ditulis pada 2021. Sejak Maret 2026, PlanetScale mempekerjakan tim intinya. Lisensi `drizzle-orm` adalah Apache-2.0.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kalau sudah paham SQL, API-nya terasa akrab.
+- Tipe hasil kueri diturunkan dari definisi tabel, termasuk kolom yang boleh `null`.
+- Paket `drizzle-orm` 0.45.4 tidak punya dependency. Driver database dipasang terpisah sesuai kebutuhan.
+- Nilai di template `sql` dikirim sebagai parameter terpisah, bukan ditempel ke teks SQL.
+- SQL yang dihasilkan bisa dilihat dengan `.toSQL()` atau logger.
+- `drizzle-kit pull` bisa membuat skema TypeScript dari database yang sudah ada.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Versi 1.0 belum stabil, dan dokumentasinya sudah condong ke 1.0. Perintah pasang di dokumentasi memakai tag `@rc`, sedangkan tag `latest` di npm masih 0.45.4.
+- Naik ke 1.0 membawa banyak perubahan yang memutus kompatibilitas, misalnya relational queries versi pertama dihapus.
+- `sql<T>` hanya petunjuk tipe saat kompilasi. Tidak ada pemeriksaan saat program berjalan.
+- `sql.raw()` tidak meng-escape isinya, jadi berbahaya untuk input yang tidak dipercaya.
+- Drizzle Studio, penjelajah database-nya, tidak open source.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Drizzle cocok untuk:
+
+- Tim yang nyaman dengan SQL dan ingin kueri bertipe di TypeScript.
+- Aplikasi serverless atau edge.
+- Prototipe cepat, karena `drizzle-kit push` bisa menerapkan skema tanpa berkas migrasi.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh MSSQL atau CockroachDB di versi stabil. Keduanya belum ada di 0.45.4.
+- Perubahan skema perlu ditinjau orang lain. Jangan hanya mengandalkan `push`. Pakai `generate` untuk membuat berkas SQL migrasi, lalu `migrate` untuk menerapkannya.
+
+## Contoh minimal
+
+Contoh ini memakai SQLite di memori lewat driver libsql. Siapkan proyek ES module, lalu pasang paketnya:
+
+```sh
+npm init -y
+npm pkg set type=module
+npm i drizzle-orm @libsql/client
+npm i -D tsx
+```
+
+```ts title="index.ts"
+import { drizzle } from 'drizzle-orm/libsql';
+import { sql, lt } from 'drizzle-orm';
+import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core';
+
+const produk = sqliteTable('produk', {
+  id: integer().primaryKey(),
+  nama: text().notNull(),
+  harga: integer().notNull(),
+});
+
+const db = drizzle(':memory:');
+await db.run(sql`create table produk (id integer primary key, nama text not null, harga integer not null)`);
+
+await db.insert(produk).values([
+  { nama: 'Kopi', harga: 25000 },
+  { nama: 'Teh', harga: 15000 },
+]);
+
+const kueri = db.select().from(produk).where(lt(produk.harga, 20000));
+console.log(kueri.toSQL());
+console.log(await kueri);
+```
+
+Jalankan dengan `npx tsx index.ts`:
+
+```text
+{
+  sql: 'select "id", "nama", "harga" from "produk" where "produk"."harga" < ?',
+  params: [ 20000 ]
+}
+[ { id: 2, nama: 'Teh', harga: 15000 } ]
+```
+
+`toSQL()` memperlihatkan SQL dan parameternya: angka `20000` tidak ditempel ke teks SQL, tetapi dikirim terpisah sebagai pengganti `?`. Hasilnya berupa array objek yang tipenya mengikuti definisi tabel `produk`.
+
+Tabel di contoh ini dibuat dengan SQL mentah supaya contohnya cukup satu berkas. Di proyek sungguhan, skemanya ditulis di berkas tersendiri lalu diterapkan dengan Drizzle Kit.
+
+<VersionNote version="0.45">
+Contoh di atas diuji dengan `drizzle-orm` 0.45.4. Dokumentasi resmi sudah memakai 1.0 RC, jadi beberapa contoh di sana, misalnya relational queries, tidak berlaku untuk 0.45.
+</VersionNote>
+
+## Konsep kunci
+
+- **Skema:** definisi tabel di TypeScript yang menjadi acuan kueri dan migrasi.
+- **Dialect:** varian per database, dengan fungsinya sendiri seperti `pgTable` atau `sqliteTable`.
+- **Operator `sql`:** cara menyisipkan potongan SQL mentah ke dalam kueri.
+- **Relational queries:** API `findMany` dan `findFirst` untuk mengambil data bersarang.
+- **Drizzle Kit:** alat baris perintah untuk migrasi.
+- **`push`:** menerapkan skema langsung ke database.
+- **`generate` dan `migrate`:** membuat berkas SQL migrasi, lalu menerapkannya.
+- **`pull`:** membaca database yang ada menjadi kode skema.
+- **Transaksi:** `db.transaction()` membuat beberapa perintah berhasil semua atau dibatalkan semua.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [TypeScript](/languages/typescript/) dan [SQL](/languages/sql/). Contoh di atas memakai [SQLite](/database/sqlite/).
+
+Sesudah itu, ikuti panduan memulai di dokumentasi resmi: tulis skema di berkas tersendiri, buat `drizzle.config.ts`, lalu terapkan dengan Drizzle Kit. Lanjutkan ke migrasi, transaksi, dan relational queries.
+
+## Alternatif
+
+- **Prisma ORM:** model ditulis di berkas contract.
+- **Kysely:** query builder SQL untuk TypeScript yang type-safe, terinspirasi Knex.
+
+## Sumber resmi
+
+- [Ikhtisar Drizzle](https://orm.drizzle.team/docs/overview)
+- [Memulai dengan SQLite](https://orm.drizzle.team/docs/get-started/sqlite-new)
+- [Deklarasi skema](https://orm.drizzle.team/docs/sql-schema-declaration)
+- [Select](https://orm.drizzle.team/docs/select)
+- [Operator `sql`](https://orm.drizzle.team/docs/sql)
+- [Goodies: `toSQL` dan logger](https://orm.drizzle.team/docs/goodies)
+- [Relational queries](https://orm.drizzle.team/docs/rqb)
+- [Transaksi](https://orm.drizzle.team/docs/transactions)
+- [Migrasi](https://orm.drizzle.team/docs/migrations)
+- [Drizzle Kit](https://orm.drizzle.team/docs/kit-overview)
+- [`drizzle-kit push`](https://orm.drizzle.team/docs/drizzle-kit-push)
+- [Naik ke 1.0](https://orm.drizzle.team/docs/upgrade-v1)
+- [Perubahan dari 0.x ke 1.0](https://orm.drizzle.team/docs/v0-v1-changes)
+- [Catatan rilis](https://orm.drizzle.team/docs/latest-releases)
+- [Rilis 1.0 RC6](https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6)
+- [Keberlanjutan proyek](https://orm.drizzle.team/docs/sustainability)
+- [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview)
+- [README](https://raw.githubusercontent.com/drizzle-team/drizzle-orm/main/README.md)
+- [npm: drizzle-orm](https://registry.npmjs.org/drizzle-orm/latest)
+- [npm: tag rilis](https://registry.npmjs.org/-/package/drizzle-orm/dist-tags)
+- [GitHub API: drizzle-team/drizzle-orm](https://api.github.com/repos/drizzle-team/drizzle-orm)
+- [Rilis 0.45.4](https://api.github.com/repos/drizzle-team/drizzle-orm/releases/tags/0.45.4)
+- [npm: unduhan drizzle-orm, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/drizzle-orm)
+- [npm: unduhan drizzle-orm, November 2025](https://api.npmjs.org/downloads/point/2025-11-01:2025-11-30/drizzle-orm)
+- [npm: unduhan prisma, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/prisma)
+- [npm: unduhan typeorm, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/typeorm)
+- [Supabase: Drizzle](https://supabase.com/docs/guides/database/drizzle)
+- [Neon: ORM](https://neon.com/docs/get-started/orms)
+- [Prisma ORM](https://www.prisma.io/docs/orm)
+- [Kysely](https://kysely.dev/docs/intro)
