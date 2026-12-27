@@ -1,0 +1,232 @@
+---
+title: Google Cloud
+description: Pengenalan Google Cloud, platform cloud Google yang layanannya diatur per project, beserta cara menjalankan function HTTP di laptop tanpa akun.
+tech: google-cloud
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.cloud.google.com/docs/overview
+  - https://docs.cloud.google.com/docs/geography-and-regions
+  - https://docs.cloud.google.com/compute/docs/regions-zones
+  - https://cloud.google.com/about/locations
+  - https://docs.cloud.google.com/free/docs/free-cloud-features
+  - https://cloud.google.com/pricing
+  - https://cloud.google.com/terms
+  - https://cloud.google.com/vpc/network-pricing
+  - https://cloud.google.com/bigquery/pricing
+  - https://docs.cloud.google.com/billing/docs/how-to/budgets
+  - https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps
+  - https://docs.cloud.google.com/bigquery/docs/introduction
+  - https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run
+  - https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+  - https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gke-and-cloud-run
+  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
+  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes
+  - https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
+  - https://docs.cloud.google.com/iam/docs/overview
+  - https://docs.cloud.google.com/docs/authentication/application-default-credentials
+  - https://docs.cloud.google.com/shell/docs/how-cloud-shell-works
+  - https://docs.cloud.google.com/sdk/docs/release-notes
+  - https://docs.cloud.google.com/sdk/gcloud/reference/beta/emulators
+  - https://docs.cloud.google.com/run/docs/local-dev-functions
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/functions-framework-python/main/README.md
+  - https://pypi.org/pypi/functions-framework/json
+  - https://googleappengine.blogspot.com/2008/04/introducing-google-app-engine-our-new.html
+  - https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+  - https://survey.stackoverflow.co/2025/technology
+  - https://docs.cloud.google.com/docs/get-started
+  - https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison
+  - https://cloud.google.com/customers/tiket
+  - https://docs.aws.amazon.com/accounts/latest/reference/accounts-welcome.html
+  - https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources
+codeTested: true
+tags: [cloud, google, infrastruktur]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+## Sekilas
+
+Google Cloud adalah platform cloud milik Google. Layanannya, dari penyimpanan data sampai Kubernetes terkelola, berjalan di pusat data Google dan kamu pakai lewat internet. Semua resource yang kamu buat dikelompokkan dalam project, yaitu wadah untuk pengaturan, izin, dan tagihannya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Analisis data:** BigQuery adalah data warehouse serverless untuk menyimpan dan menganalisis data besar dengan SQL atau Python.
+- **Menjalankan aplikasi:** Cloud Run menjalankan kode, function, atau container tanpa perlu mengurus cluster. Untuk Kubernetes terkelola ada GKE.
+- **AI dan machine learning:** platform AI-nya sekarang bernama Gemini Enterprise Agent Platform, dan sejak 22 April 2026 Vertex AI menjadi bagian darinya.
+- **Contoh pemakai:** tiket.com memakai GKE, Compute Engine, BigQuery, Spanner, dan Gemini.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, Google Cloud dipakai 24,5% responden, urutan keempat di antara platform cloud setelah AWS (41,8%), Azure (25,1%), dan Cloudflare (24,6%). Di survei 2025 angkanya 24,6%.
+- **Bisnis:** Alphabet melaporkan pendapatan segmen Google Cloud kuartal III 2026 naik 103% menjadi US$30,7 miliar. Segmen itu juga mencakup aplikasi dan produk lain, bukan hanya infrastruktur cloud.
+- **Status:** Google App Engine diumumkan sebagai preview pada 7 April 2008. Platformnya masih aktif dikembangkan; Google Cloud CLI (`gcloud`) dirilis beberapa kali pada Desember 2026, terakhir versi 596.0.2 pada 23 Desember.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Ada region Jakarta, `asia-southeast2`, dengan tiga zone. Secara keseluruhan Google Cloud punya 43 region dan 130 zone.
+- Free Tier bulanannya mencakup, misalnya, 1 TiB query BigQuery, 2 juta request Cloud Run, dan satu VM `e2-micro` di region tertentu di Amerika Serikat.
+- Pelanggan yang memenuhi syarat mendapat kredit uji coba US$300 yang berlaku 90 hari.
+- BigQuery dan Cloud Run tidak menuntutmu mengurus infrastruktur, dan instance Cloud Run bisa turun ke nol saat tidak ada request.
+- Emulator lokal resmi tersedia untuk Bigtable, Datastore, Firestore, Pub/Sub, dan Spanner.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Budget jenis alerts-only hanya mengirim notifikasi; ia tidak menghentikan pemakaian atau membatasi tagihan.
+- Spend cap, batas yang benar-benar menahan biaya, hanya berlaku untuk empat layanan: Gemini API, Gemini Enterprise Agent Platform, Cloud Run, dan Cloud Run functions. Penegakannya tidak instan dan kelebihannya tetap ditagih.
+- Free trial mewajibkan kartu kredit atau metode pembayaran lain yang valid.
+- Data keluar (egress) pada umumnya ditagih, sedangkan data masuk gratis.
+- BigQuery on-demand menagih berdasarkan byte yang dipindai, jadi `LIMIT` tidak mengurangi biaya query.
+- Nama produk bisa berganti, seperti Vertex AI, sehingga materi lama memakai nama lama. Dokumentasi resmi menyediakan tabel padanan namanya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok (Cloud Run):** layanan stateless yang dipicu request atau event, seperti web app, API, function, atau batch, dengan trafik yang naik turun.
+- **Cocok (GKE):** aplikasi stateful, microservices yang kompleks, atau saat kamu butuh kendali atas Kubernetes.
+- **Jangan:** menyimpan berkas permanen di filesystem container Cloud Run. Pakai Cloud Storage atau NFS.
+
+## Contoh minimal
+
+Kamu bisa mencoba function HTTP ala Cloud Run functions di laptop, tanpa akun, memakai **Functions Framework** untuk Python. Siapkan [Python](/languages/python/).
+
+Buat folder baru, lalu tulis `main.py`:
+
+```python
+import functions_framework
+
+
+@functions_framework.http
+def hello(request):
+    return "Hello world!"
+```
+
+Pasang Functions Framework di virtual environment, lalu jalankan function `hello`:
+
+<Tabs syncKey="shell">
+<TabItem label="Linux/macOS">
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install functions-framework
+.venv/bin/functions-framework --target=hello
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install functions-framework
+.venv\Scripts\functions-framework --target=hello
+```
+
+</TabItem>
+</Tabs>
+
+Biarkan terminal itu terbuka. Di terminal lain, panggil function-nya:
+
+<Tabs syncKey="shell">
+<TabItem label="Linux/macOS">
+
+```sh
+curl localhost:8080
+```
+
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+curl.exe localhost:8080
+```
+
+</TabItem>
+</Tabs>
+
+```text
+Hello world!
+```
+
+Contoh ini diuji dengan functions-framework 3.10.3. Tekan Ctrl+C di terminal pertama untuk menghentikan server.
+
+:::caution
+Deploy function ke Cloud Run functions butuh akun Google Cloud dan billing account, dan pemakaian di luar Free Tier ditagih. Budget jenis alerts-only hanya memberi peringatan, jadi hapus resource latihan begitu selesai.
+:::
+
+## Konsep kunci
+
+- **Project:** wadah pengaturan, izin, dan metadata resource. Project punya nama, ID, dan nomor, dan terhubung ke satu billing account.
+- **Billing account:** akun penagihan yang bisa dipakai beberapa project sekaligus.
+- **Region dan zone:** region adalah area geografis independen yang berisi beberapa zone. Zone adalah satu failure domain, jadi sebar aplikasimu ke beberapa zone supaya tahan gangguan.
+- **Organization dan folder:** tingkat di atas project. Izin IAM yang dipasang di atas diwariskan ke bawah. Tidak semua pengguna wajib punya organization.
+- **IAM:** principal (identitas) diberi role, yaitu kumpulan permission, lewat allow policy.
+- **Service account:** principal yang mewakili workload, bukan orang.
+- **Application Default Credentials (ADC):** cara kode menemukan kredensial secara otomatis sesuai lingkungan tempat ia berjalan.
+- **Cloud Shell:** terminal di browser yang berjalan di VM Debian sementara, dengan disk `$HOME` 5 GB.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [konsep cloud](/cloud/cloud-concepts/), terutama region dan model bayar sesuai pemakaian.
+
+Sesudah itu, buka panduan "Get started" resmi. Panduannya dibagi per peran, dari administrasi IT dan FinOps sampai pengembangan aplikasi dan analisis data. Jalur pengembang dimulai dengan menyiapkan akses API dan lingkungan lokal, memasang client library, lalu mempelajari autentikasi dan otorisasi.
+
+## Alternatif
+
+Menurut tabel padanan Google, Compute Engine setara dengan Amazon EC2 dan Azure Virtual Machines, Cloud Storage setara dengan Amazon S3 dan Azure Blob Storage, dan Cloud Run functions setara dengan AWS Lambda dan Azure Functions.
+
+- **[AWS](/cloud/aws/):** wadah dasar dan batas keamanannya adalah AWS account.
+- **[Azure](/cloud/azure/):** resource diatur dalam beberapa tingkat, yaitu management group, subscription, resource group, lalu resource.
+
+## Sumber resmi
+
+- [Ikhtisar Google Cloud](https://docs.cloud.google.com/docs/overview)
+- [Geografi dan region](https://docs.cloud.google.com/docs/geography-and-regions)
+- [Region dan zone Compute Engine](https://docs.cloud.google.com/compute/docs/regions-zones)
+- [Lokasi Google Cloud](https://cloud.google.com/about/locations)
+- [Free Tier dan free trial](https://docs.cloud.google.com/free/docs/free-cloud-features)
+- [Harga Google Cloud](https://cloud.google.com/pricing)
+- [Terms of Service](https://cloud.google.com/terms)
+- [Harga jaringan](https://cloud.google.com/vpc/network-pricing)
+- [Harga BigQuery](https://cloud.google.com/bigquery/pricing)
+- [Budget](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+- [Spend cap](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
+- [Apa itu BigQuery](https://docs.cloud.google.com/bigquery/docs/introduction)
+- [Apa itu Cloud Run](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run)
+- [Ikhtisar GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview)
+- [GKE atau Cloud Run](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gke-and-cloud-run)
+- [Catatan rilis Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)
+- [Perubahan nama Vertex AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)
+- [Hierarki resource](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy)
+- [Ikhtisar IAM](https://docs.cloud.google.com/iam/docs/overview)
+- [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
+- [Cara kerja Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works)
+- [Catatan rilis Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/release-notes)
+- [Emulator gcloud](https://docs.cloud.google.com/sdk/gcloud/reference/beta/emulators)
+- [Menguji function secara lokal](https://docs.cloud.google.com/run/docs/local-dev-functions)
+- [Functions Framework untuk Python](https://raw.githubusercontent.com/GoogleCloudPlatform/functions-framework-python/main/README.md)
+- [functions-framework di PyPI](https://pypi.org/pypi/functions-framework/json)
+- [Pengumuman Google App Engine (2008)](https://googleappengine.blogspot.com/2008/04/introducing-google-app-engine-our-new.html)
+- [Laporan Alphabet kuartal III 2026](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm)
+- [Stack Overflow Developer Survey 2026: platform cloud](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)
+- [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [Get started](https://docs.cloud.google.com/docs/get-started)
+- [Padanan layanan AWS, Azure, dan Google Cloud](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison)
+- [Studi kasus tiket.com](https://cloud.google.com/customers/tiket)
+- [AWS account](https://docs.aws.amazon.com/accounts/latest/reference/accounts-welcome.html)
+- [Mengatur resource Azure](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources)
