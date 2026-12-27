@@ -1,0 +1,150 @@
+---
+title: Serverless
+description: Pengenalan serverless, cara menjalankan aplikasi tanpa mengurus server sendiri dan membayar hanya saat kodenya dipakai.
+tech: serverless
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://glossary.cncf.io/serverless/
+  - https://glossary.cncf.io/function-as-a-service/
+  - https://raw.githubusercontent.com/cncf/wg-serverless/master/whitepapers/serverless-overview/README.md
+  - https://www.cncf.io/wp-content/uploads/2025/04/cncf_annual_survey24_031225a.pdf
+  - https://www.cncf.io/projects/knative/
+  - https://docs.aws.amazon.com/lambda/latest/dg/concepts-basics.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/concepts-application-design.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  - https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  - https://aws.amazon.com/lambda/pricing/
+  - https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html
+  - https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+  - https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run
+  - https://developers.cloudflare.com/workers/reference/how-workers-works/
+codeTested: tidak-berlaku
+tags: [faas, event, cloud]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Namanya menipu: server tetap ada. Bedanya, yang menyiapkan dan merawatnya penyedia cloud (atau tim IT internal), bukan kamu. Kamu cukup menyerahkan kode, lalu kapasitasnya menyesuaikan jumlah permintaan dan tagihannya mengikuti pemakaian.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Whitepaper serverless dari CNCF memberi contoh pekerjaan yang cocok:
+
+- **Memproses berkas:** membuat thumbnail setiap kali ada gambar yang diunggah.
+- **Bereaksi pada event:** perubahan di database, pesan dari sensor IoT, atau data stream.
+- **Tugas terjadwal dan batch.**
+- **Chat bot dan pipeline CI.**
+- **Backend:** REST API, aplikasi web, dan backend aplikasi mobile.
+
+Beberapa penyedia menawarkannya dalam bentuk masing-masing: [AWS Lambda](/cloud/aws-lambda/), Azure Functions, Google Cloud Run, dan [Cloudflare Workers](/cloud/cloudflare-workers/).
+
+## Popularitas dan status
+
+- **Pemakaian:** di CNCF Annual Survey 2024 (689 responden, sampelnya condong ke komunitas CNCF), 11% memakai serverless atau FaaS di sebagian besar atau semua aplikasi produksi, turun dari 14% di 2023. Yang memakainya di beberapa aplikasi naik dari 38% menjadi 44%.
+- **Status:** CNCF mencatat serverless di glosariumnya, dan Knative, proyek untuk menjalankan beban serverless di Kubernetes, berstatus Graduated di CNCF sejak 11 September 2025.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Dibanding menyewa server virtual, tidak ada server yang perlu kamu siapkan, patch, atau pantau kapasitasnya.
+- Kapasitas naik otomatis mengikuti permintaan, tanpa perlu menebak kebutuhan dari awal.
+- Komputasi yang menganggur tidak ditagih. Penyimpanan dan fitur tambahan tetap bisa ditagih.
+- Fungsi-fungsi kecil bisa diskalakan dan ditagih terpisah satu sama lain.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Cold start: permintaan yang butuh lingkungan baru harus menunggu kode diunduh dan lingkungannya disiapkan. Di Lambda, AWS mencatat jedanya dari di bawah 100 ms sampai lebih dari 1 detik.
+- Whitepaper CNCF mencatat debugging jadi lebih sulit, dan alur antarfungsi yang rumit menambah beban operasional.
+- Risiko lock-in: layanan BaaS, format event, dan cara menulis fungsi berbeda di tiap platform, jadi aplikasimu bisa terikat pada satu penyedia.
+- Saat permintaan serentak sangat banyak, tiap lingkungan bisa membuka koneksi database sendiri sampai batas koneksinya habis.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** beban yang jarang atau naik turun tanpa pola, termasuk yang bisa turun sampai nol.
+- **Cocok:** pekerjaan asinkron, pendek, dan stateless.
+- **Kurang cocok:** aplikasi yang peka latency, karena cold start.
+- **Kurang cocok:** beban tinggi yang stabil. Menurut AWS, untuk throughput tinggi yang terus-menerus, container di Fargate cenderung lebih hemat daripada Lambda.
+- **Kurang cocok:** aplikasi yang butuh kendali atas runtime atau sistem operasinya.
+
+## Contoh minimal
+
+Cara paling jelas melihat bedanya adalah menghitung tagihan. Contoh ini memakai tarif AWS Lambda x86 di region US East (N. Virginia), sesuai halaman harganya per 28 Desember 2026:
+
+- $0,20 per 1 juta permintaan;
+- $0,0000166667 per GB-detik (memori dikali lama berjalan);
+- gratis setiap bulan: 1 juta permintaan dan 400.000 GB-detik.
+
+Misalkan backend aplikasimu menerima 3 juta permintaan sebulan, tiap permintaan berjalan 0,12 detik dengan memori 1,5 GB:
+
+```text
+Komputasi  : 3.000.000 × 0,12 detik × 1,5 GB = 540.000 GB-detik
+Ditagih    : 540.000 − 400.000 gratis       = 140.000 GB-detik
+Biaya      : 140.000 × $0,0000166667        = $2,33
+
+Permintaan : 3.000.000 − 1.000.000 gratis   = 2.000.000
+Biaya      : 2 × $0,20                       = $0,40
+
+Total sebulan                                = $2,73
+```
+
+Kalau bulan berikutnya tidak ada yang memakai aplikasimu, komputasinya bernilai nol. Server virtual tetap ditagih selama menyala, dipakai atau tidak. Contoh ini memakai harga region US East, jadi cek halaman harga untuk region yang kamu pakai sebelum menghitung proyek nyata.
+
+## Konsep kunci
+
+- **FaaS (Function as a Service):** kode berupa fungsi kecil yang dipicu event, berjalan singkat, dan diskalakan otomatis. Ini salah satu bentuk serverless, bukan satu-satunya.
+- **BaaS (Backend as a Service):** layanan siap pakai lewat API, seperti autentikasi atau database, yang menggantikan bagian backend yang biasanya kamu tulis sendiri.
+- **Event:** data yang menggambarkan kejadian, misalnya "berkas baru diunggah", lalu diteruskan ke fungsi.
+- **Trigger:** penghubung antara sumber event dan fungsi.
+- **Handler:** fungsi di dalam kodemu yang pertama kali dipanggil.
+- **Cold start dan warm start:** cold start menyiapkan lingkungan baru; warm start memakai ulang lingkungan yang sudah ada.
+- **Stateless:** fungsi tidak boleh mengandalkan data dari pemanggilan sebelumnya; simpan data di layanan lain.
+- **Idempotent:** fungsi tetap aman walau event yang sama datang dua kali.
+- **Concurrency:** jumlah permintaan yang sedang ditangani pada saat bersamaan.
+- **Scale to zero:** semua instance dimatikan saat tidak ada permintaan, sehingga permintaan berikutnya bisa lebih lambat.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [konsep cloud](/cloud/cloud-concepts/), terutama beda IaaS, PaaS, dan SaaS, karena serverless paling mudah dipahami sebagai lawan dari menyewa server.
+
+Sesudah itu, coba satu platform. [AWS Lambda](/cloud/aws-lambda/) cocok kalau kamu ingin mengenal event dan trigger, sedangkan [Cloudflare Workers](/cloud/cloudflare-workers/) menunjukkan cara lain: kode dijalankan di isolate, bukan di VM atau container per fungsi.
+
+## Alternatif
+
+- **Server virtual (IaaS):** kapasitasnya kamu pilih sendiri dan ditagih selama menyala, dipakai atau tidak.
+- **Kubernetes dan container:** portabel dan bisa diatur sepenuhnya, tetapi patching, scaling, dan pemantauan menjadi urusanmu. Knative menambahkan lapisan aplikasi serverless di atas Kubernetes.
+- **PaaS:** kamu menyerahkan aplikasi utuh, bukan fungsi kecil. Bedanya dengan FaaS, PaaS biasanya butuh sumber daya yang selalu menyala.
+- **Container serverless:** Google Cloud Run menerima kode, fungsi, atau container, jadi serverless tidak harus berbentuk fungsi.
+
+## Sumber resmi
+
+- [CNCF Glossary: Serverless](https://glossary.cncf.io/serverless/)
+- [CNCF Glossary: Function as a Service](https://glossary.cncf.io/function-as-a-service/)
+- [CNCF Serverless Whitepaper](https://raw.githubusercontent.com/cncf/wg-serverless/master/whitepapers/serverless-overview/README.md)
+- [CNCF Annual Survey 2024](https://www.cncf.io/wp-content/uploads/2025/04/cncf_annual_survey24_031225a.pdf)
+- [CNCF: Knative](https://www.cncf.io/projects/knative/)
+- [AWS Lambda: konsep dasar](https://docs.aws.amazon.com/lambda/latest/dg/concepts-basics.html)
+- [AWS Lambda: merancang aplikasi](https://docs.aws.amazon.com/lambda/latest/dg/concepts-application-design.html)
+- [AWS Lambda: execution environment](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)
+- [AWS Lambda: concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html)
+- [AWS Lambda: harga](https://aws.amazon.com/lambda/pricing/)
+- [AWS: memilih Fargate atau Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html)
+- [Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview)
+- [Google Cloud Run](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run)
+- [Cloudflare Workers: cara kerja](https://developers.cloudflare.com/workers/reference/how-workers-works/)
