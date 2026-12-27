@@ -1,0 +1,211 @@
+---
+title: Flutter
+description: Pengenalan Flutter, framework UI open source dari Google untuk membuat aplikasi mobile, web, dan desktop dari satu basis kode Dart, dengan tampilan yang digambar sendiri.
+tech: flutter
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.50"
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://flutter.dev/
+  - https://docs.flutter.dev/resources/faq
+  - https://docs.flutter.dev/resources/architectural-overview
+  - https://docs.flutter.dev/reference/supported-platforms
+  - https://docs.flutter.dev/install/quick
+  - https://docs.flutter.dev/install/upgrade
+  - https://docs.flutter.dev/install/archive
+  - https://docs.flutter.dev/reference/create-new-app
+  - https://docs.flutter.dev/learn/pathway
+  - https://docs.flutter.dev/learn/pathway/tutorial/create-an-app
+  - https://docs.flutter.dev/platform-integration/web/faq
+  - https://docs.flutter.dev/add-to-app
+  - https://docs.flutter.dev/tools/hot-reload
+  - https://docs.flutter.dev/platform-integration/platform-channels
+  - https://docs.flutter.dev/deployment/ios
+  - https://docs.flutter.dev/cookbook/testing/widget/introduction
+  - https://docs.flutter.dev/cookbook/testing/unit/introduction
+  - https://docs.flutter.dev/packages-and-plugins/using-packages
+  - https://docs.flutter.dev/release/whats-new
+  - https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui
+  - https://flutter.dev/blog/whats-new-in-flutter-3-50
+  - https://flutter.dev/showcase
+  - https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json
+  - https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/templates/app/lib/main.dart.tmpl
+  - https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/lib/src/commands/create.dart
+  - https://api.flutter.dev/flutter/widgets/runApp.html
+  - https://dart.dev/get-dart
+  - https://survey.stackoverflow.co/2024/technology
+  - https://reactnative.dev/docs/intro-react-native-components
+  - https://kotlinlang.org/docs/multiplatform/kmp-overview.html
+  - https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui
+codeTested: true
+tags: [mobile, lintas-platform, dart, google]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bagaimana kalau satu kode bisa jadi aplikasi Android, iOS, web, Windows, macOS, dan Linux sekaligus? Itulah tawaran Flutter, framework open source dari Google. Kodenya ditulis dalam [Dart](/languages/dart/). Tampilannya tidak memakai widget bawaan sistem operasi maupun web view, tetapi digambar sendiri oleh mesin render Flutter.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aplikasi lintas platform:** satu basis kode untuk mobile, web, dan desktop.
+- **Menambah layar ke aplikasi lama:** Flutter bisa disisipkan sebagai modul ke aplikasi Android, iOS, macOS, atau web yang sudah ada, tanpa menulis ulang semuanya.
+- **Aplikasi interaktif di browser:** di web, Flutter ditujukan untuk pengalaman yang berpusat pada aplikasi, seperti single-page app dan PWA.
+
+Showcase resminya memuat antara lain Google Pay, NotebookLM, BMW, eBay, dan Nubank. Lisensinya BSD-3-Clause.
+
+## Popularitas dan status
+
+- **Survei:** di Stack Overflow Developer Survey 2024, Flutter dipakai 9,4% responden di daftar "Other frameworks and libraries", sedikit di atas React Native (8,4%). Di antara responden yang sedang belajar coding, angkanya 11,1%.
+- **Versi terbaru:** 3.50.4, terbit 21 Desember 2026, membawa Dart 3.14.4. Seri 3.50 sendiri dirilis 11 November 2026.
+- **Ritme rilis:** kanal stable diperbarui kira-kira tiap tiga bulan, ditambah hotfix untuk masalah berat. Target rilis stable 2027 jatuh di Februari, Mei, Agustus, dan November.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu basis kode untuk enam target: Android, iOS, web, Windows, macOS, dan Linux.
+- Karena widget-nya digambar sendiri, tampilan aplikasimu sama di semua versi sistem operasi.
+- Hot reload memasukkan perubahan kode ke aplikasi yang sedang berjalan tanpa menghilangkan state-nya, selama di mode debug.
+- Build rilis dikompilasi ke kode mesin x64 atau ARM, atau ke JavaScript dan WebAssembly untuk web.
+- Kode native tetap bisa dipanggil lewat platform channel, misalnya Kotlin, Swift, atau C++.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Untuk web, Flutter belum cocok dipakai membuat blog atau situs statis yang berat teks. Untuk konten seperti itu, dokumentasinya menyarankan Jaspr atau HTML biasa.
+- Komponen native seperti peta atau web view harus disematkan lewat platform view, karena Flutter tidak memakai widget native.
+- Tidak ada code push bawaan untuk memperbarui aplikasi tanpa rilis baru. Yang ada hanya solusi pihak ketiga.
+- Ukuran aplikasi bertambah karena mesin Flutter ikut dikemas.
+- Build dan rilis untuk iOS tetap butuh Mac dengan Xcode.
+- Sejak 3.50, `package:flutter/material.dart` dan `cupertino.dart` deprecated. Panduan migrasinya menjelaskan cara pindah ke paket `material_ui` dan `cupertino_ui`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi mobile yang juga ingin dibawa ke browser.
+- **Cocok:** menambah satu layar atau satu bagian layar ke aplikasi yang sudah ada.
+- **Pikirkan ulang:** blog, situs berisi teks statis, atau halaman yang bergantung pada SEO.
+- **Pikirkan ulang:** antarmuka yang harus berupa view asli tiap platform. Untuk itu, React Native membuat view native Android dan iOS.
+
+## Contoh minimal
+
+Pasang Flutter SDK sesuai panduan resminya. Dart sudah ikut di dalamnya. Lalu buat proyek kosong dan jalankan di Chrome:
+
+```sh
+flutter create halo --empty
+cd halo
+flutter run -d chrome
+```
+
+Isi `lib/main.dart` dari templat kosong itu:
+
+```dart title="lib/main.dart"
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    );
+  }
+}
+```
+
+Chrome terbuka dengan teks "Hello World!" di tengah layar. Dengan `--empty`, `flutter create` tidak membuat widget test. Kamu bisa menambahkannya sendiri untuk memastikan teks itu muncul:
+
+```dart title="test/main_test.dart"
+import 'package:flutter_test/flutter_test.dart';
+import 'package:halo/main.dart';
+
+void main() {
+  testWidgets('menampilkan Hello World!', (tester) async {
+    await tester.pumpWidget(const MainApp());
+    expect(find.text('Hello World!'), findsOneWidget);
+  });
+}
+```
+
+Jalankan dengan `flutter test`. Keluarannya kurang lebih seperti ini:
+
+```text
+00:00 +0: menampilkan Hello World!
+00:00 +1: All tests passed!
+```
+
+## Konsep kunci
+
+- **Widget:** deskripsi satu bagian antarmuka yang tidak bisa diubah. Seluruh tampilan Flutter tersusun dari widget di dalam widget.
+- **`build()`:** method yang mengubah state saat ini menjadi widget. Usahakan cepat dan tanpa efek samping.
+- **`StatelessWidget`:** widget yang tidak punya state yang berubah, seperti `MainApp` di atas.
+- **`StatefulWidget` dan `State`:** untuk tampilan yang berubah. Datanya disimpan di objek `State` yang terpisah dari widget-nya.
+- **`setState()`:** dipanggil sesudah mengubah state supaya Flutter membangun ulang tampilannya.
+- **`runApp()`:** menjadikan sebuah widget akar tampilan aplikasi.
+- **Hot reload dan hot restart:** hot reload mempertahankan state dan tidak menjalankan ulang `main()`. Hot restart memulai aplikasi dari awal, dan state-nya hilang.
+- **`pubspec.yaml` dan pub.dev:** berkas daftar dependensi proyek, dan registri tempat paket Dart serta Flutter diterbitkan.
+- **`flutter doctor`:** perintah untuk memeriksa apakah alat untuk tiap platform target sudah lengkap.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dasar [Dart](/languages/dart/) dulu. Panduan belajar Flutter membolehkan tutorial Dart dilewati kalau kamu sudah paham bahasa berorientasi objek modern. Komputer pengembangannya bisa Windows, macOS, Linux, atau ChromeOS.
+
+Sesudah contoh di atas, ikuti tutorial resmi Flutter. Isinya mencakup widget, layout, input, stateful widget, HTTP, state dengan `ChangeNotifier`, layout adaptif, dan navigasi.
+
+## Alternatif
+
+- **[React Native](/mobile/react-native/):** ditulis dengan JavaScript dan React, dan tampil memakai view native Android dan iOS.
+- **Kotlin Multiplatform:** berbagi kode Kotlin. Kamu bisa berbagi logikanya saja dan tetap memakai UI native, atau berbagi UI juga lewat Compose Multiplatform.
+- **.NET MAUI:** C# dan XAML untuk Android, iOS, macOS, dan Windows, memakai API native tiap platform.
+
+## Sumber resmi
+
+- [Situs Flutter](https://flutter.dev/)
+- [Tanya jawab Flutter](https://docs.flutter.dev/resources/faq)
+- [Arsitektur Flutter](https://docs.flutter.dev/resources/architectural-overview)
+- [Platform yang didukung](https://docs.flutter.dev/reference/supported-platforms)
+- [Memasang Flutter](https://docs.flutter.dev/install/quick)
+- [Memperbarui Flutter](https://docs.flutter.dev/install/upgrade)
+- [Arsip rilis](https://docs.flutter.dev/install/archive)
+- [Membuat aplikasi baru](https://docs.flutter.dev/reference/create-new-app)
+- [Jalur belajar Flutter](https://docs.flutter.dev/learn/pathway)
+- [Tutorial: membuat aplikasi](https://docs.flutter.dev/learn/pathway/tutorial/create-an-app)
+- [Tanya jawab Flutter web](https://docs.flutter.dev/platform-integration/web/faq)
+- [Add-to-app](https://docs.flutter.dev/add-to-app)
+- [Hot reload](https://docs.flutter.dev/tools/hot-reload)
+- [Platform channel](https://docs.flutter.dev/platform-integration/platform-channels)
+- [Rilis ke iOS](https://docs.flutter.dev/deployment/ios)
+- [Pengantar widget test](https://docs.flutter.dev/cookbook/testing/widget/introduction)
+- [Pengantar unit test](https://docs.flutter.dev/cookbook/testing/unit/introduction)
+- [Memakai package](https://docs.flutter.dev/packages-and-plugins/using-packages)
+- [Yang baru di Flutter](https://docs.flutter.dev/release/whats-new)
+- [Migrasi ke material_ui dan cupertino_ui](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+- [Yang baru di Flutter 3.50](https://flutter.dev/blog/whats-new-in-flutter-3-50)
+- [Showcase Flutter](https://flutter.dev/showcase)
+- [Daftar rilis Windows](https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json)
+- [Templat aplikasi kosong 3.50.4](https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/templates/app/lib/main.dart.tmpl)
+- [Kode perintah flutter create 3.50.4](https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/lib/src/commands/create.dart)
+- [API runApp](https://api.flutter.dev/flutter/widgets/runApp.html)
+- [Mendapatkan Dart](https://dart.dev/get-dart)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [React Native: core components](https://reactnative.dev/docs/intro-react-native-components)
+- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)
+- [Apa itu .NET MAUI](https://learn.microsoft.com/en-us/dotnet/maui/what-is-maui)
