@@ -1,0 +1,204 @@
+---
+title: React Native
+description: Pengenalan React Native, framework untuk membuat aplikasi Android dan iOS dengan React, yang tampil memakai view native di tiap platform.
+tech: react-native
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.89"
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://reactnative.dev/
+  - https://reactnative.dev/docs/getting-started
+  - https://reactnative.dev/docs/intro-react-native-components
+  - https://reactnative.dev/docs/intro-react
+  - https://reactnative.dev/docs/environment-setup
+  - https://reactnative.dev/docs/set-up-your-environment
+  - https://reactnative.dev/docs/integration-with-existing-apps
+  - https://reactnative.dev/docs/out-of-tree-platforms
+  - https://reactnative.dev/docs/native-platform
+  - https://reactnative.dev/docs/fast-refresh
+  - https://reactnative.dev/docs/performance
+  - https://reactnative.dev/docs/upgrading
+  - https://reactnative.dev/docs/releases
+  - https://reactnative.dev/releases/versioning-policy
+  - https://reactnative.dev/docs/hermes
+  - https://reactnative.dev/docs/metro
+  - https://reactnative.dev/docs/style
+  - https://reactnative.dev/docs/flexbox
+  - https://reactnative.dev/docs/using-a-listview
+  - https://reactnative.dev/docs/navigation
+  - https://reactnative.dev/architecture/landing-page
+  - https://reactnative.dev/showcase
+  - https://reactnative.dev/blog/2026/12/09/react-native-0.89
+  - https://legacy.reactjs.org/blog/2015/03/26/introducing-react-native.html
+  - https://react.dev/blog/2026/02/24/the-react-foundation
+  - https://api.github.com/repos/react/react-native/releases/latest
+  - https://api.npmjs.org/downloads/point/last-week/react-native
+  - https://docs.expo.dev/get-started/create-a-project/
+  - https://docs.expo.dev/workflow/web/
+  - https://docs.expo.dev/get-started/start-developing/
+  - https://docs.expo.dev/more/expo-cli/
+  - https://docs.flutter.dev/resources/architectural-overview
+  - https://ionicframework.com/docs/
+  - https://kotlinlang.org/docs/multiplatform/kmp-overview.html
+  - https://survey.stackoverflow.co/2024/technology
+codeTested: true
+tags: [mobile, lintas-platform, react, javascript]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Sudah bisa React dan ingin aplikasimu ada di Play Store dan App Store? React Native memakai cara kerja React yang sama, dengan component, props, dan state. Bedanya, yang dirender bukan elemen HTML, melainkan view asli Android dan iOS.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Fitur bersama untuk Android dan iOS:** fitur yang sama di kedua platform cukup ditulis sekali. Bagi yang sudah paham React, ini juga jalan masuk ke aplikasi native.
+- **Menambah fitur ke aplikasi yang sudah ada:** satu layar atau satu alur bisa dibuat dengan React Native tanpa menulis ulang seluruh aplikasi.
+- **Platform lain:** Windows, macOS, visionOS, dan TV didukung lewat proyek terpisah yang dirawat pihak lain, misalnya Microsoft untuk Windows dan macOS.
+- **Pemakai:** halaman showcase-nya menyebut Facebook Marketplace dari Meta, Outlook dan Teams dari Microsoft, Amazon Shopping, serta seluruh aplikasi Wix.
+
+React Native dirilis sebagai open source oleh Meta pada 26 Maret 2015. Sejak Februari 2026, proyeknya dimiliki React Foundation di bawah Linux Foundation.
+
+## Popularitas dan status
+
+- **Pemakaian:** 8,4% responden Stack Overflow Developer Survey 2024 memilih React Native di daftar "Other frameworks and libraries".
+- **Unduhan npm:** paket `react-native` diunduh 24.040.790 kali pada 20–26 Desember 2026.
+- **Versi terbaru:** 0.89.1, rilis 15 Desember 2026.
+- **Masa dukungan:** hanya seri 0.89 dan 0.88 yang berstatus aktif. Rilis 0.90 direncanakan 8 Februari 2027.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tampilannya memakai view asli tiap platform. Flutter, sebagai pembanding, menggambar kontrolnya sendiri.
+- Pengetahuan React terpakai lagi: component, props, state, dan hooks bekerja dengan cara yang sama.
+- Fast Refresh aktif secara bawaan. Perubahan component umumnya terlihat dalam satu atau dua detik, dan state-nya dipertahankan bila aman.
+- Kalau ada fitur yang belum tersedia, kamu bisa memanggil kode native dalam Kotlin, Java, Swift, Objective-C, atau C++.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Membangun aplikasi iOS secara lokal butuh Mac. Di Windows dan Linux, yang bisa dibangun hanya Android.
+- Versinya masih 0.x, dan perubahan yang memutus kompatibilitas bisa datang di versi minor, misalnya dari 0.88 ke 0.89.
+- Untuk proyek tanpa framework, panduan upgrade-nya mengakui prosesnya bisa rumit, karena proyek seperti itu terdiri dari proyek Android, proyek iOS, dan proyek JavaScript.
+- Kalau JavaScript thread sedang sibuk, frame bisa terlewat dan sentuhan terasa lambat.
+- Mirip CSS, tapi tidak sama. Misalnya, `flexDirection` bawaannya `column`, bukan `row`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu sudah bisa React dan ingin membuat aplikasi Android dan iOS.
+- **Cocok:** aplikasi native yang sudah ada ingin menambah fitur bersama sedikit demi sedikit.
+- **Pakai framework:** dokumentasi React Native menyarankan aplikasi baru dimulai dengan framework seperti Expo, yang sudah menyediakan navigasi dan akses API native.
+- **Pertimbangkan Flutter:** kalau kamu ingin tampilan yang sama persis di semua versi sistem operasi, karena Flutter menggambar kontrolnya sendiri.
+
+## Contoh minimal
+
+Cara memulai yang disarankan adalah lewat Expo. Kamu butuh Node.js versi LTS:
+
+```sh
+npx create-expo-app@latest halo-rn --template blank-typescript
+cd halo-rn
+```
+
+Ganti isi `App.tsx` dengan kode ini:
+
+```tsx title="App.tsx" {5}
+import { useState } from 'react';
+import { Button, StyleSheet, Text, View } from 'react-native';
+
+export default function App() {
+  const [gelas, setGelas] = useState(0);
+
+  return (
+    <View style={styles.container}>
+      <Text>Hari ini kamu minum {gelas} gelas air.</Text>
+      <Button title="Tambah satu gelas" onPress={() => setGelas(gelas + 1)} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+});
+```
+
+Jalankan dengan `npx expo start`, lalu buka di emulator Android (tekan `a`), simulator iOS (tekan `i`), atau ponselmu dengan memindai kode QR-nya. Layar menampilkan "Hari ini kamu minum 0 gelas air." dan tombol di bawahnya. Setiap kali tombol ditekan, angkanya bertambah satu.
+
+Mau mencobanya di browser saja? Pasang dulu dukungan web dengan `npx expo install react-dom react-native-web @expo/metro-runtime`, lalu jalankan `npx expo start --web`.
+
+`View` dan `Text` di sini berperan seperti `<div>` dan `<p>` di web, tetapi di ponsel keduanya menjadi view asli Android atau iOS.
+
+## Konsep kunci
+
+- **Component:** fungsi JavaScript yang mengembalikan elemen React, dan bisa disusun bertingkat.
+- **Props:** nilai dari component induk untuk mengatur component anak.
+- **State:** data milik component yang bisa berubah. Setiap perubahan memicu render ulang.
+- **Core Components:** component bawaan seperti `View`, `Text`, `Image`, `ScrollView`, dan `TextInput`.
+- **`FlatList`:** daftar yang hanya merender butir yang sedang tampil di layar, berbeda dengan `ScrollView`.
+- **`StyleSheet`:** cara menulis gaya di JavaScript, dengan nama properti camelCase seperti `backgroundColor`.
+- **Metro:** bundler yang membangun kode JavaScript dan aset aplikasi.
+- **Hermes:** mesin JavaScript yang dioptimalkan untuk React Native.
+- **New Architecture:** arsitektur yang memakai JSI, sehingga JavaScript dan C++ bisa saling memanggil langsung. Bawaan sejak 0.76.
+
+## Prasyarat dan langkah berikutnya
+
+Yang wajib hanya dasar [JavaScript](/languages/javascript/). Tetapi karena semua tampilan ditulis sebagai component, pelajari juga [React](/web-frontend/react/) lebih dulu.
+
+Sesudah contoh di atas, ikuti urutan "The Basics" di dokumentasinya: Core Components, input teks, `ScrollView`, daftar, lalu kode khusus platform. Untuk berpindah antarlayar, komunitasnya memakai pustaka terpisah, React Navigation.
+
+## Alternatif
+
+- **Flutter:** memakai Dart dan menggambar kontrol antarmukanya sendiri, bukan memakai widget sistem.
+- **Ionic:** toolkit antarmuka berbasis HTML, CSS, dan JavaScript, dengan integrasi resmi untuk Angular, React, dan Vue.
+- **Kotlin Multiplatform:** berbagi kode Kotlin. Bisa berbagi logika saja dengan antarmuka native, atau antarmukanya juga lewat Compose Multiplatform.
+
+## Sumber resmi
+
+- [Situs React Native](https://reactnative.dev/)
+- [Memulai](https://reactnative.dev/docs/getting-started)
+- [Core Components dan view native](https://reactnative.dev/docs/intro-react-native-components)
+- [Dasar React](https://reactnative.dev/docs/intro-react)
+- [Memakai framework](https://reactnative.dev/docs/environment-setup)
+- [Menyiapkan lingkungan](https://reactnative.dev/docs/set-up-your-environment)
+- [Integrasi dengan aplikasi yang sudah ada](https://reactnative.dev/docs/integration-with-existing-apps)
+- [Platform di luar Android dan iOS](https://reactnative.dev/docs/out-of-tree-platforms)
+- [Kode native](https://reactnative.dev/docs/native-platform)
+- [Fast Refresh](https://reactnative.dev/docs/fast-refresh)
+- [Performa](https://reactnative.dev/docs/performance)
+- [Upgrade](https://reactnative.dev/docs/upgrading)
+- [Daftar rilis](https://reactnative.dev/docs/releases)
+- [Kebijakan versi](https://reactnative.dev/releases/versioning-policy)
+- [Hermes](https://reactnative.dev/docs/hermes)
+- [Metro](https://reactnative.dev/docs/metro)
+- [Style](https://reactnative.dev/docs/style)
+- [Flexbox](https://reactnative.dev/docs/flexbox)
+- [Daftar dengan FlatList](https://reactnative.dev/docs/using-a-listview)
+- [Navigasi](https://reactnative.dev/docs/navigation)
+- [New Architecture](https://reactnative.dev/architecture/landing-page)
+- [Showcase](https://reactnative.dev/showcase)
+- [React Native 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89)
+- [Pengenalan React Native 2015](https://legacy.reactjs.org/blog/2015/03/26/introducing-react-native.html)
+- [React Foundation](https://react.dev/blog/2026/02/24/the-react-foundation)
+- [Rilis terbaru di GitHub](https://api.github.com/repos/react/react-native/releases/latest)
+- [Statistik unduhan npm](https://api.npmjs.org/downloads/point/last-week/react-native)
+- [Expo: membuat proyek](https://docs.expo.dev/get-started/create-a-project/)
+- [Expo: web](https://docs.expo.dev/workflow/web/)
+- [Expo: mulai mengembangkan](https://docs.expo.dev/get-started/start-developing/)
+- [Expo CLI](https://docs.expo.dev/more/expo-cli/)
+- [Arsitektur Flutter](https://docs.flutter.dev/resources/architectural-overview)
+- [Dokumentasi Ionic](https://ionicframework.com/docs/)
+- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
