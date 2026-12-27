@@ -1,0 +1,152 @@
+---
+title: Content Delivery Network (CDN)
+description: Pengenalan CDN, jaringan server di banyak lokasi yang menyimpan salinan konten supaya bisa dikirim dari tempat yang dekat dengan pengunjung.
+tech: cdn
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://developer.mozilla.org/en-US/docs/Glossary/CDN
+  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
+  - https://www.rfc-editor.org/rfc/rfc9111.html
+  - https://www.rfc-editor.org/rfc/rfc9213.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/IntroductionUseCases.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html
+  - https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html
+  - https://developers.cloudflare.com/reference-architecture/architectures/cdn/
+  - https://developers.cloudflare.com/cache/concepts/cache-responses/
+  - https://web.dev/articles/content-delivery-networks
+  - https://almanac.httparchive.org/en/2025/cdn
+codeTested: tidak-berlaku
+tags: [cache, edge, performa]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan situsmu cuma punya satu server di Jakarta, lalu ada pengunjung dari Eropa. Setiap gambar dan berkas JavaScript harus menyeberang separuh dunia. CDN mengatasinya dengan menaruh salinan konten di server-server yang tersebar di banyak lokasi, lalu menjawab tiap permintaan dari server yang dekat dengan pengunjung.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Aset statis:** gambar, CSS, dan JavaScript, termasuk pustaka seperti Bootstrap dan jQuery yang dimuat dari CDN publik.
+- **Seluruh situs:** situs statis yang isinya cuma HTML, CSS, dan JavaScript bisa dilayani penuh dari CDN.
+- **Video:** CloudFront, misalnya, bisa dipakai untuk video on demand dan siaran langsung.
+- **Pelindung server asal:** Cloudflare menyerap serangan DDoS skala infrastruktur dan volumetrik di edge, sebelum sampai ke server asalmu.
+
+Pemakainya situs dari segala ukuran. Web Almanac mencatat situs yang lebih populer lebih sering memakai CDN (angkanya di bagian berikut).
+
+## Popularitas dan status
+
+- **Pemakaian:** menurut Web Almanac 2025 dari HTTP Archive (data mobile, terbit 15 Januari 2026), 35% permintaan HTML dilayani CDN, naik dari 33% di 2024. Untuk permintaan ke domain pihak ketiga, angkanya 71%.
+- **Menurut peringkat situs:** 71% di 1.000 situs teratas, turun sampai 35% di 10 juta situs teratas.
+- **Standar:** caching HTTP distandarkan lewat RFC 9111 (Juni 2022), dan MDN menggolongkan CDN sebagai salah satu managed cache. Di tahun yang sama terbit RFC 9213, yang menambahkan header `CDN-Cache-Control` khusus untuk CDN.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Server asalmu menerima lebih sedikit permintaan.
+- Jarak ke pengunjung bisa lebih pendek dibanding satu server di satu kota, dan jarak memengaruhi latency.
+- Konten yang tidak di-cache pun bisa lebih cepat: koneksi pengunjung berhenti di server CDN terdekat, lalu CDN meneruskannya ke server asal lewat koneksi yang sudah dioptimalkan.
+- Salinan ada di banyak lokasi, jadi ketersediaannya lebih tinggi daripada satu server saja.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Situsmu bisa ikut rusak kalau CDN pihak ketiga yang kamu pakai tutup, diblokir di suatu wilayah, atau sedang gangguan. Risiko ini tidak ada saat berkas disimpan di servermu sendiri.
+- CDN yang dibobol bisa mengirim kode berbahaya ke pengunjungmu. Untuk berkas dari CDN pihak ketiga, pasang Subresource Integrity (SRI).
+- Berkas dari domain CDN lain menambah koneksi baru di browser, jadi hasilnya bisa malah lebih lambat.
+- Jangan berharap pustaka dari CDN publik sudah ada di cache pengunjung karena pernah dimuat situs lain. Browser modern memisahkan cache per situs demi privasi.
+- Berkas lama tetap dikirim sampai kedaluwarsa, kecuali kamu menghapusnya dari CDN (invalidation) atau mengganti nama berkasnya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** pengunjungmu jauh dari server dan latency mulai terasa.
+- **Cocok:** server asal kewalahan saat trafik naik, atau biaya bandwidth-nya membengkak.
+- **Cocok:** situs dengan banyak gambar, CSS, dan JavaScript untuk pengunjung di berbagai negara.
+- **Jangan di-cache:** halaman yang isinya khusus satu orang, misalnya sesudah login. Tandai dengan `Cache-Control: private` supaya tidak disimpan di cache bersama.
+- **Tidak terbantu cache:** respons dinamis yang memang tidak bisa disimpan tetap harus diambil dari server asal.
+
+## Contoh minimal
+
+CDN bekerja di balik layar, jadi contohnya berupa hitungan kecil. Misalkan server asal mengirim respons ini, lalu respons itu disimpan di CDN:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+Cache-Control: max-age=604800
+Age: 86400
+```
+
+`max-age=604800` artinya respons boleh dipakai selama 604.800 detik (7 hari). `Age: 86400` artinya respons itu sudah tersimpan selama 86.400 detik (1 hari). Selama umurnya belum melewati `max-age`, respons masih dianggap segar (fresh), jadi sisanya:
+
+```text
+604800 - 86400 = 518400 detik (6 hari)
+```
+
+Sekarang bagaimana kalau kamu ingin CDN menyimpan lebih lama daripada browser? RFC 9213 menyediakan header `CDN-Cache-Control`:
+
+```http
+Age: 1800
+Cache-Control: max-age=600
+CDN-Cache-Control: max-age=3600
+```
+
+Umurnya 1.800 detik. Cache yang hanya membaca `Cache-Control` menganggapnya basi (stale), karena 1.800 lebih dari 600. CDN yang mengenal `CDN-Cache-Control` menganggapnya masih segar, karena 1.800 kurang dari 3.600. CDN yang tidak mengenal header itu kembali memakai `Cache-Control`.
+
+## Konsep kunci
+
+- **Origin server:** server asal yang menyimpan versi asli kontenmu.
+- **Edge location (PoP):** lokasi server CDN tempat salinan disimpan dan permintaan dijawab.
+- **Cache hit dan miss:** hit berarti salinan yang masih berlaku ada di edge; miss berarti permintaan diteruskan ke origin.
+- **Cache key:** pengenal salinan di cache. Di CloudFront, bawaannya nama domain dan path URL.
+- **TTL:** berapa lama salinan dianggap segar.
+- **Shared cache dan private cache:** CDN adalah shared cache yang melayani banyak orang; cache browser hanya untuk satu orang.
+- **`s-maxage`:** batas umur yang hanya berlaku di shared cache dan menggantikan `max-age` di sana.
+- **Invalidation (purge):** menghapus salinan dari edge sebelum waktunya habis.
+- **Cache busting:** mengganti nama berkas saat isinya berubah, misalnya `bundle.v123.js`, supaya berkas bisa di-cache lama tanpa takut basi.
+- **`CF-Cache-Status`:** header dari Cloudflare yang menunjukkan nasib permintaan, misalnya `HIT` atau `MISS`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [DNS](/foundations/dns/), karena CDN seperti CloudFront memakai DNS untuk mengarahkan pengunjung ke lokasi terdekat. Pahami juga [HTTP](/foundations/http/), terutama header, karena perilaku cache diatur lewat `Cache-Control`.
+
+Sesudah itu, coba satu penyedia, misalnya [Cloudflare](/cloud/cloudflare/), lalu perhatikan header cache di tab Network browser saat membuka situsmu.
+
+## Alternatif
+
+- **Menyimpan berkas di server sendiri:** tidak bergantung pihak ketiga, tetapi semua permintaan tetap ditanggung servermu dan jaraknya ke pengunjung bisa jauh.
+- **Reverse proxy dengan cache:** MDN menggolongkannya bersama CDN sebagai managed cache, yaitu cache yang sengaja dipasang pengelola layanan untuk meringankan server asal.
+- **Cache browser:** hanya melayani satu orang. Ia melengkapi CDN, bukan menggantikannya.
+
+## Sumber resmi
+
+- [MDN: CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN)
+- [MDN: caching HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
+- [MDN: Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control)
+- [RFC 9111: HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [RFC 9213: Targeted HTTP Cache Control](https://www.rfc-editor.org/rfc/rfc9213.html)
+- [Amazon CloudFront: pengantar](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+- [Amazon CloudFront: cara kerja](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
+- [Amazon CloudFront: contoh pemakaian](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/IntroductionUseCases.html)
+- [Amazon CloudFront: invalidation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html)
+- [Amazon CloudFront: cache key](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html)
+- [Cloudflare: arsitektur CDN](https://developers.cloudflare.com/reference-architecture/architectures/cdn/)
+- [Cloudflare: status cache](https://developers.cloudflare.com/cache/concepts/cache-responses/)
+- [web.dev: Content delivery networks](https://web.dev/articles/content-delivery-networks)
+- [Web Almanac 2025: CDN](https://almanac.httparchive.org/en/2025/cdn)
