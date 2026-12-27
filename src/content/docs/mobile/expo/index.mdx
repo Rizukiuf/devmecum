@@ -1,0 +1,204 @@
+---
+title: Expo
+description: Pengenalan Expo, framework open source di atas React Native untuk membuat aplikasi Android, iOS, dan web dari satu proyek, plus layanan cloud untuk build dan rilis.
+tech: expo
+chapter: 1
+level: umum
+status: terbit
+techVersion: "58"
+lastVerified: 2026-12-27
+factChecked: 2026-12-27
+sources:
+  - https://docs.expo.dev/
+  - https://docs.expo.dev/faq/
+  - https://docs.expo.dev/get-started/create-a-project/
+  - https://docs.expo.dev/get-started/set-up-your-environment/
+  - https://docs.expo.dev/get-started/start-developing/
+  - https://docs.expo.dev/more/create-expo/
+  - https://docs.expo.dev/more/glossary-of-terms/
+  - https://docs.expo.dev/versions/latest/
+  - https://docs.expo.dev/workflow/continuous-native-generation/
+  - https://docs.expo.dev/workflow/using-libraries/
+  - https://docs.expo.dev/workflow/web/
+  - https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/
+  - https://docs.expo.dev/develop/development-builds/introduction/
+  - https://docs.expo.dev/eas-update/introduction/
+  - https://docs.expo.dev/build/introduction/
+  - https://docs.expo.dev/submit/introduction/
+  - https://docs.expo.dev/router/introduction/
+  - https://docs.expo.dev/more/expo-cli/
+  - https://docs.expo.dev/tutorial/introduction/
+  - https://docs.expo.dev/eas-to-expo/
+  - https://expo.dev/pricing
+  - https://expo.dev/changelog/sdk-58
+  - https://expo.dev/sdk
+  - https://raw.githubusercontent.com/expo/expo/main/LICENSE
+  - https://registry.npmjs.org/expo
+  - https://raw.githubusercontent.com/expo/expo/sdk-58/templates/expo-template-blank-typescript/App.tsx
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/expo
+  - https://reactnative.dev/docs/environment-setup
+  - https://reactnative.dev/docs/getting-started
+  - https://docs.flutter.dev/resources/faq
+  - https://ionicframework.com/docs/core-concepts/webview
+codeTested: true
+tags: [mobile, lintas-platform, react-native, cloud]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Memulai aplikasi React Native dari nol berarti mengurus navigasi, akses kamera, sampai konfigurasi proyek Android dan iOS sendiri. Expo menyediakan semua itu dalam satu framework open source, jadi satu proyek JavaScript atau TypeScript bisa jalan di Android, iOS, dan web. Di sekelilingnya ada layanan cloud opsional untuk build dan rilis.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Memulai aplikasi React Native:** dokumentasi React Native menyarankan aplikasi baru memakai framework, dan Expo yang disebut di sana.
+- **Build di cloud:** biner Android dan iOS bisa dibangun lewat Expo Build, lalu diunggah ke Google Play atau App Store Connect lewat Expo Submit.
+- **Pembaruan tanpa rilis ulang:** perubahan JavaScript, gaya, dan gambar bisa dikirim langsung ke pengguna lewat Expo Update.
+- **Web dari kode yang sama:** proyek Expo juga bisa dijalankan sebagai situs web.
+
+Expo dibuat oleh 650 Industries pada 2015, dengan nama awal Exponent. Lisensinya MIT.
+
+## Popularitas dan status
+
+- **Unduhan npm:** paket `expo` diunduh 72.260.070 kali sepanjang November 2026.
+- **Versi terbaru:** paket `expo` 58.1.5, terbit 22 Desember 2026. SDK 58 sendiri dirilis 15 Oktober 2026 dan memakai React Native 0.88.
+- **Ritme rilis:** menurut dokumentasi versinya, SDK baru keluar tiga kali setahun, dan tiap SDK ditujukan untuk satu versi React Native.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Dibanding React Native tanpa framework, navigasi, akses API native, dan urusan dependensi native sudah disiapkan.
+- Folder `android` dan `ios` dibuat otomatis dari konfigurasi aplikasi, jadi bisa dihapus dan dibuat ulang. Ini juga memudahkan upgrade.
+- Dari Windows pun kamu bisa membuat aplikasi iOS, karena build-nya berjalan di cloud tanpa perlu macOS.
+- `npx expo install` memilih versi library yang cocok dengan proyekmu.
+- Kode native tetap bisa dipakai lewat development build, config plugin, atau modul Swift dan Kotlin buatan sendiri.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Expo Go cuma untuk belajar dan bereksperimen, bukan untuk proyek produksi. Library yang butuh kode native di luar bawaannya juga tidak bisa jalan di Expo Go.
+- Paket gratis Expo Build terbatas: hingga 15 build Android dan 15 build iOS, dengan prioritas antrean rendah. Paket berbayar mulai $19 per bulan ditambah biaya pemakaian.
+- Pembaruan lewat Expo Update tidak bisa mengubah kode native, izin aplikasi, atau versi SDK. Untuk itu tetap perlu build baru.
+- Kalau folder `android` dan `ios` dibuat ulang, edit manual di dalamnya hilang. Kustomisasi harus ditulis sebagai config plugin.
+- Upgrade disarankan satu versi SDK per langkah, sambil membaca catatan perubahan yang memutus kompatibilitas.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** memulai aplikasi React Native baru.
+- **Cocok:** satu proyek untuk Android, iOS, dan web.
+- **Cocok:** tim tanpa Mac yang tetap perlu build iOS.
+- **Pikirkan ulang:** proyek native lama yang kode native-nya dikelola manual. Pembuatan folder native otomatis tidak ditujukan untuk proyek seperti itu.
+
+## Contoh minimal
+
+Kamu butuh Node.js versi LTS. Buat proyek dari templat kosong ber-TypeScript:
+
+```sh
+npx create-expo-app@latest halo-expo --template blank-typescript
+cd halo-expo
+```
+
+Templat itu sudah berisi `App.tsx` seperti ini:
+
+```tsx title="App.tsx" {7}
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Text>Open up App.tsx to start working on your app!</Text>
+      <StatusBar style="auto" />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+```
+
+Jalankan dengan `npx expo start`. Terminal menampilkan kode QR untuk membuka aplikasi di ponsel. Tekan `a` untuk Android Emulator atau `i` untuk iOS Simulator.
+
+Untuk mencobanya di browser, templat kosong ini perlu dukungan web dulu:
+
+```sh
+npx expo install react-dom react-native-web @expo/metro-runtime
+npx expo start --web
+```
+
+Layar putih dengan teks "Open up App.tsx to start working on your app!" di tengahnya akan muncul. Ubah teks itu, simpan, dan lihat hasilnya.
+
+## Konsep kunci
+
+- **Expo SDK:** kumpulan paket npm berisi modul untuk fitur perangkat, seperti kamera, notifikasi, dan berkas.
+- **Expo CLI:** alat baris perintah yang terpasang bersama paket `expo`, dipanggil dengan `npx expo`.
+- **Expo Go:** aplikasi Android dan iOS untuk mencoba proyek tanpa build sendiri. Tidak bisa memuat kode native buatanmu.
+- **Development build:** versi debug aplikasimu sendiri, yang bebas memakai library native.
+- **App config:** berkas `app.json` atau `app.config.js` berisi nama, ikon, izin, dan pengaturan aplikasi lainnya.
+- **Prebuild:** proses membuat folder `android` dan `ios` dari app config, dengan `npx expo prebuild`.
+- **Config plugin:** fungsi JavaScript yang mengubah konfigurasi native saat prebuild.
+- **Expo Router:** routing berbasis berkas. Setiap berkas di folder `app` otomatis menjadi satu layar.
+- **Expo Services:** layanan cloud seperti Build, Submit, dan Update. Dulu bernama EAS, dan perintahnya masih `eas`.
+
+## Prasyarat dan langkah berikutnya
+
+Mulailah dari [React Native](/mobile/react-native/), karena Expo adalah framework di atas React Native. Contoh di atas pun memakai component-nya, seperti `View` dan `Text`. Dasar [JavaScript](/languages/javascript/) sudah cukup untuk memulai.
+
+Sesudah contoh di atas, ikuti tutorial resmi Expo yang terdiri dari delapan bab. Sebelum merilis aplikasi, pindah dari Expo Go ke development build.
+
+## Alternatif
+
+- **React Native tanpa framework:** kamu memakai Android Studio dan Xcode langsung, dan merakit sendiri fitur inti seperti navigasi.
+- **Flutter:** framework Google berbahasa Dart, yang menggambar antarmukanya dengan engine sendiri. Flutter tidak punya code push bawaan, jadi pembaruan langsung ke pengguna seperti Expo Update butuh solusi pihak ketiga.
+- **Ionic:** aplikasinya dirender di dalam web view lewat Capacitor atau Cordova, bukan dengan view native.
+
+## Sumber resmi
+
+- [Dokumentasi Expo](https://docs.expo.dev/)
+- [Tanya jawab Expo](https://docs.expo.dev/faq/)
+- [Membuat proyek](https://docs.expo.dev/get-started/create-a-project/)
+- [Menyiapkan lingkungan](https://docs.expo.dev/get-started/set-up-your-environment/)
+- [Mulai mengembangkan](https://docs.expo.dev/get-started/start-developing/)
+- [create-expo-app](https://docs.expo.dev/more/create-expo/)
+- [Glosarium Expo](https://docs.expo.dev/more/glossary-of-terms/)
+- [Versi SDK](https://docs.expo.dev/versions/latest/)
+- [Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/)
+- [Memakai library](https://docs.expo.dev/workflow/using-libraries/)
+- [Expo untuk web](https://docs.expo.dev/workflow/web/)
+- [Panduan upgrade SDK](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/)
+- [Development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Expo Update](https://docs.expo.dev/eas-update/introduction/)
+- [Expo Build](https://docs.expo.dev/build/introduction/)
+- [Expo Submit](https://docs.expo.dev/submit/introduction/)
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+- [Expo CLI](https://docs.expo.dev/more/expo-cli/)
+- [Tutorial Expo](https://docs.expo.dev/tutorial/introduction/)
+- [Dari EAS ke Expo Services](https://docs.expo.dev/eas-to-expo/)
+- [Harga Expo](https://expo.dev/pricing)
+- [Catatan rilis SDK 58](https://expo.dev/changelog/sdk-58)
+- [Riwayat SDK](https://expo.dev/sdk)
+- [Lisensi Expo](https://raw.githubusercontent.com/expo/expo/main/LICENSE)
+- [Paket expo di npm](https://registry.npmjs.org/expo)
+- [Templat blank-typescript](https://raw.githubusercontent.com/expo/expo/sdk-58/templates/expo-template-blank-typescript/App.tsx)
+- [Statistik unduhan npm](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/expo)
+- [React Native: memakai framework](https://reactnative.dev/docs/environment-setup)
+- [React Native: memulai](https://reactnative.dev/docs/getting-started)
+- [Tanya jawab Flutter](https://docs.flutter.dev/resources/faq)
+- [Ionic: web view](https://ionicframework.com/docs/core-concepts/webview)
