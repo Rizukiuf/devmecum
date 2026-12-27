@@ -1,0 +1,211 @@
+---
+title: Jenkins
+description: Pengenalan Jenkins, server otomasi open source yang kamu pasang sendiri untuk menjalankan build, tes, dan deploy lewat pipeline di Jenkinsfile.
+tech: jenkins
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.580"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://www.jenkins.io/
+  - https://www.jenkins.io/doc/
+  - https://www.jenkins.io/download/
+  - https://www.jenkins.io/download/lts/
+  - https://www.jenkins.io/changelog-stable/2.580.3/
+  - https://www.jenkins.io/doc/book/glossary/
+  - https://www.jenkins.io/doc/book/pipeline/
+  - https://www.jenkins.io/doc/book/pipeline/getting-started/
+  - https://www.jenkins.io/doc/book/pipeline/jenkinsfile/
+  - https://www.jenkins.io/doc/book/pipeline/syntax/
+  - https://www.jenkins.io/doc/book/pipeline/multibranch/
+  - https://www.jenkins.io/doc/book/pipeline/pipeline-best-practices/
+  - https://www.jenkins.io/doc/book/installing/docker/
+  - https://www.jenkins.io/doc/book/installing/linux/
+  - https://www.jenkins.io/doc/book/installing/windows/
+  - https://www.jenkins.io/doc/book/platform-information/support-policy-java/
+  - https://www.jenkins.io/doc/book/scaling/architecting-for-scale/
+  - https://www.jenkins.io/doc/book/security/controller-isolation/
+  - https://www.jenkins.io/doc/book/upgrading/
+  - https://www.jenkins.io/doc/book/blueocean/
+  - https://www.jenkins.io/security/advisories/
+  - https://plugins.jenkins.io/
+  - https://stats.jenkins.io/jenkins-stats/svg/total-jenkins.csv
+  - https://www.jenkins.io/doc/developer/publishing/usage-statistics/
+  - https://www.jenkins.io/blog/2011/01/11/hudsons-future/
+  - https://contributors.jenkins.io/pages/contributors/kohsuke-kawaguchi/
+  - https://cd.foundation/announcement/2020/08/04/cd-foundation-announces-jenkins-graduation/
+  - https://github.com/jenkinsci/jenkins
+  - https://docs.github.com/en/actions/get-started/understand-github-actions
+  - https://docs.gitlab.com/ci/
+codeTested: true
+tags: [ci-cd, otomasi, plugin]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mau build, tes, dan deploy berjalan otomatis, tapi semuanya tetap di server milikmu sendiri? Jenkins adalah server otomasi open source untuk itu. Kamu memasangnya di mesinmu, lalu menulis langkah-langkahnya sebagai <Term id="pipeline">pipeline</Term> di file `Jenkinsfile`.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menjalankan build, tes, dan deploy secara otomatis.
+- Menyusun alur continuous delivery dari version control sampai ke pengguna.
+- Menjalankan pipeline untuk tiap branch yang punya `Jenkinsfile`, lewat Multibranch Pipeline.
+- Memantau repositori di GitHub, Bitbucket, GitLab, atau Gitea dari satu server.
+
+## Popularitas dan status
+
+- **Asal:** dimulai Kohsuke Kawaguchi pada 2004 dengan nama Hudson, saat ia bekerja di Sun Microsystems. Namanya berganti menjadi Jenkins pada 2011, sesudah Oracle mengajukan merek dagang "Hudson".
+- **Foundation:** proyek pertama yang lulus dari Continuous Delivery Foundation, diumumkan 4 Agustus 2020.
+- **Statistik pemakaian:** 248.133 instalasi melapor lewat statistik anonim pada Februari 2026, dari 272.036 setahun sebelumnya. Instalasi yang mematikan pengiriman statistik tidak ikut terhitung.
+- **Plugin:** katalognya memuat lebih dari 2.300 plugin dari komunitas.
+- **Rilis:** ada dua jalur. Weekly keluar tiap minggu, sedangkan LTS hanya menerima perbaikan bug dan keamanan penting. LTS terbaru adalah 2.580.3, 25 November 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Berjalan di server sendiri, lewat paket sistem, Docker, atau file WAR di mesin yang punya Java.
+- Kemampuannya bisa diperluas lewat plugin.
+- Pipeline disimpan sebagai kode di `Jenkinsfile`, jadi bisa di-review dan punya jejak perubahan.
+- Pipeline tetap jalan setelah controller restart, bisa berhenti menunggu persetujuan orang, dan mendukung langkah paralel.
+- Pekerjaan bisa disebar ke banyak mesin lewat agent.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Perawatan jadi urusanmu: update plugin, upgrade core, dan backup tiap controller.
+- Satu controller saja menjadi titik gagal tunggal dan bisa kehabisan resource saat proyek bertambah.
+- Setiap baris Groovy di pipeline memakan CPU dan memori controller, sebab di sanalah kode itu dijalankan.
+- Celah keamanan di plugin perlu kamu pantau. Pengumuman keamanan 9 Desember 2026 memuat 12 plugin, dan pengumuman 25 November 2026 memuat 11 plugin.
+- Build yang sedang berjalan ikut terputus saat upgrade, karena Jenkins di-restart.
+- Antarmuka Blue Ocean sudah deprecated sejak Juli 2026.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** server CI/CD harus berada di mesin atau jaringanmu sendiri.
+- **Cocok:** repositorimu tersebar di beberapa platform, misalnya GitHub dan GitLab sekaligus.
+- **Cocok:** alurnya rumit, dengan langkah paralel, loop, dan persetujuan manual.
+- **Pikir dulu:** timmu tidak punya waktu merawat server. Plugin, core, dan backup harus diurus sendiri.
+- **Pikir dulu:** kamu lebih suka mesin build yang disediakan penyedia, seperti runner milik GitHub Actions atau GitLab.com.
+
+## Contoh minimal
+
+Jenkins butuh Java 21 atau 25. Kamu juga bisa mencobanya lewat image Docker resminya, `jenkins/jenkins`:
+
+```sh
+docker run --rm -p 8080:8080 jenkins/jenkins:lts-jdk21
+```
+
+Log-nya akan menampilkan kata sandi awal:
+
+```
+Jenkins initial setup is required. An admin user has been created and a password generated.
+Please use the following password to proceed to installation:
+```
+
+Buka `http://localhost:8080`, masukkan kata sandi itu, lalu pilih "Install suggested plugins". Plugin Pipeline ikut terpasang di sana.
+
+Sesudah itu, pilih **New Item**, beri nama `halo`, pilih **Pipeline**, lalu tempel script ini di bagian Pipeline:
+
+```groovy
+pipeline {
+    agent any
+    stages {
+        stage('Sapa') {
+            steps {
+                echo 'Halo dari Jenkins!'
+            }
+        }
+    }
+}
+```
+
+Simpan, klik **Build Now**, buka build `#1`, lalu pilih **Console Output**. Di bawah baris pertama yang menyebut siapa yang memulai build, isinya seperti ini:
+
+```
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/halo
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Sapa)
+[Pipeline] echo
+Halo dari Jenkins!
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+```
+
+## Konsep kunci
+
+- **Controller:** tempat antarmuka web ditampilkan, plugin dimuat, dan konfigurasi disimpan. Ia mengoordinasikan seluruh Jenkins.
+- **Agent:** pelaksana pekerjaan yang dibagikan controller. Wujudnya bisa mesin atau <Term id="container">container</Term> yang tersambung ke controller.
+- **<Term id="node">Node</Term>:** mesin yang bisa menjalankan job, baik agent maupun built-in node.
+- **Executor:** slot kerja di sebuah node. Jumlahnya menentukan berapa pekerjaan bisa jalan bersamaan.
+- **Job:** pekerjaan yang kamu konfigurasi. Istilah lamanya "project".
+- **Build:** hasil satu kali menjalankan job.
+- **Workspace:** direktori sementara di node tempat pekerjaan dilakukan.
+- **Stage dan step:** stage adalah kelompok pekerjaan seperti Build atau Test, step adalah satu tugas di dalamnya.
+- **Jenkinsfile:** definisi pipeline dalam bentuk file teks, disimpan bersama kode di source control.
+- **Declarative dan Scripted:** dua gaya menulis pipeline. Declarative memakai blok `pipeline` dengan struktur lebih ketat, Scripted memakai blok `node` dan lebih bebas.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu konsep [CI/CD](/devops/ci-cd/) dan dasar [Git](/devops/git/), karena `Jenkinsfile` disimpan di repositori. Untuk mencoba di mesin sendiri, siapkan Docker, atau Java 21 atau 25 bila memakai file WAR. Pengguna Windows juga bisa memakai installer MSI, yang memasang Jenkins sebagai Windows Service.
+
+Sesudah contoh di atas jalan, lanjutkan ke Jenkinsfile di repositori, Multibranch Pipeline, lalu agent. Sebelum dipakai serius, baca juga bagian keamanannya. Dokumentasinya menyarankan agar build tidak dijalankan di built-in node.
+
+## Alternatif
+
+- **GitHub Actions:** workflow YAML di `.github/workflows`, dengan runner milik GitHub atau milikmu sendiri.
+- **GitLab CI/CD:** konfigurasi di `.gitlab-ci.yml`, tersedia di GitLab.com, Self-Managed, dan Dedicated.
+
+## Sumber resmi
+
+- [Situs Jenkins](https://www.jenkins.io/)
+- [Dokumentasi Jenkins](https://www.jenkins.io/doc/)
+- [Unduh Jenkins](https://www.jenkins.io/download/)
+- [Jalur rilis LTS](https://www.jenkins.io/download/lts/)
+- [Changelog LTS 2.580.3](https://www.jenkins.io/changelog-stable/2.580.3/)
+- [Glosarium](https://www.jenkins.io/doc/book/glossary/)
+- [Pipeline](https://www.jenkins.io/doc/book/pipeline/)
+- [Memulai Pipeline](https://www.jenkins.io/doc/book/pipeline/getting-started/)
+- [Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)
+- [Sintaks Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/)
+- [Multibranch Pipeline](https://www.jenkins.io/doc/book/pipeline/multibranch/)
+- [Praktik baik Pipeline](https://www.jenkins.io/doc/book/pipeline/pipeline-best-practices/)
+- [Instalasi lewat Docker](https://www.jenkins.io/doc/book/installing/docker/)
+- [Instalasi di Linux](https://www.jenkins.io/doc/book/installing/linux/)
+- [Instalasi di Windows](https://www.jenkins.io/doc/book/installing/windows/)
+- [Dukungan versi Java](https://www.jenkins.io/doc/book/platform-information/support-policy-java/)
+- [Merancang untuk skala](https://www.jenkins.io/doc/book/scaling/architecting-for-scale/)
+- [Isolasi controller](https://www.jenkins.io/doc/book/security/controller-isolation/)
+- [Upgrade](https://www.jenkins.io/doc/book/upgrading/)
+- [Blue Ocean](https://www.jenkins.io/doc/book/blueocean/)
+- [Pengumuman keamanan](https://www.jenkins.io/security/advisories/)
+- [Katalog plugin](https://plugins.jenkins.io/)
+- [Statistik instalasi](https://stats.jenkins.io/jenkins-stats/svg/total-jenkins.csv)
+- [Tentang statistik pemakaian](https://www.jenkins.io/doc/developer/publishing/usage-statistics/)
+- [Masa depan Hudson (2011)](https://www.jenkins.io/blog/2011/01/11/hudsons-future/)
+- [Kohsuke Kawaguchi](https://contributors.jenkins.io/pages/contributors/kohsuke-kawaguchi/)
+- [CD Foundation: Jenkins lulus](https://cd.foundation/announcement/2020/08/04/cd-foundation-announces-jenkins-graduation/)
+- [Repositori GitHub](https://github.com/jenkinsci/jenkins)
+- [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [GitLab CI/CD](https://docs.gitlab.com/ci/)
