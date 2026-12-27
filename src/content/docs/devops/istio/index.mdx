@@ -1,0 +1,237 @@
+---
+title: Istio
+description: Pengenalan Istio, service mesh open source yang menambahkan enkripsi, pengaturan traffic, dan telemetry antarservice tanpa mengubah kode aplikasi.
+tech: istio
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.32"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://istio.io/latest/docs/overview/what-is-istio/
+  - https://istio.io/latest/docs/overview/dataplane-modes/
+  - https://istio.io/latest/about/service-mesh/
+  - https://istio.io/latest/about/case-studies/
+  - https://istio.io/latest/about/faq/
+  - https://istio.io/latest/docs/ops/deployment/architecture/
+  - https://istio.io/latest/docs/ops/deployment/platform-requirements/
+  - https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  - https://istio.io/latest/docs/concepts/security/
+  - https://istio.io/latest/docs/concepts/traffic-management/
+  - https://istio.io/latest/docs/ambient/overview/
+  - https://istio.io/latest/docs/ambient/getting-started/
+  - https://istio.io/latest/docs/ambient/usage/add-workloads/
+  - https://istio.io/latest/docs/setup/getting-started/
+  - https://istio.io/latest/docs/setup/upgrade/
+  - https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/
+  - https://istio.io/latest/docs/setup/additional-setup/download-istio-release/
+  - https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/
+  - https://istio.io/latest/docs/releases/supported-releases/
+  - https://istio.io/latest/news/releases/0.x/announcing-0.1/
+  - https://istio.io/latest/news/releases/1.24.x/announcing-1.24/
+  - https://istio.io/latest/news/releases/1.32.x/announcing-1.32.2/
+  - https://github.com/istio/istio/releases/tag/1.32.2
+  - https://api.github.com/repos/istio/istio
+  - https://www.cncf.io/announcements/2023/07/12/cloud-native-computing-foundation-reaffirms-istio-maturity-with-project-graduation/
+  - https://learn.microsoft.com/en-us/azure/aks/istio-about
+  - https://linkerd.io/2/overview/
+  - https://linkerd.io/faq/
+  - https://developer.hashicorp.com/consul/docs/connect
+  - https://docs.cilium.io/en/stable/network/servicemesh/
+codeTested: true
+tags: [service-mesh, kubernetes, envoy]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan puluhan service di <Term id="cluster">cluster</Term> Kubernetes yang saling memanggil. Kamu ingin semua traffic itu terenkripsi, bisa dibagi bertahap ke versi baru, dan tercatat, tanpa menyentuh kode satu service pun. Istio adalah service mesh open source untuk keperluan itu. Ia dipasang sebagai lapisan di atas aplikasi yang sudah berjalan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mengenkripsi traffic antarservice dengan mutual TLS, lalu mengatur service mana yang boleh memanggil service mana.
+- Menyeimbangkan beban traffic HTTP, gRPC, WebSocket, dan TCP.
+- Mengatur routing, retry, failover, dan fault injection.
+- Merilis versi baru ke sebagian traffic dulu, misalnya 10%, lewat canary atau A/B testing.
+- Mendapat metrik, log, dan <Term id="trace">trace</Term> untuk traffic di cluster secara otomatis.
+
+Airbnb, eBay, T-Mobile, Salesforce, dan Atlassian termasuk yang punya studi kasus di situs resmi Istio.
+
+## Popularitas dan status
+
+- **Asal:** diumumkan bersama oleh Google, IBM, dan Lyft. Versi 0.1 keluar 24 Mei 2017.
+- **CNCF:** berstatus Graduated sejak 12 Juli 2023.
+- **GitHub:** sekitar 38,6 ribu bintang per 28 Desember 2026.
+- **Rilis terbaru:** 1.32.2, 17 Desember 2026, berisi perbaikan bug dan keamanan.
+- **Irama rilis:** versi minor kira-kira tiap kuartal. Tiap minor didukung sampai enam minggu sesudah rilis minor kedua berikutnya.
+- **Layanan terkelola:** Azure menyediakan add-on service mesh berbasis Istio untuk AKS.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Enkripsi, pengaturan traffic, dan telemetry ditambahkan tanpa mengubah kode aplikasi.
+- Pembagian traffic memakai persentase. Kubernetes sendiri hanya bisa membaginya lewat jumlah instance tiap versi.
+- Ada dua mode: sidecar di tiap pod, atau ambient dengan proxy per node. Fitur inti ambient sudah Stable sejak Istio 1.24.
+- Di mode ambient, workload masuk ke mesh cukup dengan label, tanpa restart pod.
+- Retry HTTP sudah aktif bawaan, dua kali, tanpa diatur di aplikasi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Mode mTLS bawaannya PERMISSIVE, jadi traffic tanpa enkripsi masih diterima sampai kamu menyetelnya ke STRICT.
+- Workload yang belum punya AuthorizationPolicy menerima semua request.
+- Di mode sidecar, proxy disisipkan saat pod dibuat. Pod yang sudah berjalan harus dibuat ulang.
+- Untuk distributed tracing, aplikasimu tetap harus meneruskan <Term id="header">header</Term> seperti `traceparent` ke request berikutnya.
+- Upgrade perlu bertahap. Dokumentasinya tidak menguji, apalagi menyarankan, lompatan lebih dari dua versi minor dalam sekali jalan.
+- Node Kubernetes-nya harus Linux.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu butuh mTLS dan aturan akses antarservice, tapi tidak ingin mengubah kode tiap service.
+- **Cocok:** kamu ingin merilis versi baru bertahap berdasarkan persentase traffic.
+- **Pilih sidecar:** kamu butuh fitur L7 penuh di tiap workload, multi-cluster, atau VM.
+- **Pilih ambient:** kamu ingin mulai dari mTLS dengan beban resource lebih rendah, dan cukup satu cluster.
+- **Pikir dulu:** cluster-mu punya node Windows. Node Kubernetes untuk Istio harus Linux.
+
+## Contoh minimal
+
+Istio membagi traffic lewat dua resource: VirtualService menentukan ke mana request dikirim, dan DestinationRule mendefinisikan versi tujuannya. Contoh ini mengirim 90% request ke `reviews` versi 1 dan 10% ke versi 2.
+
+```yaml
+# reviews.yaml
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: reviews
+  namespace: default
+spec:
+  hosts:
+  - reviews
+  http:
+  - route:
+    - destination:
+        host: reviews
+        subset: v1
+      weight: 90
+    - destination:
+        host: reviews
+        subset: v2
+      weight: 10
+```
+
+Kamu bisa memeriksanya tanpa cluster. `istioctl analyze` dengan `--use-kube=false` hanya membaca file lokal:
+
+```sh
+istioctl analyze --use-kube=false reviews.yaml
+```
+
+```
+Error [IST0101] (VirtualService default/reviews reviews.yaml:12) Referenced host+subset in destinationrule not found: "reviews+v1"
+Error [IST0101] (VirtualService default/reviews reviews.yaml:16) Referenced host+subset in destinationrule not found: "reviews+v2"
+Error: Analyzers found issues when analyzing namespace: default.
+See https://istio.io/v1.32/docs/reference/config/analysis for more information about causes and resolutions.
+```
+
+Subset `v1` dan `v2` belum didefinisikan di mana pun. Tambahkan DestinationRule yang memetakan keduanya ke label `version` di pod:
+
+```yaml
+# reviews-dr.yaml
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: reviews
+  namespace: default
+spec:
+  host: reviews
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2
+```
+
+```sh
+istioctl analyze --use-kube=false reviews.yaml reviews-dr.yaml
+```
+
+```
+✔ No validation issues found when analyzing:
+  - reviews.yaml
+  - reviews-dr.yaml
+```
+
+Biasakan menjalankan `istioctl analyze` sebelum menerapkan konfigurasi ke cluster sungguhan.
+
+## Konsep kunci
+
+- **istiod:** control plane. Ia mengurus service discovery, konfigurasi, dan sertifikat, lalu menerjemahkan aturan routing ke konfigurasi Envoy.
+- **Data plane:** proxy yang dilewati semua traffic antarservice.
+- **Envoy:** proxy yang dipakai Istio, dalam versi yang diperluas.
+- **Sidecar:** proxy Envoy yang ditempatkan di tiap <Term id="pod">pod</Term>.
+- **Ambient:** mode tanpa sidecar. Isinya ztunnel di tiap node dan waypoint yang opsional.
+- **ztunnel:** proxy per node, ditulis dengan Rust, untuk mTLS dan otorisasi di lapisan L4.
+- **Waypoint:** proxy Envoy di luar pod aplikasi untuk fitur L7.
+- **VirtualService:** aturan routing request ke service.
+- **DestinationRule:** subset versi dan kebijakan traffic, seperti load balancing dan TLS, yang berlaku sesudah routing.
+- **AuthorizationPolicy:** aturan ALLOW, DENY, atau CUSTOM tentang siapa boleh mengakses apa.
+- **PERMISSIVE dan STRICT:** mode mTLS. PERMISSIVE menerima mTLS dan plaintext, STRICT hanya mTLS.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [Kubernetes](/devops/kubernetes/) dan konsep [service mesh](/devops/service-mesh/). Untuk mencoba, kamu butuh cluster Kubernetes, `kubectl`, dan `istioctl`. Skrip unduhan resminya untuk Linux dan macOS. Di sistem lain, unduh file instalasi untuk sistemmu dari halaman rilisnya.
+
+Sesudah itu, ikuti panduan getting started mode ambient atau sidecar dengan aplikasi contoh Bookinfo.
+
+## Alternatif
+
+- **Linkerd:** service mesh untuk Kubernetes yang juga lulusan CNCF. Ia memakai micro-proxy Rust sendiri, bukan Envoy. Menurut Linkerd, mesh mereka jauh lebih ringan dan sederhana daripada Istio.
+- **Consul:** service mesh dari HashiCorp dengan sidecar Envoy, untuk VM, Kubernetes, dan beberapa platform lain.
+- **Cilium Service Mesh:** traffic jaringan diurus eBPF di kernel, sedangkan protokol aplikasi lewat proxy seperti Envoy.
+
+## Sumber resmi
+
+- [Apa itu Istio](https://istio.io/latest/docs/overview/what-is-istio/)
+- [Mode data plane](https://istio.io/latest/docs/overview/dataplane-modes/)
+- [Istio: service mesh](https://istio.io/latest/about/service-mesh/)
+- [Studi kasus](https://istio.io/latest/about/case-studies/)
+- [FAQ](https://istio.io/latest/about/faq/)
+- [Arsitektur](https://istio.io/latest/docs/ops/deployment/architecture/)
+- [Syarat platform](https://istio.io/latest/docs/ops/deployment/platform-requirements/)
+- [istioctl analyze](https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/)
+- [Keamanan](https://istio.io/latest/docs/concepts/security/)
+- [Pengaturan traffic](https://istio.io/latest/docs/concepts/traffic-management/)
+- [Ringkasan mode ambient](https://istio.io/latest/docs/ambient/overview/)
+- [Getting started ambient](https://istio.io/latest/docs/ambient/getting-started/)
+- [Menambah workload ke ambient](https://istio.io/latest/docs/ambient/usage/add-workloads/)
+- [Getting started sidecar](https://istio.io/latest/docs/setup/getting-started/)
+- [Upgrade](https://istio.io/latest/docs/setup/upgrade/)
+- [Penyisipan sidecar](https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/)
+- [Mengunduh Istio](https://istio.io/latest/docs/setup/additional-setup/download-istio-release/)
+- [Distributed tracing](https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/)
+- [Rilis yang didukung](https://istio.io/latest/docs/releases/supported-releases/)
+- [Pengumuman Istio 0.1](https://istio.io/latest/news/releases/0.x/announcing-0.1/)
+- [Pengumuman Istio 1.24](https://istio.io/latest/news/releases/1.24.x/announcing-1.24/)
+- [Pengumuman Istio 1.32.2](https://istio.io/latest/news/releases/1.32.x/announcing-1.32.2/)
+- [Rilis 1.32.2 di GitHub](https://github.com/istio/istio/releases/tag/1.32.2)
+- [Repositori GitHub](https://api.github.com/repos/istio/istio)
+- [CNCF: Istio lulus](https://www.cncf.io/announcements/2023/07/12/cloud-native-computing-foundation-reaffirms-istio-maturity-with-project-graduation/)
+- [Add-on Istio di AKS](https://learn.microsoft.com/en-us/azure/aks/istio-about)
+- [Linkerd](https://linkerd.io/2/overview/)
+- [FAQ Linkerd](https://linkerd.io/faq/)
+- [Consul service mesh](https://developer.hashicorp.com/consul/docs/connect)
+- [Cilium Service Mesh](https://docs.cilium.io/en/stable/network/servicemesh/)
