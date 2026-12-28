@@ -1,6 +1,6 @@
 # Devmecum M3 — Ringkasan dan arah belajar
 
-> **Status:** disetujui pemilik 24 Desember 2026. Gelombang 0–2 dan Task 6–9 selesai 28 Desember 2026 (PR #42–#69). Berikutnya menunggu keputusan K2.
+> **Status:** disetujui pemilik 24 Desember 2026. Gelombang 0–2 dan Task 6–9 selesai 28 Desember 2026 (PR #42–#69). Berikutnya gelombang 3 (keputusan K2, 28 Desember).
 
 **Tujuan:** setiap topik punya halaman Ringkasan, dan pembaca tahu harus mulai dari mana.
 
@@ -12,28 +12,24 @@ Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai comm
 - **Aplikasi:** Task 6–9 selesai (PR #50–#55).
 - **Situs:** build produksi 191 halaman; Lighthouse 100 di semua kategori.
 
+**Keputusan 28 Desember:**
+
+- **K2:** lanjut ke gelombang 3 (111 topik konsep, templat E), lalu gelombang 4 (165 topik). M4 sesudahnya.
+- **Halaman Ollama:** kalimat hasil uji ("model ini menjawab merah, biru, dan ungu") diubah menjadi blok keluaran uji di PR konten pertama gelombang 3.
+
 **Menunggu pemilik:**
 
-1. **K2:** lanjut ke gelombang 3–4, atau mulai M4 (pendalaman Python) dulu. Laporan waktu dan kuota gelombang 2 (Task 4) belum disusun.
-2. **Halaman Ollama:** `genai/ollama` terbit dengan satu kalimat hasil uji penulis ("model ini menjawab merah, biru, dan ungu") yang dinilai pemeriksa `tidak bisa diperiksa`. Menurut skill `verifikasi-halaman`, itu butuh persetujuan pemilik. Pilihannya: setujui, hapus kalimatnya, atau tampilkan sebagai blok keluaran uji.
-3. **Task 1:** tinjauan pemilik atas keempat halaman percobaan belum tercatat.
+1. **Task 1:** tinjauan pemilik atas keempat halaman percobaan belum tercatat.
+2. Laporan waktu dan kuota gelombang 2 (Task 4) belum disusun.
 
 **Cara melanjutkan satu kelompok konten:**
 
 - Cabang `konten/<kelompok>` dari `main`, sekitar sepuluh topik, prasyarat lebih dulu. Topik yang belum punya Ringkasan adalah teknologi di `src/data/tech/` yang belum punya `src/content/docs/<domain>/<slug>/index.mdx`.
-- Tiap topik lewat skill `tulis-ringkasan` lalu `verifikasi-halaman`.
+- Tiap topik lewat skill `tulis-ringkasan` lalu `verifikasi-halaman`. Daftar topik berikutnya: `pnpm content todo --template E` (gelombang 3) atau `pnpm content todo` (semua).
 - Sebelum PR: `pnpm check`, `pnpm test`, `pnpm test:e2e`, `pnpm validate`, `pnpm build`, dan `pnpm links` untuk halaman baru. Tautan yang pindah diperbarui ke alamat barunya. Push dan merge hanya dengan izin pemilik.
 - Uji contoh kode yang berat (image Docker, venv besar, unduhan model) dijalankan di cloud: sesi Claude Code di cloud, GitHub Codespaces, atau GitHub Actions, bergantian sesuai kebutuhan. Penyimpanan komputer pemilik terbatas.
 
-**Perapian yang tertunda** (dari tinjauan kode 28 Desember; PR aplikasi tersendiri, bukan PR konten):
-
-- `validateProject` di `src/lib/validate.ts` (sekitar 330 baris) dipecah per bagian. Rumus ID halaman yang ditulis tiga kali dipindah ke `src/lib/ids.ts`, dan pemeriksaan `adoption`/`trend` dipindah ke loop teknologi.
-- Jenis masalah `warning` tidak pernah dibuat; cabangnya di `validate.ts`, `hook-io.ts`, dan `validate-content.mjs` bisa dihapus.
-- Satu pembantu untuk cek `DEVMECUM_FIXTURES` (sekarang di `data.ts`, `locales.ts`, `schemas.ts`), satu validasi tanggal kalender (`schemas.ts`, `metrics.ts`), dan satu sumber daftar registri unduhan.
-- `check-links.mjs` dan `check-versions.mjs` memakai `parseArgs` seperti `new-tech.mjs`.
-- Gaya `RoadmapStop` ditulis dua kali (`lanjut.css`, `roadmap.css`); cukup satu kelas bersama.
-- Opsional: gabungkan `AdoptionBadge`, `TrendBadge`, dan `StageBadge`; `extractTermIds` melewati blok kode seperti `extractLinks`.
-- Alat bantu lokal di `.superpowers/sdd/2026-12-24-m3-ringkasan/alat/` (tidak di Git) dijadikan `scripts/*.mjs` yang menerima argumen, menggantikan versi bash, Python, dan PowerShell-nya.
+**Perapian kode** (tinjauan 28 Desember) selesai di cabang `m3/perapian-kode`: `validateProject` dipecah per bagian, jenis `warning` dihapus, cek konten uji ada di `src/lib/fixtures.ts`, tanggal kalender di `parseCalendarDate`, `parseArgs` di semua skrip, satu gaya `RoadmapStop`, `extractTermIds` melewati blok kode, dan alat bantu lokal menjadi `pnpm content`. Ketiga komponen lencana sengaja tidak digabung: masing-masing belasan baris dan tipenya jelas.
 
 **Rancangan:** `docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md` §5.5, §6, §7 (baris M3), §9, §12.
 
@@ -122,7 +118,7 @@ Selesai: PR #45 (Git), #46 (1a), #47 (1b), #48 (1c), #49 (1d).
 Sekitar sepuluh topik per PR, dikelompokkan per domain; prasyarat selalu masuk lebih dulu. Syarat tiap PR sama dengan Task 3.
 
 - [x] Kelompok 2a–2l: PR #56, #58, #59, #60, #62–#69.
-- [ ] Laporkan waktu dan kuota nyata, lalu pemilik memutuskan K2.
+- [ ] Laporkan waktu dan kuota nyata. K2 diputuskan pemilik 28 Desember: lanjut ke gelombang 3–4.
 
 ### Task 5: Gelombang 3 dan 4
 
