@@ -6,7 +6,7 @@ template: B
 license: MIT
 website: https://tanstack.com/query
 docs: https://tanstack.com/query/latest/docs/framework/react/overview
-latestVersion: "5.108.9" # dari npm @tanstack/react-query per 24 Desember 2026
+latestVersion: "5.109.0" # dari npm @tanstack/react-query per 28 Desember 2026
 versionSource: { kind: npm, name: "@tanstack/react-query" }
 requires: [react]
 alternatives: [redux-toolkit]
