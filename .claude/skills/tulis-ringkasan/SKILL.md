@@ -19,6 +19,7 @@ Standar penulisan: `docs/panduan-menulis.md` §1–6. Nadanya santai dan natural
    - Salin `templates/ringkasan.mdx` ke `src/content/docs/<domain>/<slug>/index.mdx` (`<domain>` dari kolom `domain` di file data).
    - Ganti semua penanda `GANTI-…`: `title` = nama teknologi, `tech`, `techVersion` = seri yang dibahas dalam tanda kutip (`"3.15"`, bukan `"3.15.2"`; hapus barisnya bila topiknya tidak punya versi), `lastVerified` = tanggal hari ini, `sources` = minimal dua URL resmi dari catatan peneliti (survei atau statistik publik boleh ditambahkan untuk angka popularitas), `codeTested` tetap `false` sampai kodenya dijalankan.
    - Isi bagian-bagiannya dari catatan peneliti dengan kata-kata sendiri, lalu hapus semua komentar kerangka.
+   - `pnpm content sources <slug>` menyalin tautan di bagian "Sumber resmi" ke `sources`; tambahkan sendiri URL lain yang dipakai di isi halaman.
    - **Setiap klaim faktual** (fitur, perilaku, angka, versi, tanggal, pemakai, perbandingan) harus bisa kamu tunjuk ke satu butir catatan peneliti yang ber-URL. Jangan menambah generalisasi sendiri seperti "sering dipakai" atau "mudah dipelajari" tanpa butirnya. Kalimat penjelas, analogi, pertanyaan pemancing, dan transisi bukan klaim; tulis bebas dan natural selama tidak menyelipkan fakta baru.
    - Hal yang ada di daftar "Tidak ditemukan sumber resmi" **tidak ditulis**.
    - Istilah lintas topik ditambahkan ke `src/data/glossary.yaml` (panduan §11), dan istilah dari topik lain ditandai `<Term id>` (panduan §7).
@@ -43,6 +44,6 @@ Bila `index.mdx` teknologi itu sudah ada (misalnya untuk memperbarui versi atau 
 
 - Satu sesi untuk satu PR (sekitar sepuluh topik). Mulai sesi baru untuk PR berikutnya supaya konteks tidak menumpuk.
 - Kerjakan tiga atau empat topik sekaligus: `peneliti` dan `pemeriksa-fakta` berjalan paralel, penulisan dan uji kode tetap satu per satu.
-- Prasyarat ditulis lebih dulu daripada topik yang membutuhkannya.
+- Prasyarat ditulis lebih dulu daripada topik yang membutuhkannya. `pnpm content todo [--template E]` menampilkan topik yang belum punya Ringkasan beserta prasyarat yang masih menunggu.
 - Sesudah tiap topik, catat jumlah putaran dan klaim yang gagal di `.superpowers/sdd/`, supaya sesi yang terputus bisa dilanjutkan. Folder itu tidak masuk Git, jadi sesi lain (misalnya di cloud) tidak melihatnya.
 - Sebagai commit terakhir di cabang kelompok, perbarui bagian "Status terkini" di rencana tahap yang aktif (`docs/superpowers/plans/`): jumlah topik, kelompok yang baru selesai, dan keputusan yang menunggu pemilik.
