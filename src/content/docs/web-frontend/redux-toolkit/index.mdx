@@ -1,0 +1,257 @@
+---
+title: Redux Toolkit
+description: Pengenalan Redux Toolkit, cara resmi menulis Redux dengan lebih sedikit kode, lengkap dengan RTK Query untuk mengambil data.
+tech: redux-toolkit
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.17"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://redux.js.org/toolkit/introduction/getting-started
+  - https://redux.js.org/introduction/getting-started
+  - https://redux.js.org/introduction/why-rtk-is-redux-today
+  - https://redux.js.org/faq/general
+  - https://redux.js.org/style-guide/
+  - https://redux.js.org/tutorials/quick-start
+  - https://redux.js.org/tutorials/essentials/part-1-overview-concepts
+  - https://redux.js.org/tutorials/fundamentals/part-1-overview
+  - https://redux.js.org/toolkit/usage/usage-guide
+  - https://redux.js.org/toolkit/usage/immer-reducers
+  - https://redux.js.org/toolkit/api/configureStore
+  - https://redux.js.org/toolkit/api/createSlice
+  - https://redux.js.org/toolkit/rtk-query/overview
+  - https://redux.js.org/toolkit/rtk-query/comparison
+  - https://redux.js.org/toolkit/tutorials/rtk-query
+  - https://redux.js.org/usage/nextjs
+  - https://redux.js.org/usage/writing-logic-thunks
+  - https://redux.js.org/react-redux/introduction/getting-started
+  - https://registry.npmjs.org/redux-starter-kit
+  - https://github.com/reduxjs/redux-toolkit/releases/tag/v1.0.4
+  - https://api.github.com/repos/reduxjs/redux-toolkit/releases/tags/v2.0.0
+  - https://api.github.com/repos/reduxjs/redux-toolkit/releases/latest
+  - https://registry.npmjs.org/@reduxjs/toolkit/latest
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@reduxjs/toolkit
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zustand
+  - https://2025.stateofreact.com/en-US/libraries/state-management/
+  - https://zustand.docs.pmnd.rs/learn/getting-started/comparison
+  - https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state
+  - https://pinia.vuejs.org/introduction.html
+codeTested: true
+tags: [state-management, redux, react]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Redux menyimpan <Term id="state">state</Term> aplikasi di satu tempat, dan perubahannya terjadi lewat aturan yang jelas. Dulu, menyiapkannya butuh banyak kode berulang dan beberapa paket tambahan. Redux Toolkit (RTK) lahir untuk keluhan itu. Tim Redux kini menyebutnya cara standar untuk menulis logika Redux.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyiapkan store dengan `configureStore`.
+- Menulis reducer beserta action-nya sekaligus dengan `createSlice`.
+- Logika async, misalnya memanggil API, dengan `createAsyncThunk`.
+- Mengambil dan menyimpan data server lewat RTK Query, yang sudah ada di paket yang sama. Pemakaiannya opsional.
+
+Menurut FAQ Redux, Redux paling berguna kalau state-nya besar dan dipakai di banyak tempat, sering berubah, logika perubahannya rumit, atau kodenya dikerjakan banyak orang. Redux tidak terikat React. Untuk React, pasangannya adalah paket terpisah `react-redux`.
+
+## Popularitas dan status
+
+- **Unduhan npm:** 210,8 juta pada November 2026. Pada bulan yang sama, [Zustand](/web-frontend/zustand/) diunduh 393,5 juta kali.
+- **Survei:** State of React 2025 menyebut Redux dan Redux Toolkit sebagai solusi state yang sudah lama paling luas dipakai, sementara Zustand cepat menyusul.
+- **Asal:** dirilis Mark Erikson dengan nama Redux Starter Kit, versi 0.1.0, pada 14 Oktober 2018. Namanya diganti menjadi Redux Toolkit di versi 1.0.4, 13 November 2019, karena nama lamanya disangka generator proyek atau khusus pemula.
+- **Versi:** seri 2 dimulai 4 Desember 2023. Rilis terbarunya 2.17.0, pada 22 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak perlu lagi menulis konstanta action type, action creator, dan `switch` panjang. `createSlice` membuatkannya.
+- Satu panggilan `configureStore` menggabungkan reducer, memasang middleware thunk, menyambung Redux DevTools, dan menambah pemeriksaan mutasi selama development.
+- Reducer boleh ditulis seolah mengubah state langsung. Immer yang mengubahnya menjadi pembaruan immutable.
+- Redux DevTools menampilkan riwayat perubahan state, termasuk untuk time-travel debugging.
+- RTK Query menggabungkan request yang sama sehingga datanya dipakai bersama.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Dibanding state bawaan React, ada lebih banyak konsep, lebih banyak kode, dan aturan yang harus diikuti.
+- Di React, aplikasimu harus dibungkus `<Provider>`. Zustand tidak memerlukannya.
+- Immer punya jebakan. Jangan mengubah state sekaligus me-`return` nilai baru, dan `state = …` tidak berefek apa pun. `console.log(state)` menampilkan Proxy; pakai `current(state)`.
+- RTK Query tidak punya normalized cache. Data yang sama bisa tersimpan beberapa kali di hasil query yang berbeda.
+- Di Next.js App Router, store harus dibuat per request, dan Server Component tidak boleh membaca atau menulis store.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Redux Toolkit cocok untuk state besar yang dibutuhkan banyak bagian aplikasi dan logikanya rumit. Kalau kamu menulis kode Redux baru, tim Redux menganjurkan RTK, bukan `createStore` manual.
+
+Pertimbangkan dulu yang lebih sederhana kalau:
+
+- Kamu baru belajar [React](/web-frontend/react/). FAQ Redux menyarankan menguasai state bawaan React dulu.
+- State-nya hanya dipakai satu komponen atau satu form. Panduan gaya Redux menyarankan state seperti itu tetap di komponen.
+- Sebagian besar state-mu sebenarnya data dari server. Menurut dokumentasi [TanStack Query](/web-frontend/tanstack-query/), begitu data server diurus pustaka seperti itu, state klien yang tersisa biasanya kecil.
+
+## Contoh minimal
+
+Contoh ini memakai proyek React dari Vite, seperti di halaman [React](/web-frontend/react/). Pasang RTK dan pengikat React-nya:
+
+```sh
+npm install @reduxjs/toolkit react-redux
+```
+
+Buat store dengan satu slice:
+
+```js title="src/store.js"
+import { configureStore, createSlice } from '@reduxjs/toolkit';
+
+const tugasSlice = createSlice({
+  name: 'tugas',
+  initialState: [],
+  reducers: {
+    tambah(state, action) {
+      state.push({ judul: action.payload, selesai: false });
+    },
+    alihkan(state, action) {
+      const tugas = state[action.payload];
+      tugas.selesai = !tugas.selesai;
+    },
+  },
+});
+
+export const { tambah, alihkan } = tugasSlice.actions;
+
+export const store = configureStore({
+  reducer: { tugas: tugasSlice.reducer },
+});
+```
+
+Sediakan store untuk seluruh aplikasi di `src/main.jsx`:
+
+```jsx title="src/main.jsx"
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { store } from './store.js';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <Provider store={store}>
+      <App />
+    </Provider>
+  </StrictMode>,
+);
+```
+
+Lalu pakai di `src/App.jsx`:
+
+```jsx title="src/App.jsx"
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { tambah, alihkan } from './store.js';
+
+export default function App() {
+  const daftar = useSelector((state) => state.tugas);
+  const dispatch = useDispatch();
+  const [judul, setJudul] = useState('');
+  const selesai = daftar.filter((tugas) => tugas.selesai).length;
+
+  function kirim() {
+    dispatch(tambah(judul));
+    setJudul('');
+  }
+
+  return (
+    <main>
+      <input value={judul} onChange={(e) => setJudul(e.target.value)} />
+      <button onClick={kirim}>Tambah</button>
+      <ul>
+        {daftar.map((tugas, i) => (
+          <li key={i} onClick={() => dispatch(alihkan(i))}>
+            {tugas.selesai ? '[x] ' : '[ ] '}
+            {tugas.judul}
+          </li>
+        ))}
+      </ul>
+      <p>{selesai} dari {daftar.length} selesai</p>
+    </main>
+  );
+}
+```
+
+Jalankan `npm run dev` dan buka alamat yang tampil. Tambahkan "Cuci piring" dan "Belanja", lalu klik "Belanja":
+
+```text
+[ ] Cuci piring
+[x] Belanja
+1 dari 2 selesai
+```
+
+Perhatikan `state.push` dan `tugas.selesai = …` di slice. Kodenya terlihat mengubah state langsung, tetapi Immer yang membuat salinan barunya.
+
+## Konsep kunci
+
+- **Store:** objek yang menyimpan state aplikasi. Isinya dibaca dengan `getState()`.
+- **Action:** objek biasa dengan field `type` yang menyatakan kejadian. Data tambahannya lazim ditaruh di `payload`.
+- **Reducer:** fungsi yang menghitung state baru dari state lama dan sebuah action.
+- **Dispatch:** satu-satunya cara memperbarui state, yaitu mengirim action ke store.
+- **Slice:** hasil `createSlice`, berisi reducer dan action creator untuk satu bagian state.
+- **Selector:** fungsi seperti `(state) => state.tugas` yang mengambil data dari state.
+- **Thunk:** fungsi yang menerima `dispatch` dan `getState`, untuk logika async. Middleware-nya sudah dipasang `configureStore`.
+- **Immutable update:** membuat salinan lalu mengubah salinannya, bukan objek aslinya.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [React](/web-frontend/react/): JSX, komponen, props, state, dan hooks. Paham JavaScript async dan `fetch` juga membantu. React-Redux 9 butuh React 18 ke atas.
+
+Sesudah itu, ikuti Redux Quick Start, lalu tutorial Redux Essentials. Setelah terbiasa, lanjut ke RTK Query Quick Start. Pasang juga ekstensi Redux DevTools di browser.
+
+## Alternatif
+
+- **[Zustand](/web-frontend/zustand/):** store berbentuk hook, tanpa provider. Sama-sama memilih data lewat selector.
+- **[TanStack Query](/web-frontend/tanstack-query/):** untuk data dari server. Hook-nya ditulis di tempat pemakaian, sedangkan RTK Query mendefinisikan semua endpoint di satu tempat. Menurut dokumentasi TanStack, aplikasi dengan banyak state khusus klien tetap butuh pustaka state, dan keduanya bisa dipakai bersama.
+- **Pinia:** store untuk Vue, bukan React.
+
+## Sumber resmi
+
+- [Memulai Redux Toolkit](https://redux.js.org/toolkit/introduction/getting-started)
+- [Memulai Redux](https://redux.js.org/introduction/getting-started)
+- [Mengapa RTK adalah Redux hari ini](https://redux.js.org/introduction/why-rtk-is-redux-today)
+- [FAQ umum Redux](https://redux.js.org/faq/general)
+- [Panduan gaya Redux](https://redux.js.org/style-guide/)
+- [Redux Quick Start](https://redux.js.org/tutorials/quick-start)
+- [Redux Essentials: konsep](https://redux.js.org/tutorials/essentials/part-1-overview-concepts)
+- [Redux Fundamentals: ikhtisar](https://redux.js.org/tutorials/fundamentals/part-1-overview)
+- [Panduan pemakaian RTK](https://redux.js.org/toolkit/usage/usage-guide)
+- [Reducer dengan Immer](https://redux.js.org/toolkit/usage/immer-reducers)
+- [`configureStore`](https://redux.js.org/toolkit/api/configureStore)
+- [`createSlice`](https://redux.js.org/toolkit/api/createSlice)
+- [Ikhtisar RTK Query](https://redux.js.org/toolkit/rtk-query/overview)
+- [Perbandingan RTK Query](https://redux.js.org/toolkit/rtk-query/comparison)
+- [RTK Query Quick Start](https://redux.js.org/toolkit/tutorials/rtk-query)
+- [Redux dan Next.js](https://redux.js.org/usage/nextjs)
+- [Menulis thunk](https://redux.js.org/usage/writing-logic-thunks)
+- [Memulai React-Redux](https://redux.js.org/react-redux/introduction/getting-started)
+- [Registri npm Redux Starter Kit](https://registry.npmjs.org/redux-starter-kit)
+- [Rilis v1.0.4](https://github.com/reduxjs/redux-toolkit/releases/tag/v1.0.4)
+- [Rilis v2.0.0](https://api.github.com/repos/reduxjs/redux-toolkit/releases/tags/v2.0.0)
+- [Rilis terbaru](https://api.github.com/repos/reduxjs/redux-toolkit/releases/latest)
+- [Paket `@reduxjs/toolkit`](https://registry.npmjs.org/@reduxjs/toolkit/latest)
+- [Unduhan npm Redux Toolkit, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@reduxjs/toolkit)
+- [Unduhan npm Zustand, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zustand)
+- [State of React 2025: state management](https://2025.stateofreact.com/en-US/libraries/state-management/)
+- [Zustand dibanding pustaka lain](https://zustand.docs.pmnd.rs/learn/getting-started/comparison)
+- [TanStack Query dan state klien](https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state)
+- [Pengenalan Pinia](https://pinia.vuejs.org/introduction.html)

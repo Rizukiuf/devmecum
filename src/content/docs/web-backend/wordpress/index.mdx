@@ -1,0 +1,223 @@
+---
+title: WordPress
+description: Pengenalan WordPress, perangkat lunak open source berbasis PHP untuk membuat dan mengelola situs, dari blog sampai toko daring.
+tech: wordpress
+chapter: 1
+level: umum
+status: terbit
+techVersion: "7.2"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://wordpress.org/about/
+  - https://wordpress.org/about/features/
+  - https://wordpress.org/about/requirements/
+  - https://wordpress.org/about/security/
+  - https://wordpress.org/about/license/
+  - https://wordpress.org/about/roadmap/
+  - https://wordpress.org/about/history/
+  - https://wordpress.org/showcase/
+  - https://wordpress.org/download/releases/
+  - https://wordpress.org/news/category/releases/
+  - https://wordpress.org/plugins/woocommerce/
+  - https://wordpress.org/documentation/article/difference-between-wordpress-org-and-wordpress-com/
+  - https://wordpress.org/documentation/article/wordpress-block-editor/
+  - https://wordpress.org/documentation/article/what-is-post-type/
+  - https://wordpress.org/documentation/article/updating-wordpress/
+  - https://developer.wordpress.org/plugins/intro/
+  - https://developer.wordpress.org/plugins/plugin-basics/
+  - https://developer.wordpress.org/plugins/plugin-basics/header-requirements/
+  - https://developer.wordpress.org/plugins/hooks/
+  - https://developer.wordpress.org/plugins/hooks/filters/
+  - https://developer.wordpress.org/themes/getting-started/what-is-a-theme/
+  - https://developer.wordpress.org/block-editor/getting-started/fundamentals/
+  - https://developer.wordpress.org/rest-api/
+  - https://developer.wordpress.org/advanced-administration/security/hardening/
+  - https://developer.wordpress.org/advanced-administration/performance/optimization/
+  - https://developer.wordpress.org/advanced-administration/multisite/
+  - https://developer.wordpress.org/playground/developers/local-development/wp-playground-cli/
+  - https://raw.githubusercontent.com/WordPress/wordpress-playground/trunk/packages/playground/cli/src/mounts.ts
+  - https://learn.wordpress.org/
+  - https://w3techs.com/technologies/overview/content_management
+  - https://w3techs.com/technologies/history_overview/content_management/all/y
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+  - https://survey.stackoverflow.co/2025/technology
+  - https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[per_page]=1
+  - https://api.wordpress.org/themes/info/1.2/?action=query_themes&request[per_page]=1
+  - https://github.com/laravel/framework/blob/13.x/README.md
+  - https://github.com/laravel/docs/blob/13.x/installation.md
+  - https://classic.drupal.org/about
+  - https://www.joomla.org/about-joomla.html
+codeTested: true
+tags: [cms, php, blog]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Ingin punya blog atau situs organisasi yang isinya bisa diubah siapa saja tanpa menyentuh kode? WordPress adalah perangkat lunak open source untuk itu, dibangun dengan PHP dan MariaDB. Kamu mengunduhnya, memasangnya di hosting, lalu mengelola isinya dari halaman admin.
+
+WordPress.com berbeda: itu layanan hosting komersial milik Automattic yang menjalankan WordPress dengan tambahan dan modifikasinya sendiri. Halaman ini membahas perangkat lunaknya, dari wordpress.org.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Blog, portofolio, situs bisnis, situs berita, dan komunitas.
+- Banyak situs dalam satu instalasi lewat Multisite.
+- Toko daring dengan plugin WooCommerce buatan Automattic, yang tercatat punya lebih dari 7 juta instalasi aktif.
+- Sumber konten bagi aplikasi lain lewat REST API.
+
+Showcase resminya memajang situs NASA, The White House, dan Rolling Stone.
+
+## Popularitas dan status
+
+- **Situs web:** menurut W3Techs per 28 Desember 2026, WordPress dipakai 37,6% dari semua situs, atau 57,3% dari situs yang CMS-nya dikenali. Pada 1 Januari 2026, angkanya masih 43,0% dari semua situs. Sebagai pembanding, Shopify 5,6% dan Wix 4,1%.
+- **Survei:** 13,3% responden Stack Overflow Developer Survey 2026 memakainya, hampir sama dengan 13,6% di survei 2025.
+- **Ekosistem:** direktori resminya berisi lebih dari 80 ribu plugin dan 9 ribu tema.
+- **Asal:** Mike Little dan Matt Mullenweg memulainya pada 2003 sebagai fork dari b2/cafelog. Versi 0.7 terbit 27 Mei 2003.
+- **Versi:** 7.2 "Vince" terbit 8 Desember 2026. Sepanjang 2026 ada tiga rilis mayor: 7.0, 7.1, dan 7.2.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Gratis, dan berlisensi GPL: boleh dipakai, diubah, dan disebarkan ulang.
+- Isi halaman disusun dari block, misalnya paragraf, gambar, dan galeri, tanpa menulis kode.
+- Fitur ditambah lewat plugin, tampilan diganti lewat tema.
+- Perilaku inti bisa diubah lewat hook tanpa mengedit file core.
+- Draf, penjadwalan, revisi, peran pengguna, dan moderasi komentar sudah tersedia.
+- Antarmukanya tersedia dalam lebih dari 70 bahasa.
+- Sejak 3.7, update minor dan keamanan bisa terpasang otomatis.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Butuh server yang menjalankan PHP dan database MySQL atau MariaDB.
+- Hanya versi terbaru yang didukung resmi. Versi lama lebih mudah diserang karena celahnya sudah diketahui umum setelah perbaikannya rilis.
+- Kecepatan situs sangat bergantung pada plugin, tema, dan hosting. Tanpa cache, tiap halaman diproses ulang lewat PHP dan database.
+- Dukungan konten multibahasa di core masih ada di roadmap.
+- Perubahan yang kamu buat langsung di file core hilang saat update.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+WordPress cocok untuk blog, situs berita, atau situs organisasi yang isinya dikelola orang nonteknis. Toko daring juga bisa, lewat WooCommerce.
+
+Pertimbangkan yang lain kalau:
+
+- Hostingmu tidak bisa menjalankan PHP dan database.
+- Tidak ada yang akan rutin memperbarui core, plugin, dan tema.
+- Kamu membangun aplikasi dengan logika sendiri. Coba framework aplikasi web seperti [Laravel](/web-backend/laravel/).
+
+## Contoh minimal
+
+Contoh ini membuat plugin satu file, lalu menjalankannya dengan WordPress Playground CLI. Kamu tidak perlu memasang PHP atau database sendiri, cukup [Node.js](/web-backend/nodejs/) 24.18 atau lebih baru.
+
+Buat folder `judul-sapa` berisi satu file:
+
+```php title="judul-sapa/judul-sapa.php"
+<?php
+/**
+ * Plugin Name: Judul Sapa
+ */
+
+function judul_sapa( $title ) {
+	return 'Halo! ' . $title;
+}
+add_filter( 'the_title', 'judul_sapa' );
+```
+
+Dari dalam folder `judul-sapa`, jalankan:
+
+```sh
+npx @wp-playground/cli@latest server --auto-mount
+```
+
+Tunggu sampai muncul baris seperti ini. Jumlah worker bisa berbeda di komputermu.
+
+```text
+Ready! WordPress is running on http://127.0.0.1:9400 (6 workers)
+```
+
+Buka `http://127.0.0.1:9400`. Judul post contohnya, "Hello world!", kini tampil sebagai:
+
+```text
+Halo! Hello world!
+```
+
+`--auto-mount` memasang folder itu sebagai plugin dan langsung mengaktifkannya. Filter `the_title` menerima judul, lalu mengembalikan judul yang sudah diubah. Mode `server` menyimpan situsnya di folder sementara, jadi semuanya hilang saat server dihentikan.
+
+## Konsep kunci
+
+- **Post:** konten khas blog, tampil urut dari yang terbaru.
+- **Page:** konten yang tidak terikat urutan waktu, misalnya halaman "Tentang kami". Bisa bertingkat induk dan anak.
+- **Block editor:** editor tempat isi halaman disusun dari block. Disebut juga Gutenberg, dan menjadi bawaan sejak 5.0.
+- **Tema:** mengatur tampilan konten. Block theme disusun dari block, classic theme memakai template PHP.
+- **Plugin:** file PHP dengan header khusus yang menambah atau mengubah perilaku WordPress.
+- **Hook:** titik tempat kodemu ikut dijalankan. Action mengerjakan sesuatu; filter mengubah sebuah nilai dan harus mengembalikannya.
+- **Core:** file inti WordPress. Jangan diedit, karena ditimpa setiap update.
+- **`wp-content`:** folder tempat tema, plugin, dan unggahan.
+- **REST API:** antarmuka JSON untuk membaca dan mengubah konten dari aplikasi lain.
+
+## Prasyarat dan langkah berikutnya
+
+Memakai WordPress tidak menuntut keahlian teknis. Untuk membuat plugin atau classic theme, kuasai dulu [PHP](/languages/php/), [HTML](/web-frontend/html/), dan [CSS](/web-frontend/css/).
+
+Sesudah itu, pilih jalur di Learn WordPress: memakai, mengembangkan, atau mendesain. Kalau ingin membuat block sendiri, pelajari [JavaScript](/languages/javascript/) dan [React](/web-frontend/react/), karena block di editor adalah komponen React.
+
+## Alternatif
+
+- **[Laravel](/web-backend/laravel/):** framework aplikasi web yang berjalan di PHP, kalau yang kamu bangun aplikasi dengan logika sendiri.
+- **Drupal:** CMS open source berlisensi GPL yang menonjolkan konten terstruktur.
+- **Joomla:** CMS open source berlisensi GPL yang menyebut dirinya multibahasa.
+
+## Sumber resmi
+
+- [Tentang WordPress](https://wordpress.org/about/)
+- [Fitur](https://wordpress.org/about/features/)
+- [Persyaratan](https://wordpress.org/about/requirements/)
+- [Keamanan](https://wordpress.org/about/security/)
+- [Lisensi](https://wordpress.org/about/license/)
+- [Roadmap](https://wordpress.org/about/roadmap/)
+- [Sejarah](https://wordpress.org/about/history/)
+- [Showcase](https://wordpress.org/showcase/)
+- [Daftar rilis](https://wordpress.org/download/releases/)
+- [Berita rilis](https://wordpress.org/news/category/releases/)
+- [Plugin WooCommerce](https://wordpress.org/plugins/woocommerce/)
+- [WordPress.org dan WordPress.com](https://wordpress.org/documentation/article/difference-between-wordpress-org-and-wordpress-com/)
+- [Block editor](https://wordpress.org/documentation/article/wordpress-block-editor/)
+- [Jenis konten](https://wordpress.org/documentation/article/what-is-post-type/)
+- [Memperbarui WordPress](https://wordpress.org/documentation/article/updating-wordpress/)
+- [Pengantar plugin](https://developer.wordpress.org/plugins/intro/)
+- [Dasar plugin](https://developer.wordpress.org/plugins/plugin-basics/)
+- [Header plugin](https://developer.wordpress.org/plugins/plugin-basics/header-requirements/)
+- [Hook](https://developer.wordpress.org/plugins/hooks/)
+- [Filter](https://developer.wordpress.org/plugins/hooks/filters/)
+- [Apa itu tema](https://developer.wordpress.org/themes/getting-started/what-is-a-theme/)
+- [Dasar pengembangan block](https://developer.wordpress.org/block-editor/getting-started/fundamentals/)
+- [REST API](https://developer.wordpress.org/rest-api/)
+- [Pengamanan](https://developer.wordpress.org/advanced-administration/security/hardening/)
+- [Optimasi performa](https://developer.wordpress.org/advanced-administration/performance/optimization/)
+- [Multisite](https://developer.wordpress.org/advanced-administration/multisite/)
+- [WordPress Playground CLI](https://developer.wordpress.org/playground/developers/local-development/wp-playground-cli/)
+- [Kode auto-mount Playground CLI](https://raw.githubusercontent.com/WordPress/wordpress-playground/trunk/packages/playground/cli/src/mounts.ts)
+- [Learn WordPress](https://learn.wordpress.org/)
+- [W3Techs: CMS](https://w3techs.com/technologies/overview/content_management)
+- [W3Techs: riwayat per tahun](https://w3techs.com/technologies/history_overview/content_management/all/y)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/web-framework)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [Jumlah plugin di direktori](https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[per_page]=1)
+- [Jumlah tema di direktori](https://api.wordpress.org/themes/info/1.2/?action=query_themes&request[per_page]=1)
+- [Laravel](https://github.com/laravel/framework/blob/13.x/README.md)
+- [Instalasi Laravel](https://github.com/laravel/docs/blob/13.x/installation.md)
+- [Tentang Drupal](https://classic.drupal.org/about)
+- [Tentang Joomla](https://www.joomla.org/about-joomla.html)

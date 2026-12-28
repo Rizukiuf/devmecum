@@ -1,0 +1,204 @@
+---
+title: Bootstrap
+description: Pengenalan Bootstrap, toolkit CSS dan JavaScript berisi grid responsif dan komponen siap pakai untuk halaman web.
+tech: bootstrap
+chapter: 1
+level: umum
+status: terbit
+techVersion: "5.3"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://getbootstrap.com/docs/5.3/getting-started/introduction/
+  - https://getbootstrap.com/docs/5.3/about/overview/
+  - https://getbootstrap.com/docs/5.3/getting-started/download/
+  - https://getbootstrap.com/docs/5.3/getting-started/contents/
+  - https://getbootstrap.com/docs/5.3/getting-started/javascript/
+  - https://getbootstrap.com/docs/5.3/getting-started/browsers-devices/
+  - https://getbootstrap.com/docs/5.3/getting-started/accessibility/
+  - https://getbootstrap.com/docs/5.3/getting-started/vite/
+  - https://getbootstrap.com/docs/5.3/layout/grid/
+  - https://getbootstrap.com/docs/5.3/layout/breakpoints/
+  - https://getbootstrap.com/docs/5.3/components/collapse/
+  - https://getbootstrap.com/docs/5.3/components/modal/
+  - https://getbootstrap.com/docs/5.3/customize/sass/
+  - https://getbootstrap.com/docs/5.3/customize/optimize/
+  - https://getbootstrap.com/docs/5.3/customize/color-modes/
+  - https://getbootstrap.com/docs/5.3/utilities/api/
+  - https://getbootstrap.com/docs/5.3/examples/
+  - https://getbootstrap.com/docs/6.0/guides/migration/
+  - https://blog.getbootstrap.com/2026/10/08/bootstrap-6-alpha/
+  - https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/
+  - https://api.github.com/repos/twbs/bootstrap/releases/tags/v5.3.9
+  - https://github.com/twbs/bootstrap
+  - https://github.com/twbs/release
+  - https://w3techs.com/technologies/overview/css_framework
+  - https://w3techs.com/technologies/history_overview/css_framework/all/y
+  - https://w3techs.com/technologies/details/cs-bootstrap
+  - https://2025.stateofcss.com/en-US/other-tools/
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/bootstrap
+  - https://tailwindcss.com/docs/styling-with-utility-classes
+  - https://raw.githubusercontent.com/mui/material-ui/master/README.md
+  - https://raw.githubusercontent.com/jgthms/bulma/main/README.md
+codeTested: true
+tags: [css, komponen-ui, responsif]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Butuh halaman yang rapi di ponsel dan laptop, lengkap dengan tombol, menu, dan jendela modal, tanpa menulis CSS dari nol? Bootstrap menyediakan kelas CSS dan plugin JavaScript untuk semua itu. Kamu cukup menambahkan nama kelas yang tepat di HTML.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Halaman responsif dengan komponen jadi, misalnya navbar, modal, dropdown, carousel, toast, dan tooltip.
+- Titik awal dari contoh resminya: dashboard, halaman masuk, checkout, pricing, blog, dan album.
+- Grid atau utility saja, lewat berkas terpisah `bootstrap-grid.css` dan `bootstrap-utilities.css`.
+
+Sebelum dirilis untuk umum, Bootstrap dipakai lebih dari setahun sebagai panduan gaya alat-alat internal Twitter. W3Techs mendeteksinya antara lain di usps.com dan telegram.org.
+
+## Popularitas dan status
+
+- **Situs web:** menurut W3Techs per 28 Desember 2026, Bootstrap dipakai 12,2% dari semua situs, atau 75,0% dari situs yang framework CSS-nya dikenali. Porsi dari semua situs turun dari 15,1% pada awal 2026.
+- **Survei:** di State of CSS 2025, 1.194 dari 3.977 penjawab memilih Bootstrap. Ia kedua setelah [Tailwind CSS](/web-frontend/tailwind-css/), yang dipilih 2.041 orang.
+- **Unduhan npm:** 33,5 juta pada November 2026.
+- **Asal:** dibuat Mark Otto dan Jacob Thornton di Twitter pada pertengahan 2010. Rilis publik pertamanya 19 Agustus 2011.
+- **Versi:** rilis stabil terbaru 5.3.9, pada 11 November 2026. Seri 5 berstatus Active LTS dan tanggal akhir dukungannya belum ditetapkan. Bootstrap 6 masih alpha; alpha kedua diumumkan 23 November 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak perlu build step. Satu `<link>` dan satu `<script>` dari CDN sudah cukup.
+- Grid 12 kolom dengan enam tingkat breakpoint, dari `xs` sampai `xxl`.
+- Hampir semua plugin JavaScript-nya bisa dinyalakan lewat atribut HTML `data-bs-*`, tanpa menulis JavaScript.
+- Bootstrap 5 tidak butuh jQuery.
+- Variabel Sass-nya bisa ditimpa untuk membuat tema sendiri tanpa mengubah berkas inti.
+- Mode gelap tersedia sejak 5.3.0, lewat atribut `data-bs-theme`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Plugin JavaScript-nya bisa bentrok dengan React, Vue, atau Angular karena keduanya mengubah DOM yang sama. Contohnya, dropdown tersangkut terbuka. CSS-nya tetap aman dipakai.
+- Sebagian pasangan warna bawaannya bisa kurang kontras menurut WCAG 2.2, terutama di latar terang. Uji sendiri warnanya.
+- Berkas JavaScript utamanya, `bootstrap.js` dan `bootstrap.min.js`, memuat semua komponen. Untuk mengecilkannya, kamu perlu mengimpor bagian yang dipakai saja atau membangun sendiri.
+- Modal hanya bisa terbuka satu per satu. Modal bertumpuk tidak didukung.
+- Mengompilasi Sass 5.3 dengan Dart Sass terbaru memunculkan peringatan deprecation, meski hasilnya tetap jadi.
+- Bootstrap 6 nanti mengganti banyak hal, termasuk nama kelas. Pindah dari 5 butuh kerja.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Bootstrap cocok kalau kamu ingin halaman responsif dengan komponen jadi tanpa menyiapkan alat build, atau butuh titik awal untuk halaman admin.
+
+Pertimbangkan cara lain kalau:
+
+- Aplikasimu memakai [React](/web-frontend/react/), Vue, atau Angular. Jangan pakai JavaScript Bootstrap langsung. Pakai paket khusus framework, misalnya React Bootstrap.
+- Situsmu masih harus jalan di Internet Explorer. Bootstrap 5 tidak mendukungnya.
+
+## Contoh minimal
+
+Simpan berkas ini, lalu buka di browser. Koneksi internet dibutuhkan untuk mengambil Bootstrap dari CDN.
+
+```html title="index.html"
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Halo Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="container py-4">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <div class="card card-body">Kolom utama</div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-body">Kolom samping</div>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#info" aria-expanded="false" aria-controls="info">
+        Tampilkan info
+      </button>
+      <div class="collapse mt-3" id="info">
+        <div class="card card-body">Halo dari Bootstrap.</div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  </body>
+</html>
+```
+
+Yang terlihat:
+
+- Di layar lebar, "Kolom utama" dan "Kolom samping" berdampingan dengan perbandingan 8:4. Sempitkan jendela di bawah 768px, dan keduanya bertumpuk.
+- Tombol biru "Tampilkan info" membuka panel "Halo dari Bootstrap.". Klik lagi untuk menutupnya. Tidak ada JavaScript yang kamu tulis; atribut `data-bs-toggle` yang mengurusnya.
+
+## Konsep kunci
+
+- **Container:** pembungkus yang menengahkan isi. `.container` lebarnya tetap per breakpoint, `.container-fluid` selalu penuh.
+- **Row dan column:** `.row` membungkus kolom, dan lebar kolom dihitung dari 12 bagian.
+- **Gutter:** jarak antarkolom, diatur dengan kelas `.g-*`.
+- **Breakpoint:** batas lebar layar: `sm` 576px, `md` 768px, `lg` 992px, `xl` 1200px, `xxl` 1400px.
+- **Mobile first:** gaya dasar untuk layar kecil, lalu ditambah untuk layar yang lebih lebar lewat <Term id="media-query">media query</Term> `min-width`.
+- **Utility class:** kelas dengan satu tugas, misalnya `.opacity-50`. Bawaannya memakai `!important`.
+- **Atribut `data-bs-*`:** cara menyalakan dan mengatur plugin langsung dari HTML.
+- **Popper:** pustaka pengatur posisi untuk dropdown, popover, dan tooltip. Sudah termasuk di `bootstrap.bundle.js`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [HTML](/web-frontend/html/) dan [CSS](/web-frontend/css/), terutama class dan box model. Halaman Bootstrap wajib memakai doctype HTML5 dan meta viewport, seperti di contoh.
+
+Sesudah itu, coba ubah warna temanya dengan Sass. Kalau proyekmu memakai [Vite](/web-frontend/vite/), ikuti panduan Vite di dokumentasi Bootstrap untuk memasangnya lewat npm.
+
+## Alternatif
+
+- **[Tailwind CSS](/web-frontend/tailwind-css/):** utility-first. Tampilan disusun dari banyak kelas kecil langsung di markup.
+- **[Material UI](/web-frontend/mui/):** pustaka komponen khusus React yang menerapkan Material Design.
+- **Bulma:** framework CSS berbasis flexbox tanpa JavaScript.
+
+## Sumber resmi
+
+- [Pengenalan Bootstrap 5.3](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [Tentang Bootstrap](https://getbootstrap.com/docs/5.3/about/overview/)
+- [Unduhan](https://getbootstrap.com/docs/5.3/getting-started/download/)
+- [Isi paket](https://getbootstrap.com/docs/5.3/getting-started/contents/)
+- [JavaScript](https://getbootstrap.com/docs/5.3/getting-started/javascript/)
+- [Browser dan perangkat](https://getbootstrap.com/docs/5.3/getting-started/browsers-devices/)
+- [Aksesibilitas](https://getbootstrap.com/docs/5.3/getting-started/accessibility/)
+- [Bootstrap dan Vite](https://getbootstrap.com/docs/5.3/getting-started/vite/)
+- [Grid](https://getbootstrap.com/docs/5.3/layout/grid/)
+- [Breakpoint](https://getbootstrap.com/docs/5.3/layout/breakpoints/)
+- [Collapse](https://getbootstrap.com/docs/5.3/components/collapse/)
+- [Modal](https://getbootstrap.com/docs/5.3/components/modal/)
+- [Sass](https://getbootstrap.com/docs/5.3/customize/sass/)
+- [Optimasi](https://getbootstrap.com/docs/5.3/customize/optimize/)
+- [Mode warna](https://getbootstrap.com/docs/5.3/customize/color-modes/)
+- [Utility API](https://getbootstrap.com/docs/5.3/utilities/api/)
+- [Contoh](https://getbootstrap.com/docs/5.3/examples/)
+- [Migrasi ke Bootstrap 6](https://getbootstrap.com/docs/6.0/guides/migration/)
+- [Pengumuman Bootstrap 6 alpha](https://blog.getbootstrap.com/2026/10/08/bootstrap-6-alpha/)
+- [Pengumuman Bootstrap 6 alpha 2](https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/)
+- [Rilis 5.3.9](https://api.github.com/repos/twbs/bootstrap/releases/tags/v5.3.9)
+- [Repositori Bootstrap](https://github.com/twbs/bootstrap)
+- [Jadwal dukungan versi](https://github.com/twbs/release)
+- [W3Techs: framework CSS](https://w3techs.com/technologies/overview/css_framework)
+- [W3Techs: riwayat per tahun](https://w3techs.com/technologies/history_overview/css_framework/all/y)
+- [W3Techs: Bootstrap](https://w3techs.com/technologies/details/cs-bootstrap)
+- [State of CSS 2025: alat lain](https://2025.stateofcss.com/en-US/other-tools/)
+- [Unduhan npm Bootstrap, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/bootstrap)
+- [Utility class di Tailwind CSS](https://tailwindcss.com/docs/styling-with-utility-classes)
+- [README Material UI](https://raw.githubusercontent.com/mui/material-ui/master/README.md)
+- [README Bulma](https://raw.githubusercontent.com/jgthms/bulma/main/README.md)
