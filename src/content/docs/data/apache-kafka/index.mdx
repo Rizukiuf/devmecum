@@ -1,0 +1,212 @@
+---
+title: Apache Kafka
+description: Pengenalan Apache Kafka, platform event streaming terdistribusi untuk mengalirkan, menyimpan, dan memproses aliran event antarlayanan.
+tech: apache-kafka
+chapter: 1
+level: umum
+status: terbit
+techVersion: "4.4"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://kafka.apache.org/
+  - https://kafka.apache.org/community/downloads/
+  - https://kafka.apache.org/44/getting-started/introduction/
+  - https://kafka.apache.org/44/getting-started/quickstart/
+  - https://kafka.apache.org/44/getting-started/uses/
+  - https://kafka.apache.org/44/getting-started/docker/
+  - https://kafka.apache.org/44/design/design/
+  - https://kafka.apache.org/44/operations/kraft/
+  - https://kafka.apache.org/44/operations/basic-kafka-operations/
+  - https://kafka.apache.org/44/operations/hardware-and-os/
+  - https://kafka.apache.org/44/operations/java-version/
+  - https://kafka.apache.org/44/configuration/topic-configs/
+  - https://kafka.apache.org/44/security/security-overview/
+  - https://kafka.apache.org/44/streams/core-concepts/
+  - https://kafka.apache.org/44/kafka-connect/overview/
+  - https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html
+  - https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/
+  - https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/
+  - https://kafka.apache.org/powered-by/
+  - https://cwiki.apache.org/confluence/display/INCUBATOR/KafkaProposal
+  - https://incubator.apache.org/projects/kafka.html
+  - https://raw.githubusercontent.com/apache/kafka/4.4.0/config/server.properties
+  - https://survey.stackoverflow.co/2024/technology
+  - https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html
+  - https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview
+  - https://www.rabbitmq.com/docs/streams
+  - https://pulsar.apache.org/docs/next/concepts-architecture-overview/
+codeTested: true
+tags: [streaming, event, terdistribusi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Setiap klik, pembayaran, atau baris log adalah sebuah <Term id="event">event</Term>. Bagaimana kalau sepuluh layanan perlu membaca event yang sama, dan sebagian baru sempat membacanya besok? Di situlah Kafka berperan.
+
+Apache Kafka adalah platform event streaming terdistribusi yang open source. Bentuknya sistem server dan klien. Server-nya berjalan sebagai <Term id="cluster">cluster</Term> berisi satu mesin atau lebih. Kliennya menulis, membaca, dan memproses aliran event. Event tidak langsung hilang setelah dibaca, jadi bisa dibaca ulang.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Messaging:** pengganti message broker. Producer dipisahkan dari pemroses, dan pesan yang belum diproses ditampung dulu.
+- **Melacak aktivitas situs:** page view dan pencarian. Ini kegunaan awal Kafka.
+- **Metrik, agregasi log, dan stream processing.**
+- **Memindahkan data masuk dan keluar Kafka**, misalnya isi database, lewat Kafka Connect.
+
+Halaman "Powered By" milik proyek ini mencantumkan LinkedIn untuk data aktivitas dan metrik operasional, Netflix untuk pemantauan dan pemrosesan event real-time, dan The New York Times untuk menyimpan serta mendistribusikan konten yang terbit. Entri di halaman itu tidak bertanggal.
+
+Tidak mau mengurus cluster sendiri? Ada layanan terkelola seperti Amazon MSK dan Managed Service for Apache Kafka di Google Cloud.
+
+## Popularitas dan status
+
+- **Survei:** di Stack Overflow Developer Survey 2024, 9,4% responden memakai Kafka (kategori "Other frameworks and libraries").
+- **Klaim proyek:** situs resminya menyebut lebih dari 80% perusahaan Fortune 100 memakai Kafka, tanpa tanggal dan metode.
+- **Asal:** Kafka dikembangkan di LinkedIn sejak November 2009 dan dibuka sebagai open source pada Januari 2011. Proyek ini masuk Apache Incubator pada Juli 2011 dan lulus pada Oktober 2012.
+- **Versi:** 4.4.0 rilis 22 Oktober 2026. Sejak 4.0.0 (Maret 2025), Kafka berjalan sepenuhnya tanpa ZooKeeper dan memakai KRaft.
+- **Fitur antrean:** share groups ("Queues for Kafka") siap produksi sejak 4.2.0.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Event tidak dihapus setelah dibaca. Lama penyimpanannya diatur per topic, dan data bisa dibaca ulang.
+- Consumer menarik data sendiri (pull). Consumer yang lambat cukup tertinggal lalu menyusul, dan bisa mundur ke posisi lama.
+- Producer dan consumer sepenuhnya terpisah (decoupled), tidak saling bergantung.
+- Topic dipecah menjadi partition di banyak broker, jadi bebannya tersebar.
+- Data direplikasi antarserver. Di produksi, replication factor 3 termasuk umum.
+- Kafka Streams adalah library Java yang ditanam di aplikasimu, tanpa dependensi selain Kafka.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Urutan event hanya dijamin di dalam satu partition.
+- Jumlah partition tidak bisa dikurangi. Menambahnya mengubah pemetaan key ke partition, sedangkan data lama tidak disebar ulang.
+- Dalam consumer group, tiap partition dipegang tepat satu consumer, jadi paralelismenya dibatasi jumlah partition. Batas ini tidak berlaku untuk share group.
+- Secara default, pengirimannya at-least-once, jadi pesan bisa terkirim dua kali.
+- Keamanan bersifat opsional. Konfigurasi contoh bawaannya memakai listener `PLAINTEXT` tanpa enkripsi.
+- Windows belum didukung dengan baik. Kafka diuji di Linux dan Solaris.
+- Cluster produksi butuh perencanaan, misalnya 3 atau 5 controller.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** banyak layanan perlu membaca data yang sama, dan kamu ingin bisa membacanya ulang.
+- **Cocok:** aliran aktivitas, log, atau metrik bervolume tinggi, dan pipeline data bertahap.
+- **Cocok:** antrean kerja dengan consumer lebih banyak daripada jumlah partition, memakai share groups.
+- **Pertimbangkan dulu:** kalau kamu tidak ingin mengoperasikan cluster sendiri, lihat layanan terkelola.
+- **Bandingkan:** untuk messaging biasa, dokumentasi Kafka menyebutnya sebanding dengan ActiveMQ atau RabbitMQ. Pilih yang paling cocok dengan tim dan infrastrukturmu.
+
+## Contoh minimal
+
+Quickstart resmi menawarkan dua cara: berkas unduhan atau image [Docker](/devops/docker/). Contoh ini memakai image resmi. Jalankan broker-nya:
+
+```sh
+docker run -d --name broker -p 9092:9092 apache/kafka:4.4.0
+```
+
+Masuk ke <Term id="container">container</Term>-nya:
+
+```sh
+docker exec --workdir /opt/kafka/bin/ -it broker sh
+```
+
+Di dalam container, buat topic bernama `quickstart-events`:
+
+```sh
+./kafka-topics.sh --create --topic quickstart-events --bootstrap-server localhost:9092
+```
+
+```text
+Created topic quickstart-events.
+```
+
+Jalankan producer, ketik dua baris, lalu tekan Ctrl+C:
+
+```sh
+./kafka-console-producer.sh --topic quickstart-events --bootstrap-server localhost:9092
+```
+
+```text
+>This is my first event
+>This is my second event
+```
+
+Sekarang baca dari awal dengan consumer:
+
+```sh
+./kafka-console-consumer.sh --topic quickstart-events --from-beginning --bootstrap-server localhost:9092
+```
+
+```text
+This is my first event
+This is my second event
+```
+
+Sebelum event-nya, mungkin muncul satu baris pemberitahuan dari Kafka. Tekan Ctrl+C untuk berhenti, dan consumer akan mencetak `Processed a total of 2 messages`.
+
+Coba jalankan consumer itu sekali lagi. Kedua event masih ada, karena Kafka menyimpannya sampai batas retensi, bukan sampai dibaca. Setelah selesai, keluar dari container dengan `exit`, lalu hapus dengan `docker rm -f broker`.
+
+## Konsep kunci
+
+- **Event (record):** catatan bahwa sesuatu terjadi. Isinya key, value, timestamp, dan header opsional.
+- **Producer dan consumer:** klien yang menulis event, dan klien yang berlangganan lalu membacanya.
+- **Topic:** tempat bernama untuk menyimpan event. Dokumentasinya mengibaratkannya folder.
+- **Partition:** pecahan topic. Event dengan key yang sama masuk partition yang sama.
+- **Offset:** nomor urut record di dalam satu partition.
+- **Consumer group:** kumpulan consumer dengan `group.id` yang sama, yang berbagi partition.
+- **Broker:** server yang menjadi lapisan penyimpanan cluster.
+- **Leader, follower, ISR:** tiap partition punya satu leader dan nol atau lebih follower. ISR adalah replica yang sedang sinkron.
+- **KRaft dan controller:** controller membentuk quorum yang mengelola metadata cluster.
+- **Retention:** batas lama penyimpanan. Default `retention.ms` adalah 7 hari.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [message queue](/web-backend/message-queue/) supaya ide producer dan consumer terasa akrab. Quickstart resminya juga mensyaratkan Java 17 atau lebih baru.
+
+Quickstart resmi menyarankan lanjut ke Kafka Connect, lalu Kafka Streams. Kafka menyertakan beberapa klien bawaan, dan klien untuk Java, Scala, Python, Go, C/C++, serta bahasa lain juga tersedia.
+
+## Alternatif
+
+- **RabbitMQ:** di antrean biasa, pesan dihapus setelah consumer selesai memprosesnya. RabbitMQ juga punya Streams, yaitu log append-only yang bisa dibaca berulang.
+- **Apache Pulsar:** broker-nya stateless, sedangkan penyimpanannya dipisah ke Apache BookKeeper. Di Kafka, broker sendiri yang menyimpan data.
+
+## Sumber resmi
+
+- [Situs resmi Apache Kafka](https://kafka.apache.org/)
+- [Unduhan dan rilis](https://kafka.apache.org/community/downloads/)
+- [Pengenalan](https://kafka.apache.org/44/getting-started/introduction/)
+- [Quickstart](https://kafka.apache.org/44/getting-started/quickstart/)
+- [Kegunaan](https://kafka.apache.org/44/getting-started/uses/)
+- [Kafka di Docker](https://kafka.apache.org/44/getting-started/docker/)
+- [Rancangan](https://kafka.apache.org/44/design/design/)
+- [KRaft](https://kafka.apache.org/44/operations/kraft/)
+- [Operasi dasar](https://kafka.apache.org/44/operations/basic-kafka-operations/)
+- [Perangkat keras dan OS](https://kafka.apache.org/44/operations/hardware-and-os/)
+- [Versi Java](https://kafka.apache.org/44/operations/java-version/)
+- [Konfigurasi topic](https://kafka.apache.org/44/configuration/topic-configs/)
+- [Ikhtisar keamanan](https://kafka.apache.org/44/security/security-overview/)
+- [Konsep Kafka Streams](https://kafka.apache.org/44/streams/core-concepts/)
+- [Kafka Connect](https://kafka.apache.org/44/kafka-connect/overview/)
+- [Javadoc KafkaConsumer](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+- [Pengumuman Kafka 4.0.0](https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/)
+- [Pengumuman Kafka 4.2.0](https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/)
+- [Powered By](https://kafka.apache.org/powered-by/)
+- [Proposal Incubator](https://cwiki.apache.org/confluence/display/INCUBATOR/KafkaProposal)
+- [Status Incubator](https://incubator.apache.org/projects/kafka.html)
+- [Konfigurasi server contoh](https://raw.githubusercontent.com/apache/kafka/4.4.0/config/server.properties)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Amazon MSK](https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html)
+- [Managed Service for Apache Kafka](https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview)
+- [RabbitMQ Streams](https://www.rabbitmq.com/docs/streams)
+- [Arsitektur Apache Pulsar](https://pulsar.apache.org/docs/next/concepts-architecture-overview/)
