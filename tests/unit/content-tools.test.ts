@@ -67,6 +67,7 @@ test('markPublished menyetel status dan kedua tanggal', () => {
   const next = markPublished(page, '2026-12-28');
   expect(next).toContain('status: terbit\nlastVerified: 2026-12-28\nfactChecked: 2026-12-28\nsources:');
   expect(() => markPublished(next, '2026-12-28')).toThrow('draf');
+  expect(() => markPublished(page, '28 Desember 2026')).toThrow('YYYY-MM-DD');
 });
 
 test('markPublished mengganti factChecked lama', () => {

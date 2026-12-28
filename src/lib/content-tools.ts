@@ -1,6 +1,7 @@
 // Pembantu kerja konten untuk `scripts/content.mjs`: topik yang belum punya
 // Ringkasan, isi `sources`, blok kode untuk diuji, dan penandaan terbit. Murni.
 import { splitFrontmatter } from './frontmatter.ts';
+import { parseCalendarDate } from './freshness.ts';
 import { extractLinks } from './links.ts';
 
 export type TopicInput = { slug: string; domain: string; template: string; adoption?: string; requires: string[] };
@@ -86,6 +87,7 @@ export function setSources(text: string, urls: string[]): string {
 
 /** Menandai halaman terbit: `status: terbit`, `lastVerified` dan `factChecked` ke `date` (YYYY-MM-DD). */
 export function markPublished(text: string, date: string): string {
+  if (parseCalendarDate(date) === undefined) throw new Error(`Tanggal "${date}" harus berbentuk YYYY-MM-DD`);
   const { yaml, body } = frontmatterOf(text);
   if (!/^status: draf$/m.test(yaml)) throw new Error('Halaman tidak berstatus `draf`');
   if (!/^lastVerified: /m.test(yaml)) throw new Error('Frontmatter tidak punya `lastVerified`');
