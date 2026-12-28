@@ -15,14 +15,13 @@ Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai comm
 **Keputusan 28 Desember:**
 
 - **K2:** lanjut ke gelombang 3 (111 topik konsep, templat E), lalu gelombang 4 (165 topik). M4 sesudahnya.
-- **Halaman Ollama:** kalimat hasil uji sudah menjadi blok keluaran uji (kelompok 3a).
+- **Kelompok 3a** (10 topik konsep `foundations`) di-merge lewat PR #73, bersama blok keluaran uji di halaman Ollama.
 - **`pnpm content publish`:** bug tanggal tampilan diperbaiki di PR #72; perintah ini kini menulis YYYY-MM-DD dan bisa dipakai lagi untuk menerbitkan halaman.
 
 **Menunggu pemilik:**
 
 1. **Task 1:** tinjauan pemilik atas keempat halaman percobaan belum tercatat.
 2. Laporan waktu dan kuota gelombang 2 (Task 4) belum disusun.
-3. **Kelompok 3a:** cabang `konten/ringkasan-3a-konsep` sudah lolos semua pemeriksaan sebelum PR tetapi belum di-push. Push, PR, dan merge menunggu izin pemilik.
 
 **Cara melanjutkan satu kelompok konten:**
 
