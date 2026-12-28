@@ -1,0 +1,178 @@
+---
+title: Matematika diskret
+description: Pengenalan matematika diskret, yaitu himpunan, logika, kombinatorika, dan graf yang menopang banyak bidang ilmu komputer.
+tech: discrete-mathematics
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://discrete.openmathbooks.org/dmoi4.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_intro-intro.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_intro-structures.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_structures-sets.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_structures-functions.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_logic-statements.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_counting-combperm.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_seq-induction.html
+  - https://discrete.openmathbooks.org/dmoi4/sec_gt-intro.html
+  - https://xlinux.nist.gov/dads/HTML/graph.html
+  - https://csed.acm.org/wp-content/uploads/2024/04/1.3-Introduction-to-Knowledge-Model.pdf
+  - https://csed.acm.org/knowledge-areas-mathematical-foundations-mf-cs2013-version/
+  - https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/
+  - https://git-scm.com/docs/gitglossary
+  - https://www.postgresql.org/docs/current/queries-union.html
+  - https://www.rfc-editor.org/rfc/rfc8017.html
+  - https://docs.python.org/3/library/graphlib.html
+  - https://docs.python.org/3/library/itertools.html
+  - https://docs.python.org/3/library/stdtypes.html
+codeTested: true
+tags: [himpunan, logika, graf, kombinatorik]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+"Diskret" artinya terpisah satu per satu dan bisa dibedakan. Matematika diskret mempelajari objek seperti itu: himpunan, fungsi, barisan, relasi, dan <Term id="graf">graf</Term>. Jumlah anak dalam keluarga itu diskret, sedangkan rentang bilangan dari 0 sampai tak hingga tidak.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Kamu memakainya, sadar atau tidak, setiap kali bekerja dengan alat ini:
+
+- **Git:** riwayat commit membentuk graf berarah tanpa siklus (DAG).
+- **SQL:** `UNION`, `INTERSECT`, dan `EXCEPT` di PostgreSQL menggabungkan hasil dua query dengan operasi himpunan.
+- **Urutan pekerjaan:** menyusun tugas yang saling bergantung disebut topological sort, dan urutan lengkapnya hanya ada kalau grafnya tanpa siklus.
+- **Kriptografi:** enkripsi RSA menghitung c = m^e mod n, alias aritmetika modular.
+
+Kurikulum CS2013 menyebut struktur diskret sebagai fondasi untuk struktur data, algoritma, basis data, kriptografi, jaringan, compiler, dan sistem cerdas.
+
+## Popularitas dan status
+
+Di kurikulum CS2023, materi ini masuk area Mathematical and Statistical Foundations, yang menggantikan area Discrete Structures di CS2013 dan diperluas dengan probabilitas, statistika, serta aljabar linear. MIT mengajarkannya lewat mata kuliah 6.1200J Mathematics for Computer Science, misalnya di semester Spring 2024.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Struktur diskret bisa memodelkan masalah nyata, seperti riwayat commit Git atau urutan tugas di atas.
+- Satu fondasi terpakai di banyak bidang sekaligus, dari basis data sampai kriptografi.
+- Ada cara mekanis untuk memeriksa logika. Truth table menunjukkan dua pernyataan setara kalau nilai kebenarannya sama di semua kombinasi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Truth table cepat membengkak: satu baris per kombinasi, jadi tiga pernyataan butuh delapan baris.
+- Sebagian kesetaraan dan aturan deduksi yang memakai quantifier ("untuk semua", "ada") tidak bisa diperiksa dengan truth table.
+- Untuk sebagian bidang, materi ini saja tidak cukup. Area CS2023 yang menaunginya juga memuat probabilitas, statistika, dan aljabar linear.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Cocok saat kamu perlu:
+
+- menghitung banyaknya pilihan: kombinasi untuk himpunan, permutasi untuk barisan yang urutannya dibedakan;
+- memodelkan hubungan antarbenda sebagai graf atau pohon;
+- memastikan sebuah kondisi `if` yang rumit benar-benar setara dengan versi sederhananya.
+
+Kalau yang kamu butuhkan statistika atau aljabar linear, itu materi lain yang di CS2023 berada di area yang sama.
+
+## Contoh minimal
+
+Python sudah membawa banyak alat matematika diskret. Simpan sebagai `diskret.py`:
+
+```python title="diskret.py"
+from graphlib import TopologicalSorter
+from itertools import combinations, permutations, product
+
+backend = {"ani", "budi", "cici"}
+frontend = {"budi", "dedi"}
+print("Gabungan:", sorted(backend | frontend))
+print("Irisan:", sorted(backend & frontend))
+
+print("Pasangan dari 4 orang:", len(list(combinations("ABCD", 2))))
+print("Urutan juara 1-2 dari 4 orang:", len(list(permutations("ABCD", 2))))
+
+# Hukum De Morgan: dua kolom terakhir selalu sama
+for p, q in product([True, False], repeat=2):
+    print(p, q, not (p and q), (not p) or (not q))
+
+prasyarat = {"web": {"html", "css"}, "css": {"html"}}
+print("Urutan belajar:", list(TopologicalSorter(prasyarat).static_order()))
+```
+
+Jalankan dengan `python diskret.py`:
+
+```text
+Gabungan: ['ani', 'budi', 'cici', 'dedi']
+Irisan: ['budi']
+Pasangan dari 4 orang: 6
+Urutan juara 1-2 dari 4 orang: 12
+True True False False
+True False True True
+False True True True
+False False True True
+Urutan belajar: ['html', 'css', 'web']
+```
+
+Ada empat konsep di sini. `|` dan `&` adalah gabungan dan irisan himpunan. Kombinasi menghitung pasangan tanpa peduli urutan (6), permutasi memedulikannya (12). Tabel kecil itu membuktikan hukum De Morgan: "bukan (p dan q)" selalu sama dengan "bukan p atau bukan q". Terakhir, topological sort menyusun urutan belajar dari graf prasyarat.
+
+## Konsep kunci
+
+- **Himpunan:** kumpulan objek tanpa urutan. Yang penting hanya keanggotaannya, dan kardinalitas adalah banyaknya anggota.
+- **Fungsi:** aturan yang memberi setiap anggota domain tepat satu pasangan di codomain.
+- **Relasi:** himpunan pasangan berurutan.
+- **Pernyataan dan penghubung:** kalimat yang bernilai benar atau salah, digabung dengan "dan", "atau", "jika… maka", dan "bukan". "Atau" dalam logika bersifat inklusif.
+- **Quantifier:** ∀ berarti "untuk semua", ∃ berarti "ada".
+- **Bukti langsung dan kontradiksi:** berangkat dari hipotesis sampai kesimpulan, atau mengandaikan kebalikannya lalu menunjukkan munculnya kontradiksi.
+- **Induksi:** buktikan kasus dasarnya, lalu buktikan bahwa kalau benar untuk k, maka benar juga untuk k+1.
+- **Prinsip sarang merpati:** lebih dari n merpati di n lubang berarti ada lubang yang berisi minimal dua.
+- **<Term id="graf">Graf</Term>:** kumpulan titik (vertex) dan sambungan antartitik (edge). Pohon adalah graf terhubung tanpa siklus.
+
+## Prasyarat dan langkah berikutnya
+
+Kamu tidak butuh topik lain di Devmecum lebih dulu, tapi aljabar dan fungsi tingkat SMA akan sangat membantu. Logika dan algoritma enak dipelajari berdampingan dengan topik ini.
+
+Untuk belajar lebih dalam, buku terbuka "Discrete Mathematics: An Open Introduction" karya Oscar Levin bisa dibaca gratis, begitu pula materi kuliah MIT 6.1200J. Sesudahnya, lanjut ke kriptografi terapan atau struktur data.
+
+## Alternatif
+
+Di CS2023, matematika diskret berbagi area dengan materi lain:
+
+- **Statistika dan aljabar linear:** masuk saat area Discrete Structures dari CS2013 diperluas menjadi Mathematical and Statistical Foundations.
+
+## Sumber resmi
+
+- [Levin: Discrete Mathematics, An Open Introduction](https://discrete.openmathbooks.org/dmoi4.html)
+- [Levin: What is Discrete Mathematics?](https://discrete.openmathbooks.org/dmoi4/sec_intro-intro.html)
+- [Levin: Discrete Structures](https://discrete.openmathbooks.org/dmoi4/sec_intro-structures.html)
+- [Levin: Sets](https://discrete.openmathbooks.org/dmoi4/sec_structures-sets.html)
+- [Levin: Functions](https://discrete.openmathbooks.org/dmoi4/sec_structures-functions.html)
+- [Levin: Mathematical Statements](https://discrete.openmathbooks.org/dmoi4/sec_logic-statements.html)
+- [Levin: Proofs](https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html)
+- [Levin: Rules of Logic](https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html)
+- [Levin: Combinations and Permutations](https://discrete.openmathbooks.org/dmoi4/sec_counting-combperm.html)
+- [Levin: Induction](https://discrete.openmathbooks.org/dmoi4/sec_seq-induction.html)
+- [Levin: Graph Theory](https://discrete.openmathbooks.org/dmoi4/sec_gt-intro.html)
+- [NIST DADS: graph](https://xlinux.nist.gov/dads/HTML/graph.html)
+- [CS2023: Introduction to the Knowledge Model (PDF)](https://csed.acm.org/wp-content/uploads/2024/04/1.3-Introduction-to-Knowledge-Model.pdf)
+- [CS2013: Discrete Structures](https://csed.acm.org/knowledge-areas-mathematical-foundations-mf-cs2013-version/)
+- [MIT OCW 6.1200J](https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/)
+- [Git: gitglossary](https://git-scm.com/docs/gitglossary)
+- [PostgreSQL: Combining Queries](https://www.postgresql.org/docs/current/queries-union.html)
+- [RFC 8017: PKCS #1 (RSA)](https://www.rfc-editor.org/rfc/rfc8017.html)
+- [Python: graphlib](https://docs.python.org/3/library/graphlib.html)
+- [Python: itertools](https://docs.python.org/3/library/itertools.html)
+- [Python: Built-in Types](https://docs.python.org/3/library/stdtypes.html)
