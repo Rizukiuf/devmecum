@@ -1,0 +1,208 @@
+---
+title: Ollama
+description: Pengenalan Ollama, alat open source untuk mengunduh dan menjalankan model open-weight di komputer sendiri lewat CLI dan API lokal.
+tech: ollama
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.40"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.ollama.com/
+  - https://docs.ollama.com/quickstart.md
+  - https://docs.ollama.com/cli.md
+  - https://docs.ollama.com/api/introduction.md
+  - https://docs.ollama.com/api/authentication.md
+  - https://docs.ollama.com/api/openai-compatibility.md
+  - https://docs.ollama.com/faq.md
+  - https://docs.ollama.com/context-length
+  - https://docs.ollama.com/modelfile.md
+  - https://docs.ollama.com/import.md
+  - https://docs.ollama.com/gpu.md
+  - https://docs.ollama.com/windows.md
+  - https://docs.ollama.com/macos.md
+  - https://docs.ollama.com/docker.md
+  - https://docs.ollama.com/cloud.md
+  - https://docs.ollama.com/capabilities/embeddings.md
+  - https://docs.ollama.com/capabilities/tool-calling.md
+  - https://docs.ollama.com/capabilities/structured-outputs.md
+  - https://docs.ollama.com/api-reference/get-version.md
+  - https://ollama.com/
+  - https://ollama.com/pricing
+  - https://ollama.com/library/gemma3
+  - https://github.com/ollama/ollama
+  - https://github.com/ollama/ollama/releases
+  - https://github.com/ollama/ollama/releases/tag/v0.0.1
+  - https://api.github.com/repos/ollama/ollama/releases/tags/v0.0.1
+  - https://ollama.com/blog/windows-preview
+  - https://github.com/ollama/ollama-python
+  - https://survey.stackoverflow.co/2025/ai
+  - https://github.com/ggml-org/llama.cpp
+  - https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md
+  - https://github.com/vllm-project/vllm
+  - https://docs.vllm.ai/en/latest/getting_started/installation/gpu/
+codeTested: true
+tags: [llm, lokal, cli]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Ingin mencoba LLM tanpa mendaftar ke penyedia mana pun dan tanpa mengirim prompt ke internet? Di situlah Ollama berguna: satu perintah mengunduh model, satu perintah lagi menjalankannya di komputermu.
+
+Ollama berisi CLI `ollama` dan server yang membuka REST API di `http://localhost:11434`. Modelnya bisa dipakai dari coding agent atau dari aplikasi buatanmu sendiri. Selain model lokal, Ollama juga menawarkan model cloud yang diproses di server mereka.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mengobrol dengan model [open-weight](/genai/open-weight-models/) di komputer sendiri, cukup dengan `ollama pull` dan `ollama run`.
+- Membangun aplikasi di atas API lokalnya. Selain API asli Ollama, ada API yang kompatibel dengan OpenAI dan Anthropic, plus library resmi untuk Python dan JavaScript.
+- Membuat <Term id="embedding">embedding</Term> untuk pencarian kemiripan atau <Term id="rag">RAG</Term>.
+- Menjalankan coding agent seperti [Claude Code](/tools/claude-code/) atau [Codex](/tools/codex/) dengan model dari Ollama, misalnya lewat `ollama launch claude`.
+
+Situs Ollama mengklaim dipakai lebih dari 10 juta developer per bulan. Angka itu berasal dari vendornya sendiri, bukan data independen.
+
+## Popularitas dan status
+
+- **Pemakaian:** Stack Overflow Developer Survey 2025 bertanya kepada 3.758 responden yang memakai atau membangun agen AI tentang tool orkestrasi yang mereka pakai. Sebanyak 51,1% dari kelompok itu menjawab Ollama.
+- **Asal-usul:** v0.0.1 terbit 8 Juli 2023 sebagai pratinjau awal. Dukungan Windows menyusul sebagai pratinjau pada Februari 2024.
+- **Rilis terbaru:** 0.40.26, terbit 24 Desember 2026. Rilisnya rapat: dari 0.40.17 pada 10 November sampai 0.40.26 ada sepuluh rilis.
+- **Lisensi:** MIT. Salah satu backend-nya adalah llama.cpp.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tersedia untuk macOS, Windows, dan Linux, juga sebagai image Docker resmi. Installer Windows-nya tidak butuh hak Administrator.
+- Menjalankan model di hardware sendiri gratis dan tanpa batas pemakaian, juga di paket $0.
+- Saat berjalan lokal, Ollama menyatakan tidak melihat prompt maupun datamu. Fitur cloud bisa dimatikan total dengan `OLLAMA_NO_CLOUD=1`.
+- Kode yang memakai klien OpenAI cukup diarahkan ke `http://localhost:11434/v1/`. API key tetap harus diisi, tetapi nilainya diabaikan.
+- GPU NVIDIA, AMD (ROCm), dan Apple (Metal) bisa dipakai untuk mempercepat model, begitu juga Vulkan di Windows dan Linux.
+- Model di luar katalog bisa diimpor dari berkas GGUF atau Safetensors lewat Modelfile.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- API lokalnya tanpa autentikasi. Secara bawaan server hanya mendengarkan di `127.0.0.1:11434`; kalau kamu membukanya ke jaringan lewat `OLLAMA_HOST`, pengamanannya harus diurus di lapisan lain.
+- Kompatibilitas OpenAI hanya sebagian. Di `/v1/chat/completions`, misalnya, `tool_choice`, `logprobs`, dan gambar lewat URL belum didukung.
+- Panjang konteks bawaan bergantung pada VRAM: hanya 4k <Term id="token">token</Term> bila VRAM di bawah 24 GiB. Padahal untuk agen dan coding tool dokumentasinya menyarankan minimal 64.000 token, dan konteks yang lebih panjang memakan lebih banyak memori.
+- Secara bawaan, sebagian besar backend melayani satu request per model pada satu waktu. Menaikkan angka itu juga menaikkan kebutuhan memori.
+- Di Mac Intel, Ollama hanya memakai CPU.
+- Berkas model bisa berukuran puluhan sampai ratusan GB, di luar ruang untuk instalasinya sendiri.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Ollama cocok kalau kamu ingin mencoba model di komputer sendiri tanpa akun dan tanpa API key, atau kalau datanya tidak boleh keluar dari mesin. Kalau komputermu tidak kuat untuk model besar, model cloud Ollama bisa dipakai dengan akun Ollama.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh server yang memang dirancang untuk throughput tinggi. vLLM dibuat untuk itu, tetapi tidak berjalan native di Windows.
+- Kamu butuh server lokal yang bisa diberi API key dan TLS. `llama-server` dari llama.cpp menyediakan keduanya.
+- Kamu butuh structured output dari model cloud. Fitur ini baru tersedia untuk model lokal.
+
+## Contoh minimal
+
+Pasang Ollama dulu. Di macOS dan Linux pakai `curl -fsSL https://ollama.com/install.sh | sh`, di Windows pakai `irm https://ollama.com/install.ps1 | iex` di PowerShell. Di Linux, jalankan `ollama serve` kalau servernya belum hidup.
+
+Contoh ini memakai `gemma3:270m`, model Gemma 3 terkecil di katalog Ollama. Ukurannya sekitar 292 MB, dan di uji ini ia berjalan tanpa GPU:
+
+```sh
+ollama pull gemma3:270m
+ollama run gemma3:270m "Tulis satu kalimat sapaan untuk teman baru."
+```
+
+Diuji dengan Ollama 0.40.26. Dua kali menjalankan perintah yang sama memberi dua jawaban berbeda:
+
+```text
+"Hai, saya baru mengenalmu!"
+```
+
+```text
+"Hai! Semoga kamu jadi bintang baru di dunia!"
+```
+
+Jadi jangan heran kalau jawabanmu lain lagi. Jawabannya juga belum tentu benar: saat ditanya tiga warna primer, model ini menjawab merah, biru, dan ungu. Kalau komputermu kuat, coba model yang lebih besar dari katalog.
+
+Selama model masih dimuat, `ollama ps` menunjukkan di mana ia berjalan:
+
+```text
+NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+gemma3:270m    e7d36fb2c3b3    326 MB    100% CPU     4096       llamacpp    4 minutes from now
+```
+
+Kolom `PROCESSOR` di sini 100% CPU karena container ujinya tidak punya GPU, dan `CONTEXT` menunjukkan panjang konteks bawaan 4096 token. Model dilepas dari memori kalau tidak dipakai selama lima menit, sesuai nilai bawaan `keep_alive`.
+
+API lokalnya bisa dicek dengan `curl http://localhost:11434/api/version`:
+
+```json
+{"version":"0.40.26"}
+```
+
+## Konsep kunci
+
+- **Model dan tag:** satu model punya beberapa varian yang ditulis `nama:tag`, misalnya `gemma3:270m` dan `gemma3:27b`. Ukuran dan panjang konteksnya berbeda-beda.
+- **`ollama serve`:** perintah yang menjalankan server di balik CLI dan API.
+- **Modelfile:** resep untuk membuat model turunan. Baris `FROM` wajib ada, lalu bisa ditambah `PARAMETER`, `SYSTEM`, atau `TEMPLATE`.
+- **GGUF:** salah satu format berkas model yang bisa diimpor ke Ollama. Ollama tidak melakukan quantization saat mengimpornya, jadi lakukan dulu dengan tool lain.
+- **Context length:** batas token yang bisa dilihat model sekaligus. Lihat juga <Term id="context-window">context window</Term>.
+- **`keep_alive`:** lama model tetap di memori setelah dipakai.
+- **Model cloud:** model yang diproses di server Ollama. Lewat server lokal, namanya diberi akhiran `:cloud` dan kamu perlu `ollama signin` dulu.
+- **Tool calling:** model meminta aplikasimu menjalankan fungsi, lalu memakai hasilnya. Lihat <Term id="tool-ai">tool</Term>.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu apa itu [model open-weight](/genai/open-weight-models/), dan biasakan dengan terminal karena contoh di halaman ini memakai CLI. Kalau lebih nyaman dengan [Docker](/devops/docker/), Ollama juga bisa dijalankan sebagai container.
+
+Sesudah contoh di atas, dokumentasinya menyarankan mencoba tool calling, streaming, dan model lain. Untuk dipakai dari kode, pasang library Python dengan `pip install ollama` (butuh Python 3.10 atau lebih baru), atau sambungkan Ollama ke framework seperti [LangChain](/genai/langchain/). Modelfile dan embedding untuk RAG bisa jadi langkah sesudahnya.
+
+## Alternatif
+
+- **llama.cpp:** engine inference C/C++ berlisensi MIT yang juga menjadi backend Ollama. `llama-server`-nya menyediakan API yang kompatibel dengan OpenAI dan Anthropic.
+- **vLLM:** engine inference dan serving berlisensi Apache-2.0 yang berfokus pada throughput dan efisiensi memori. Tidak berjalan native di Windows, tetapi bisa dipakai lewat WSL.
+
+## Sumber resmi
+
+- [Dokumentasi Ollama](https://docs.ollama.com/)
+- [Quickstart](https://docs.ollama.com/quickstart.md)
+- [CLI](https://docs.ollama.com/cli.md)
+- [Pengantar API](https://docs.ollama.com/api/introduction.md)
+- [Autentikasi API](https://docs.ollama.com/api/authentication.md)
+- [Kompatibilitas OpenAI](https://docs.ollama.com/api/openai-compatibility.md)
+- [FAQ](https://docs.ollama.com/faq.md)
+- [Context length](https://docs.ollama.com/context-length)
+- [Modelfile](https://docs.ollama.com/modelfile.md)
+- [Impor model](https://docs.ollama.com/import.md)
+- [Dukungan GPU](https://docs.ollama.com/gpu.md)
+- [Ollama di Windows](https://docs.ollama.com/windows.md)
+- [Ollama di macOS](https://docs.ollama.com/macos.md)
+- [Ollama di Docker](https://docs.ollama.com/docker.md)
+- [Model cloud](https://docs.ollama.com/cloud.md)
+- [Embedding](https://docs.ollama.com/capabilities/embeddings.md)
+- [Tool calling](https://docs.ollama.com/capabilities/tool-calling.md)
+- [Structured output](https://docs.ollama.com/capabilities/structured-outputs.md)
+- [Versi server](https://docs.ollama.com/api-reference/get-version.md)
+- [Situs Ollama](https://ollama.com/)
+- [Harga](https://ollama.com/pricing)
+- [Gemma 3 di katalog Ollama](https://ollama.com/library/gemma3)
+- [Repositori Ollama](https://github.com/ollama/ollama)
+- [Rilis Ollama](https://github.com/ollama/ollama/releases)
+- [Rilis v0.0.1](https://github.com/ollama/ollama/releases/tag/v0.0.1)
+- [Data rilis v0.0.1 (API GitHub)](https://api.github.com/repos/ollama/ollama/releases/tags/v0.0.1)
+- [Pratinjau Windows](https://ollama.com/blog/windows-preview)
+- [Library Python](https://github.com/ollama/ollama-python)
+- [Stack Overflow Survey 2025: AI](https://survey.stackoverflow.co/2025/ai)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [llama-server](https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md)
+- [vLLM](https://github.com/vllm-project/vllm)
+- [Instalasi vLLM](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/)
