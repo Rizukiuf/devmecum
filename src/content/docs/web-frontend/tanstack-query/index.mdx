@@ -1,0 +1,236 @@
+---
+title: TanStack Query
+description: Pengenalan TanStack Query, pustaka untuk mengambil, menyimpan di cache, dan menyegarkan data dari server di aplikasi web.
+tech: tanstack-query
+chapter: 1
+level: umum
+status: terbit
+techVersion: "5.109"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://tanstack.com/query/latest/docs/framework/react/overview
+  - https://tanstack.com/query/latest/docs/framework/react/installation
+  - https://tanstack.com/query/latest/docs/framework/react/quick-start
+  - https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state
+  - https://raw.githubusercontent.com/TanStack/query/main/README.md
+  - https://raw.githubusercontent.com/TanStack/query/main/LICENSE
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/config.json
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/important-defaults.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/caching.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/queries.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/query-keys.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/query-functions.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/mutations.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/request-waterfalls.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/infinite-queries.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/ssr.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/devtools.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/typescript.md
+  - https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/graphql.md
+  - https://tanstack.com/blog/announcing-tanstack-query-v4
+  - https://registry.npmjs.org/react-query
+  - https://registry.npmjs.org/@tanstack/react-query
+  - https://api.github.com/repos/TanStack/query
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@tanstack/react-query
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/swr
+  - https://2024.stateofreact.com/en-US/libraries/
+  - https://2025.stateofreact.com/en-US/libraries/
+  - https://react.dev/reference/react/useEffect
+  - https://redux.js.org/toolkit/rtk-query/comparison
+  - https://vite.dev/guide/assets
+  - https://vercel.com/oss/swr
+  - https://www.apollographql.com/docs/react/caching/overview
+codeTested: true
+tags: [data-fetching, cache, react]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Data dari server berbeda dengan <Term id="state">state</Term> biasa. Ia tinggal di tempat lain, diambil secara asinkron, bisa diubah orang lain, dan bisa basi. TanStack Query, dulu bernama React Query, mengurus semua itu: mengambil datanya, menyimpannya di cache, dan menyegarkannya saat perlu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyimpan hasil request di cache, sehingga komponen lain yang memakai query yang sama langsung mendapat datanya.
+- Menggabungkan request ganda untuk data yang sama.
+- Menyegarkan data di latar belakang.
+- Pagination dan daftar "muat lagi" dengan `useInfiniteQuery`.
+
+Sumber datanya bebas: REST, GraphQL, atau fungsi apa pun yang mengembalikan <Term id="promise">Promise</Term>. Dokumentasi React menyebut TanStack Query sebagai salah satu cache sisi klien yang bisa menggantikan fetch manual di dalam Effect. Selain React, ada adapter untuk Vue, Svelte, Solid, Angular, Preact, dan Lit.
+
+## Popularitas dan status
+
+- **Survei:** 68,1% responden State of React 2025 pernah memakainya, naik dari 58,7% di survei 2024.
+- **Unduhan npm:** `@tanstack/react-query` diunduh 368,3 juta kali pada November 2026. SWR, pada bulan yang sama, 113,2 juta kali.
+- **Asal:** dibuat Tanner Linsley. Rilis pertamanya di npm, dengan nama `react-query`, terbit 2 November 2019. Di versi 4 namanya menjadi TanStack Query supaya bisa dipakai di luar React.
+- **Versi:** seri 5 terbit 17 Oktober 2023. Rilis terbarunya 5.109.0, pada 27 Desember 2026. Repositorinya punya sekitar 50,9 ribu bintang di GitHub.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Langsung jalan tanpa konfigurasi. Pengaturannya bisa diubah belakangan.
+- Query yang gagal dicoba ulang 3 kali, dengan jeda yang makin panjang.
+- Data basi diambil ulang secara otomatis dalam tiga keadaan: jaringan tersambung kembali, jendela browser difokuskan lagi, atau ada komponen baru yang memakai query itu.
+- Kalau data baru sama persis dengan yang lama, objek lamanya dipertahankan.
+- Devtools tersedia sebagai paket terpisah dan secara bawaan tidak ikut ke build produksi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak ada normalized cache, fitur yang dimiliki Apollo Client.
+- `staleTime` bawaannya 0, jadi data langsung dianggap basi. Request ulang bisa terjadi lebih sering dari dugaanmu.
+- `useQuery` di komponen yang bersarang mudah membuat request berantai. Dokumentasinya menyebut ini jebakan performa terbesar.
+- Tipe TypeScript-nya bisa berubah di rilis patch. Dokumentasinya menyarankan mengunci versi sampai patch.
+- Server rendering butuh langkah tambahan: prefetch, dehydrate, hydrate, dan `QueryClient` per request.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+TanStack Query cocok untuk aplikasi React di browser yang banyak mengambil data dari API dan butuh cache, terutama kalau framework-mu belum menyediakan cara mengambil data sendiri.
+
+Pertimbangkan yang lain kalau:
+
+- Framework-mu sudah punya mekanisme pengambilan data. Dokumentasi React menyarankan memakai itu.
+- Yang kamu kelola state di sisi klien, misalnya tema. Itu urusan pustaka seperti [Zustand](/web-frontend/zustand/); keduanya bisa dipakai bersama.
+- Aplikasimu sudah memakai [Redux Toolkit](/web-frontend/redux-toolkit/). Dokumentasi Redux menyebut aplikasi Redux yang sudah ada sebagai salah satu alasan utama memilih RTK Query.
+
+## Contoh minimal
+
+Contoh ini memakai proyek React dari Vite, seperti di halaman [React](/web-frontend/react/). Pasang TanStack Query:
+
+```sh
+npm install @tanstack/react-query
+```
+
+Buat data contoh di folder `public`. Selama development, Vite menyajikan isi folder itu dari alamat `/`:
+
+```json title="public/produk.json"
+[{"id":1,"nama":"Kopi"},{"id":2,"nama":"Teh"},{"id":3,"nama":"Cokelat"}]
+```
+
+Ganti isi `src/App.jsx`:
+
+```jsx title="src/App.jsx"
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
+
+function useProduk() {
+  return useQuery({
+    queryKey: ['produk'],
+    queryFn: async () => {
+      const res = await fetch('/produk.json');
+      if (!res.ok) throw new Error('Gagal memuat produk');
+      return res.json();
+    },
+  });
+}
+
+function JumlahProduk() {
+  const { data } = useProduk();
+  return <p>Jumlah produk: {data ? data.length : '...'}</p>;
+}
+
+function DaftarProduk() {
+  const { isPending, error, data } = useProduk();
+  if (isPending) return <p>Memuat...</p>;
+  if (error) return <p>Galat: {error.message}</p>;
+  return (
+    <ul>
+      {data.map((produk) => (
+        <li key={produk.id}>{produk.nama}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <JumlahProduk />
+      <DaftarProduk />
+    </QueryClientProvider>
+  );
+}
+```
+
+Jalankan `npm run dev` dan buka alamat yang tampil. Setelah sekejap menampilkan `Memuat...`, halamannya berisi:
+
+```text
+Jumlah produk: 3
+• Kopi
+• Teh
+• Cokelat
+```
+
+Buka tab Network di DevTools browser. Dua komponen memakai query yang sama, tetapi `produk.json` hanya diminta sekali. `fetch` tidak menganggap status 404 atau 500 sebagai galat, jadi `queryFn` perlu memeriksa `res.ok` sendiri.
+
+## Konsep kunci
+
+- **Query:** data asinkron yang terikat ke sebuah key, dibaca lewat `useQuery`.
+- **Query key:** array penanda query, misalnya `['produk']`. Setiap variabel yang dipakai `queryFn` harus ikut masuk ke key.
+- **Query function:** fungsi yang mengembalikan data atau melempar galat. Hasil `undefined` dianggap gagal.
+- **Mutation:** operasi yang membuat, mengubah, atau menghapus data, lewat `useMutation`.
+- **Invalidation:** `invalidateQueries` menandai data di cache sebagai basi supaya diambil ulang, misalnya setelah mutation berhasil.
+- **`staleTime`:** berapa lama data dianggap segar. Bawaannya 0.
+- **`gcTime`:** berapa lama data yang tidak dipakai disimpan sebelum dibuang. Bawaannya 5 menit.
+- **`status` dan `fetchStatus`:** `fetchStatus` memberi tahu apakah `queryFn` sedang berjalan, sedangkan `status` memberi tahu apakah datanya sudah ada.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [React](/web-frontend/react/) dan Promise di [JavaScript](/languages/javascript/). TanStack Query untuk React butuh React 18 ke atas.
+
+Sesudah itu, coba `useMutation` dan `invalidateQueries` untuk form tambah produk. Pasang juga plugin ESLint `@tanstack/eslint-plugin-query`. Kalau aplikasimu dirender di server, baca panduan SSR-nya.
+
+## Alternatif
+
+- **RTK Query:** bagian dari [Redux Toolkit](/web-frontend/redux-toolkit/). Endpoint didefinisikan di satu tempat, dan data yang basi ditandai menurut jenis atau ID-nya.
+- **SWR:** pustaka hook React dari Vercel dengan pendekatan stale-while-revalidate.
+- **Apollo Client:** berfokus ke GraphQL, dengan normalized cache.
+
+## Sumber resmi
+
+- [Ikhtisar TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview)
+- [Instalasi](https://tanstack.com/query/latest/docs/framework/react/installation)
+- [Quick Start](https://tanstack.com/query/latest/docs/framework/react/quick-start)
+- [Apakah ini pengganti state klien?](https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state)
+- [README](https://raw.githubusercontent.com/TanStack/query/main/README.md)
+- [Lisensi](https://raw.githubusercontent.com/TanStack/query/main/LICENSE)
+- [Daftar adapter framework](https://raw.githubusercontent.com/TanStack/query/main/docs/config.json)
+- [Nilai bawaan penting](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/important-defaults.md)
+- [Caching](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/caching.md)
+- [Query](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/queries.md)
+- [Query key](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/query-keys.md)
+- [Query function](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/query-functions.md)
+- [Mutation](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/mutations.md)
+- [Request berantai](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/request-waterfalls.md)
+- [Infinite query](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/infinite-queries.md)
+- [Server rendering](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/guides/ssr.md)
+- [Devtools](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/devtools.md)
+- [TypeScript](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/typescript.md)
+- [GraphQL](https://raw.githubusercontent.com/TanStack/query/main/docs/framework/react/graphql.md)
+- [Pengumuman TanStack Query v4](https://tanstack.com/blog/announcing-tanstack-query-v4)
+- [Registri npm `react-query`](https://registry.npmjs.org/react-query)
+- [Registri npm `@tanstack/react-query`](https://registry.npmjs.org/@tanstack/react-query)
+- [Data repositori GitHub](https://api.github.com/repos/TanStack/query)
+- [Unduhan npm TanStack Query, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@tanstack/react-query)
+- [Unduhan npm SWR, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/swr)
+- [State of React 2024: pustaka](https://2024.stateofreact.com/en-US/libraries/)
+- [State of React 2025: pustaka](https://2025.stateofreact.com/en-US/libraries/)
+- [`useEffect` di React](https://react.dev/reference/react/useEffect)
+- [Perbandingan RTK Query](https://redux.js.org/toolkit/rtk-query/comparison)
+- [Aset statis di Vite](https://vite.dev/guide/assets)
+- [SWR](https://vercel.com/oss/swr)
+- [Caching di Apollo Client](https://www.apollographql.com/docs/react/caching/overview)
