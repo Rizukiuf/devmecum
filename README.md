@@ -2,7 +2,7 @@
 
 Buku panduan teknologi IT berbahasa Indonesia, berbentuk situs web statis. Devmecum memetakan bahasa pemrograman, framework, tools, dan disiplin IT, lalu mendalaminya bertahap dari ringkasan sampai tingkat profesional. Setiap halaman mencantumkan sumber resmi, versi yang dibahas, dan tanggal verifikasinya.
 
-Situsnya tayang di <https://devmecum.stellify.workers.dev>. Kerangka aplikasi (M1) dan katalog 440 teknologi (M2) sudah selesai. Berikutnya halaman Ringkasan untuk tiap topik (M3). Rancangan dan rencana pelaksanaannya ada di:
+Situsnya tayang di <https://devmecum.stellify.workers.dev>. Kerangka aplikasi (M1) dan katalog 440 teknologi (M2) sudah selesai. Di M3, 164 topik sudah punya halaman Ringkasan, dan roadmap, glosarium, serta `llms.txt` sudah tayang. Sisa topiknya menunggu keputusan berikutnya. Rancangan dan rencana pelaksanaannya ada di:
 
 - [Rancangan](docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md)
 - [Rencana per tahap](docs/superpowers/plans/)

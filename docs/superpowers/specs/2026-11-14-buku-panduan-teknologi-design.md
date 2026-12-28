@@ -468,7 +468,7 @@ Setiap tahap menghasilkan situs yang sudah tayang dan berguna. Setiap tahap mend
 | **M6 Fitur lanjutan** | Progres, bookmark, kuis, PWA, playground, RSS | Pengalaman belajar lengkap |
 | **Berkelanjutan** | Skill `perbarui-versi`; pembaruan versi, tinjauan kedaluwarsa, penambahan topik | Materi tetap mutakhir |
 
-**Status:** M0 dan M1 selesai 16 November 2026; M2 selesai 24 Desember 2026.
+**Status:** M0 dan M1 selesai 16 November 2026; M2 selesai 24 Desember 2026; M3 gelombang 0–2 selesai 28 Desember 2026 (rinciannya di rencana M3).
 
 ## 13. Risiko
 

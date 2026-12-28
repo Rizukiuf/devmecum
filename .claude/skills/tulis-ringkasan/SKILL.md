@@ -44,4 +44,5 @@ Bila `index.mdx` teknologi itu sudah ada (misalnya untuk memperbarui versi atau 
 - Satu sesi untuk satu PR (sekitar sepuluh topik). Mulai sesi baru untuk PR berikutnya supaya konteks tidak menumpuk.
 - Kerjakan tiga atau empat topik sekaligus: `peneliti` dan `pemeriksa-fakta` berjalan paralel, penulisan dan uji kode tetap satu per satu.
 - Prasyarat ditulis lebih dulu daripada topik yang membutuhkannya.
-- Sesudah tiap topik, catat jumlah putaran dan klaim yang gagal di `.superpowers/sdd/`, supaya sesi yang terputus bisa dilanjutkan.
+- Sesudah tiap topik, catat jumlah putaran dan klaim yang gagal di `.superpowers/sdd/`, supaya sesi yang terputus bisa dilanjutkan. Folder itu tidak masuk Git, jadi sesi lain (misalnya di cloud) tidak melihatnya.
+- Sebagai commit terakhir di cabang kelompok, perbarui bagian "Status terkini" di rencana tahap yang aktif (`docs/superpowers/plans/`): jumlah topik, kelompok yang baru selesai, dan keputusan yang menunggu pemilik.
