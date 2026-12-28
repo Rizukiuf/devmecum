@@ -1,0 +1,185 @@
+---
+title: SciPy
+description: Pengenalan SciPy, pustaka Python berisi algoritma ilmiah seperti optimisasi, integrasi, statistik, dan pengolahan sinyal.
+tech: scipy
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.18"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://scipy.org
+  - https://scipy.org/about/
+  - https://scipy.org/faq/
+  - https://scipy.org/news/
+  - https://scipy.org/install/
+  - https://docs.scipy.org/doc/scipy/tutorial/index.html
+  - https://docs.scipy.org/doc/scipy/tutorial/linalg.html
+  - https://docs.scipy.org/doc/scipy/tutorial/sparse.html
+  - https://docs.scipy.org/doc/scipy/reference/index.html
+  - https://docs.scipy.org/doc/scipy/reference/stats.html
+  - https://docs.scipy.org/doc/scipy/reference/sparse.html
+  - https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html
+  - https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize_scalar.html
+  - https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.OptimizeResult.html
+  - https://docs.scipy.org/doc/scipy/building/index.html
+  - https://docs.scipy.org/doc/scipy/dev/api-dev/array_api.html
+  - https://pypi.org/pypi/scipy/1.18.1/json
+  - https://pypi.org/pypi/scipy/2.0.0rc1/json
+  - https://github.com/scipy/scipy/releases/tag/v2.0.0rc1
+  - https://raw.githubusercontent.com/scipy/scipy/v1.18.1/LICENSE.txt
+  - https://arxiv.org/abs/1907.10121
+  - https://scikit-learn.org/stable/install.html
+  - https://pypistats.org/api/packages/scipy/recent
+  - https://docs.cupy.dev/en/stable/reference/scipy.html
+  - https://docs.jax.dev/en/latest/jax.scipy.html
+  - https://www.statsmodels.org/stable/index.html
+codeTested: true
+tags: [python, numerik, ilmiah]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+NumPy memberimu array dan operasi dasarnya. Begitu kamu perlu mencari titik minimum sebuah fungsi, menghitung integral, atau menguji statistik, saatnya memanggil SciPy.
+
+SciPy adalah pustaka Python open source berisi algoritma ilmiah dan numerik, dibangun di atas NumPy. Isinya dibagi menurut bidang ke dalam subpaket, misalnya `scipy.optimize` untuk optimisasi dan `scipy.stats` untuk statistik.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Beberapa subpaketnya:
+
+- `optimize` untuk optimisasi, `integrate` untuk integral, `interpolate` untuk interpolasi.
+- `linalg` untuk aljabar linear, `sparse` untuk sparse array, `spatial` untuk data spasial.
+- `stats` untuk statistik, `signal` untuk pengolahan sinyal, `fft` untuk transformasi Fourier.
+- `ndimage` untuk citra multidimensi, `io` untuk membaca dan menulis file.
+
+Pustaka lain bergantung padanya. scikit-learn, misalnya, mewajibkan SciPy terpasang. Makalah tim SciPy juga mencatat pemakaiannya dalam analisis gelombang gravitasi LIGO dan pengolahan gambar pertama lubang hitam M87.
+
+## Popularitas dan status
+
+- **Unduhan:** 443.896.521 unduhan dari PyPI dalam sebulan terakhir, per 28 Desember 2026. Angka ini unduhan, bukan jumlah pengguna.
+- **Asal:** situs resminya menyebut Eric Jones, Pearu Peterson, dan Travis Oliphant sebagai pembuatnya. Butuh sekitar 16 tahun dari versi 0.1 sampai 1.0, yang terbit akhir 2017.
+- **Versi:** 1.18.1 rilis 21 Agustus 2026 dan membutuhkan Python 3.12 atau lebih baru. Calon rilis 2.0.0rc1 keluar 20 Desember 2026. Versi 2.0 menghapus `scipy.misc` dan `scipy.odr`, jadi periksa kodemu sebelum upgrade.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Optimisasi, integral, aljabar linear, sampai statistik ada dalam satu pustaka.
+- Bagian yang berat biasanya ditulis dalam C atau C++, bukan Python.
+- Butuh fungsi aljabar linear yang tidak ada di NumPy? `scipy.linalg` punya, plus semua fungsi `numpy.linalg`.
+- Sparse array hanya menyimpan sel yang berisi data, jadi bisa hemat memori untuk array besar yang hampir kosong.
+- PyPI menyediakan wheel siap pakai untuk Windows, macOS, dan Linux.
+- Berlisensi BSD, boleh dipakai untuk produk komersial.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak bisa membuat grafik sendiri. Kamu perlu Matplotlib atau pustaka sejenis.
+- `scipy.stats` tidak mencakup semuanya. Untuk regresi dan deret waktu, dokumentasinya mengarahkan ke statsmodels.
+- Dukungan GPU di 1.18 masih eksperimental, harus diaktifkan dengan `SCIPY_ARRAY_API=1`, dan baru mencakup sebagian kecil fungsi.
+- Antarmuka sparse sedang beralih dari sparse matrix ke sparse array. Kode baru disarankan memakai sparse array.
+- Membangun dari source butuh compiler C, C++, dan Fortran, ditambah BLAS dan LAPACK.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu butuh algoritma numerik di atas array NumPy.
+- **Cukup NumPy:** untuk aljabar linear dasar, kalau kamu tidak mau menambah dependensi.
+- **Pertimbangkan statsmodels:** untuk regresi dan deret waktu.
+- **Pertimbangkan scikit-learn:** untuk klasifikasi dan pemilihan model.
+
+## Contoh minimal
+
+Pasang dulu dengan `pip install scipy`. NumPy ikut terpasang.
+
+Contoh ini menghitung integral x² dari 0 sampai 4, lalu mencari titik minimum fungsi (x − 2)² + 1.
+
+```python title="hitung.py"
+from scipy import integrate, optimize
+
+hasil, galat = integrate.quad(lambda x: x**2, 0, 4)
+print(hasil)
+print(galat)
+
+res = optimize.minimize_scalar(lambda x: (x - 2)**2 + 1)
+print(res.x)
+print(res.fun)
+print(res.success)
+```
+
+Jalankan dengan `python hitung.py`:
+
+```text
+21.333333333333336
+2.368475785867001e-13
+1.9999999999999998
+1.0
+True
+```
+
+`quad` mengembalikan dua angka: hasil integral dan perkiraan galatnya. Jawaban pastinya 64/3 atau 21,333…, dan galatnya sangat kecil.
+
+`minimize_scalar` mencari minimum lokal fungsi satu variabel, lalu mengembalikan objek `OptimizeResult`. `res.x` adalah titik minimumnya, hampir tepat 2. `res.fun` adalah nilai fungsi di titik itu, dan `res.success` menandakan pencariannya berhasil.
+
+## Konsep kunci
+
+- **Subpaket:** bagian SciPy per bidang. Impor subpaketnya, misalnya `from scipy import optimize`.
+- **`OptimizeResult`:** objek hasil optimisasi. Isinya antara lain `x` (solusi), `fun` (nilai fungsi), `success`, dan `message`.
+- **Perkiraan galat:** angka kedua dari `quad`, yaitu taksiran seberapa jauh hasilnya dari nilai sebenarnya.
+- **Sparse array:** array yang hanya menyimpan lokasi berisi data. Sisanya dianggap nol.
+- **CSR, CSC, COO:** format sparse array. COO disarankan untuk menyusun array, CSR dan CSC untuk perkalian.
+- **BLAS dan LAPACK:** pustaka aljabar linear tingkat rendah yang dipakai `scipy.linalg`.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/) dan [NumPy](/data/numpy/). SciPy dibangun di atas NumPy.
+
+Sesudah itu, buka SciPy User Guide dan pilih subpaket yang sesuai pekerjaanmu. Untuk menampilkan hasilnya sebagai grafik, lanjutkan ke [Matplotlib](/data/matplotlib/).
+
+## Alternatif
+
+- **`numpy.linalg`:** cakupannya lebih kecil daripada `scipy.linalg`, tetapi tidak menambah dependensi.
+- **CuPy (`cupyx.scipy`):** sebagian fungsi SciPy yang berjalan di GPU.
+- **JAX (`jax.scipy`):** modul bergaya SciPy di JAX, dengan submodul seperti `linalg`, `optimize`, dan `stats`.
+- **statsmodels:** untuk model statistik dan uji statistik. Lebih tepat disebut pelengkap daripada pengganti.
+
+## Sumber resmi
+
+- [Situs resmi SciPy](https://scipy.org)
+- [Tentang SciPy](https://scipy.org/about/)
+- [FAQ](https://scipy.org/faq/)
+- [Berita rilis](https://scipy.org/news/)
+- [Cara memasang](https://scipy.org/install/)
+- [Panduan pengguna](https://docs.scipy.org/doc/scipy/tutorial/index.html)
+- [Aljabar linear](https://docs.scipy.org/doc/scipy/tutorial/linalg.html)
+- [Sparse array](https://docs.scipy.org/doc/scipy/tutorial/sparse.html)
+- [Referensi API](https://docs.scipy.org/doc/scipy/reference/index.html)
+- [scipy.stats](https://docs.scipy.org/doc/scipy/reference/stats.html)
+- [scipy.sparse](https://docs.scipy.org/doc/scipy/reference/sparse.html)
+- [scipy.integrate.quad](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html)
+- [scipy.optimize.minimize_scalar](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize_scalar.html)
+- [OptimizeResult](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.OptimizeResult.html)
+- [Membangun dari source](https://docs.scipy.org/doc/scipy/building/index.html)
+- [Dukungan Array API](https://docs.scipy.org/doc/scipy/dev/api-dev/array_api.html)
+- [SciPy 1.18.1 di PyPI](https://pypi.org/pypi/scipy/1.18.1/json)
+- [SciPy 2.0.0rc1 di PyPI](https://pypi.org/pypi/scipy/2.0.0rc1/json)
+- [Catatan rilis 2.0.0rc1](https://github.com/scipy/scipy/releases/tag/v2.0.0rc1)
+- [Lisensi](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/LICENSE.txt)
+- [Makalah SciPy 1.0](https://arxiv.org/abs/1907.10121)
+- [Dependensi scikit-learn](https://scikit-learn.org/stable/install.html)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/scipy/recent)
+- [CuPy: cupyx.scipy](https://docs.cupy.dev/en/stable/reference/scipy.html)
+- [JAX: jax.scipy](https://docs.jax.dev/en/latest/jax.scipy.html)
+- [statsmodels](https://www.statsmodels.org/stable/index.html)
