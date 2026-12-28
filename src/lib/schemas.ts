@@ -3,6 +3,8 @@
 // hanya punya satu implementasi.
 import { z } from 'astro/zod';
 import { ADOPTIONS, LEVELS, LINES, STATUSES, TECH_TYPES, TRENDS } from './enums.ts';
+import { fixturesEnabled, isFixtureTech } from './fixtures.ts';
+import { parseCalendarDate } from './freshness.ts';
 import { DEFAULT_LOCALE, LOCALES } from './locales.ts';
 
 // Pesan galat bawaan Zod dalam bahasa Indonesia, untuk build maupun validator.
@@ -11,9 +13,6 @@ z.config(z.locales.id());
 export const TEMPLATE_IDS = ['A', 'B', 'C', 'D', 'E'] as const;
 export const VERSION_SOURCE_KINDS = ['npm', 'pypi', 'crates', 'maven', 'github'] as const;
 export const DOWNLOAD_REGISTRIES = ['npm', 'pypi', 'crates'] as const;
-
-/** Teknologi, roadmap, atau istilah uji (slug berawalan `uji-`): hanya ikut dibangun bila DEVMECUM_FIXTURES=1. */
-export const isFixtureTech = (slug: string): boolean => slug.startsWith('uji-');
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -28,15 +27,10 @@ const versionString = z
 
 const httpsUrl = z.url({ protocol: /^https$/, error: 'Harus berupa URL https' });
 
-// Tanggal boleh berupa Date (hasil parser YAML Astro) atau teks YYYY-MM-DD.
-// Teks yang tidak ada di kalender (2026-02-31) ditolak: `new Date` akan
-// menggesernya diam-diam ke 3 Maret, dan stempel verifikasi jadi salah.
+// Tanggal boleh berupa Date (hasil parser YAML Astro) atau teks YYYY-MM-DD
+// yang ada di kalender.
 const dateField = z.preprocess(
-  (value) => {
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
-    const date = new Date(`${value}T00:00:00Z`);
-    return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value ? value : date;
-  },
+  (value) => (typeof value === 'string' ? (parseCalendarDate(value) ?? value) : value),
   z.date({ error: 'Tanggal harus berbentuk YYYY-MM-DD dan ada di kalender' }),
 );
 
@@ -272,7 +266,7 @@ export function refinePage(data: PageFields, ctx: IssueSink): void {
  */
 export function deriveDraft(data: { draft?: boolean; status?: string; tech?: string }): boolean {
   if (data.draft === true || data.status === 'draf') return true;
-  return data.tech !== undefined && isFixtureTech(data.tech) && process.env.DEVMECUM_FIXTURES !== '1';
+  return data.tech !== undefined && isFixtureTech(data.tech) && !fixturesEnabled();
 }
 
 /** Skema frontmatter untuk validator di luar Astro. Kolom bawaan Starlight dibiarkan lewat. */

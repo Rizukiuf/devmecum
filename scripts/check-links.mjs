@@ -12,12 +12,14 @@
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { mapLimit } from '../src/lib/concurrency.ts';
 import { today } from '../src/lib/freshness.ts';
 import { parseFrontmatter } from '../src/lib/frontmatter.ts';
 import { checkLink, extractLinks, normalizeCheckableUrl, renderLinkReport } from '../src/lib/links.ts';
-import { isFixtureTech, techSchema } from '../src/lib/schemas.ts';
+import { isFixtureTech } from '../src/lib/fixtures.ts';
+import { techSchema } from '../src/lib/schemas.ts';
 import { loadProject } from '../src/lib/validate.ts';
 import siteConfig from '../site.config.mjs';
 
@@ -30,19 +32,18 @@ function fail(message) {
   process.exit(1);
 }
 
-const args = process.argv.slice(2);
-const requested = [];
-let noFail = false;
-let reportFile;
-for (let i = 0; i < args.length; i++) {
-  const arg = args[i];
-  if (arg === '--no-fail') noFail = true;
-  else if (arg === '--report') {
-    reportFile = args[++i];
-    if (!reportFile || reportFile.startsWith('--')) fail('--report butuh nama berkas.');
-  } else if (arg.startsWith('--')) fail(`Opsi tidak dikenal: ${arg}`);
-  else requested.push(arg);
+let parsed;
+try {
+  parsed = parseArgs({
+    allowPositionals: true,
+    options: { 'no-fail': { type: 'boolean' }, report: { type: 'string' } },
+  });
+} catch (error) {
+  fail(error.message);
 }
+const requested = parsed.positionals;
+const noFail = parsed.values['no-fail'] ?? false;
+const reportFile = parsed.values.report;
 
 const ownHost = new URL(siteConfig.url).hostname;
 const asString = (value) => (typeof value === 'string' ? value : undefined);

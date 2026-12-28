@@ -1,6 +1,7 @@
 // Bahasa situs. Kunci bahasa = tag BCP 47 huruf kecil (`id`, `en`), sekaligus awalan
 // alamat dan nama folder terjemahan. Daftarnya ada di site.config.mjs.
 import site from '../../site.config.mjs';
+import { fixturesEnabled } from './fixtures.ts';
 
 export type LocaleConfig = { label: string; dir: 'ltr' | 'rtl'; published: boolean };
 
@@ -10,7 +11,7 @@ export const LOCALES = site.locales as Record<string, LocaleConfig>;
 /** Bahasa yang dibangun, bawaan lebih dulu. Yang belum tayang hanya ikut build uji. */
 export function activeLocales(): string[] {
   const others = Object.keys(LOCALES).filter(
-    (code) => code !== DEFAULT_LOCALE && (LOCALES[code]!.published || process.env.DEVMECUM_FIXTURES === '1'),
+    (code) => code !== DEFAULT_LOCALE && (LOCALES[code]!.published || fixturesEnabled()),
   );
   return [DEFAULT_LOCALE, ...others];
 }
