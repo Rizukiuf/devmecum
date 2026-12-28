@@ -1,0 +1,222 @@
+---
+title: Apache Spark
+description: Pengenalan Apache Spark, engine open source untuk mengolah data besar dengan SQL, Python, atau Scala, di satu mesin maupun di cluster.
+tech: apache-spark
+chapter: 1
+level: umum
+status: terbit
+techVersion: "4.3"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://spark.apache.org/
+  - https://spark.apache.org/docs/latest/
+  - https://spark.apache.org/docs/latest/quick-start.html
+  - https://spark.apache.org/docs/latest/api/python/index.html
+  - https://spark.apache.org/docs/latest/api/python/getting_started/install.html
+  - https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html
+  - https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_connect.html
+  - https://spark.apache.org/docs/latest/api/python/tutorial/sql/arrow_pandas.html
+  - https://spark.apache.org/docs/latest/cluster-overview.html
+  - https://spark.apache.org/docs/latest/rdd-programming-guide.html
+  - https://spark.apache.org/docs/latest/sql-programming-guide.html
+  - https://spark.apache.org/docs/latest/sql-getting-started.html
+  - https://spark.apache.org/docs/latest/sql-performance-tuning.html
+  - https://spark.apache.org/docs/latest/tuning.html
+  - https://spark.apache.org/docs/latest/submitting-applications.html
+  - https://spark.apache.org/docs/latest/streaming/index.html
+  - https://spark.apache.org/docs/latest/streaming-programming-guide.html
+  - https://spark.apache.org/docs/latest/ml-guide.html
+  - https://spark.apache.org/docs/latest/sparkr.html
+  - https://spark.apache.org/faq.html
+  - https://spark.apache.org/history.html
+  - https://spark.apache.org/news/index.html
+  - https://spark.apache.org/versioning-policy.html
+  - https://spark.apache.org/releases/spark-release-4-3-0.html
+  - https://spark.apache.org/powered-by.html
+  - https://pypi.org/project/pyspark/
+  - https://pypistats.org/api/packages/pyspark/recent
+  - https://survey.stackoverflow.co/2024/technology
+  - https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark.html
+  - https://docs.cloud.google.com/managed-spark/docs/concepts/clusters-overview
+  - https://docs.polars.io/user-guide/misc/comparison/
+  - https://flink.apache.org/what-is-flink/flink-architecture/
+  - https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/
+codeTested: true
+tags: [big-data, terdistribusi, sql, python]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan tabelmu berisi miliaran baris dan tidak muat diolah oleh satu laptop. Spark membagi pekerjaan itu ke banyak mesin, lalu mengumpulkan hasilnya untukmu.
+
+Apache Spark adalah engine open source yang bisa jalan di satu mesin atau di sebuah <Term id="cluster">cluster</Term>. Pekerjaannya mencakup data engineering, data science, dan machine learning. Kamu bisa menulisnya dalam Python, SQL, Scala, atau Java. Di atas engine yang sama tersedia Spark SQL, pandas API on Spark, MLlib, dan Structured Streaming.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mengolah data secara batch maupun streaming.
+- Menjalankan query SQL terdistribusi untuk dasbor dan laporan.
+- Eksplorasi data sampai skala petabyte.
+- Melatih model machine learning pada data besar.
+
+Halaman "Powered By" milik proyek ini mencantumkan eBay, yang memakai Spark untuk agregasi dan analitik log transaksi, dan OpenTable, untuk pengolahan log dan ETL. Halaman itu tidak bertanggal.
+
+Di cloud, Spark bisa dipasang di cluster Amazon EMR. Google Cloud juga menyediakannya sebagai layanan terkelola, Managed Service for Apache Spark.
+
+## Popularitas dan status
+
+- **Survei:** di Stack Overflow Developer Survey 2024, 4,4% responden memakai Spark (kategori "Other frameworks and libraries").
+- **Unduhan:** paket `pyspark` diunduh 46.752.118 kali dari PyPI dalam sebulan terakhir, per 28 Desember 2026. Ini angka unduhan, bukan jumlah pengguna.
+- **Klaim proyek:** situs resminya menyebut Spark dipakai ribuan perusahaan, termasuk 80% Fortune 500.
+- **Asal:** kodenya dibuka sebagai open source awal 2010, setahun setelah dimulai sebagai proyek riset di AMPLab UC Berkeley. Sejak Februari 2014 ia proyek top-level Apache.
+- **Versi:** 4.3.0 rilis 30 Oktober 2026. Rilis 4.3.0 memuat lebih dari 1.100 tiket Jira dari lebih dari 210 kontributor.
+- **Jadwal rilis:** mulai 4.3.0, rilis fitur keluar tiap 3 bulan. Rilis non-LTS umumnya dirawat 6 bulan. Untuk baris 4.x, yang akan jadi LTS adalah 4.5.0, yang belum rilis.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Batch, streaming, SQL, dan machine learning ditangani satu engine.
+- Query SQL dan kode DataFrame dijalankan oleh execution engine yang sama, apa pun bahasa yang kamu pakai.
+- Cluster tahan gagal berisi ribuan mesin bisa menjalankan kode machine learning yang sama dengan yang kamu coba di laptop.
+- Data tidak harus muat di memori. Operator Spark menumpahkan (spill) data ke disk bila memori tidak cukup.
+- Partisi cache yang hilang dihitung ulang otomatis dari transformasi asalnya.
+- Bisa dipakai tanpa Hadoop. Pengatur cluster-nya bisa mode standalone bawaan, Hadoop YARN, atau Kubernetes.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Paket `pyspark` tetap butuh Java 17 atau lebih baru, walaupun kamu hanya menulis Python.
+- Waspadai shuffle, yaitu pembagian ulang data antar-partition, yang biasanya berarti menyalin data antarmesin. Disk, serialisasi, dan jaringan ikut bekerja di sana, jadi biayanya mahal.
+- Kinerjanya bisa tertahan di CPU, jaringan, atau memori, jadi siapkan waktu untuk tuning.
+- Untuk data besar, jangan panggil `toPandas()`. Semua barisnya akan dikumpulkan ke satu proses (driver), jadi pakai pada potongan kecil saja.
+- Dua aplikasi Spark tidak bisa berbagi data tanpa menulisnya dulu ke penyimpanan luar.
+- Menurut dokumentasi Polars, pesaingnya, rancangan terdistribusi Spark menambah overhead bahkan untuk pekerjaan yang muat di satu mesin.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** datanya besar dan perlu diolah banyak mesin, baik batch maupun streaming.
+- **Cocok:** kamu ingin mencampur query SQL dan kode Python dalam satu program.
+- **Sudah terbiasa pandas?** Ada pandas API on Spark untuk menyebar pekerjaan ke banyak node.
+- **Pikir ulang:** kalau datanya muat di satu mesin, ingat catatan overhead dari dokumentasi Polars di atas. Spark sendiri tetap bisa jalan di satu mesin.
+- **Hindari untuk kode baru:** Spark Streaming lama (DStreams) berstatus legacy. Pakai Structured Streaming. Untuk machine learning, pakai `spark.ml`, bukan `spark.mllib` yang hanya menerima perbaikan bug.
+
+## Contoh minimal
+
+Pastikan Java 17 atau lebih baru sudah terpasang, lalu pasang PySpark:
+
+```bash
+pip install pyspark
+```
+
+Contoh ini membuat DataFrame kecil, menghitung rata-rata per warna, lalu menghitung jumlah baris lewat SQL. Datanya dari quickstart resmi.
+
+```python title="hitung.py"
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.master("local[*]").getOrCreate()
+
+df = spark.createDataFrame([
+    ['red', 'banana', 1, 10], ['blue', 'banana', 2, 20], ['red', 'carrot', 3, 30],
+    ['blue', 'grape', 4, 40], ['red', 'carrot', 5, 50], ['black', 'carrot', 6, 60],
+    ['red', 'banana', 7, 70], ['red', 'grape', 8, 80]], schema=['color', 'fruit', 'v1', 'v2'])
+
+df.groupby('color').avg().show()
+
+df.createOrReplaceTempView("tableA")
+spark.sql("SELECT count(*) from tableA").show()
+
+spark.stop()
+```
+
+Jalankan dengan `python hitung.py`:
+
+```text
++-----+-------+-------+
+|color|avg(v1)|avg(v2)|
++-----+-------+-------+
+|  red|    4.8|   48.0|
+| blue|    3.0|   30.0|
+|black|    6.0|   60.0|
++-----+-------+-------+
+
++--------+
+|count(1)|
++--------+
+|       8|
++--------+
+```
+
+Urutan baris tabel pertama bisa berbeda di komputermu.
+
+`local[*]` berarti Spark berjalan di komputermu sendiri dengan thread sebanyak core logis. `groupby('color').avg()` merata-ratakan kolom angka per warna. `createOrReplaceTempView` memberi nama `tableA` pada DataFrame itu supaya bisa di-query dengan SQL.
+
+## Konsep kunci
+
+- **SparkSession:** pintu masuk ke semua fungsi Spark.
+- **DataFrame:** data dengan kolom bernama, mirip tabel database.
+- **RDD:** API tingkat rendah berupa kumpulan elemen tahan gagal yang diolah paralel. Untuk kode baru, dokumentasinya menyarankan DataFrame.
+- **Transformation dan action:** transformation membuat dataset baru (`filter`, `map`), action mengembalikan hasil (`count`, `collect`).
+- **Lazy evaluation:** transformation hanya dicatat dan baru dihitung ketika ada action.
+- **Partition:** potongan dataset. Setiap partition dikerjakan satu task.
+- **Driver dan executor:** driver menjalankan program utamamu, executor di tiap mesin pekerja menjalankan task dan menyimpan data.
+- **Job, stage, task:** sebuah action memicu job, job dipecah menjadi stage, dan task adalah satuan kerja yang dikirim ke executor.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/) dan [SQL](/languages/sql/). DataFrame di Spark mirip tabel database, jadi bekal SQL akan langsung terpakai.
+
+Dokumentasi PySpark menyarankan mulai dari Spark SQL dan DataFrame. Sesudah itu, pilih pandas API on Spark, Structured Streaming, atau MLlib sesuai kebutuhanmu. Saat siap pindah ke cluster, pelajari `spark-submit`, lalu tuning performa.
+
+## Alternatif
+
+- **Apache Flink:** engine terdistribusi untuk komputasi stateful pada stream. Flink memandang batch sebagai stream yang terbatas, sedangkan Structured Streaming secara default memproses stream sebagai rangkaian micro-batch.
+- **Polars:** dioptimalkan untuk komputasi multithread di satu mesin, dan juga punya engine terdistribusi.
+
+## Sumber resmi
+
+- [Situs resmi Apache Spark](https://spark.apache.org/)
+- [Dokumentasi](https://spark.apache.org/docs/latest/)
+- [Quick start](https://spark.apache.org/docs/latest/quick-start.html)
+- [Dokumentasi PySpark](https://spark.apache.org/docs/latest/api/python/index.html)
+- [Memasang PySpark](https://spark.apache.org/docs/latest/api/python/getting_started/install.html)
+- [Quickstart DataFrame](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html)
+- [Quickstart Spark Connect](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_connect.html)
+- [Arrow dan pandas di PySpark](https://spark.apache.org/docs/latest/api/python/tutorial/sql/arrow_pandas.html)
+- [Ikhtisar mode cluster](https://spark.apache.org/docs/latest/cluster-overview.html)
+- [Panduan RDD](https://spark.apache.org/docs/latest/rdd-programming-guide.html)
+- [Panduan Spark SQL](https://spark.apache.org/docs/latest/sql-programming-guide.html)
+- [Memulai Spark SQL](https://spark.apache.org/docs/latest/sql-getting-started.html)
+- [Tuning performa SQL](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
+- [Tuning Spark](https://spark.apache.org/docs/latest/tuning.html)
+- [Mengirim aplikasi](https://spark.apache.org/docs/latest/submitting-applications.html)
+- [Structured Streaming](https://spark.apache.org/docs/latest/streaming/index.html)
+- [Spark Streaming (legacy)](https://spark.apache.org/docs/latest/streaming-programming-guide.html)
+- [Panduan MLlib](https://spark.apache.org/docs/latest/ml-guide.html)
+- [SparkR](https://spark.apache.org/docs/latest/sparkr.html)
+- [FAQ](https://spark.apache.org/faq.html)
+- [Sejarah](https://spark.apache.org/history.html)
+- [Berita](https://spark.apache.org/news/index.html)
+- [Kebijakan versi](https://spark.apache.org/versioning-policy.html)
+- [Catatan rilis 4.3.0](https://spark.apache.org/releases/spark-release-4-3-0.html)
+- [Powered By](https://spark.apache.org/powered-by.html)
+- [PySpark di PyPI](https://pypi.org/project/pyspark/)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/pyspark/recent)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Spark di Amazon EMR](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark.html)
+- [Managed Service for Apache Spark](https://docs.cloud.google.com/managed-spark/docs/concepts/clusters-overview)
+- [Perbandingan dari Polars](https://docs.polars.io/user-guide/misc/comparison/)
+- [Arsitektur Flink](https://flink.apache.org/what-is-flink/flink-architecture/)
+- [Ikhtisar Flink](https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/)
