@@ -6,7 +6,7 @@ template: C
 license: MIT
 website: https://ollama.com
 docs: https://docs.ollama.com/
-latestVersion: "0.40.25" # dari GitHub ollama/ollama (tag) per 24 Desember 2026
+latestVersion: "0.40.26" # dari GitHub ollama/ollama (tag) per 28 Desember 2026
 versionSource: { kind: github, repo: ollama/ollama, tagPattern: '^v(\d+)\.(\d+)\.(\d+)$' }
 requires: [open-weight-models]
 alternatives: [llama-cpp, vllm]

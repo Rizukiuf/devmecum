@@ -1,0 +1,202 @@
+---
+title: LangChain
+description: Pengenalan LangChain, framework open source untuk membangun agen dan aplikasi berbasis LLM dengan komponen dan integrasi yang bisa ditukar.
+tech: langchain
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.7"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.langchain.com/oss/python/langchain/overview
+  - https://docs.langchain.com/oss/python/langchain/install
+  - https://docs.langchain.com/oss/python/langchain/quickstart
+  - https://docs.langchain.com/oss/python/langchain/agents
+  - https://docs.langchain.com/oss/python/langchain/models
+  - https://docs.langchain.com/oss/python/langchain/messages
+  - https://docs.langchain.com/oss/python/langchain/tools
+  - https://docs.langchain.com/oss/python/langchain/middleware/overview
+  - https://docs.langchain.com/oss/python/langchain/short-term-memory
+  - https://docs.langchain.com/oss/python/deepagents/retrieval
+  - https://docs.langchain.com/oss/python/langchain/test/unit-testing
+  - https://docs.langchain.com/oss/python/langchain/philosophy
+  - https://docs.langchain.com/oss/python/concepts/products
+  - https://docs.langchain.com/oss/python/migrate/langchain-v1
+  - https://docs.langchain.com/oss/python/release-policy
+  - https://docs.langchain.com/oss/python/integrations/providers/overview
+  - https://github.com/langchain-ai/langchain
+  - https://github.com/langchain-ai/langchain/releases?q=tag%3A%22langchain%3D%3D1%22
+  - https://pypi.org/project/langchain/
+  - https://www.langchain.com/about
+  - https://www.langchain.com/customers
+  - https://survey.stackoverflow.co/2026/ai/data/ai-orch
+  - https://survey.stackoverflow.co/2025/ai
+  - https://developers.llamaindex.ai/python/framework/
+  - https://pydantic.dev/docs/ai/overview/
+  - https://ai-sdk.dev/docs/introduction
+codeTested: true
+tags: [python, llm, agen]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Model bahasa bisa menjawab pertanyaan, tetapi agen juga perlu memanggil tool, membaca hasilnya, lalu memutuskan langkah berikutnya. LangChain adalah framework open source untuk membangun agen dan aplikasi berbasis LLM seperti itu. Komponen dan integrasinya bisa ditukar, jadi model dari penyedia lain bisa dipasang tanpa merombak kodemu.
+
+Pusatnya sekarang adalah `create_agent`: model yang memanggil tool berulang kali sampai tugasnya selesai. Di baliknya agen LangChain berjalan di atas [LangGraph](/genai/langgraph/), tetapi kamu tidak perlu menguasai LangGraph untuk memakainya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membuat agen yang memakai tool, dengan model dari OpenAI, Anthropic, Google, atau penyedia lain.
+- Berpindah penyedia model dengan sedikit perubahan kode, karena antarmuka modelnya seragam.
+- Membangun <Term id="rag">RAG</Term>: dokumen dimuat, dipotong, diubah menjadi <Term id="embedding">embedding</Term>, disimpan di vector store, lalu diambil lagi saat ada pertanyaan.
+
+Halaman pelanggan LangChain mencantumkan beberapa perusahaan yang memakainya, misalnya C.H. Robinson di bidang logistik, Ally Financial untuk menyamarkan data pribadi, dan MUFG Bank untuk efisiensi penjualan.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, LangChain menempati peringkat pertama framework orkestrasi agen AI. Angkanya 30,2% dari 4.400 responden yang menjawab pertanyaan itu, disusul OpenAI Agents SDK dengan 23,8%. Survei 2025 mencatat 32,9%, tetapi daftar pilihan jawabannya berbeda dari 2026.
+- **Asal-usul:** Harrison Chase memulainya sebagai proyek sampingan. Versi 0.0.1 terbit Oktober 2022, perusahaan LangChain dibentuk Februari 2023, dan versi 1.0 keluar Oktober 2025.
+- **Rilis terbaru:** 1.7.1, terbit 21 Desember 2026. Sejak November 2026 sudah ada rilis minor 1.5, 1.6, dan 1.7.
+- **Dukungan:** seri 1.x berstatus <Term id="lts">LTS</Term>. Ia aktif dikembangkan sampai 2.0 terbit, lalu masih dirawat minimal satu tahun.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Lebih dari 1.000 integrasi untuk model, tool, database, dan lainnya.
+- Paket penyedia meneruskan nama model langsung ke API penyedia, jadi model yang baru dirilis bisa dipakai tanpa menunggu LangChain diperbarui.
+- Loop tool diurus agen. Kalau hanya memakai `bind_tools()`, kamu sendiri yang harus menjalankan tool dan mengembalikan hasilnya ke model.
+- Middleware menambahkan retry, fallback, batas pemanggilan, deteksi data pribadi, dan persetujuan manusia tanpa mengganti loop intinya.
+- Bisa diuji tanpa kunci API berkat model palsu bawaan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Integrasi tiap penyedia dipasang terpisah, misalnya `langchain-openai` atau `langchain-anthropic`.
+- Versi 1 memindahkan API lama seperti `LLMChain`, `langchain.retrievers`, dan `langchain.hub` ke paket `langchain-classic`. Impor di kode lama harus diubah.
+- Dukungan Python 3.10 dihentikan di rilis minor 1.5.0, bukan di rilis major.
+- `create_agent` memasang recursion limit 9.999 langkah. Kalau agennya terus meminta tool dan kamu tidak memasang batas lain, baru angka itulah yang menghentikannya. Sebelum dipakai sungguhan, pasang `ModelCallLimitMiddleware` atau `recursion_limit` yang lebih kecil.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+LangChain cocok kalau kamu ingin cepat membangun agen dengan model, tool, dan loop yang seragam, lalu menyesuaikannya dengan data dan kasusmu sendiri.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh kendali halus atas alur kerja, agen yang berjalan lama dan menyimpan state, atau campuran langkah tetap dan langkah yang diputuskan model. Dokumentasinya mengarahkan ke [LangGraph](/genai/langgraph/).
+- Tugasnya panjang dan butuh perencanaan, subagen, serta akses berkas bawaan. Untuk itu ada Deep Agents, yang masih di bawah versi 1.0, jadi rilis minornya bisa membawa breaking change.
+
+## Contoh minimal
+
+Contoh ini memakai model palsu, jadi tidak butuh kunci API. Kamu perlu Python 3.11 atau lebih baru. Pasang dengan `pip install langchain`, lalu simpan sebagai `cuaca.py`:
+
+```python title="cuaca.py"
+from langchain.agents import create_agent
+from langchain.messages import AIMessage, ToolCall
+from langchain.tools import tool
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+
+
+class ModelPalsu(GenericFakeChatModel):
+    def bind_tools(self, tools, **kwargs):
+        return self
+
+
+@tool
+def cek_cuaca(kota: str) -> str:
+    """Cek cuaca di sebuah kota."""
+    return f"Cerah di {kota}, 31 derajat"
+
+
+model = ModelPalsu(messages=iter([
+    AIMessage(content="", tool_calls=[
+        ToolCall(name="cek_cuaca", args={"kota": "Bandung"}, id="call_1"),
+    ]),
+    AIMessage(content="Bandung sedang cerah, 31 derajat."),
+]))
+
+agen = create_agent(model, tools=[cek_cuaca])
+hasil = agen.invoke({"messages": [{"role": "user", "content": "Cuaca di Bandung?"}]})
+
+for pesan in hasil["messages"]:
+    print(f"{pesan.type}: {pesan.content or pesan.tool_calls}")
+```
+
+Jalankan dengan `python cuaca.py`:
+
+```text
+human: Cuaca di Bandung?
+ai: [{'name': 'cek_cuaca', 'args': {'kota': 'Bandung'}, 'id': 'call_1', 'type': 'tool_call'}]
+tool: Cerah di Bandung, 31 derajat
+ai: Bandung sedang cerah, 31 derajat.
+```
+
+Jawaban model palsu sudah disiapkan di awal, jadi yang terlihat di sini adalah cara kerja loop-nya, bukan kecerdasan model. Pada giliran pertama model meminta `cek_cuaca`, agen menjalankan fungsi itu dan menyimpan hasilnya sebagai pesan `tool`, lalu model menjawab di giliran kedua. Subclass `ModelPalsu` diperlukan karena `create_agent` memanggil `bind_tools`, sedangkan `GenericFakeChatModel` tidak menyediakannya.
+
+Untuk model sungguhan, berikan nama model berawalan penyedia ke `create_agent` dan pasang paket integrasinya, misalnya `pip install "langchain[openai]"` beserta kunci di `OPENAI_API_KEY`.
+
+## Konsep kunci
+
+- **Chat model:** model yang dipanggil lewat antarmuka seragam seperti `invoke`, `stream`, dan `batch`.
+- **Message:** satuan isi percakapan, dengan jenis system, human, AI, dan tool.
+- **Tool:** fungsi yang boleh diminta model untuk dijalankan. Dengan `@tool`, type hint menjadi skema masukan dan docstring menjadi deskripsinya. Lihat juga <Term id="tool-ai">tool</Term>.
+- **Agent:** model yang memanggil tool dalam <Term id="agentic-loop">loop</Term> sampai tidak ada panggilan lagi.
+- **System prompt:** instruksi perilaku untuk agen, diberikan lewat `system_prompt=`. Lihat <Term id="system-prompt">system prompt</Term>.
+- **Middleware:** pengait yang berjalan sebelum dan sesudah langkah di loop agen untuk mengatur perilakunya.
+- **Structured output:** hasil berbentuk skema yang sudah divalidasi, diminta lewat `response_format=`.
+- **Checkpointer dan thread:** thread adalah satu sesi percakapan, dan checkpointer menyimpan state-nya supaya bisa dilanjutkan.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Python](/languages/python/) dan pahami [agen AI](/genai/ai-agents/) secara umum. Untuk model sungguhan, siapkan kunci API dari penyedia model, atau jalankan Ollama di komputermu sendiri.
+
+Sesudah itu, pelajari middleware untuk menyesuaikan agen, lalu [LangGraph](/genai/langgraph/) kalau butuh kendali yang lebih rendah. Untuk tracing dan evaluasi ada LangSmith. Perlu diingat, LangSmith adalah platform closed source yang terpisah dari framework berlisensi MIT ini.
+
+## Alternatif
+
+- **LlamaIndex:** toolkit Python open source untuk membangun agen yang bekerja di atas datamu sendiri.
+- **Pydantic AI:** framework agen Python yang menekankan tipe. Keluaran dan argumen tool divalidasi dengan Pydantic.
+- **Vercel AI SDK:** toolkit TypeScript untuk aplikasi dan agen AI, dengan hook UI untuk React, Vue, Svelte, dan lainnya.
+- **LangGraph:** runtime tingkat rendah dari keluarga yang sama, untuk alur kerja yang butuh kendali penuh.
+
+## Sumber resmi
+
+- [Ringkasan LangChain](https://docs.langchain.com/oss/python/langchain/overview)
+- [Instalasi](https://docs.langchain.com/oss/python/langchain/install)
+- [Quickstart](https://docs.langchain.com/oss/python/langchain/quickstart)
+- [Agents](https://docs.langchain.com/oss/python/langchain/agents)
+- [Models](https://docs.langchain.com/oss/python/langchain/models)
+- [Messages](https://docs.langchain.com/oss/python/langchain/messages)
+- [Tools](https://docs.langchain.com/oss/python/langchain/tools)
+- [Middleware](https://docs.langchain.com/oss/python/langchain/middleware/overview)
+- [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+- [Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval)
+- [Unit testing](https://docs.langchain.com/oss/python/langchain/test/unit-testing)
+- [Filosofi LangChain](https://docs.langchain.com/oss/python/langchain/philosophy)
+- [Produk LangChain](https://docs.langchain.com/oss/python/concepts/products)
+- [Migrasi ke v1](https://docs.langchain.com/oss/python/migrate/langchain-v1)
+- [Kebijakan rilis](https://docs.langchain.com/oss/python/release-policy)
+- [Daftar integrasi](https://docs.langchain.com/oss/python/integrations/providers/overview)
+- [Repositori LangChain](https://github.com/langchain-ai/langchain)
+- [Rilis LangChain 1.x](https://github.com/langchain-ai/langchain/releases?q=tag%3A%22langchain%3D%3D1%22)
+- [LangChain di PyPI](https://pypi.org/project/langchain/)
+- [Tentang LangChain](https://www.langchain.com/about)
+- [Pelanggan LangChain](https://www.langchain.com/customers)
+- [Stack Overflow Survey 2026: orkestrasi agen AI](https://survey.stackoverflow.co/2026/ai/data/ai-orch)
+- [Stack Overflow Survey 2025: AI](https://survey.stackoverflow.co/2025/ai)
+- [LlamaIndex](https://developers.llamaindex.ai/python/framework/)
+- [Pydantic AI](https://pydantic.dev/docs/ai/overview/)
+- [Vercel AI SDK](https://ai-sdk.dev/docs/introduction)

@@ -1,0 +1,197 @@
+---
+title: JetBrains IDE
+description: Pengenalan keluarga IDE JetBrains, seperti IntelliJ IDEA, PyCharm, dan WebStorm, yang masing-masing dibuat untuk bahasa atau bidang tertentu.
+tech: jetbrains-ide
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2026.3"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://www.jetbrains.com/ides/
+  - https://www.jetbrains.com/help/idea/discover-intellij-idea.html
+  - https://www.jetbrains.com/help/idea/installation-guide.html
+  - https://www.jetbrains.com/help/idea/getting-started.html
+  - https://www.jetbrains.com/help/idea/creating-and-running-your-first-java-application.html
+  - https://www.jetbrains.com/help/idea/indexing.html
+  - https://www.jetbrains.com/help/idea/refactoring-source-code.html
+  - https://www.jetbrains.com/help/idea/code-inspection.html
+  - https://www.jetbrains.com/help/idea/auto-completing-code.html
+  - https://www.jetbrains.com/help/idea/searching-everywhere.html
+  - https://www.jetbrains.com/help/idea/creating-and-managing-projects.html
+  - https://www.jetbrains.com/help/idea/run-debug-configuration.html
+  - https://www.jetbrains.com/help/idea/managing-plugins.html
+  - https://www.jetbrains.com/help/idea/increasing-memory-heap.html
+  - https://www.jetbrains.com/help/idea/remote-development-overview.html
+  - https://www.jetbrains.com/help/idea/intellij-idea-single-distribution.html
+  - https://www.jetbrains.com/help/pycharm/unified-pycharm.html
+  - https://plugins.jetbrains.com/docs/intellij/intellij-platform.html
+  - https://www.jetbrains.com/toolbox-app/
+  - https://www.jetbrains.com/lp/intellijidea-20-anniversary/
+  - https://data.services.jetbrains.com/products/releases?code=IIU,PCP,WS,RD,CL,GO,PS,RM,RR,DG&latest=true&type=release
+  - https://data.services.jetbrains.com/products/releases?code=IIU&type=release&majorVersion=2026.3
+  - https://www.jetbrains.com/legal/docs/toolbox/user/
+  - https://github.com/JetBrains/intellij-community
+  - https://sales.jetbrains.com/hc/en-gb/articles/18950890312210-The-free-non-commercial-licensing-FAQ
+  - https://sales.jetbrains.com/hc/en-gb/articles/207241195-Do-you-offer-free-educational-licenses-for-students-and-teachers
+  - https://developer.android.com/studio/intro
+  - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IO.html
+  - https://code.visualstudio.com/docs/supporting/faq
+  - https://code.visualstudio.com/docs/supporting/requirements
+  - https://code.visualstudio.com/docs/languages/java
+  - https://survey.stackoverflow.co/2026/technology/data/dev-ide
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: false
+tags: [ide, intellij, pycharm, webstorm]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+JetBrains tidak membuat satu IDE untuk semua bahasa. Ia membuat satu keluarga: IntelliJ IDEA untuk Java dan Kotlin, PyCharm untuk Python, WebStorm untuk JavaScript dan TypeScript, dan beberapa lagi. Sebagian besar dibangun di atas fondasi yang sama, yaitu IntelliJ Platform, yang menyediakan editor, model proyek, debugger, dan pemahaman kode.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Tiap IDE punya bidangnya sendiri:
+
+- **IntelliJ IDEA:** Java dan Kotlin.
+- **PyCharm:** Python dan data.
+- **WebStorm:** JavaScript dan TypeScript.
+- **PhpStorm:** PHP.
+- **RubyMine:** Ruby dan Rails.
+- **Rider:** .NET dan game.
+- **CLion:** C dan C++.
+- **GoLand:** Go.
+- **RustRover:** Rust.
+- **DataGrip:** database.
+
+Di IntelliJ IDEA, completion, inspection, refactoring, debugger JVM, testing, Git, Gradle, Maven, dan terminal sudah ada di dalam IDE. Android Studio, IDE resmi untuk [Android](/mobile/android/), juga dibangun dari editor dan alat IntelliJ IDEA, walau produknya milik Google.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, IntelliJ IDEA dipakai 24,3% responden pertanyaan editor dan IDE, peringkat kelima. PyCharm 13,5%, Rider 7,0%, dan WebStorm 6,7%. Di survei 2025 IntelliJ IDEA tercatat 27,1%, tetapi jumlah responden kedua tahun jauh berbeda.
+- **Riwayat:** IntelliJ IDEA pertama kali dirilis Januari 2001.
+- **Rilis terbaru:** semua IDE utamanya ada di seri 2026.3. IntelliJ IDEA 2026.3 dirilis 5 November 2026, dan pembaruan 2026.3.2 terbit 17 Desember 2026.
+- **Lisensi:** produk resminya proprietary. Sebagian kodenya terbuka di repositori `intellij-community`, yang menjadi dasar build open source IntelliJ IDEA dan PyCharm.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Di IntelliJ IDEA, refactoring memperbarui semua rujukan di seluruh proyek. Sebagian refactoring bisa dilihat dulu lewat Preview, dan konflik ditampilkan sebelum perubahan diterapkan.
+- Inspection IntelliJ IDEA menandai dead code, kemungkinan bug, salah eja, dan struktur yang lemah sebelum kode dikompilasi.
+- Dukungan Java, Kotlin, Gradle, dan Maven sudah ada di IntelliJ IDEA. Di VS Code, dukungan Java datang dari sekumpulan ekstensi.
+- Local History di IntelliJ IDEA mencatat perubahan proyek secara otomatis, bahkan tanpa version control.
+- Fungsi inti IntelliJ IDEA dan PyCharm gratis, termasuk untuk pekerjaan komersial.
+- Toolbox App yang gratis bisa memasang, memperbarui, dan mengembalikan IDE ke versi sebelumnya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- IntelliJ IDEA meminta CPU 4 core, RAM 8 GB, dan ruang disk 10 GB. Sebagai pembanding, VS Code merekomendasikan RAM 1 GB.
+- Proyek besar butuh waktu lebih lama untuk dianalisis IntelliJ IDEA (proses yang dulu disebut indexing). Sampai analisis itu selesai, fitur pintar mungkin belum bisa dipakai penuh.
+- Kalau IntelliJ IDEA terasa lambat, dokumentasinya menyarankan menaikkan batas memori heap lewat Help | Change Memory Settings.
+- Fitur lanjutan IntelliJ IDEA dan PyCharm butuh langganan.
+- WebStorm, Rider, RubyMine, CLion, DataGrip, dan RustRover gratis hanya untuk pemakaian non-komersial. Dengan lisensi itu, statistik pemakaian anonim dikirim ke JetBrains dan tidak bisa dimatikan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+IDE JetBrains cocok untuk:
+
+- Proyek [Java](/languages/java/) atau [Kotlin](/languages/kotlin/), termasuk yang memakai Gradle atau Maven.
+- Proyek besar yang sering di-refactor.
+- Kode yang tinggal di mesin lain. Backend IDE bisa berjalan di server, WSL2, atau dev container, sementara laptopmu cukup menjadi klien.
+- Pelajar dan pengajar. Lewat Student Pack atau Teacher Pack, semua IDE gratis untuk keperluan non-komersial.
+
+Pertimbangkan yang lain kalau:
+
+- Komputermu di bawah kebutuhan sistemnya.
+- Kamu bekerja secara komersial dengan bahasa yang IDE-nya hanya gratis untuk non-komersial, misalnya WebStorm atau CLion, dan belum ada anggaran untuk langganan.
+- Kamu butuh editor ringan untuk alur edit, build, dan debug. Itulah posisi [VS Code](/tools/vs-code/).
+
+## Contoh minimal
+
+Program pertama di IntelliJ IDEA, mengikuti tutorial resminya. Kamu perlu JDK 25 atau lebih baru.
+
+1. Pilih **New Project**, lalu **Java**. Beri nama `HelloWorld`, pilih build system IntelliJ, lalu pilih JDK-nya.
+2. Di folder `src`, tekan Alt+Insert, pilih **Java Compact File**, dan beri nama `HelloWorld`.
+3. Isi berkasnya:
+
+```java title="HelloWorld.java"
+void main() {
+    IO.println("Hello World");
+}
+```
+
+4. Klik ikon Run di gutter di samping `main`, lalu pilih **Run 'HelloWorld.main()'**.
+
+Run tool window di bagian bawah menampilkan perintah yang dijalankan, lalu `Hello World`, dan baris terakhirnya memuat exit code `0`. Kelas `IO` yang dipakai di sini ada sejak Java 25.
+
+## Konsep kunci
+
+- **Project:** wadah teratas berisi kode, tes, library, SDK, instruksi build, dan pengaturan.
+- **Module:** bagian di dalam project, misalnya backend dan frontend yang dipisah.
+- **Folder `.idea`:** tempat pengaturan proyek disimpan.
+- **Run/debug configuration:** setelan bernama tentang apa yang dijalankan, dengan parameter dan environment apa.
+- **Project analysis:** proses membaca kode dan dependensi untuk membangun indeks yang dipakai completion, inspection, navigasi, dan pencarian.
+- **Inspection:** pemeriksaan kode otomatis dengan tingkat keparahan tertentu.
+- **Plugin:** tambahan fitur, ada yang bawaan dan ada yang dipasang dari JetBrains Marketplace.
+- **Search Everywhere:** tekan Shift dua kali untuk mencari berkas, kelas, simbol, aksi, dan pengaturan.
+
+## Prasyarat dan langkah berikutnya
+
+IDE-nya sendiri membawa runtime Java, tetapi untuk membuat program Java kamu tetap perlu memasang JDK terpisah. Cara pasang yang disarankan adalah lewat Toolbox App, dan installer mandiri tersedia untuk Windows, macOS, dan Linux.
+
+Sesudah program pertama, ikuti bagian Getting started di dokumentasinya. Biasakan juga beberapa pintasan seperti yang tertulis di dokumentasinya: Ctrl+Space untuk completion, Shift+F6 untuk rename, dan Ctrl+Alt+M untuk extract method.
+
+## Alternatif
+
+- **VS Code:** code editor ringan dan gratis, termasuk untuk pekerjaan komersial. Dukungan Java datang dari ekstensi seperti Extension Pack for Java, dan JDK tetap perlu dipasang.
+- **Android Studio:** untuk pengembangan Android, dibangun dari IntelliJ IDEA.
+
+## Sumber resmi
+
+- [Daftar IDE JetBrains](https://www.jetbrains.com/ides/)
+- [Mengenal IntelliJ IDEA](https://www.jetbrains.com/help/idea/discover-intellij-idea.html)
+- [Memasang IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)
+- [Getting started](https://www.jetbrains.com/help/idea/getting-started.html)
+- [Aplikasi Java pertama](https://www.jetbrains.com/help/idea/creating-and-running-your-first-java-application.html)
+- [Project analysis](https://www.jetbrains.com/help/idea/indexing.html)
+- [Refactoring](https://www.jetbrains.com/help/idea/refactoring-source-code.html)
+- [Inspection](https://www.jetbrains.com/help/idea/code-inspection.html)
+- [Completion](https://www.jetbrains.com/help/idea/auto-completing-code.html)
+- [Search Everywhere](https://www.jetbrains.com/help/idea/searching-everywhere.html)
+- [Project dan module](https://www.jetbrains.com/help/idea/creating-and-managing-projects.html)
+- [Run/debug configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html)
+- [Plugin](https://www.jetbrains.com/help/idea/managing-plugins.html)
+- [Memori heap](https://www.jetbrains.com/help/idea/increasing-memory-heap.html)
+- [Remote development](https://www.jetbrains.com/help/idea/remote-development-overview.html)
+- [IntelliJ IDEA satu distribusi](https://www.jetbrains.com/help/idea/intellij-idea-single-distribution.html)
+- [PyCharm satu distribusi](https://www.jetbrains.com/help/pycharm/unified-pycharm.html)
+- [IntelliJ Platform](https://plugins.jetbrains.com/docs/intellij/intellij-platform.html)
+- [Toolbox App](https://www.jetbrains.com/toolbox-app/)
+- [20 tahun IntelliJ IDEA](https://www.jetbrains.com/lp/intellijidea-20-anniversary/)
+- [Rilis terbaru IDE JetBrains](https://data.services.jetbrains.com/products/releases?code=IIU,PCP,WS,RD,CL,GO,PS,RM,RR,DG&latest=true&type=release)
+- [Rilis IntelliJ IDEA 2026.3](https://data.services.jetbrains.com/products/releases?code=IIU&type=release&majorVersion=2026.3)
+- [Perjanjian pengguna](https://www.jetbrains.com/legal/docs/toolbox/user/)
+- [Repositori intellij-community](https://github.com/JetBrains/intellij-community)
+- [FAQ lisensi non-komersial](https://sales.jetbrains.com/hc/en-gb/articles/18950890312210-The-free-non-commercial-licensing-FAQ)
+- [Lisensi pendidikan](https://sales.jetbrains.com/hc/en-gb/articles/207241195-Do-you-offer-free-educational-licenses-for-students-and-teachers)
+- [Mengenal Android Studio](https://developer.android.com/studio/intro)
+- [Kelas java.lang.IO](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IO.html)
+- [FAQ VS Code](https://code.visualstudio.com/docs/supporting/faq)
+- [Kebutuhan sistem VS Code](https://code.visualstudio.com/docs/supporting/requirements)
+- [Java di VS Code](https://code.visualstudio.com/docs/languages/java)
+- [Stack Overflow Survey 2026: editor dan IDE](https://survey.stackoverflow.co/2026/technology/data/dev-ide)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)

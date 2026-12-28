@@ -1,0 +1,206 @@
+---
+title: Claude Code
+description: Pengenalan Claude Code, agen coding dari Anthropic yang membaca proyekmu, mengubah berkas, dan menjalankan perintah dari terminal, IDE, desktop, atau browser.
+tech: claude-code
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.1"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://code.claude.com/docs/en/overview
+  - https://code.claude.com/docs/en/quickstart
+  - https://code.claude.com/docs/en/setup
+  - https://code.claude.com/docs/en/terminal-guide
+  - https://code.claude.com/docs/en/how-claude-code-works
+  - https://code.claude.com/docs/en/glossary
+  - https://code.claude.com/docs/en/best-practices
+  - https://code.claude.com/docs/en/common-workflows
+  - https://code.claude.com/docs/en/memory
+  - https://code.claude.com/docs/en/permission-modes
+  - https://code.claude.com/docs/en/checkpointing
+  - https://code.claude.com/docs/en/security
+  - https://code.claude.com/docs/en/data-usage
+  - https://code.claude.com/docs/en/headless
+  - https://code.claude.com/docs/en/costs
+  - https://code.claude.com/docs/en/llm-gateway
+  - https://code.claude.com/docs/en/legal-and-compliance
+  - https://code.claude.com/docs/en/changelog
+  - https://claude.com/pricing
+  - https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan
+  - https://www.anthropic.com/news/claude-3-7-sonnet
+  - https://www.anthropic.com/news/claude-4
+  - https://github.com/anthropics/claude-code
+  - https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md
+  - https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+  - https://docs.github.com/en/copilot/get-started/about-github-copilot
+  - https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli
+  - https://github.com/openai/codex
+codeTested: false
+tags: [ai, agen-coding, terminal, anthropic]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan kamu cukup menulis "perbaiki tes yang gagal", lalu ada yang menjalankan tesnya, membaca pesan error, membuka berkas yang terkait, mengubahnya, dan menjalankan tes sekali lagi. Itulah cara kerja Claude Code. Anthropic membuatnya sebagai alat coding agentic: ia tersambung ke perkakas development-mu, membaca codebase, menjalankan perintah, dan mengubah berkas.
+
+Claude adalah modelnya, sedangkan Claude Code adalah lingkungan di sekelilingnya: penyedia tool, pengelola konteks, dan tempat perintah dijalankan. Kamu bisa memakainya di terminal, lewat extension IDE, di aplikasi desktop, atau di browser.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membangun fitur dan memperbaiki bug yang kamu jelaskan dengan bahasa biasa, termasuk perubahan yang menyebar ke beberapa berkas.
+- Pekerjaan rutin seperti memperbarui dependency, menyelesaikan merge conflict, membereskan error lint, dan menulis tes.
+- Urusan Git, dari membuat branch dan menulis pesan commit sampai membuka pull request.
+- Mengenal codebase baru, misalnya meminta ringkasan strukturnya atau menelusuri sebuah alur.
+- Otomasi di CI seperti GitHub Actions dan GitLab CI/CD, atau lewat pipe di terminal.
+
+Selain di terminal, Claude Code tersedia sebagai extension VS Code, Cursor, dan JetBrains, sebagai aplikasi desktop, dan di web lewat claude.ai/code.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, 65,5% dari 12.255 responden pertanyaan agen dan asisten coding AI memakai Claude Code dalam setahun terakhir. Itu peringkat pertama, di atas GitHub Copilot (58,7%) dan OpenAI Codex (29,5%).
+- **Riwayat:** muncul 24 Februari 2025 sebagai research preview terbatas, bersamaan dengan Claude 3.7 Sonnet. Versi 1.0.0 dirilis untuk umum pada 22 Mei 2025.
+- **Rilis terbaru:** 2.1.358, 24 Desember 2026. Changelog-nya mencatat lima versi antara 21 dan 24 Desember 2026.
+- **Lisensi:** bukan open source. Berkas lisensinya hanya berbunyi "All rights reserved" dan merujuk ke ketentuan Anthropic.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bekerja di tingkat proyek: membaca banyak berkas, mengubahnya bersamaan, lalu menjalankan tes. Asisten inline hanya melihat berkas yang sedang dibuka.
+- Build tool, package manager, Git, dan script bisa ia pakai, karena perintah apa pun yang bisa kamu jalankan di terminal juga bisa dijalankan Claude Code.
+- Bisa dirangkai dengan alat lain lewat `claude -p`, misalnya di pipe atau di CI.
+- Bisa diperluas dengan skill, hook, <Term id="mcp">MCP</Term>, subagent, dan plugin.
+- Perubahan berkas oleh tool edit bisa dibatalkan lewat checkpoint dengan `/rewind`.
+- Plan mode membuat Claude menjelajah dan mengusulkan rencana dulu sebelum mengerjakan.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Paket gratis claude.ai tidak termasuk Claude Code. Kamu butuh paket berbayar seperti Pro ($20 per bulan), Max, Team, atau Enterprise, akun Console, atau penyedia cloud seperti Amazon Bedrock.
+- Batas pemakaian paket dipakai bersama antara chat Claude dan Claude Code. Sesi panjang lebih cepat menghabiskan kuota karena seluruh percakapan dikirim di setiap request.
+- Butuh koneksi internet, dan prompt serta keluaran model dikirim lewat jaringan ke penyedia model.
+- Tanpa tes, build, atau linter yang bisa ia jalankan, kesalahan bisa tetap tersembunyi sampai kamu menemukannya sendiri, karena Claude berhenti begitu pekerjaannya terlihat selesai.
+- Checkpoint tidak melacak berkas yang hanya diubah lewat perintah Bash, dan tidak menggantikan Git.
+- Dokumentasinya menyatakan tidak ada sistem yang kebal sepenuhnya, walaupun perlindungan terhadap <Term id="prompt-injection">prompt injection</Term> sudah mengurangi risikonya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Claude Code cocok untuk tugas yang menyentuh banyak berkas dan bisa diverifikasi dengan tes atau build, juga untuk pekerjaan berulang yang ingin kamu otomasikan di script atau CI.
+
+Pertimbangkan yang lain, atau berhati-hatilah, kalau:
+
+- Kamu tidak punya akses internet, atau hanya punya akun gratis.
+- Kamu ingin memakai model selain Claude. Anthropic tidak mendukung pengalihan Claude Code ke model non-Claude lewat gateway apa pun.
+- Ada aturan yang sama sekali tidak boleh dilanggar. Tulisan di prompt atau CLAUDE.md hanya konteks, jadi pakai hook atau deny rule untuk itu.
+- Operasinya sensitif. Auto mode bukan jaminan aman, jadi tetap review sendiri walaupun permintaan izinnya jadi lebih sedikit.
+
+## Contoh minimal
+
+Pasang dengan installer native. Di Windows PowerShell:
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Di macOS, Linux, atau WSL:
+
+```sh
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Cek pemasangannya:
+
+```sh
+claude --version
+```
+
+```text
+2.1.337 (Claude Code)
+```
+
+Angkanya mengikuti versi yang terpasang di komputermu. Setelah itu, masuk ke folder proyek dan mulai sesi:
+
+```sh
+cd folder-proyekmu
+claude
+```
+
+Pada pemakaian pertama kamu diminta login. Lalu coba tulis pertanyaan seperti "proyek ini untuk apa?".
+
+Claude Code juga bisa dipakai sekali jalan tanpa mode interaktif. Contoh ini mengirim 20 commit terakhir untuk diringkas:
+
+```sh
+git log --oneline -20 | claude -p "ringkas commit-commit ini"
+```
+
+Keluarannya berupa jawaban model, jadi tidak dicantumkan di sini.
+
+## Konsep kunci
+
+- **Agentic loop:** siklus mengumpulkan konteks, bertindak, dan memeriksa hasil, diulang sampai tugas selesai. Lihat <Term id="agentic-loop">agentic loop</Term>.
+- **Session:** satu percakapan yang terikat ke sebuah folder, dengan <Term id="context-window">context window</Term> sendiri.
+- **Compaction:** peringkasan percakapan saat konteks hampir penuh. Instruksi dari awal sesi bisa ikut hilang.
+- **CLAUDE.md:** berkas Markdown berisi instruksi tetap yang dimuat di awal setiap sesi. Versi awalnya bisa dibuat dengan `/init`.
+- **Permission mode:** tingkat persetujuan untuk sebuah sesi, misalnya `default`, `acceptEdits`, `plan`, dan `auto`, yang di CLI bisa diganti dengan `Shift+Tab`. Sejak v2.1.283, mode awal bawaannya untuk sesi interaktif di terminal dan VS Code adalah auto mode.
+- **Checkpoint:** titik pulih untuk berkas yang diedit Claude.
+- **Skill:** berkas `SKILL.md` berisi instruksi atau alur kerja, yang dimuat saat relevan atau dipanggil dengan `/nama`.
+- **Hook:** handler yang pasti berjalan di titik tertentu, misalnya sebelum sebuah tool dipakai, tanpa bergantung pada keputusan model.
+- **Subagent:** asisten dengan context window sendiri yang mengerjakan tugas titipan, lalu mengembalikan ringkasannya.
+
+## Prasyarat dan langkah berikutnya
+
+Siapkan [terminal](/foundations/terminal-and-shell/), sebuah proyek kode, dan akun yang sesuai. Kalau belum pernah memakai terminal, dokumentasinya punya panduan khusus, dan aplikasi desktop bisa dipakai tanpa terminal.
+
+[Git](/devops/git/) tidak wajib untuk memasang Claude Code, tetapi alur commit dan pull request membutuhkannya.
+
+Sesudah sesi pertama, baca berurutan bagian How Claude Code works, Best practices, dan Common workflows di dokumentasinya. Kalau ingin memanggil model Claude dari kode sendiri, lihat [Claude API](/genai/claude-api/).
+
+## Alternatif
+
+- **GitHub Copilot:** asisten AI yang menyatu dengan GitHub dan menyarankan kode saat kamu mengetik. Ada juga Copilot CLI untuk bekerja dari terminal.
+- **OpenAI Codex:** Codex CLI adalah agen coding dari OpenAI yang berjalan di komputermu. Repositorinya berlisensi Apache-2.0, dan kamu bisa login dengan akun ChatGPT.
+
+## Sumber resmi
+
+- [Ringkasan Claude Code](https://code.claude.com/docs/en/overview)
+- [Quickstart](https://code.claude.com/docs/en/quickstart)
+- [Setup](https://code.claude.com/docs/en/setup)
+- [Panduan terminal](https://code.claude.com/docs/en/terminal-guide)
+- [Cara kerja Claude Code](https://code.claude.com/docs/en/how-claude-code-works)
+- [Glosarium](https://code.claude.com/docs/en/glossary)
+- [Best practices](https://code.claude.com/docs/en/best-practices)
+- [Common workflows](https://code.claude.com/docs/en/common-workflows)
+- [Memory dan CLAUDE.md](https://code.claude.com/docs/en/memory)
+- [Permission modes](https://code.claude.com/docs/en/permission-modes)
+- [Checkpointing](https://code.claude.com/docs/en/checkpointing)
+- [Keamanan](https://code.claude.com/docs/en/security)
+- [Pemakaian data](https://code.claude.com/docs/en/data-usage)
+- [Mode headless](https://code.claude.com/docs/en/headless)
+- [Biaya](https://code.claude.com/docs/en/costs)
+- [LLM gateway](https://code.claude.com/docs/en/llm-gateway)
+- [Legal dan kepatuhan](https://code.claude.com/docs/en/legal-and-compliance)
+- [Changelog](https://code.claude.com/docs/en/changelog)
+- [Harga Claude](https://claude.com/pricing)
+- [Claude Code dengan paket Pro atau Max](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+- [Pengumuman Claude 3.7 Sonnet](https://www.anthropic.com/news/claude-3-7-sonnet)
+- [Pengumuman Claude 4](https://www.anthropic.com/news/claude-4)
+- [Repositori Claude Code](https://github.com/anthropics/claude-code)
+- [Lisensi Claude Code](https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md)
+- [Stack Overflow Survey 2026: agen coding AI](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent)
+- [Apa itu GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot)
+- [Tentang Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
+- [Codex CLI](https://github.com/openai/codex)

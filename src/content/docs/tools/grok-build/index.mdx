@@ -1,0 +1,207 @@
+---
+title: Grok Build
+description: Pengenalan Grok Build, agen coding yang hadir sebagai aplikasi desktop (dulu Cursor) dan sebagai alat terminal bernama grok.
+tech: grok-build
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.grok.com/build
+  - https://grok.com/news/cursor-is-now-grok-build
+  - https://grok.com/news/grok-build-cli
+  - https://grok.com/product/build
+  - https://grok.com/product/build/changelog
+  - https://grok.com/enterprise
+  - https://docs.grok.com/build/overview.md
+  - https://docs.grok.com/build/cli/headless-scripting.md
+  - https://docs.grok.com/build/features/project-rules.md
+  - https://docs.grok.com/build/features/plan-mode.md
+  - https://docs.grok.com/build/agents-window/get-started/quickstart.md
+  - https://docs.grok.com/build/agents-window/agent/overview.md
+  - https://docs.grok.com/build/agents-window/agent/plan-mode.md
+  - https://docs.grok.com/build/agents-window/agent/security/run-modes.md
+  - https://docs.grok.com/build/agents-window/models-and-pricing.md
+  - https://docs.grok.com/build/agents-window/configuration/migrations/vscode.md
+  - https://docs.grok.com/build/agents-window/help/ai-features/tab.md
+  - https://docs.grok.com/build/agents-window/help/ai-features/ask-mode.md
+  - https://docs.grok.com/build/agents-window/help/customization/extensions.md
+  - https://docs.grok.com/build/agents-window/help/troubleshooting/network.md
+  - https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version.md
+  - https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy.md
+  - https://docs.grok.com/build/agents-window/help/getting-started/first-project.md
+  - https://docs.grok.com/build/agents-window/learn/agents.md
+  - https://docs.grok.com/build/agents-window/learn/hallucination-limitations.md
+  - https://docs.grok.com/build/agents-window/rules.md
+  - https://cursor.com/changelog/page/52
+  - https://cursor.com/terms-of-service
+  - https://github.com/xai-org/grok-build
+  - https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+  - https://survey.stackoverflow.co/2026/technology/data/dev-ide
+  - https://survey.stackoverflow.co/2025/technology
+  - https://code.claude.com/docs/en/overview
+  - https://docs.github.com/en/copilot/get-started/about-github-copilot
+  - https://learn.chatgpt.com/docs/codex/cli
+codeTested: false
+tags: [ai, editor, agen-coding, cursor]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pernah dengar Cursor? Sejak 30 November 2026, Grok Build adalah nama untuk dua produk sekaligus: aplikasi desktop yang dulu bernama Cursor, dan alat terminal dengan perintah `grok`.
+
+Keduanya adalah agen coding. Mau memperbaiki bug, meninjau perubahan, atau memahami codebase? Kamu juga bisa memintanya merencanakan lalu membangun fitur. Menurut pengumumannya, pengalaman inti Cursor (IDE, sesi agen, dan model pihak ketiga) tidak berubah setelah ganti nama.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menjelaskan codebase, membangun fitur, mencari dan memperbaiki bug, serta meninjau perubahan sebelum di-commit.
+- Membiarkan agen mencari dan mengubah berkas, menjalankan perintah shell, mengendalikan browser untuk pengujian, dan bertanya balik kalau ada yang belum jelas.
+- Memakai alat terminalnya secara interaktif, atau headless di script dan CI.
+- Menjalankan beberapa tugas sekaligus lewat cloud agents, masing-masing di mesin virtualnya sendiri.
+
+Produknya ditujukan untuk engineer, product manager, dan desainer yang bekerja dalam tim, dengan integrasi ke Slack, Teams, Linear, dan Jira. Di halaman enterprise-nya, vendor memuat testimoni dari Coinbase, Rippling, dan Stripe.
+
+## Popularitas dan status
+
+- **Pemakaian:** angka survei yang ada masih memakai nama lamanya. Di Stack Overflow Developer Survey 2026, 25,5% dari 12.255 responden pertanyaan agen dan asisten coding AI memakai Cursor, peringkat keempat. Di pertanyaan editor dan IDE, Cursor dipakai 14,9% responden, sedangkan di survei 2025 angkanya 17,9%.
+- **Riwayat:** entri tertua di changelog Cursor adalah v0.0.37, 14 Maret 2023. Alat terminal bernama Grok Build muncul sebagai early beta pada 25 Mei 2026, sebelum kedua produk digabung di bawah satu nama.
+- **Rilis terbaru:** changelog mencatat aplikasi desktop 3.35 pada 16 Desember 2026 dan alat terminal 2.0.13 pada 5 Desember 2026. Agents Window versi baru di aplikasi desktop masih berstatus open beta.
+- **Lisensi:** aplikasi desktop proprietary. Kode pihak pertama alat terminalnya berlisensi Apache-2.0, tetapi repositorinya hanya disinkronkan dari repo internal dan tidak menerima kontribusi dari luar.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Aplikasi desktopnya dibangun dari codebase VS Code. Extension, tema, pengaturan, dan keybinding VS Code bisa diimpor dengan satu klik.
+- Tab, fitur autocomplete-nya, memakai edit terakhirmu, kode di sekitarnya, dan error linter, serta bisa mengubah beberapa baris sekaligus.
+- Checkpoint menyimpan snapshot berkas sebelum perubahan besar, jadi bisa dipulihkan.
+- Plan Mode menyusun rencana dan menunggu persetujuanmu sebelum menulis kode.
+- Pilihan modelnya banyak: Grok dan Composer, ditambah Claude, GPT, dan Gemini di paket Premium ke atas.
+- Alat terminalnya membaca `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, dan `.cursor/rules/`, jadi aturan proyek yang sudah ada bisa dipakai lagi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Butuh internet. Fitur AI, agen, dan pembaruan semuanya mengirim permintaan ke server.
+- Prompt dan konteks kode dikirim ke penyedia model saat fitur AI dipakai.
+- Paket Free dibatasi dan tidak punya model pihak ketiga. Paket Plus juga belum mencakup Auto, Cloud Agents, dan model pihak ketiga.
+- Marketplace extension-nya memakai Open VSX, jadi sebagian extension dari Microsoft Marketplace tidak tersedia.
+- Versi lama berhenti bekerja. Sekitar 2 bulan setelah rilis muncul peringatan, dan sekitar 3 bulan setelah rilis pembaruan menjadi wajib.
+- Auto-review, mode yang memutuskan perintah agen boleh jalan atau tidak, bukan batas keamanan. Ia bisa salah mengizinkan atau salah memblokir.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Pakai Plan Mode kalau ada beberapa pendekatan yang mungkin, perubahannya menyentuh banyak berkas, kebutuhannya belum jelas, atau ada keputusan arsitektur. Untuk tugas kecil dan rutin, Agent mode biasa sudah cukup. Kalau hanya ingin memahami codebase tanpa mengubahnya, pakai Ask mode yang hanya membaca.
+
+Pertimbangkan yang lain, atau berhati-hatilah, kalau:
+
+- Kamu sering bekerja tanpa internet.
+- Kodenya tidak boleh dikirim ke pihak ketiga, karena fitur AI mengirim konteks kode ke penyedia model.
+- Tugasnya lebih cocok dikerjakan program biasa, seperti menghitung karakter atau membuat angka acak. Dokumentasinya sendiri menyebut model lemah di tugas seperti itu.
+- Kamu memakai Alpine atau distro Linux berbasis musl, yang tidak didukung alat terminalnya.
+
+## Contoh minimal
+
+Alat terminalnya bisa login dengan akun SpaceXSI atau dengan API key. Pasang di macOS atau Linux:
+
+```sh
+curl -fsSL https://x.ai/cli/unified/install.sh | bash
+```
+
+Di Windows PowerShell:
+
+```powershell
+irm https://x.ai/cli/unified/install.ps1 | iex
+```
+
+Masuk ke folder proyek dan jalankan `grok`:
+
+```sh
+cd folder-proyekmu
+grok
+```
+
+Saat pertama kali, kamu diminta login lewat browser. Setelah itu tulis permintaanmu, dan rujuk berkas tertentu dengan `@`, misalnya `@src/main.rs`. Untuk sekali jalan di script, pakai mode headless:
+
+```sh
+grok -p "Jelaskan codebase ini"
+```
+
+Keluarannya berupa jawaban model, jadi tidak dicantumkan di sini. Format keluarannya bisa diatur dengan `--output-format`, yang menerima `plain`, `json`, dan `streaming-json`.
+
+Di aplikasi desktop, buka folder lewat File > Open Folder, tekan `Ctrl+I` (`Cmd+I` di macOS), lalu tulis permintaanmu. Kamu tidak diminta menyetujui tiap edit lebih dulu, karena perubahan sudah masuk ke file selagi agen bekerja. Bagian yang tidak kamu inginkan bisa ditolak dari tampilan diff.
+
+## Konsep kunci
+
+- **Agent:** model AI yang memakai tool berulang kali untuk mencapai tujuan. Lihat juga <Term id="agentic-loop">agentic loop</Term>.
+- **Tab:** autocomplete AI. Tekan `Tab` untuk menerima, `Esc` untuk menolak.
+- **Plan Mode:** rencana dulu, edit setelah disetujui. Di alat terminal, mode ini membatasi edit ke berkas Markdown, tetapi tidak memblokir perintah shell.
+- **Ask mode:** mode yang hanya membaca, untuk bertanya tentang codebase.
+- **Checkpoint:** snapshot lokal yang terpisah dari Git. Untuk version control permanen tetap pakai Git.
+- **Rules:** instruksi proyek yang menetap, di `.cursor/rules/` atau `AGENTS.md`.
+- **Run Mode:** aturan kapan tool call berjalan otomatis, dengan pilihan Auto-review, Allowlist, dan Run Everything.
+- **<Term id="hallucination">Hallucination</Term>:** jawaban yang terdengar meyakinkan tetapi salah, misalnya method API atau opsi konfigurasi yang sebenarnya tidak ada.
+
+## Prasyarat dan langkah berikutnya
+
+Aplikasi desktop memintamu sign in begitu dibuka, sedangkan alat terminalnya bisa memakai akun SpaceXSI atau API key. Biasakan juga dengan [Git](/devops/git/), karena dokumentasinya menyarankan Git untuk version control permanen, bukan checkpoint. Aplikasi desktop berjalan di macOS 12 ke atas, Windows 10 ke atas, dan Linux. Alat terminalnya butuh macOS, Linux dengan glibc 2.28 ke atas, atau Windows lewat PowerShell maupun WSL.
+
+Ikuti urutan quickstart-nya: minta penjelasan tentang codebase, buat satu perubahan kecil yang berisiko rendah, tinjau diff-nya dan jalankan tes, linter, atau build, lalu pakai Plan Mode untuk pekerjaan yang lebih besar. Sesudah itu pelajari Rules, Skills, Hooks, dan <Term id="mcp">MCP</Term>.
+
+## Alternatif
+
+- **[Claude Code](/tools/claude-code/):** agen coding dari Anthropic di terminal, IDE, aplikasi desktop, dan browser.
+- **[GitHub Copilot](/tools/github-copilot/):** asisten AI yang menyatu dengan GitHub, dari saran kode sampai review pull request.
+- **[Codex](/tools/codex/):** agen coding OpenAI di terminal, dengan `codex exec` untuk script dan CI.
+- **[VS Code](/tools/vs-code/):** editor yang menjadi dasar aplikasi desktop Grok Build.
+
+## Sumber resmi
+
+- [Dokumentasi Grok Build](https://docs.grok.com/build)
+- [Cursor kini Grok Build](https://grok.com/news/cursor-is-now-grok-build)
+- [Pengumuman Grok Build CLI](https://grok.com/news/grok-build-cli)
+- [Halaman produk Grok Build](https://grok.com/product/build)
+- [Changelog Grok Build](https://grok.com/product/build/changelog)
+- [Grok untuk enterprise](https://grok.com/enterprise)
+- [Ringkasan alat terminal](https://docs.grok.com/build/overview.md)
+- [Mode headless](https://docs.grok.com/build/cli/headless-scripting.md)
+- [Aturan proyek](https://docs.grok.com/build/features/project-rules.md)
+- [Plan Mode di terminal](https://docs.grok.com/build/features/plan-mode.md)
+- [Quickstart aplikasi desktop](https://docs.grok.com/build/agents-window/get-started/quickstart.md)
+- [Agent](https://docs.grok.com/build/agents-window/agent/overview.md)
+- [Plan Mode](https://docs.grok.com/build/agents-window/agent/plan-mode.md)
+- [Run Mode](https://docs.grok.com/build/agents-window/agent/security/run-modes.md)
+- [Model dan harga](https://docs.grok.com/build/agents-window/models-and-pricing.md)
+- [Pindah dari VS Code](https://docs.grok.com/build/agents-window/configuration/migrations/vscode.md)
+- [Tab](https://docs.grok.com/build/agents-window/help/ai-features/tab.md)
+- [Ask mode](https://docs.grok.com/build/agents-window/help/ai-features/ask-mode.md)
+- [Extension](https://docs.grok.com/build/agents-window/help/customization/extensions.md)
+- [Jaringan](https://docs.grok.com/build/agents-window/help/troubleshooting/network.md)
+- [Versi minimal](https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version.md)
+- [Privasi](https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy.md)
+- [Proyek pertama](https://docs.grok.com/build/agents-window/help/getting-started/first-project.md)
+- [Apa itu agen](https://docs.grok.com/build/agents-window/learn/agents.md)
+- [Hallucination dan batasan](https://docs.grok.com/build/agents-window/learn/hallucination-limitations.md)
+- [Rules](https://docs.grok.com/build/agents-window/rules.md)
+- [Changelog Cursor lama](https://cursor.com/changelog/page/52)
+- [Ketentuan layanan Cursor](https://cursor.com/terms-of-service)
+- [Repositori alat terminal](https://github.com/xai-org/grok-build)
+- [Stack Overflow Survey 2026: agen coding AI](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent)
+- [Stack Overflow Survey 2026: editor dan IDE](https://survey.stackoverflow.co/2026/technology/data/dev-ide)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Apa itu GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot)
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)

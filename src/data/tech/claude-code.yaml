@@ -5,9 +5,9 @@ domain: tools
 template: C
 website: https://claude.com/product/claude-code
 docs: https://code.claude.com/docs/en/overview
-latestVersion: "2.1.357" # dari npm @anthropic-ai/claude-code per 24 Desember 2026
+latestVersion: "2.1.358" # dari npm @anthropic-ai/claude-code per 28 Desember 2026
 versionSource: { kind: npm, name: "@anthropic-ai/claude-code" }
-requires: [terminal-and-shell, git]
+requires: [terminal-and-shell]
 alternatives: [github-copilot, codex]
 tags: [ai, agen-coding, terminal, anthropic]
 adoption: arus-utama # SO Survey 2026 (agen dan asisten coding AI): 65,5% responden, peringkat 1; https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
