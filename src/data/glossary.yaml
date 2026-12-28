@@ -33,6 +33,15 @@
       term: IP address
       description: The address used to send packets to a host on a network.
 
+- id: algoritma
+  term: Algoritma
+  description: Langkah-langkah yang bisa dihitung untuk mencapai sebuah hasil.
+  tech: [logic-and-algorithms]
+  translations:
+    en:
+      term: Algorithm
+      description: A computable set of steps for reaching a result.
+
 - id: array
   term: Array
   description: Deretan nilai yang disimpan berurutan. Di JSON ditulis di dalam kurung siku.
@@ -205,7 +214,7 @@
 - id: deadlock
   term: Deadlock
   description: Keadaan saat beberapa thread saling menunggu sehingga tidak ada yang bisa lanjut.
-  tech: [operating-systems]
+  tech: [operating-systems, concurrency-and-parallelism]
   translations:
     en:
       description: When several threads wait on each other, so none of them can continue.
@@ -390,6 +399,15 @@
     en:
       term: Gradient
       description: The derivatives for all of a model's parameters, showing which way to move them during training.
+
+- id: graf
+  term: Graf
+  description: Kumpulan titik (vertex) dan sambungan antartitik (edge). Pohon adalah graf terhubung tanpa siklus.
+  tech: [discrete-mathematics]
+  translations:
+    en:
+      term: Graph
+      description: A set of points (vertices) and the connections between them (edges). A tree is a connected graph with no cycles.
 
 - id: hallucination
   term: Hallucination
@@ -785,7 +803,7 @@
 - id: race-condition
   term: Race condition
   description: Masalah saat hasil program bergantung pada urutan kerja beberapa thread yang memakai data bersama.
-  tech: [operating-systems]
+  tech: [operating-systems, concurrency-and-parallelism]
   translations:
     en:
       description: A problem where a program's result depends on the order in which threads touch shared data.
@@ -830,6 +848,15 @@
     en:
       term: Registry
       description: Where packages or images are published and downloaded, such as the npm registry, PyPI, and Docker Hub.
+
+- id: rekursi
+  term: Rekursi
+  description: Fungsi yang memanggil dirinya sendiri untuk sebagian tugas, dengan base case supaya berhenti.
+  tech: [logic-and-algorithms]
+  translations:
+    en:
+      term: Recursion
+      description: A function that calls itself for part of the task, with a base case so it stops.
 
 - id: repository
   term: Repository
