@@ -2,6 +2,23 @@
 // "Salin sebagai Markdown". Murni. Komponen yang tidak dikenal menggagalkan build,
 // supaya sintaks JSX tidak ikut terbit; daftarkan komponen baru di sini.
 
+/** Baris-baris di luar blok kode berpagar; pagar yang tak ditutup menelan sisa dokumen. */
+export function outsideFences(body: string): string {
+  const kept: string[] = [];
+  let fence: { char: string; length: number } | undefined;
+  for (const line of body.split(/\r?\n/)) {
+    if (fence === undefined) {
+      const open = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+      if (open) fence = { char: open[1]![0]!, length: open[1]!.length };
+      else kept.push(line);
+    } else {
+      const close = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(line);
+      if (close && close[1]![0] === fence.char && close[1]!.length >= fence.length) fence = undefined;
+    }
+  }
+  return kept.join('\n');
+}
+
 /** Callout bawaan Starlight. */
 export type AsideType = 'note' | 'tip' | 'caution' | 'danger';
 

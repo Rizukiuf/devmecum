@@ -1,4 +1,5 @@
 // Glosarium: pengelompokan per huruf dan pencarian `<Term id>` di isi halaman. Murni.
+import { outsideFences } from './markdown.ts';
 
 /** Huruf awal tanpa tanda diakritik; istilah yang diawali angka atau simbol masuk `#`. */
 export function initialOf(term: string): string {
@@ -18,6 +19,6 @@ export function groupByInitial<T extends { term: string }>(entries: T[], locale:
     .sort((a, b) => a.initial.localeCompare(b.initial, locale));
 }
 
-/** ID yang dipakai komponen `<Term id="…">` di isi MDX. */
+/** ID yang dipakai komponen `<Term id="…">` di isi MDX, di luar blok kode berpagar. */
 export const extractTermIds = (body: string): string[] =>
-  [...body.matchAll(/<Term\s[^>]*?\bid=(["'])(.*?)\1/g)].map((match) => match[2]!);
+  [...outsideFences(body).matchAll(/<Term\s[^>]*?\bid=(["'])(.*?)\1/g)].map((match) => match[2]!);

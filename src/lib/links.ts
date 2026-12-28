@@ -7,6 +7,7 @@
 // muncul di dalam span kode (tanpa @mention, rujukan #123, atau tabel).
 import { formatDate } from './freshness.ts';
 import { TIMEOUT_MS, USER_AGENT } from './registries.ts';
+import { outsideFences } from './markdown.ts';
 import { code } from './report-text.ts';
 
 export type LinkStatus = 'ok' | 'pindah' | 'mati' | 'tak-pasti';
@@ -14,23 +15,6 @@ export type LinkStatus = 'ok' | 'pindah' | 'mati' | 'tak-pasti';
 export type LinkResult = { url: string; status: LinkStatus; detail: string; files: string[] };
 
 // --- Mengambil tautan ---
-
-/** Baris-baris di luar blok kode berpagar; pagar yang tak ditutup menelan sisa dokumen. */
-function outsideFences(body: string): string {
-  const kept: string[] = [];
-  let fence: { char: string; length: number } | undefined;
-  for (const line of body.split(/\r?\n/)) {
-    if (fence === undefined) {
-      const open = /^ {0,3}(`{3,}|~{3,})/.exec(line);
-      if (open) fence = { char: open[1]![0]!, length: open[1]!.length };
-      else kept.push(line);
-    } else {
-      const close = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(line);
-      if (close && close[1]![0] === fence.char && close[1]!.length >= fence.length) fence = undefined;
-    }
-  }
-  return kept.join('\n');
-}
 
 const TRAILING_PUNCTUATION = /[.,;:!?'"]+$/;
 
