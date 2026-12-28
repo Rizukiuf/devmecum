@@ -12,7 +12,7 @@ Argumen: `$ARGUMENTS` = slug teknologi (halaman `index.mdx`-nya) atau path file 
 ## Langkah
 
 1. **Jalankan contoh kode.**
-   - Tulis setiap contoh ke folder sementara di luar repo (pakai alat Write), jalankan dengan path literal, dan bandingkan keluarannya dengan yang tertulis. Catat versi runtime yang dipakai.
+   - Tulis setiap contoh ke folder sementara di luar repo (`pnpm content code <slug> <folder>` untuk blok yang punya `title`, alat Write untuk sisanya), jalankan dengan path literal, dan bandingkan keluarannya dengan yang tertulis. Catat versi runtime yang dipakai.
    - Contoh yang berat (image Docker, venv besar, unduhan model) dijalankan di cloud, bukan di komputer pemilik: sesi Claude Code di cloud, GitHub Codespaces, atau GitHub Actions. Contoh ringan dengan runtime yang sudah terpasang boleh dijalankan lokal. Hapus folder sementara, container, image, dan volume buatanmu begitu ujinya selesai.
    - Bila berbeda, perbaiki halaman agar sama dengan hasil nyata.
    - Semua contoh cocok → `codeTested: true`. Bahasanya tidak bisa dijalankan di sini, atau contohnya butuh versi lebih baru dari yang terpasang → `codeTested: false`, dan sebut alasannya di laporan.
@@ -28,7 +28,7 @@ Argumen: `$ARGUMENTS` = slug teknologi (halaman `index.mdx`-nya) atau path file 
    - **Paling banyak tiga putaran**; sesudah itu berhenti dan laporkan klaim yang tersisa ke pemilik.
 4. **Bila `HASIL: LOLOS`:**
    - Periksa tabelnya sendiri: bila ada klaim faktual (di luar status `contoh kode`) berstatus `tidak bisa diperiksa`, **berhenti** dan tampilkan klaim itu ke pemilik; terbitkan hanya sesudah pemilik menyetujui secara eksplisit.
-   - Setel `factChecked` dan `lastVerified` ke tanggal hari ini (YYYY-MM-DD), dan `status: terbit`.
+   - Setel `factChecked` dan `lastVerified` ke tanggal hari ini (YYYY-MM-DD), dan `status: terbit`: `pnpm content publish <slug>`.
    - Jalankan `pnpm validate`; harus tanpa galat.
    - Commit: `git add <file> && git commit -m "docs: terbitkan <judul halaman>"` (sertakan file data bila `latestVersion` berubah). Pakai pesan lain bila pemilik memintanya, dan biarkan `draf` bila pemilik bilang begitu secara eksplisit.
 5. **Laporkan** ke pemilik: jumlah putaran pemeriksaan, klaim yang dibuang atau diganti sumbernya, status `codeTested` beserta alasannya, dan versi runtime yang dipakai.

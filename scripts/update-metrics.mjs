@@ -17,7 +17,8 @@ import { mapLimit } from '../src/lib/concurrency.ts';
 import { today } from '../src/lib/freshness.ts';
 import { mergeMetrics, readMetricsFile } from '../src/lib/metrics.ts';
 import { defaultDeps, fetchDownloads, fetchStars } from '../src/lib/registries.ts';
-import { isFixtureTech, techSchema } from '../src/lib/schemas.ts';
+import { isFixtureTech } from '../src/lib/fixtures.ts';
+import { techSchema } from '../src/lib/schemas.ts';
 import { loadProject } from '../src/lib/validate.ts';
 
 const CONCURRENCY = 6;

@@ -11,10 +11,12 @@
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { mapLimit } from '../src/lib/concurrency.ts';
 import { formatDate, today } from '../src/lib/freshness.ts';
 import { defaultDeps, fetchLatestVersion } from '../src/lib/registries.ts';
-import { isFixtureTech, techSchema } from '../src/lib/schemas.ts';
+import { isFixtureTech } from '../src/lib/fixtures.ts';
+import { techSchema } from '../src/lib/schemas.ts';
 import { loadProject } from '../src/lib/validate.ts';
 import {
   classifyVersion,
@@ -27,24 +29,19 @@ import {
 const CONCURRENCY = 6;
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const args = process.argv.slice(2);
-const slugs = [];
-let write = false;
-let reportFile;
-for (let i = 0; i < args.length; i++) {
-  const arg = args[i];
-  if (arg === '--write') write = true;
-  else if (arg === '--report') {
-    reportFile = args[++i];
-    if (!reportFile) {
-      console.error('--report butuh nama berkas.');
-      process.exit(1);
-    }
-  } else if (arg.startsWith('--')) {
-    console.error(`Opsi tidak dikenal: ${arg}`);
-    process.exit(1);
-  } else slugs.push(arg);
+let parsed;
+try {
+  parsed = parseArgs({
+    allowPositionals: true,
+    options: { write: { type: 'boolean' }, report: { type: 'string' } },
+  });
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
 }
+const slugs = parsed.positionals;
+const write = parsed.values.write ?? false;
+const reportFile = parsed.values.report;
 
 const now = today();
 const deps = defaultDeps();

@@ -13,6 +13,7 @@ Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. R
 - `pnpm new-tech <slug> …` — kerangka YAML teknologi baru
 - `pnpm versions [slug…] [--write]` — cocokkan `latestVersion` dengan registri resmi
 - `pnpm links [berkas…]` — periksa tautan eksternal
+- `pnpm content <todo|sources|code|publish|layout> …` — alat bantu kerja konten (lihat kepala `scripts/content.mjs`)
 - `pnpm metrics` — ambil angka popularitas ke `src/data/metrics/` (dijalankan saat deploy)
 
 ## Cabang dan commit

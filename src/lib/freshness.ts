@@ -12,14 +12,23 @@ const PROJECT_TIME_ZONE = 'Asia/Jakarta';
 export function today(): Date {
   const fixed = process.env.DEVMECUM_TODAY;
   if (fixed !== undefined && fixed !== '') {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fixed)) {
-      throw new Error(`DEVMECUM_TODAY harus berbentuk YYYY-MM-DD, bukan "${fixed}"`);
-    }
-    return new Date(`${fixed}T00:00:00Z`);
+    const date = parseCalendarDate(fixed);
+    if (date === undefined) throw new Error(`DEVMECUM_TODAY harus berbentuk YYYY-MM-DD, bukan "${fixed}"`);
+    return date;
   }
   // Locale en-CA menghasilkan bentuk YYYY-MM-DD.
   const calendarDay = new Intl.DateTimeFormat('en-CA', { timeZone: PROJECT_TIME_ZONE }).format(new Date());
   return new Date(`${calendarDay}T00:00:00Z`);
+}
+
+/**
+ * Teks `YYYY-MM-DD` yang ada di kalender, sebagai Date tengah malam UTC.
+ * `2026-02-31` ditolak: `new Date` akan menggesernya diam-diam ke 3 Maret.
+ */
+export function parseCalendarDate(text: string): Date | undefined {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return undefined;
+  const date = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === text ? date : undefined;
 }
 
 /** Menambah bulan; hari dijepit ke hari terakhir bulan tujuan (31 Agu + 6 bulan = 28 Feb). */

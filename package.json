@@ -22,6 +22,7 @@
     "new-tech": "node scripts/new-tech.mjs",
     "versions": "node scripts/check-versions.mjs",
     "links": "node scripts/check-links.mjs",
+    "content": "node scripts/content.mjs",
     "metrics": "node scripts/update-metrics.mjs"
   },
   "pnpm": {

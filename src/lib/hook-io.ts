@@ -103,7 +103,7 @@ export async function loadProjectFor(root: string, filePath: string): Promise<Pr
 }
 
 /**
- * Masalah validasi (galat dan peringatan) untuk satu berkas konten, dengan I/O
+ * Galat validasi untuk satu berkas konten, dengan I/O
  * terbatas pada yang dibutuhkan berkas itu. Kosong bila berkas bukan konten.
  */
 export async function fileProblems(root: string, filePath: string, now: Date): Promise<Problem[]> {
@@ -115,14 +115,10 @@ export async function fileProblems(root: string, filePath: string, now: Date): P
 
 /** Galat validasi untuk satu berkas konten, `<file>: <pesan>`. Kosong bila bukan konten atau tidak bermasalah. */
 export async function validateFile(root: string, filePath: string, now: Date): Promise<string[]> {
-  return (await fileProblems(root, filePath, now))
-    .filter((problem) => problem.severity === 'error')
-    .map((problem) => `${problem.file}: ${problem.message}`);
+  return (await fileProblems(root, filePath, now)).map((problem) => `${problem.file}: ${problem.message}`);
 }
 
 /** Semua galat validasi proyek, satu baris per galat: `<file>: <pesan>`. */
 export async function allContentErrors(root: string, now: Date): Promise<string[]> {
-  return validateProject(await loadProject(root), now)
-    .filter((problem) => problem.severity === 'error')
-    .map((problem) => `${problem.file}: ${problem.message}`);
+  return validateProject(await loadProject(root), now).map((problem) => `${problem.file}: ${problem.message}`);
 }

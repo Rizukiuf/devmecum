@@ -2,7 +2,8 @@
 // scripts/update-metrics.mjs ke src/data/metrics/metrics.json, yang tidak masuk
 // Git. Build tanpa berkas itu tetap berjalan; angkanya saja yang tidak tampil.
 import { readFileSync } from 'node:fs';
-import type { DownloadRegistry } from './schemas.ts';
+import { parseCalendarDate } from './freshness.ts';
+import { DOWNLOAD_REGISTRIES, type DownloadRegistry } from './schemas.ts';
 
 export type TechMetrics = {
   github?: { stars: number; date: string };
@@ -31,12 +32,9 @@ export function formatCompact(value: number, locale = 'id'): string {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0;
-/** Tanggal kalender yang nyata: `2026-99-99` lolos pola tetapi bukan tanggal. */
-function isDate(value: unknown): value is string {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const time = new Date(`${value}T00:00:00Z`).getTime();
-  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value;
-}
+const isDate = (value: unknown): value is string => typeof value === 'string' && parseCalendarDate(value) !== undefined;
+const isRegistry = (value: unknown): value is DownloadRegistry =>
+  (DOWNLOAD_REGISTRIES as readonly unknown[]).includes(value);
 
 /** Kolom yang bentuknya salah dibuang supaya tampilan tidak pernah memuat "NaN". */
 function cleanMetrics(raw: unknown): TechMetrics {
@@ -48,7 +46,7 @@ function cleanMetrics(raw: unknown): TechMetrics {
   }
   if (
     isRecord(downloads) &&
-    (downloads.registry === 'npm' || downloads.registry === 'pypi' || downloads.registry === 'crates') &&
+    isRegistry(downloads.registry) &&
     (downloads.period === 'minggu' || downloads.period === '90-hari') &&
     isCount(downloads.value) &&
     isDate(downloads.date)

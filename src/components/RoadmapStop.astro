@@ -1,5 +1,6 @@
 ---
-// Satu topik di roadmap. Yang belum punya Ringkasan menautkan dokumentasi resminya.
+// Satu topik di roadmap dan di "Lanjut ke". Yang belum punya Ringkasan menautkan
+// dokumentasi resminya. Gayanya di roadmap.css (`.dm-stop-*`).
 import type { CatalogEntry } from '../lib/catalog.ts';
 import { useI18n } from '../lib/i18n.ts';
 
@@ -12,6 +13,6 @@ const { t } = useI18n(Astro);
 const notes = [optional && t('dm.roadmap.optional'), tech.href === undefined && t('dm.roadmap.docs')].filter(Boolean);
 ---
 
-<a class:list={{ 'dm-route-external': tech.href === undefined }} href={tech.href ?? tech.docs}>{tech.name}</a>
-{notes.length > 0 && <small>{notes.join(' · ')}</small>}
-{tech.useCases[0] !== undefined && <p>{tech.useCases[0]}</p>}
+<a class:list={['dm-stop-name', { 'dm-stop-external': tech.href === undefined }]} href={tech.href ?? tech.docs}>{tech.name}</a>
+{notes.length > 0 && <small class="dm-stop-note">{notes.join(' · ')}</small>}
+{tech.useCases[0] !== undefined && <p class="dm-stop-use">{tech.useCases[0]}</p>}

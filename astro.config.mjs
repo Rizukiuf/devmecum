@@ -3,12 +3,13 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import site from './site.config.mjs';
+import { fixturesEnabled } from './src/lib/fixtures.ts';
 import { activeLocales, localizePath, starlightLocales } from './src/lib/locales.ts';
 
 // Build dengan konten uji memakai cache sendiri. Astro menyimpan hasil olahan
 // frontmatter di cache; tanpa pemisahan ini, build produksi sesudah build uji
 // akan memakai ulang entri yang menganggap konten uji boleh terbit.
-const withFixtures = process.env.DEVMECUM_FIXTURES === '1';
+const withFixtures = fixturesEnabled();
 
 export default defineConfig({
   site: site.url,

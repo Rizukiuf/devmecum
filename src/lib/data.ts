@@ -13,7 +13,8 @@ import { readMetricsFile, type TechMetrics } from './metrics.ts';
 import type { Line } from './enums.ts';
 import { nextTopics } from './next-topics.ts';
 import { itemTechs } from './roadmap.ts';
-import { isFixtureTech, type Domain, type GlossaryTerm, type Roadmap, type Tech, type Template } from './schemas.ts';
+import { fixturesEnabled, isFixtureTech } from './fixtures.ts';
+import type { Domain, GlossaryTerm, Roadmap, Tech, Template } from './schemas.ts';
 
 export type TechPage = {
   /** ID entri Starlight, mis. `languages/python/04-sintaks-dasar/variabel`. */
@@ -28,8 +29,6 @@ export type TechPage = {
   slug: string;
   status: 'draf' | 'terbit';
 };
-
-const fixturesEnabled = () => process.env.DEVMECUM_FIXTURES === '1';
 
 // Di build produksi data tidak berubah, jadi hasilnya disimpan: tanpa ini setiap
 // halaman membaca ulang seluruh koleksi. Di mode dev selalu dibaca ulang.

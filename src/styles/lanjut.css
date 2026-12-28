@@ -33,34 +33,8 @@
   border-radius: 50%;
 }
 /* Titik penuh: topiknya sudah punya halaman di Devmecum. */
-.dm-next li:not(:has(.dm-route-external))::before {
+.dm-next li:not(:has(.dm-stop-external))::before {
   background: var(--line);
-}
-.dm-next a {
-  font-weight: 700;
-  color: var(--sl-color-white);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.25em;
-}
-.dm-next a:hover {
-  text-decoration-color: currentColor;
-}
-.dm-next a.dm-route-external {
-  font-weight: 600;
-  text-decoration-thickness: 1px;
-}
-.dm-next small {
-  margin-inline-start: 0.5rem;
-  font-size: var(--sl-text-xs);
-  color: var(--sl-color-gray-3);
-}
-.dm-next p {
-  margin-top: 0.15rem;
-  font-size: var(--sl-text-sm);
-  line-height: 1.45;
-  color: var(--sl-color-gray-2);
 }
 .dm-next details {
   margin-top: 1.25rem;

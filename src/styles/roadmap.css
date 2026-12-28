@@ -188,32 +188,6 @@
   width: 0.5rem;
   background: var(--sl-color-bg);
 }
-.dm-route a {
-  font-weight: 700;
-  color: var(--sl-color-white);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.25em;
-}
-.dm-route a:hover {
-  text-decoration-color: currentColor;
-}
-.dm-route a.dm-route-external {
-  font-weight: 600;
-  text-decoration-thickness: 1px;
-}
-.dm-route small {
-  margin-inline-start: 0.5rem;
-  font-size: var(--sl-text-xs);
-  color: var(--sl-color-gray-3);
-}
-.dm-route ul p {
-  margin-top: 0.15rem;
-  font-size: var(--sl-text-sm);
-  line-height: 1.45;
-  color: var(--sl-color-gray-2);
-}
 /* Pilih salah satu: stasiun lebar yang menutupi jalur, seperti stasiun transit. */
 .dm-route-choice {
   position: relative;
@@ -234,6 +208,34 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 0.9rem 1.5rem;
   margin-top: 0.6rem;
+}
+
+/* --- Satu topik (RoadmapStop), juga dipakai "Lanjut ke" di lanjut.css --- */
+.dm-stop-name {
+  font-weight: 700;
+  color: var(--sl-color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+.dm-stop-name:hover {
+  text-decoration-color: currentColor;
+}
+.dm-stop-external {
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+}
+.dm-stop-note {
+  margin-inline-start: 0.5rem;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+.dm-stop-use {
+  margin-top: 0.15rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.45;
+  color: var(--sl-color-gray-2);
 }
 
 /* --- Roadmap berikutnya --- */

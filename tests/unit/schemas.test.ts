@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { DOWNLOAD_REGISTRIES, deriveDraft, isFixtureTech, materiSchema, techSchema } from '../../src/lib/schemas.ts';
+import { isFixtureTech } from '../../src/lib/fixtures.ts';
+import { DOWNLOAD_REGISTRIES, deriveDraft, materiSchema, techSchema } from '../../src/lib/schemas.ts';
 
 const page = {
   title: 'T',
