@@ -1,0 +1,212 @@
+---
+title: MLflow
+description: Pengenalan MLflow, platform open source untuk mencatat eksperimen machine learning, mengelola versi model, dan melacak aplikasi LLM.
+tech: mlflow
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.19"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://mlflow.org/
+  - https://mlflow.org/releases
+  - https://mlflow.org/docs/latest/
+  - https://mlflow.org/docs/latest/ml/
+  - https://mlflow.org/docs/latest/ml/getting-started/
+  - https://mlflow.org/docs/latest/ml/tracking/
+  - https://mlflow.org/docs/latest/ml/tracking/quickstart/
+  - https://mlflow.org/docs/latest/ml/tracking/tracking-api/
+  - https://mlflow.org/docs/latest/ml/tracking/autolog/
+  - https://mlflow.org/docs/latest/ml/model/
+  - https://mlflow.org/docs/latest/ml/model-registry/
+  - https://mlflow.org/docs/latest/ml/model-registry/workflow/
+  - https://mlflow.org/docs/latest/genai/
+  - https://mlflow.org/docs/latest/genai/concepts/trace/
+  - https://mlflow.org/docs/latest/self-hosting/
+  - https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/
+  - https://mlflow.org/docs/latest/self-hosting/security/network/
+  - https://mlflow.org/docs/latest/self-hosting/security/basic-http-auth/
+  - https://mlflow.org/docs/latest/api_reference/python_api/mlflow.html
+  - https://github.com/mlflow/mlflow
+  - https://github.com/mlflow/mlflow/releases/tag/v3.19.0
+  - https://raw.githubusercontent.com/mlflow/mlflow/master/CHANGELOG.md
+  - https://raw.githubusercontent.com/mlflow/mlflow/master/changelogs/v0.x.md
+  - https://raw.githubusercontent.com/mlflow/mlflow/master/SECURITY.md
+  - https://pypi.org/pypi/mlflow/3.19.0/json
+  - https://pypi.org/project/mlflow-skinny/
+  - https://www.linuxfoundation.org/press/press-release/the-mlflow-project-joins-linux-foundation
+  - https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html
+  - https://learn.microsoft.com/en-us/azure/machine-learning/concept-mlflow
+  - https://survey.stackoverflow.co/2026/ai/data/ai-obs
+  - https://pypistats.org/api/packages/mlflow/recent
+  - https://docs.coreweave.com/products/wandb
+  - https://langfuse.com/docs
+codeTested: true
+tags: [mlops, eksperimen, model]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu melatih model sepuluh kali dengan <Term id="hyperparameter">hyperparameter</Term> berbeda. Seminggu kemudian, kamu lupa percobaan mana yang akurasinya paling bagus. MLflow dibuat supaya hal seperti itu tidak terjadi.
+
+MLflow adalah platform open source untuk siklus hidup machine learning. Di sisi ML klasik, ia mencatat parameter, metrik, dan artifact tiap percobaan, memberi versi pada model, lalu membantu menyajikannya. Di sisi LLM dan agent, ia menyediakan tracing, evaluasi, dan pengelolaan prompt.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mencatat parameter, metrik, dan artifact, lalu membandingkan banyak run.
+- Memberi nama dan versi pada model di Model Registry.
+- Menyajikan model lewat REST atau batch.
+- Melacak jalannya aplikasi LLM: prompt, retrieval, tool call, dan respons model.
+
+Dokumentasi ML-nya ditujukan untuk praktisi yang membangun model scikit-learn, deep learning, atau pipeline ML. Pustaka yang didukung antara lain scikit-learn, XGBoost, TensorFlow, PyTorch, Keras, dan Spark MLlib.
+
+Ada juga versi terkelolanya. AWS menawarkan managed MLflow di Amazon SageMaker AI. Workspace Azure Machine Learning kompatibel dengan API MLflow, jadi bisa dipakai sebagai tracking server.
+
+## Popularitas dan status
+
+- **Survei:** di Stack Overflow Developer Survey 2026, pada pertanyaan tentang alat observability, prompt, dan evaluasi untuk AI agent, 15,2% responden pertanyaan itu memakai MLflow. Posisinya ketiga, setelah Sentry dan LangSmith, dan seimbang dengan Langfuse.
+- **Unduhan:** paket `mlflow` diunduh 20.844.721 kali dari PyPI dalam sebulan terakhir, per 28 Desember 2026. Ini angka unduhan, bukan jumlah pengguna.
+- **Asal:** dibuat di Databricks. Rilis 0.1.0 keluar pada 5 Juni 2018. Sejak Juni 2020 proyek ini bergabung dengan Linux Foundation.
+- **Versi:** 3.19.0 rilis 21 Desember 2026 dan butuh Python 3.11 atau lebih baru. Rilis minor keluar hampir tiap bulan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa langsung dipakai tanpa server. Secara bawaan, metadata disimpan di berkas SQLite `mlflow.db` di folder kerjamu.
+- `mlflow.autolog()` mencatat metrik, parameter, dan model otomatis, tanpa memanggil perintah log satu per satu.
+- Saat kebutuhan membesar, penyimpanannya bisa dipindah ke PostgreSQL, dan artifact ke S3, GCS, atau Azure Blob.
+- Format model dengan "flavor" membuat model bisa dimuat sebagai objek pustaka aslinya atau sebagai fungsi Python generik (`pyfunc`).
+- ML klasik dan aplikasi LLM ditangani dalam satu platform.
+- Berlisensi Apache 2.0.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- `mlflow server` secara bawaan tidak mengautentikasi pemanggil. Autentikasi harus kamu aktifkan sendiri.
+- Memuat model atau artifact yang tidak tepercaya bisa menjalankan kode.
+- Self-hosting berarti kamu sendiri yang mengurus database, penyimpanan artifact, akses jaringan, dan pemeliharaan.
+- Rilis minor bisa memutus kompatibilitas. Contohnya, 3.19.0 menaikkan syarat menjadi Python 3.11. Upgrade dengan backend SQL juga menuntut backup dan `mlflow db upgrade`.
+- Fiturnya tidak rata antarbahasa. Untuk Tracking API, Python paling lengkap, sedangkan API Java dan R baru menyediakan fungsi inti.
+- Paket lengkapnya membawa banyak dependensi, seperti Flask, NumPy, pandas, pyarrow, dan scikit-learn.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu perlu mencatat dan membandingkan banyak run training.
+- **Cocok:** kamu ingin memberi model nama dan alias (misalnya `champion`), supaya kode inferensi tidak berubah saat versinya diganti.
+- **Cocok:** kamu perlu melacak jalannya aplikasi LLM atau agent.
+- **Pakai `mlflow-skinny`:** kalau kamu hanya butuh klien ringan yang mengirim data ke server yang sudah ada.
+- **Hati-hati:** sebelum membagikan server ke banyak orang, atur dulu autentikasi dan host yang diizinkan.
+
+## Contoh minimal
+
+Pasang MLflow:
+
+```bash
+pip install mlflow
+```
+
+Contoh ini mencatat satu parameter dan satu metrik ke sebuah run, lalu membacanya kembali.
+
+```python title="catat.py"
+import mlflow
+
+with mlflow.start_run() as run:
+    mlflow.log_param("learning_rate", 0.01)
+    mlflow.log_metric("akurasi", 0.93)
+
+hasil = mlflow.get_run(run.info.run_id)
+print(hasil.info.status)
+print(hasil.data.params)
+print(hasil.data.metrics)
+```
+
+Jalankan dengan `python catat.py`:
+
+```text
+FINISHED
+{'learning_rate': '0.01'}
+{'akurasi': 0.93}
+```
+
+Sesudah dijalankan, ada berkas `mlflow.db` baru di folder itu.
+
+`start_run` membuka run baru, dan run ditutup otomatis saat blok `with` selesai, sehingga statusnya `FINISHED`. Perhatikan nilai parameter tersimpan sebagai teks (`'0.01'`), sedangkan metrik tetap angka.
+
+Ingin melihat hasilnya di browser? Jalankan server di folder yang sama, lalu buka `http://localhost:5000`:
+
+```bash
+mlflow server --port 5000
+```
+
+## Konsep kunci
+
+- **Run:** satu kali eksekusi kode, lengkap dengan parameter, metrik, waktu, dan artifact-nya.
+- **Experiment:** kelompok run untuk satu tugas.
+- **Parameter:** masukan sebuah run, misalnya hyperparameter.
+- **Metric:** hasil terukur seperti akurasi atau <Term id="loss">loss</Term>. Bisa dicatat per step.
+- **Artifact:** berkas keluaran run, misalnya bobot model atau gambar.
+- **Backend store dan artifact store:** tempat metadata, dan tempat berkas besar.
+- **Tracking server:** server HTTP yang menyediakan UI dan API. Tidak wajib untuk pemakaian lokal.
+- **Registered model, version, alias:** model bernama di registry, nomor versinya, dan nama yang bisa dipindah ke versi lain.
+- **Trace dan span:** rekaman satu permintaan penuh ke aplikasi LLM, dan satu langkah di dalamnya.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Python](/languages/python/) dan [dasar machine learning](/ai-ml/machine-learning-fundamentals/). Quickstart resminya memakai [scikit-learn](/ai-ml/scikit-learn/), jadi pustaka itu bekal yang pas.
+
+Setelah quickstart, langkah lanjutan yang disebutnya antara lain deep learning dengan PyTorch atau TensorFlow, dan self-hosting. Kalau kamu lebih tertarik ke LLM, mulai dari tracing, lalu evaluasi dan pengelolaan prompt. Sesudah itu, pelajari Model Registry dan deployment.
+
+## Alternatif
+
+- **Weights & Biases:** melacak, memvisualkan, dan membandingkan eksperimen ML, juga punya registry. Bagian LLM-nya terpisah di W&B Weave.
+- **Langfuse:** platform open source yang bisa di-host sendiri, khusus aplikasi LLM: tracing, prompt, dan evaluasi.
+
+## Sumber resmi
+
+- [Situs resmi MLflow](https://mlflow.org/)
+- [Daftar rilis](https://mlflow.org/releases)
+- [Dokumentasi](https://mlflow.org/docs/latest/)
+- [MLflow untuk ML](https://mlflow.org/docs/latest/ml/)
+- [Memulai](https://mlflow.org/docs/latest/ml/getting-started/)
+- [Tracking](https://mlflow.org/docs/latest/ml/tracking/)
+- [Quickstart tracking](https://mlflow.org/docs/latest/ml/tracking/quickstart/)
+- [Tracking API](https://mlflow.org/docs/latest/ml/tracking/tracking-api/)
+- [Autologging](https://mlflow.org/docs/latest/ml/tracking/autolog/)
+- [MLflow Models](https://mlflow.org/docs/latest/ml/model/)
+- [Model Registry](https://mlflow.org/docs/latest/ml/model-registry/)
+- [Alur kerja Model Registry](https://mlflow.org/docs/latest/ml/model-registry/workflow/)
+- [MLflow untuk GenAI](https://mlflow.org/docs/latest/genai/)
+- [Konsep trace](https://mlflow.org/docs/latest/genai/concepts/trace/)
+- [Self-hosting](https://mlflow.org/docs/latest/self-hosting/)
+- [Backend store](https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/)
+- [Keamanan jaringan](https://mlflow.org/docs/latest/self-hosting/security/network/)
+- [Autentikasi dasar](https://mlflow.org/docs/latest/self-hosting/security/basic-http-auth/)
+- [Referensi API Python](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.html)
+- [Repositori GitHub](https://github.com/mlflow/mlflow)
+- [Catatan rilis 3.19.0](https://github.com/mlflow/mlflow/releases/tag/v3.19.0)
+- [Changelog](https://raw.githubusercontent.com/mlflow/mlflow/master/CHANGELOG.md)
+- [Changelog 0.x](https://raw.githubusercontent.com/mlflow/mlflow/master/changelogs/v0.x.md)
+- [Kebijakan keamanan](https://raw.githubusercontent.com/mlflow/mlflow/master/SECURITY.md)
+- [MLflow 3.19.0 di PyPI](https://pypi.org/pypi/mlflow/3.19.0/json)
+- [mlflow-skinny di PyPI](https://pypi.org/project/mlflow-skinny/)
+- [MLflow bergabung dengan Linux Foundation](https://www.linuxfoundation.org/press/press-release/the-mlflow-project-joins-linux-foundation)
+- [MLflow di Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html)
+- [MLflow di Azure Machine Learning](https://learn.microsoft.com/en-us/azure/machine-learning/concept-mlflow)
+- [Stack Overflow Developer Survey 2026: observability AI](https://survey.stackoverflow.co/2026/ai/data/ai-obs)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/mlflow/recent)
+- [Weights & Biases Models](https://docs.coreweave.com/products/wandb)
+- [Dokumentasi Langfuse](https://langfuse.com/docs)

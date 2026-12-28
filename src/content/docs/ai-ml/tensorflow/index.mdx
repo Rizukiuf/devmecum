@@ -1,0 +1,189 @@
+---
+title: TensorFlow
+description: Pengenalan TensorFlow, platform machine learning open source yang awalnya dikembangkan Google dan kini difokuskan pada perbaikan bug kritis, keamanan, dan dependensi.
+tech: tensorflow
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.22"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://raw.githubusercontent.com/tensorflow/tensorflow/master/README.md
+  - https://raw.githubusercontent.com/tensorflow/tensorflow/master/LICENSE
+  - https://raw.githubusercontent.com/tensorflow/tensorflow/master/tensorflow/lite/README.md
+  - https://raw.githubusercontent.com/tensorflow/tensorflow/r2.22/RELEASE.md
+  - https://developers.googleblog.com/whats-new-in-tensorflow-222/
+  - https://developers.googleblog.com/en/whats-new-in-tensorflow-221/
+  - https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/
+  - https://api.github.com/repos/tensorflow/tensorflow/releases/tags/v2.22.0
+  - https://github.com/tensorflow/tensorflow/releases/tag/v2.16.1
+  - https://pypi.org/pypi/tensorflow/2.22.1/json
+  - https://www.tensorflow.org/install/pip
+  - https://www.tensorflow.org/guide/basics
+  - https://www.tensorflow.org/guide/keras
+  - https://www.tensorflow.org/guide/intro_to_graphs
+  - https://www.tensorflow.org/guide/data
+  - https://www.tensorflow.org/guide/distributed_training
+  - https://www.tensorflow.org/guide/versions
+  - https://www.tensorflow.org/tutorials/quickstart/beginner
+  - https://www.tensorflow.org/about/case-studies
+  - https://www.tensorflow.org/tfx/guide/serving
+  - https://www.tensorflow.org/js
+  - https://developers.google.com/edge/litert/migration
+  - https://survey.stackoverflow.co/2024/technology
+  - https://pypistats.org/api/packages/tensorflow/recent
+  - https://pytorch.org/projects/pytorch/
+  - https://docs.jax.dev/en/latest/
+  - https://keras.io/getting_started/
+codeTested: true
+tags: [python, deep-learning, keras]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Mungkin kamu mewarisi sistem produksi yang dibangun dengan TensorFlow, atau ingin menjalankan model di browser dengan TensorFlow.js. Di dua situasi itu, kamu perlu mengenalnya.
+
+TensorFlow adalah platform machine learning open source yang awalnya dikembangkan tim Google Brain. Isinya komputasi <Term id="tensor">tensor</Term> mirip NumPy yang bisa berjalan di GPU, diferensiasi otomatis, dan alat untuk membangun, melatih, serta mengekspor model.
+
+Satu hal penting sebelum mulai: sejak versi 2.21, tim TensorFlow hanya mengerjakan perbaikan bug kritis, keamanan, dan pembaruan dependensi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membangun dan melatih model lewat Keras, API tingkat tingginya.
+- Menyajikan model di server dengan TensorFlow Serving.
+- Menjalankan dan melatih model di browser atau Node.js dengan TensorFlow.js.
+- Menyusun pipeline machine learning produksi dengan TFX.
+
+Halaman studi kasusnya memuat Airbnb, GE Healthcare, PayPal, dan Spotify.
+
+## Popularitas dan status
+
+- **Survei:** 10,1% responden Stack Overflow Developer Survey 2024 memakainya, sedikit di bawah PyTorch dan scikit-learn (masing-masing 10,6%).
+- **Unduhan:** 9.199.551 unduhan dari PyPI dalam sebulan terakhir, per 28 Desember 2026. Angka ini unduhan, bukan jumlah pengguna.
+- **Asal:** Google membukanya sebagai open source pada 9 November 2015, sebagai penerus sistem internalnya, DistBelief.
+- **Versi:** 2.22.1 rilis 22 Desember 2026, dengan satu perbaikan bug. Butuh Python 3.10 atau lebih baru.
+- **Status:** di pengumuman 2.22, Google menulis bahwa tenaga tim kini hanya untuk bug kritis dan dependensi, termasuk di rilis berikutnya. Untuk proyek generative AI baru, Google menyarankan Keras 3, JAX, atau TorchTPU.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Keras sudah menjadi API resminya, lengkap dengan `fit`, `evaluate`, dan `predict`.
+- Graph hasil `tf.function` bisa dijalankan tanpa interpreter Python, misalnya di server atau perangkat embedded.
+- Model yang disimpan sebagai SavedModel bisa dipakai TensorFlow Serving atau dikonversi untuk TensorFlow.js.
+- Butuh lebih dari satu GPU? Dengan `tf.distribute.Strategy`, pelatihan bisa disebar ke beberapa GPU, beberapa mesin, atau TPU tanpa banyak mengubah kode.
+- Aturan kompatibilitasnya terdokumentasi. API publiknya kurang lebih mengikuti semantic versioning.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tenaga tim kini dipusatkan pada perbaikan bug kritis, keamanan, dan dependensi.
+- GPU di Windows native terakhir didukung di versi 2.10. Sesudahnya, pakai WSL2 atau plugin TensorFlow-DirectML.
+- Tidak ada dukungan GPU resmi di macOS.
+- Kode Python seperti `print` di dalam `tf.function` hanya berjalan saat tracing, jadi perilakunya bisa berbeda dari mode eager.
+- Rilis minor pun bisa memutus kode lama. Versi 2.16, misalnya, menjadikan Keras 3 bawaan dan menghapus `tf.estimator`.
+- Sejak 2.22, TensorBoard tidak ikut terpasang. Pasang sendiri dengan `pip install tensorboard`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** memelihara sistem produksi berbasis TensorFlow yang masih butuh pembaruan keamanan.
+- **Cocok:** menyajikan model dengan TensorFlow Serving, atau menjalankan model di browser dengan TensorFlow.js.
+- **Pertimbangkan yang lain:** untuk pekerjaan generative AI yang baru, Google sendiri menyarankan Keras 3, JAX, atau TorchTPU.
+- **Pakai LiteRT:** untuk model di ponsel dan perangkat edge. TensorFlow Lite kini dalam maintenance mode.
+
+## Contoh minimal
+
+Pasang versi CPU, yang berlaku di semua sistem operasi:
+
+```sh
+pip install tensorflow
+```
+
+Contoh ini menghitung f(x) = x² + 2x − 5 di x = 1, lalu meminta TensorFlow mencari turunannya:
+
+```python title="turunan.py"
+import tensorflow as tf
+
+x = tf.Variable(1.0)
+
+with tf.GradientTape() as tape:
+    y = x**2 + 2*x - 5
+
+print(y.numpy())
+print(tape.gradient(y, x).numpy())
+```
+
+Jalankan dengan `python turunan.py`:
+
+```text
+-2.0
+4.0
+```
+
+`tf.GradientTape` merekam operasi yang terjadi di dalam blok `with`. Sesudahnya, `tape.gradient` menghitung turunan `y` terhadap `x`. Turunan x² + 2x − 5 adalah 2x + 2, jadi di x = 1 hasilnya 4. Di terminal mungkin juga muncul beberapa baris log dari TensorFlow sebelum hasilnya.
+
+## Konsep kunci
+
+- **Tensor:** array multidimensi dengan `shape` dan `dtype`. Isinya tidak bisa diubah.
+- **Variable:** `tf.Variable`, tempat menyimpan nilai yang bisa berubah, seperti bobot model.
+- **`tf.GradientTape`:** perekam operasi untuk menghitung gradien secara otomatis.
+- **Eager execution:** operasi dijalankan langsung satu per satu. Ini cara kerja bawaan TensorFlow 2.
+- **`tf.function`:** mengubah fungsi Python menjadi graph yang bisa dioptimalkan dan disimpan.
+- **Layer dan Model:** di Keras, layer mengubah input menjadi output dan menyimpan bobot. Model mengelompokkan layer supaya bisa dilatih.
+- **SavedModel:** format hasil ekspor model yang bisa dimuat tanpa kode pembuatnya.
+- **`tf.data.Dataset`:** urutan data untuk menyusun pipeline input.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/) dan dasar [deep learning](/ai-ml/deep-learning-fundamentals/). Dokumentasinya menyarankan mulai dari Keras, karena API tingkat rendah hanya untuk kebutuhan khusus.
+
+Sesudah itu, coba quickstart pemula di dokumentasinya. Contohnya melatih model pengklasifikasi gambar dari dataset MNIST dan bisa dijalankan di Google Colab tanpa instalasi.
+
+## Alternatif
+
+- **[PyTorch](/ai-ml/pytorch/):** framework deep learning open source, dari riset sampai produksi.
+- **JAX:** komputasi array bergaya NumPy untuk akselerator, dengan transformasi seperti `jit`, `vmap`, dan `grad`.
+- **Keras 3:** paket terpisah yang bisa berjalan di atas TensorFlow, JAX, atau PyTorch.
+
+## Sumber resmi
+
+- [README TensorFlow](https://raw.githubusercontent.com/tensorflow/tensorflow/master/README.md)
+- [Lisensi](https://raw.githubusercontent.com/tensorflow/tensorflow/master/LICENSE)
+- [Status TensorFlow Lite](https://raw.githubusercontent.com/tensorflow/tensorflow/master/tensorflow/lite/README.md)
+- [Catatan rilis 2.22](https://raw.githubusercontent.com/tensorflow/tensorflow/r2.22/RELEASE.md)
+- [What's new in TensorFlow 2.22](https://developers.googleblog.com/whats-new-in-tensorflow-222/)
+- [What's new in TensorFlow 2.21](https://developers.googleblog.com/en/whats-new-in-tensorflow-221/)
+- [Pengumuman open source 2015](https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/)
+- [Rilis 2.22.0](https://api.github.com/repos/tensorflow/tensorflow/releases/tags/v2.22.0)
+- [Rilis 2.16.1](https://github.com/tensorflow/tensorflow/releases/tag/v2.16.1)
+- [tensorflow 2.22.1 di PyPI](https://pypi.org/pypi/tensorflow/2.22.1/json)
+- [Memasang dengan pip](https://www.tensorflow.org/install/pip)
+- [Dasar TensorFlow](https://www.tensorflow.org/guide/basics)
+- [Keras](https://www.tensorflow.org/guide/keras)
+- [Graph dan tf.function](https://www.tensorflow.org/guide/intro_to_graphs)
+- [tf.data](https://www.tensorflow.org/guide/data)
+- [Pelatihan terdistribusi](https://www.tensorflow.org/guide/distributed_training)
+- [Kompatibilitas versi](https://www.tensorflow.org/guide/versions)
+- [Quickstart pemula](https://www.tensorflow.org/tutorials/quickstart/beginner)
+- [Studi kasus](https://www.tensorflow.org/about/case-studies)
+- [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving)
+- [TensorFlow.js](https://www.tensorflow.org/js)
+- [Migrasi ke LiteRT](https://developers.google.com/edge/litert/migration)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/tensorflow/recent)
+- [PyTorch](https://pytorch.org/projects/pytorch/)
+- [JAX](https://docs.jax.dev/en/latest/)
+- [Keras 3](https://keras.io/getting_started/)

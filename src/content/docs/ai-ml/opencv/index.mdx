@@ -1,0 +1,199 @@
+---
+title: OpenCV
+description: Pengenalan OpenCV, pustaka open source untuk computer vision yang dipakai dari Python untuk mengolah gambar dan video.
+tech: opencv
+chapter: 1
+level: umum
+status: terbit
+techVersion: "5.1"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://github.com/opencv/opencv
+  - https://api.github.com/repos/opencv/opencv
+  - https://api.github.com/repos/opencv/opencv/releases?per_page=6
+  - https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs
+  - https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/README.md
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/LICENSE
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/modules/core/doc/intro.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/modules/imgproc/doc/colors.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/modules/imgcodecs/include/opencv2/imgcodecs.hpp
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/modules/dnn/include/opencv2/dnn.hpp
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_tutorials.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_setup/py_intro/py_intro.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_core/py_basic_ops/py_basic_ops.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_core/py_image_arithmetics/py_image_arithmetics.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_imgproc/py_thresholding/py_thresholding.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_gui/py_video_display/py_video_display.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/tutorials/others/background_subtraction.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/tutorials/dnn/dnn_face/dnn_face.markdown
+  - https://raw.githubusercontent.com/opencv/opencv/5.x/doc/js_tutorials/js_setup/js_intro/js_intro.markdown
+  - https://raw.githubusercontent.com/opencv/opencv-python/4.x/README.md
+  - https://pypi.org/project/opencv-python/
+  - https://pypistats.org/api/packages/opencv-python/recent
+  - https://pypistats.org/api/packages/opencv-python-headless/recent
+  - https://survey.stackoverflow.co/2024/technology
+  - https://pillow.readthedocs.io/en/stable/handbook/overview.html
+  - https://scikit-image.org/
+  - https://scikit-image.org/docs/stable/user_guide/numpy_images.html
+  - https://github.com/pytorch/pytorch
+  - https://docs.pytorch.org/vision/stable/index.html
+codeTested: true
+tags: [computer-vision, gambar, video]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamera parkir yang membaca pelat nomor, aplikasi yang memburamkan latar video, atau skrip yang memotong ribuan foto produk: semuanya berawal dari mengolah piksel. OpenCV menyediakan alat untuk itu.
+
+OpenCV (Open Source Computer Vision Library) adalah pustaka open source untuk computer vision. Intinya ditulis dalam C++, dan dari Python kamu memakainya lewat modul `cv2`. Di Python, gambar berupa array [NumPy](/data/numpy/).
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membaca dan menyimpan gambar dalam format seperti JPEG, PNG, dan WebP.
+- Mengambil frame dari kamera atau file video dengan `VideoCapture`.
+- Memisahkan objek bergerak dari latar belakang (background subtraction).
+- Mendeteksi dan mengenali wajah dengan model yang diunduh terpisah.
+- Menjalankan model neural network yang sudah dilatih lewat modul `dnn`.
+
+Tutorial resminya mencatat bahwa Stanley, mobil pemenang DARPA Grand Challenge 2005, memakai OpenCV.
+
+## Popularitas dan status
+
+- **Survei:** 8,6% responden Stack Overflow Developer Survey 2024 memakainya. Di kelompok pustaka yang sama, ia di bawah scikit-learn, PyTorch, dan TensorFlow.
+- **Unduhan:** dalam sebulan terakhir per 28 Desember 2026, paket `opencv-python` diunduh 34.280.134 kali dan `opencv-python-headless` 81.482.402 kali.
+- **Asal:** rilis pertamanya keluar pada 2000, setahun setelah Gary Bradsky memulainya di Intel. Pengembangannya kemudian didukung Willow Garage.
+- **Versi:** 5.1.0 rilis 6 November 2026, pembaruan fitur pertama di seri 5.x. Paket pip-nya punya nomor sendiri, misalnya `opencv-python` 5.1.0.95.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Gambar di Python adalah array NumPy, jadi mudah digabung dengan SciPy dan Matplotlib.
+- Bagian berat berjalan di C++, sementara kamu cukup menulis Python.
+- Tersedia untuk C++, Python, dan Java, di Windows, Linux, macOS, Android, dan iOS.
+- Ada OpenCV.js untuk browser, walaupun hanya sebagian fungsi.
+- Pada gambar 8-bit, penjumlahan piksel di OpenCV dibatasi di 255, tidak berputar ulang dari 0 seperti di NumPy.
+- Berlisensi Apache 2.0 sejak versi 4.5.0.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Urutan kanal warnanya BGR, bukan RGB. Ubah dulu dengan `cvtColor` sebelum mengirim gambar ke pustaka yang memakai RGB.
+- Modul `dnn` hanya untuk menjalankan model, bukan melatihnya.
+- Paket pip hanya memakai CPU. Untuk CUDA, kamu harus membangun OpenCV sendiri dari source.
+- Paket `opencv-python`, `opencv-python-headless`, dan varian contrib-nya sama-sama memakai nama `cv2`, jadi pasang satu saja per environment.
+- Loop per piksel di Python lambat. Pakai operasi array NumPy.
+- Naik ke 5.x bisa memutus kode lama. `CascadeClassifier`, `HOGDescriptor`, dan modul `ml`, misalnya, pindah ke opencv_contrib.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** mengolah gambar atau video, termasuk menyiapkan frame dari kamera.
+- **Cocok:** menjalankan model ONNX di aplikasi yang sudah memakai OpenCV.
+- **Pakai paket `-headless`:** di server atau Docker tanpa layar, karena fungsi jendela seperti `cv2.imshow` tidak diperlukan.
+- **Pakai yang lain:** untuk melatih neural network, butuh framework seperti [PyTorch](/ai-ml/pytorch/). Untuk machine learning klasik di 5.x, panduan migrasinya menyarankan [scikit-learn](/ai-ml/scikit-learn/).
+
+## Contoh minimal
+
+Pasang versi tanpa GUI, yang cukup untuk skrip:
+
+```sh
+pip install opencv-python-headless
+```
+
+Contoh ini membuat gambar kecil berisi tiga piksel, lalu mengubahnya menjadi abu-abu dan hitam-putih:
+
+```python title="piksel.py"
+import numpy as np
+import cv2 as cv
+
+# satu baris, tiga piksel: biru, hijau, merah (urutan BGR)
+img = np.array([[[255, 0, 0], [0, 255, 0], [0, 0, 255]]], dtype=np.uint8)
+
+abu = cv.cvtColor(img, cv.COLOR_BGR2GRAY)
+_, hitam_putih = cv.threshold(abu, 100, 255, cv.THRESH_BINARY)
+
+print(img.shape)
+print(abu)
+print(hitam_putih)
+```
+
+Jalankan dengan `python piksel.py`:
+
+```text
+(1, 3, 3)
+[[ 29 150  76]]
+[[  0 255   0]]
+```
+
+`shape` berisi baris, kolom, dan kanal: satu baris, tiga piksel, tiga kanal warna. `cvtColor` menghitung tingkat terang tiap piksel dengan rumus 0,299 R + 0,587 G + 0,114 B, jadi hijau paling terang dan biru paling gelap. `threshold` lalu mengubah nilai di atas 100 menjadi 255 dan sisanya menjadi 0, sehingga hanya piksel hijau yang menjadi putih.
+
+Untuk gambar sungguhan, ganti `img` dengan `cv.imread("foto.jpg")`. Periksa hasilnya dengan `if img is None`, karena `imread` tidak melempar error saat file gagal dibaca.
+
+## Konsep kunci
+
+- **`cv2`:** nama modul OpenCV di Python, sering disingkat `cv`.
+- **Gambar sebagai array:** `img[baris, kolom]` memberi nilai satu piksel.
+- **BGR:** urutan kanal biru, hijau, merah yang dipakai OpenCV.
+- **ROI (region of interest):** potongan area gambar, diambil dengan slicing NumPy.
+- **Saturasi:** hasil hitungan dibatasi pada rentang tipe datanya, misalnya 0 sampai 255.
+- **Thresholding:** mengubah piksel berdasarkan nilai ambang.
+- **opencv_contrib:** repositori modul tambahan. Di 5.x, `CascadeClassifier` dan modul `ml` pindah ke sini.
+- **Headless:** paket tanpa komponen GUI.
+
+## Prasyarat dan langkah berikutnya
+
+Tutorial Python resminya mengandaikan kamu sudah mengenal [Python](/languages/python/) dan [NumPy](/data/numpy/).
+
+Sesudah itu, ikuti urutan tutorialnya: menampilkan gambar dan video, operasi inti, pemrosesan gambar, lalu fitur dan video.
+
+## Alternatif
+
+- **Pillow:** pustaka gambar untuk Python yang menonjolkan konversi format, thumbnail, dan pemrosesan batch.
+- **scikit-image:** kumpulan algoritma pemrosesan gambar. Gambarnya juga berupa array NumPy.
+- **torchvision:** pustaka computer vision PyTorch berisi dataset, arsitektur model, dan transformasi gambar.
+
+## Sumber resmi
+
+- [Repositori GitHub OpenCV](https://github.com/opencv/opencv)
+- [Data repositori](https://api.github.com/repos/opencv/opencv)
+- [Daftar rilis](https://api.github.com/repos/opencv/opencv/releases?per_page=6)
+- [Catatan perubahan](https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs)
+- [Migrasi dari 4 ke 5](https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration)
+- [README](https://raw.githubusercontent.com/opencv/opencv/5.x/README.md)
+- [Lisensi](https://raw.githubusercontent.com/opencv/opencv/5.x/LICENSE)
+- [Pengantar modul core](https://raw.githubusercontent.com/opencv/opencv/5.x/modules/core/doc/intro.markdown)
+- [Konversi warna](https://raw.githubusercontent.com/opencv/opencv/5.x/modules/imgproc/doc/colors.markdown)
+- [Header imgcodecs](https://raw.githubusercontent.com/opencv/opencv/5.x/modules/imgcodecs/include/opencv2/imgcodecs.hpp)
+- [Header dnn](https://raw.githubusercontent.com/opencv/opencv/5.x/modules/dnn/include/opencv2/dnn.hpp)
+- [Daftar tutorial Python](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_tutorials.markdown)
+- [Pengantar OpenCV-Python](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_setup/py_intro/py_intro.markdown)
+- [Operasi dasar gambar](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_core/py_basic_ops/py_basic_ops.markdown)
+- [Aritmetika gambar](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_core/py_image_arithmetics/py_image_arithmetics.markdown)
+- [Thresholding](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_imgproc/py_thresholding/py_thresholding.markdown)
+- [Membaca video](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/py_tutorials/py_gui/py_video_display/py_video_display.markdown)
+- [Background subtraction](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/tutorials/others/background_subtraction.markdown)
+- [Deteksi wajah dengan DNN](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/tutorials/dnn/dnn_face/dnn_face.markdown)
+- [Pengantar OpenCV.js](https://raw.githubusercontent.com/opencv/opencv/5.x/doc/js_tutorials/js_setup/js_intro/js_intro.markdown)
+- [Paket pip opencv-python](https://raw.githubusercontent.com/opencv/opencv-python/4.x/README.md)
+- [opencv-python di PyPI](https://pypi.org/project/opencv-python/)
+- [Unduhan opencv-python](https://pypistats.org/api/packages/opencv-python/recent)
+- [Unduhan opencv-python-headless](https://pypistats.org/api/packages/opencv-python-headless/recent)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Pillow](https://pillow.readthedocs.io/en/stable/handbook/overview.html)
+- [scikit-image](https://scikit-image.org/)
+- [scikit-image dan NumPy](https://scikit-image.org/docs/stable/user_guide/numpy_images.html)
+- [PyTorch](https://github.com/pytorch/pytorch)
+- [torchvision](https://docs.pytorch.org/vision/stable/index.html)

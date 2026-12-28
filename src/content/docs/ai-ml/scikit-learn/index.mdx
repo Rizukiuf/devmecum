@@ -1,0 +1,190 @@
+---
+title: scikit-learn
+description: Pengenalan scikit-learn, pustaka Python untuk machine learning seperti klasifikasi, regresi, dan clustering.
+tech: scikit-learn
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.10"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://scikit-learn.org/stable/index.html
+  - https://scikit-learn.org/stable/getting_started.html
+  - https://scikit-learn.org/stable/about.html
+  - https://scikit-learn.org/stable/install.html
+  - https://scikit-learn.org/stable/faq.html
+  - https://scikit-learn.org/stable/glossary.html
+  - https://scikit-learn.org/stable/common_pitfalls.html
+  - https://scikit-learn.org/stable/datasets/toy_dataset.html
+  - https://scikit-learn.org/stable/model_persistence.html
+  - https://scikit-learn.org/stable/related_projects.html
+  - https://scikit-learn.org/stable/testimonials/testimonials.html
+  - https://scikit-learn.org/stable/modules/compose.html
+  - https://scikit-learn.org/stable/modules/ensemble.html
+  - https://scikit-learn.org/stable/modules/array_api.html
+  - https://scikit-learn.org/stable/modules/neural_networks_supervised.html
+  - https://scikit-learn.org/stable/computing/scaling_strategies.html
+  - https://scikit-learn.org/stable/whats_new/v1.10.html
+  - https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_10_0.html
+  - https://pypi.org/pypi/scikit-learn/1.10.0/json
+  - https://pypi.org/project/sklearn/
+  - https://survey.stackoverflow.co/2024/technology
+  - https://inria.github.io/scikit-learn-mooc/
+  - https://xgboost.readthedocs.io/en/stable/
+  - https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html
+  - https://lightgbm.readthedocs.io/en/stable/
+codeTested: true
+tags: [python, klasifikasi, regresi, klaster]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu punya tabel data pelanggan dan ingin menebak siapa yang akan berhenti berlangganan. Dengan scikit-learn, menyiapkan data, melatih model, dan menilai hasilnya cukup beberapa baris Python.
+
+scikit-learn adalah pustaka open source untuk machine learning di Python. Isinya bukan hanya algoritma supervised dan unsupervised learning. Untuk menyiapkan data, memilih model, dan menilai hasilnya pun alatnya sudah ada. Paket pip-nya bernama `scikit-learn`, tetapi diimpor sebagai `sklearn`.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Klasifikasi:** misalnya mendeteksi spam.
+- **Regresi:** menebak nilai kontinu, misalnya harga saham.
+- **Clustering:** misalnya mengelompokkan pelanggan.
+- **Pengurangan dimensi:** misalnya PCA, untuk visualisasi dan efisiensi.
+- **Pemilihan model dan preprocessing:** grid search, cross-validation, metrik, dan ekstraksi fitur, termasuk dari teks.
+
+Di halaman testimoni resminya ada J.P. Morgan, Spotify, Booking.com, dan Hugging Face.
+
+## Popularitas dan status
+
+- **Survei:** 10,6% responden Stack Overflow Developer Survey 2024 memakainya, sama dengan PyTorch dan sedikit di atas TensorFlow (10,1%).
+- **Asal:** David Cournapeau memulainya pada 2007 lewat Google Summer of Code. Rilis publik pertamanya keluar 1 Februari 2010, setelah tim dari INRIA mengambil alih kepemimpinannya.
+- **Versi:** 1.10.0 diunggah ke PyPI pada 9 Desember 2026 dan membutuhkan Python 3.12 atau lebih baru. Fitur barunya antara lain dukungan fitur kategorikal langsung di decision tree dan random forest.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- API-nya seragam: model dilatih dengan `fit` lalu menebak dengan `predict`. Pengolah data memakai `transform`.
+- `Pipeline` menyatukan preprocessing dan model, jadi cukup sekali `fit`. Cara ini juga membantu mencegah data leakage saat cross-validation.
+- Klasifikasi, regresi, clustering, dan preprocessing ada dalam satu pustaka.
+- Patokannya ketat: algoritma baru masuk kalau sudah berumur minimal tiga tahun sejak terbit, punya lebih dari 200 sitasi, dan dipakai luas.
+- `HistGradientBoosting*` bisa menerima nilai kosong (NaN) tanpa diisi dulu.
+- Berlisensi BSD, boleh dipakai untuk produk komersial.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Deep learning dan reinforcement learning di luar cakupannya.
+- Neural network bawaannya tidak untuk skala besar dan tidak memakai GPU.
+- Dukungan GPU baru ada di sebagian estimator, lewat fitur Array API yang masih eksperimental dan harus diaktifkan sendiri.
+- Tidak semua algoritma bisa belajar sedikit demi sedikit dengan `partial_fit` untuk data yang tidak muat di memori.
+- Model yang disimpan tidak dijamin bisa dimuat di versi scikit-learn lain.
+- Memuat file model `pickle` atau `joblib` dari sumber yang tidak tepercaya bisa menjalankan kode sembarang.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** klasifikasi, regresi, atau clustering untuk data berbentuk tabel angka, dengan preprocessing dan evaluasi dalam satu alur.
+- **Pertimbangkan yang lain:** untuk deep learning, FAQ-nya sendiri mengarahkan ke PyTorch, TensorFlow, atau Keras.
+- **Pertimbangkan statsmodels:** kalau yang kamu cari uji statistik, bukan prediksi.
+
+## Contoh minimal
+
+Pasang dulu dengan `pip install scikit-learn`. Jangan `pip install sklearn`: paket itu sudah tidak dipakai dan instalasinya sengaja gagal.
+
+Contoh ini melatih model untuk menebak jenis bunga iris dari panjang dan lebar kelopak serta mahkotanya. Dataset kecil ini ikut tersedia bersama scikit-learn, jadi tidak perlu diunduh.
+
+```python title="iris.py"
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+X_latih, X_uji, y_latih, y_uji = train_test_split(X, y, random_state=0)
+
+model = make_pipeline(StandardScaler(), LogisticRegression())
+model.fit(X_latih, y_latih)
+
+prediksi = model.predict(X_uji)
+print(X.shape)
+print(prediksi[:5])
+print(accuracy_score(y_uji, prediksi))
+```
+
+Jalankan dengan `python iris.py`:
+
+```text
+(150, 4)
+[2 1 0 2 0]
+0.9736842105263158
+```
+
+Datanya berisi 150 bunga dari tiga jenis, masing-masing dengan empat ukuran. Sebagian disisihkan sebagai data uji, dan model tidak pernah melihatnya saat dilatih. Baris kedua adalah lima tebakan pertama, berupa nomor jenis bunga (0, 1, atau 2). Baris terakhir menunjukkan sekitar 97% tebakan di data uji benar.
+
+`StandardScaler` menyamakan skala tiap kolom, lalu `LogisticRegression` belajar dari hasilnya. Keduanya dirangkai `make_pipeline`, jadi data uji ikut diskalakan dengan cara yang sama saat `predict`.
+
+## Konsep kunci
+
+- **Estimator:** objek yang belajar dari data. Wajib punya method `fit`.
+- **`fit` dan `predict`:** `fit` melatih estimator dari `X` (dan `y` untuk supervised learning). `predict` menghasilkan satu tebakan untuk tiap sampel.
+- **Transformer:** estimator yang mengubah data lewat `transform` atau `fit_transform`, misalnya `StandardScaler`.
+- **Sample dan <Term id="feature">feature</Term>:** baris dan kolom di matriks data `X`.
+- **Target:** jawaban yang ingin ditebak, diberikan sebagai `y`. Di topik lain disebut juga <Term id="label">label</Term>.
+- **Parameter:** setelan yang diberikan saat estimator dibuat, misalnya `max_depth`. Sering disebut hyperparameter.
+- **Pipeline:** rangkaian langkah yang menjadi satu estimator. Semua langkah kecuali yang terakhir harus transformer.
+- **Data leakage:** informasi dari data uji bocor ke pelatihan, sehingga hasil evaluasi terlalu bagus. Pisahkan data uji dulu, dan jangan pernah `fit` dengan data uji.
+- **`random_state`:** kalau diisi bilangan bulat, hasil `fit` dan pembagian data selalu sama.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/), [NumPy](/data/numpy/), dan dasar [machine learning](/ai-ml/machine-learning-fundamentals/): melatih model, menebak, dan cross-validation.
+
+Sesudah itu, coba MOOC scikit-learn buatan Inria, yang gratis. Lanjutkan dengan halaman "Common pitfalls" di dokumentasinya.
+
+## Alternatif
+
+- **XGBoost:** pustaka khusus gradient boosting. Punya antarmuka ala scikit-learn, jadi bisa dipakai bersama `cross_validate()`.
+- **LightGBM:** framework gradient boosting berbasis decision tree, yang mendukung pelatihan paralel dan GPU.
+- **[PyTorch](/ai-ml/pytorch/):** untuk deep learning, yang tidak dicakup scikit-learn.
+
+## Sumber resmi
+
+- [Situs resmi scikit-learn](https://scikit-learn.org/stable/index.html)
+- [Getting started](https://scikit-learn.org/stable/getting_started.html)
+- [Tentang proyek](https://scikit-learn.org/stable/about.html)
+- [Cara memasang](https://scikit-learn.org/stable/install.html)
+- [FAQ](https://scikit-learn.org/stable/faq.html)
+- [Glosarium](https://scikit-learn.org/stable/glossary.html)
+- [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
+- [Dataset bawaan](https://scikit-learn.org/stable/datasets/toy_dataset.html)
+- [Menyimpan model](https://scikit-learn.org/stable/model_persistence.html)
+- [Proyek terkait](https://scikit-learn.org/stable/related_projects.html)
+- [Testimoni](https://scikit-learn.org/stable/testimonials/testimonials.html)
+- [Pipeline](https://scikit-learn.org/stable/modules/compose.html)
+- [Ensemble dan gradient boosting](https://scikit-learn.org/stable/modules/ensemble.html)
+- [Dukungan Array API](https://scikit-learn.org/stable/modules/array_api.html)
+- [Neural network](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
+- [Strategi untuk data besar](https://scikit-learn.org/stable/computing/scaling_strategies.html)
+- [Perubahan di 1.10](https://scikit-learn.org/stable/whats_new/v1.10.html)
+- [Sorotan rilis 1.10](https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_10_0.html)
+- [scikit-learn 1.10.0 di PyPI](https://pypi.org/pypi/scikit-learn/1.10.0/json)
+- [Paket sklearn yang sudah tidak dipakai](https://pypi.org/project/sklearn/)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [MOOC scikit-learn](https://inria.github.io/scikit-learn-mooc/)
+- [XGBoost](https://xgboost.readthedocs.io/en/stable/)
+- [XGBoost dengan API scikit-learn](https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html)
+- [LightGBM](https://lightgbm.readthedocs.io/en/stable/)

@@ -1,0 +1,191 @@
+---
+title: Hugging Face
+description: Pengenalan Hugging Face, platform untuk mencari, mengunduh, dan berbagi model AI dan dataset, beserta pustaka Transformers.
+tech: hugging-face
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://huggingface.co/docs/hub/index
+  - https://huggingface.co/docs/hub/repositories
+  - https://huggingface.co/docs/hub/model-cards
+  - https://huggingface.co/docs/hub/repositories-licenses
+  - https://huggingface.co/docs/hub/security-pickle
+  - https://huggingface.co/docs/hub/rate-limits
+  - https://huggingface.co/docs/hub/models-gated
+  - https://huggingface.co/docs/hub/spaces-overview
+  - https://huggingface.co/docs/transformers/index
+  - https://huggingface.co/docs/transformers/installation
+  - https://huggingface.co/docs/transformers/quicktour
+  - https://huggingface.co/docs/transformers/pipeline_tutorial
+  - https://huggingface.co/docs/transformers/philosophy
+  - https://huggingface.co/docs/transformers/models
+  - https://huggingface.co/docs/huggingface_hub/guides/manage-cache
+  - https://huggingface.co/docs/inference-providers/index
+  - https://huggingface.co/learn/llm-course/chapter1/1
+  - https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english/raw/714eb0f/README.md
+  - https://huggingface.co/api/models/distilbert/distilbert-base-uncased-finetuned-sst-2-english/tree/714eb0f
+  - https://raw.githubusercontent.com/huggingface/transformers/v5.27.1/MIGRATION_GUIDE_V5.md
+  - https://raw.githubusercontent.com/huggingface/transformers/v5.27.1/src/transformers/pipelines/__init__.py
+  - https://pypi.org/pypi/transformers/5.27.1/json
+  - https://api.github.com/repos/huggingface/transformers
+  - https://survey.stackoverflow.co/2024/technology
+  - https://pypistats.org/api/packages/transformers/recent
+  - https://raw.githubusercontent.com/Kaggle/kagglehub/main/README.md
+  - https://raw.githubusercontent.com/modelscope/modelscope/master/README.md
+  - https://huggingface.co/docs/hub/ollama
+codeTested: true
+tags: [model, dataset, transformers, hub]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kamu tidak selalu perlu melatih model sendiri. Banyak model yang sudah dilatih dibagikan secara terbuka, dan kamu tinggal mengunduhnya. Salah satu tempat berbaginya adalah Hugging Face Hub.
+
+Hugging Face Hub menyimpan model, dataset, dan aplikasi demo (Spaces) sebagai repositori Git yang bisa dicari, diunduh, dan dibagikan. Perusahaan yang sama membuat pustaka open source di sekitarnya. Salah satunya Transformers, pustaka Python berbasis PyTorch untuk memakai dan melatih model teks, gambar, audio, dan multimodal.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mencari dan mengunduh model, dataset, dan Spaces publik.
+- Berbagi model dan dataset dengan riwayat commit, diff, dan branch.
+- Memakai model lewat `pipeline`, atau menyetelnya dengan datamu sendiri lewat `Trainer`.
+- Membuat demo yang bisa dicoba di browser lewat Spaces.
+- Memanggil model lewat API tanpa menjalankannya sendiri, dengan Inference Providers yang berbayar sesuai pemakaian.
+
+Menurut dokumentasinya, Transformers ditujukan untuk peneliti dan pengajar, praktisi yang melatih dan menyajikan model, serta engineer yang ingin model siap pakai.
+
+## Popularitas dan status
+
+- **Isi Hub:** menurut Hugging Face, lebih dari 3 juta model, 1 juta dataset, dan 2 juta Spaces.
+- **Survei:** 4,5% responden Stack Overflow Developer Survey 2024 memakai pustaka Transformers.
+- **Unduhan:** paket `transformers` diunduh 117.782.569 kali dari PyPI dalam sebulan terakhir, per 28 Desember 2026.
+- **Versi:** Transformers 5.27.1 rilis 11 Desember 2026. Seri 5 menghapus dukungan TensorFlow dan JAX, jadi tutorial lama yang memakainya tidak berlaku lagi.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Setiap model di Transformers dimuat dengan cara yang sama, `from_pretrained()`. Mengganti model tidak berarti mempelajari API baru.
+- `pipeline` mengurus praproses, model, dan pascaproses dalam satu objek.
+- `pipeline` otomatis memakai GPU atau akselerator lain kalau ada, dan kembali ke CPU kalau tidak ada.
+- Model yang sudah diunduh disimpan di cache dan bisa dipakai offline.
+- Model publik bisa diunduh tanpa akun.
+- Model card dipakai untuk menjelaskan keterbatasan dan bias sebuah model. Biasakan membacanya sebelum mengunduh.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- File model berformat pickle bisa menjalankan kode sembarang saat dimuat. Pemindai pickle di Hub diakui tidak sepenuhnya andal.
+- Model dengan kode khusus butuh `trust_remote_code=True`, yang berarti menjalankan kode dari repositori orang lain.
+- Cache tidak pernah dihapus otomatis. Bersihkan sendiri dengan `hf cache rm` atau `hf cache prune`.
+- Di Windows tanpa Developer Mode atau hak admin, cache tidak bisa memakai symlink. Kalau kamu mengunduh beberapa revision dari repositori yang sama, file bisa terunduh ganda.
+- Unduhan dibatasi per 5 menit, dan batas untuk pengguna tanpa akun lebih rendah.
+- Sebagian model "gated": kamu harus login dan meminta akses ke pemiliknya dulu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** mencoba model yang sudah dilatih dengan sedikit kode.
+- **Cocok:** menyetel model dengan datamu sendiri, atau membagikan model dan dataset lengkap dengan versinya.
+- **Pertimbangkan vLLM atau SGLang:** untuk deployment LLM berskala besar di produksi. Dokumentasi Transformers sendiri mengarahkan ke inference engine seperti itu.
+- **Pertimbangkan llama.cpp:** untuk menjalankan model GGUF di komputer sendiri.
+
+## Contoh minimal
+
+Transformers butuh Python 3.11 dan PyTorch 2.6 atau lebih baru. Perintah ini memasang Transformers sekaligus PyTorch:
+
+```sh
+pip install "transformers[torch]"
+```
+
+Contoh ini mengunduh model analisis sentimen kecil, lalu menilai dua kalimat berbahasa Inggris:
+
+```python title="sentimen.py"
+from transformers import pipeline
+
+klasifikasi = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    revision="714eb0f",
+)
+
+print(klasifikasi(["I love this library!", "This is really slow."]))
+```
+
+Jalankan dengan `python sentimen.py`:
+
+```text
+[{'label': 'POSITIVE', 'score': 0.9998852014541626}, {'label': 'NEGATIVE', 'score': 0.999687671661377}]
+```
+
+Saat pertama dijalankan, model sekitar 268 MB diunduh ke cache, jadi butuh waktu sebentar. Run berikutnya memakai file di cache.
+
+Di terminal mungkin juga muncul beberapa peringatan, misalnya soal symlink di Windows. Contohnya tetap berjalan.
+
+`pipeline` menerima nama tugas dan nama model di Hub. `revision` mengunci model ke satu commit tertentu di repositorinya. Model ini hanya dilatih dengan bahasa Inggris, jadi jangan beri kalimat bahasa Indonesia.
+
+## Konsep kunci
+
+- **Hub:** tempat menyimpan dan menemukan model, dataset, dan Spaces.
+- **Repository:** repositori Git di Hub untuk satu model, dataset, atau Space, yang disiapkan untuk file besar.
+- **Model card:** `README.md` di repositori model, berisi penjelasan dan metadata seperti lisensi dan dataset.
+- **Space:** aplikasi demo yang di-host di Hub.
+- **Arsitektur dan checkpoint:** arsitektur adalah kerangka model, misalnya BERT. Checkpoint adalah bobot hasil pelatihannya, misalnya `google-bert/bert-base-uncased`.
+- **Tokenizer:** pengubah teks menjadi angka yang bisa dibaca model, dan sebaliknya.
+- **Pipeline:** API tingkat tinggi untuk memakai model per tugas.
+- **Safetensors:** format penyimpanan bobot yang lebih aman daripada pickle.
+
+## Prasyarat dan langkah berikutnya
+
+Kursus resminya mensyaratkan [Python](/languages/python/) yang baik dan menyarankan pengantar [deep learning](/ai-ml/deep-learning-fundamentals/) dulu. Pahami juga [arsitektur Transformer](/ai-ml/transformer-architecture/). Pengalaman dengan [PyTorch](/ai-ml/pytorch/) membantu, tetapi tidak wajib.
+
+Sesudah itu, ikuti LLM Course gratis dari Hugging Face. Kursus itu membahas Transformers, Datasets, Tokenizers, dan Hub.
+
+## Alternatif
+
+- **Kaggle Models:** model diunduh dengan pustaka `kagglehub`.
+- **ModelScope:** platform model dan dataset dengan pustaka Python sendiri untuk inferensi, pelatihan, dan evaluasi.
+- **Ollama:** untuk menjalankan model di komputer sendiri. Bisa juga menjalankan model GGUF langsung dari Hub.
+
+## Sumber resmi
+
+- [Dokumentasi Hub](https://huggingface.co/docs/hub/index)
+- [Repositori di Hub](https://huggingface.co/docs/hub/repositories)
+- [Model card](https://huggingface.co/docs/hub/model-cards)
+- [Lisensi model dan dataset](https://huggingface.co/docs/hub/repositories-licenses)
+- [Keamanan pickle](https://huggingface.co/docs/hub/security-pickle)
+- [Batas laju](https://huggingface.co/docs/hub/rate-limits)
+- [Model gated](https://huggingface.co/docs/hub/models-gated)
+- [Spaces](https://huggingface.co/docs/hub/spaces-overview)
+- [Dokumentasi Transformers](https://huggingface.co/docs/transformers/index)
+- [Memasang Transformers](https://huggingface.co/docs/transformers/installation)
+- [Quicktour](https://huggingface.co/docs/transformers/quicktour)
+- [Pipeline](https://huggingface.co/docs/transformers/pipeline_tutorial)
+- [Filosofi Transformers](https://huggingface.co/docs/transformers/philosophy)
+- [Memuat model](https://huggingface.co/docs/transformers/models)
+- [Mengelola cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache)
+- [Inference Providers](https://huggingface.co/docs/inference-providers/index)
+- [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1)
+- [Model card DistilBERT SST-2](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english/raw/714eb0f/README.md)
+- [Daftar file model DistilBERT SST-2](https://huggingface.co/api/models/distilbert/distilbert-base-uncased-finetuned-sst-2-english/tree/714eb0f)
+- [Panduan migrasi ke v5](https://raw.githubusercontent.com/huggingface/transformers/v5.27.1/MIGRATION_GUIDE_V5.md)
+- [Daftar pipeline di v5.27.1](https://raw.githubusercontent.com/huggingface/transformers/v5.27.1/src/transformers/pipelines/__init__.py)
+- [transformers 5.27.1 di PyPI](https://pypi.org/pypi/transformers/5.27.1/json)
+- [Data repositori Transformers](https://api.github.com/repos/huggingface/transformers)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/transformers/recent)
+- [kagglehub](https://raw.githubusercontent.com/Kaggle/kagglehub/main/README.md)
+- [ModelScope](https://raw.githubusercontent.com/modelscope/modelscope/master/README.md)
+- [Ollama dan Hub](https://huggingface.co/docs/hub/ollama)

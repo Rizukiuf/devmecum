@@ -1,0 +1,233 @@
+---
+title: Apache Airflow
+description: Pengenalan Apache Airflow, platform open source untuk menulis, menjadwalkan, dan memantau workflow data dalam Python.
+tech: apache-airflow
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.4"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://airflow.apache.org/docs/apache-airflow/stable/index.html
+  - https://airflow.apache.org/docs/apache-airflow/2.11.2/index.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/start.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/project.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/installation/prerequisites.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/installation/installing-from-pypi.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/installation/supported-versions.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/operators.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/tutorial/taskflow.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/howto/usage-cli.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/security/security_model.html
+  - https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/production-deployment.html
+  - https://airflow.apache.org/docs/apache-airflow-providers/index.html
+  - https://airflow.apache.org/use-cases/
+  - https://pypi.org/pypi/apache-airflow/3.4.1/json
+  - https://pypistats.org/api/packages/apache-airflow/recent
+  - https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html
+  - https://docs.cloud.google.com/composer/docs/release-notes
+  - https://dagster.io/docs
+  - https://www.prefect.io/docs/v3/get-started
+  - https://luigi.readthedocs.io/en/stable/
+  - https://luigi.readthedocs.io/en/stable/execution_model.html
+codeTested: true
+tags: [orkestrasi, pipeline, python]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Setiap pagi kamu perlu mengambil data dari API, membersihkannya, lalu memuatnya ke database, dengan urutan yang benar. Kalau satu langkah gagal, langkah itu saja yang perlu diulang. Pekerjaan semacam ini yang diatur Airflow.
+
+Apache Airflow adalah platform open source pengatur workflow, terutama <Term id="pipeline">pipeline</Term> batch. Kamu menulis workflow-nya, lalu Airflow menjadwalkan dan memantaunya. Workflow ditulis sebagai kode Python, sedangkan web UI-nya membantu melihat, mengelola, dan men-debug.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Halaman kasus pakainya menyebut ETL dan ELT, MLOps, pengelolaan infrastruktur, pemrosesan dokumen, operasi bisnis, sampai AI agent. Testimoni di halaman itu datang antara lain dari Adobe, Adyen, dan SUSE.
+
+Airflow juga tersedia sebagai layanan terkelola. Di AWS ada Amazon MWAA. Di Google Cloud, Cloud Composer kini bernama Managed Service for Apache Airflow.
+
+## Popularitas dan status
+
+- **Unduhan:** paket `apache-airflow` diunduh 4.927.183 kali dari PyPI dalam 30 hari terakhir, per 28 Desember 2026. Ini angka unduhan, bukan jumlah pengguna.
+- **Asal:** dibuat Maxime Beauchemin di Airbnb pada Oktober 2014, open source sejak commit pertama. Masuk Apache Incubator pada Maret 2016, lalu diumumkan sebagai proyek top-level pada Januari 2019.
+- **Versi:** 3.4.1 rilis 11 Desember 2026. Airflow 3.0.0 diumumkan pada April 2025, sedangkan Airflow 2 kini berstatus end of life dan tidak lagi menerima perbaikan.
+- **Baru di 3.4.0:** Task Loops, juga Dag dalam TypeScript, Java, Go, atau YAML. Dukungan Dag non-Python masih eksperimental.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Workflow berupa kode Python, jadi bisa dibuat dinamis, diberi parameter, disimpan di version control, dan diuji.
+- Dari UI kamu bisa memicu run manual, membaca log, dan mengulang hanya task yang gagal.
+- Ada lebih dari 80 provider komunitas untuk terhubung ke layanan luar. Versinya terpisah dari Airflow inti.
+- Cara menjalankan task bisa diganti lewat executor, dari proses lokal sampai satu container per task di Kubernetes.
+- Dag bisa dijadwalkan berdasarkan pembaruan data (asset), tidak hanya waktu.
+- Retry bisa diatur per task.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak jalan langsung di Windows. Kamu perlu WSL2 atau container Linux. Untuk produksi, hanya Linux yang didukung.
+- `pip install apache-airflow` tanpa berkas constraint bisa gagal atau menghasilkan instalasi yang rusak.
+- Di produksi, banyak komponen yang harus diurus: scheduler, API server, Dag processor, database PostgreSQL atau MySQL, dan penyimpanan log.
+- Kode di bagian atas berkas Dag, seperti akses database atau import yang berat, harus dihindari karena ikut membebani parsing.
+- XCom hanya untuk data kecil. Data besar disimpan di object storage, lalu path-nya yang dioper.
+- Penulis Dag bisa menjalankan kode apa saja di worker tanpa sandbox, jadi mereka harus orang tepercaya dan kodenya direview.
+- Naik dari Airflow 2 ke 3 memutus kompatibilitas, misalnya SubDAG, SLA, dan REST `/api/v1` dihapus.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** workflow yang punya awal dan akhir jelas dan berjalan terjadwal.
+- **Cocok:** pipeline batch yang perlu dipicu oleh pembaruan data.
+- **Pikir ulang:** kalau timmu tidak mau menulis kode. Airflow selalu menuntut coding.
+- **Pikir ulang:** untuk aliran event yang terus-menerus. Dokumentasi Airflow 2 menyebut Airflow bukan solusi streaming, dan [Apache Kafka](/data/apache-kafka/) sering dipakai berdampingan dengannya.
+
+## Contoh minimal
+
+Langkah ini mengikuti Quick Start resmi dan berjalan di Linux, macOS, atau WSL2. Di Windows, jalankan `wsl --install` dari PowerShell administrator, lalu buka terminal Ubuntu.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+
+AIRFLOW_VERSION=3.4.1
+PYTHON_VERSION="$(python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+pip install "apache-airflow==${AIRFLOW_VERSION}" --constraint "${CONSTRAINT_URL}"
+```
+
+Variabel `CONSTRAINT_URL` menunjuk berkas constraint yang cocok dengan versi Airflow dan Python-mu.
+
+Nyalakan Airflow:
+
+```bash
+airflow standalone
+```
+
+Perintah ini menyalakan semua komponen sekaligus di atas SQLite, khusus untuk pengembangan. Setelah muncul `Airflow is ready`, buka `http://localhost:8080` dan login sebagai `admin` dengan password yang dicetak di terminal. Setelah puas melihat UI-nya, hentikan dengan Ctrl+C.
+
+Sekarang tulis Dag pertama. Buat foldernya dengan `mkdir -p ~/airflow/dags`, lalu simpan berkas ini sebagai `~/airflow/dags/halo.py`:
+
+```python title="halo.py"
+from datetime import datetime
+
+from airflow.sdk import dag, task
+
+
+@dag(schedule=None, start_date=datetime(2026, 1, 1), catchup=False)
+def halo():
+    @task
+    def ambil():
+        return [3, 5, 7]
+
+    @task
+    def jumlahkan(angka):
+        print(f"Total: {sum(angka)}")
+
+    jumlahkan(ambil())
+
+
+halo()
+```
+
+Jalankan Dag itu sekali untuk mengujinya:
+
+```bash
+airflow dags test halo
+```
+
+Keluarannya berupa puluhan baris log. Cari tiga baris ini (dipotong di sini supaya ringkas):
+
+```text
+[info     ] Done. Returned value was: [3, 5, 7]
+Total: 15
+[info     ] DagRun Finished: dag_id=halo, ...
+```
+
+Dekorator `@dag` mengubah fungsi `halo` menjadi sebuah Dag, dan `@task` mengubah tiap fungsi di dalamnya menjadi task. Karena `jumlahkan` menerima hasil `ambil`, Airflow tahu `ambil` harus jalan duluan. Nilai `[3, 5, 7]` dioper antar-task lewat XCom.
+
+## Konsep kunci
+
+- **Dag:** model workflow berisi jadwal, task, dan dependensinya. Dag mengatur cara task dijalankan, bukan isi pekerjaannya.
+- **Task:** satuan kerja di dalam Dag. Bentuknya bisa operator, sensor, atau fungsi `@task`.
+- **Operator:** templat task siap pakai, misalnya `BashOperator`.
+- **Sensor:** operator yang menunggu sesuatu terjadi di luar.
+- **Dag run dan task instance:** satu kali eksekusi Dag, dan satu kali eksekusi task di dalamnya, dengan state seperti `running`, `success`, atau `failed`.
+- **Dependensi:** urutan antar-task, ditulis dengan `>>` dan `<<`, atau terbentuk otomatis dari pemanggilan fungsi `@task`.
+- **Scheduler dan executor:** executor menjalankan task yang diserahkan scheduler, dan jenis executor menentukan cara task itu dijalankan. Scheduler sendiri yang memicu workflow sesuai jadwal.
+- **XCom:** cara task mengoper data kecil ke task lain.
+- **Backfill:** menjalankan Dag untuk periode data yang sudah lewat.
+- **Idempotensi:** task yang diulang sebaiknya memberi hasil yang sama, jadi aman dijalankan ulang.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Python](/languages/python/), karena Dag ditulis dalam Python. Airflow 3.4 mendukung Python 3.11 sampai 3.14, dan dokumentasinya menyarankan memori minimal 4 GB.
+
+Urutan tutorial resminya: Airflow 101, TaskFlow API, pipeline data sederhana, object storage, lalu Human-in-the-loop. Ada juga berkas Docker Compose resmi untuk mencobanya lewat [Docker](/devops/docker/), tetapi hanya untuk belajar. Untuk produksi, dokumentasinya menyarankan Helm Chart di Kubernetes.
+
+## Alternatif
+
+- **Dagster:** menyebut dirinya data orchestrator, dengan contoh yang berpusat pada asset.
+- **Prefect:** mengubah fungsi Python biasa menjadi pipeline. Alurnya boleh memakai `if` dan loop tanpa struktur DAG yang eksplisit.
+- **Luigi:** paket Python untuk pipeline batch. Luigi punya central scheduler, tetapi tidak bisa memicu dirinya sendiri, jadi perlu dijalankan dari luar, misalnya lewat crontab.
+
+## Sumber resmi
+
+- [Dokumentasi Apache Airflow](https://airflow.apache.org/docs/apache-airflow/stable/index.html)
+- [Dokumentasi Airflow 2.11.2](https://airflow.apache.org/docs/apache-airflow/2.11.2/index.html)
+- [Quick Start](https://airflow.apache.org/docs/apache-airflow/stable/start.html)
+- [Catatan rilis](https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html)
+- [Sejarah proyek](https://airflow.apache.org/docs/apache-airflow/stable/project.html)
+- [Prasyarat](https://airflow.apache.org/docs/apache-airflow/stable/installation/prerequisites.html)
+- [Memasang dari PyPI](https://airflow.apache.org/docs/apache-airflow/stable/installation/installing-from-pypi.html)
+- [Versi yang didukung](https://airflow.apache.org/docs/apache-airflow/stable/installation/supported-versions.html)
+- [Upgrade ke Airflow 3](https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html)
+- [Ikhtisar arsitektur](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html)
+- [Dag](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html)
+- [Task](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html)
+- [Operator](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/operators.html)
+- [XCom](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html)
+- [Executor](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html)
+- [Penjadwalan berbasis asset](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html)
+- [Tutorial](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html)
+- [Tutorial TaskFlow API](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/taskflow.html)
+- [Memakai CLI](https://airflow.apache.org/docs/apache-airflow/stable/howto/usage-cli.html)
+- [Docker Compose](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html)
+- [Praktik terbaik](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html)
+- [Model keamanan](https://airflow.apache.org/docs/apache-airflow/stable/security/security_model.html)
+- [Deployment produksi](https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/production-deployment.html)
+- [Provider](https://airflow.apache.org/docs/apache-airflow-providers/index.html)
+- [Kasus pakai](https://airflow.apache.org/use-cases/)
+- [Apache Airflow 3.4.1 di PyPI](https://pypi.org/pypi/apache-airflow/3.4.1/json)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/apache-airflow/recent)
+- [Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html)
+- [Catatan rilis Managed Service for Apache Airflow](https://docs.cloud.google.com/composer/docs/release-notes)
+- [Dokumentasi Dagster](https://dagster.io/docs)
+- [Dokumentasi Prefect](https://www.prefect.io/docs/v3/get-started)
+- [Dokumentasi Luigi](https://luigi.readthedocs.io/en/stable/)
+- [Model eksekusi Luigi](https://luigi.readthedocs.io/en/stable/execution_model.html)

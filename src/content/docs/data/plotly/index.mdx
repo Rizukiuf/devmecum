@@ -1,0 +1,177 @@
+---
+title: Plotly
+description: Pengenalan Plotly, pustaka Python untuk membuat grafik interaktif yang bisa di-zoom dan disimpan sebagai file HTML.
+tech: plotly
+chapter: 1
+level: umum
+status: terbit
+techVersion: "7.3"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://plotly.com/python/getting-started/
+  - https://plotly.com/python/figure-structure/
+  - https://plotly.com/python/static-image-export/
+  - https://plotly.com/python/interactive-html-export/
+  - https://plotly.com/python/is-plotly-free/
+  - https://plotly.com/graphing-libraries/
+  - https://pypi.org/pypi/plotly/7.3.0/json
+  - https://pypi.org/pypi/plotly/0.2/json
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/README.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/CHANGELOG.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/plotly-express.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/graph-objects.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/renderers.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/performance.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/interactive-html-export.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/templates.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/px-arguments.md
+  - https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/v7-changes.md
+  - https://github.com/plotly/plotly.py/releases/tag/v7.3.0
+  - https://raw.githubusercontent.com/plotly/dash/dev/README.md
+  - https://pypistats.org/api/packages/plotly/recent
+  - https://matplotlib.org/stable/users/explain/figure/interactive.html
+  - https://seaborn.pydata.org/tutorial/introduction.html
+  - https://altair-viz.github.io/getting_started/overview.html
+codeTested: true
+tags: [python, visualisasi, grafik]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Di Jupyter, grafik Matplotlib bawaannya berupa gambar diam. Dengan Plotly, grafik yang sama bisa digeser, di-zoom, dan menampilkan angka saat kursor diarahkan ke sebuah titik.
+
+Plotly untuk Python (`plotly`) adalah pustaka open source untuk grafik interaktif, dibangun di atas pustaka JavaScript plotly.js. Hasilnya bisa kamu simpan sebagai file HTML, kamu tampilkan di Jupyter, atau kamu jadikan bagian aplikasi Dash.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Eksplorasi data di notebook:** grafik bisa di-zoom dan di-hover langsung di Jupyter.
+- **Laporan yang dibagikan:** satu file HTML yang tetap interaktif saat dibuka di browser.
+- **Dasbor:** dengan Dash, slider dan dropdown di halaman web bisa langsung mengubah grafik lewat kode Python. Dash adalah framework terpisah yang juga memakai plotly.js.
+- **Banyak jenis grafik:** Plotly Express punya lebih dari 30 fungsi, dari scatter dan bar sampai peta, 3D, dan treemap.
+
+Plotly juga menyediakan pustaka grafik untuk R, Julia, JavaScript, F#, dan MATLAB.
+
+## Popularitas dan status
+
+- **Unduhan:** 59.142.079 unduhan dari PyPI dalam sebulan terakhir, per 28 Desember 2026. Angka ini unduhan, bukan jumlah pengguna.
+- **Asal:** dibuat perusahaan Plotly. Versi 0.2 diunggah ke PyPI pada 12 Juni 2013. Saat itu ia masih berupa klien untuk layanan plot.ly, bukan pustaka offline seperti sekarang.
+- **Versi:** seri 7 dimulai 25 Agustus 2026. Versi 7.3.0 rilis 23 Desember 2026 dan memperbarui plotly.js bawaannya ke 4.4.0. Butuh Python 3.10 atau lebih baru.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Grafiknya interaktif sejak awal: bisa digeser, di-zoom, dan menampilkan label saat di-hover.
+- Plotly Express membuat satu grafik lengkap dengan satu panggilan fungsi.
+- Hasil Plotly Express tetap objek `Figure` biasa, jadi masih bisa diubah dengan `update_layout` atau `add_trace`.
+- `write_html` menghasilkan file HTML mandiri yang tetap interaktif.
+- Bisa dipakai sepenuhnya offline, tanpa mendaftar, dan gratis dengan lisensi MIT.
+- Plotly Express menerima pandas, Polars, dan PyArrow, selain list dan array NumPy.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- File HTML bawaannya besar karena memuat seluruh plotly.js. Opsi `include_plotlyjs="cdn"` membuatnya kecil, tetapi butuh internet saat dibuka.
+- Ekspor ke PNG atau PDF butuh paket Kaleido dan Chrome atau Chromium yang terpasang.
+- Di atas 1.000 baris, sebagian fungsi Plotly Express seperti `scatter` otomatis pindah ke WebGL. Browser membatasi jumlah konteks WebGL, sehingga hanya sekitar 4 sampai 8 grafik WebGL bisa tampil bersamaan di satu halaman.
+- Versi mayor membawa perubahan yang tidak kompatibel. Versi 7, misalnya, menghapus trace Mapbox dan dukungan Orca.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** grafik yang perlu di-zoom dan di-hover, atau yang dibagikan sebagai file HTML.
+- **Cocok:** grafik untuk aplikasi web analitik dengan Dash.
+- **Cara lain:** untuk puluhan sampai ratusan juta titik, dokumentasinya menyarankan merasterisasi data dengan Datashader dulu.
+- **Pertimbangkan Matplotlib:** kalau gambar diam sudah cukup.
+
+## Contoh minimal
+
+Pasang dulu Plotly beserta Plotly Express dan pandas:
+
+```sh
+pip install "plotly[express]" pandas
+```
+
+Contoh ini membuat grafik batang jumlah pesanan per hari, lalu menyimpannya sebagai file HTML.
+
+```python title="grafik.py"
+import plotly.express as px
+
+fig = px.bar(x=["Sen", "Sel", "Rab"], y=[12, 18, 9],
+             labels={"x": "Hari", "y": "Pesanan"}, title="Pesanan per hari")
+print(fig.data[0].type)
+print(fig.layout.title.text)
+fig.write_html("grafik.html")
+```
+
+Jalankan dengan `python grafik.py`:
+
+```text
+bar
+Pesanan per hari
+```
+
+Buka `grafik.html` di browser. Kamu akan melihat tiga batang dengan judul "Pesanan per hari". Arahkan kursor ke salah satu batang untuk melihat angkanya. Ukuran file-nya beberapa megabyte karena plotly.js ikut di dalamnya.
+
+Dua baris keluaran tadi menunjukkan isi `fig`: satu trace bertipe `bar`, dan judul yang tersimpan di `layout`. Di notebook, ganti `write_html` dengan `fig.show()` untuk menampilkan grafiknya langsung.
+
+## Konsep kunci
+
+- **Figure:** satu grafik utuh. Isinya tiga bagian: `data`, `layout`, dan `frames`.
+- **Trace:** satu seri data di `data`. Tipenya, misalnya `scatter` atau `bar`, menentukan atribut yang boleh dipakai.
+- **Layout:** pengaturan yang tidak terikat data, seperti judul, sumbu, legend, dan margin.
+- **Frames:** daftar bingkai untuk animasi.
+- **Plotly Express (`px`):** modul tingkat tinggi, satu fungsi untuk tiap jenis grafik. Titik awal yang disarankan.
+- **Graph objects (`go`):** kelas untuk menyusun figure dan trace secara rinci, misalnya untuk grafik yang belum dicakup Plotly Express.
+- **Renderer:** cara figure ditampilkan, misalnya di notebook, browser, atau sebagai gambar.
+- **Template:** tema grafik. Bawaannya `"plotly"`, dan ada juga `plotly_white` serta `plotly_dark`.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/). Untuk data berbentuk tabel, kenali juga [pandas](/data/pandas/).
+
+Sesudah itu, buka galeri contoh di dokumentasinya, lalu pelajari struktur figure. Kalau ingin membuat dasbor, lanjutkan ke Dash atau [Streamlit](/data/streamlit/).
+
+## Alternatif
+
+- **[Matplotlib](/data/matplotlib/):** pustaka visualisasi Python. Di Jupyter, backend bawaannya menghasilkan gambar diam, dan perlu `ipympl` agar interaktif.
+- **[Seaborn](/data/seaborn/):** cocok dipakai bersama pandas untuk grafik statistik. Di balik layar, ia memakai Matplotlib.
+- **Vega-Altair:** pustaka visualisasi deklaratif berbasis Vega dan Vega-Lite.
+
+## Sumber resmi
+
+- [Memulai Plotly untuk Python](https://plotly.com/python/getting-started/)
+- [Struktur figure](https://plotly.com/python/figure-structure/)
+- [Ekspor gambar statis](https://plotly.com/python/static-image-export/)
+- [Ekspor HTML interaktif](https://plotly.com/python/interactive-html-export/)
+- [Apakah Plotly gratis?](https://plotly.com/python/is-plotly-free/)
+- [Pustaka grafik Plotly](https://plotly.com/graphing-libraries/)
+- [plotly 7.3.0 di PyPI](https://pypi.org/pypi/plotly/7.3.0/json)
+- [plotly 0.2 di PyPI](https://pypi.org/pypi/plotly/0.2/json)
+- [README plotly.py](https://raw.githubusercontent.com/plotly/plotly.py/main/README.md)
+- [Changelog](https://raw.githubusercontent.com/plotly/plotly.py/main/CHANGELOG.md)
+- [Plotly Express](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/plotly-express.md)
+- [Graph objects](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/graph-objects.md)
+- [Renderer](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/renderers.md)
+- [Performa dan WebGL](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/performance.md)
+- [Ekspor HTML (sumber dokumentasi)](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/interactive-html-export.md)
+- [Template](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/templates.md)
+- [Argumen Plotly Express](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/px-arguments.md)
+- [Perubahan di versi 7](https://raw.githubusercontent.com/plotly/plotly.py/main/doc/python/v7-changes.md)
+- [Catatan rilis 7.3.0](https://github.com/plotly/plotly.py/releases/tag/v7.3.0)
+- [README Dash](https://raw.githubusercontent.com/plotly/dash/dev/README.md)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/plotly/recent)
+- [Matplotlib interaktif](https://matplotlib.org/stable/users/explain/figure/interactive.html)
+- [Pengantar Seaborn](https://seaborn.pydata.org/tutorial/introduction.html)
+- [Vega-Altair](https://altair-viz.github.io/getting_started/overview.html)
