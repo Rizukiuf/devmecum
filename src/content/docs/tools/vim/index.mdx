@@ -1,0 +1,200 @@
+---
+title: Vim
+description: Pengenalan Vim, editor teks modal yang berjalan di terminal dan bisa dikendalikan sepenuhnya dari keyboard.
+tech: vim
+chapter: 1
+level: umum
+status: terbit
+techVersion: "9.2"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://www.vim.org/about.php
+  - https://www.vim.org/download.php
+  - https://www.vim.org/news/news.php
+  - https://www.vim.org/vim-9.2-released.php
+  - https://github.com/vim/vim
+  - https://github.com/vim/vim/tags
+  - https://github.com/vim/vim/security/advisories
+  - https://raw.githubusercontent.com/vim/vim/master/runtime/doc/intro.txt
+  - https://raw.githubusercontent.com/vim/vim/master/runtime/doc/uganda.txt
+  - https://raw.githubusercontent.com/vim/vim/master/runtime/doc/usr_90.txt
+  - https://raw.githubusercontent.com/vim/vim/master/runtime/tutor/tutor1
+  - https://vimhelp.org/vim_faq.txt.html
+  - https://vimhelp.org/intro.txt.html
+  - https://vimhelp.org/usr_01.txt.html
+  - https://vimhelp.org/usr_02.txt.html
+  - https://vimhelp.org/usr_04.txt.html
+  - https://vimhelp.org/usr_05.txt.html
+  - https://vimhelp.org/usr_10.txt.html
+  - https://vimhelp.org/usr_11.txt.html
+  - https://vimhelp.org/editing.txt.html
+  - https://vimhelp.org/windows.txt.html
+  - https://vimhelp.org/starting.txt.html
+  - https://vimhelp.org/channel.txt.html
+  - https://vimhelp.org/pi_netrw.txt.html
+  - https://vimhelp.org/pi_tutor.txt.html
+  - https://git-scm.com/docs/git-var
+  - https://formulae.brew.sh/formula/vim
+  - https://neovim.io/charter/
+  - https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/vim_diff.txt
+  - https://www.nano-editor.org/dist/latest/nano.html
+  - https://survey.stackoverflow.co/2026/technology/data/dev-ide
+  - https://survey.stackoverflow.co/2025/technology
+codeTested: true
+tags: [editor, terminal, keyboard]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pernah membuka Vim, mengetik, lalu teksnya tidak muncul? Di Vim, arti sebuah tombol bergantung pada mode yang sedang aktif. Di Normal mode, `dd` menghapus satu baris. Di Insert mode, `dd` ditulis sebagai dua huruf d.
+
+Nama Vim berasal dari "Vi IMproved". Editor teks ini punya banyak perintah baru, dan hampir semua perintah editor Unix vi juga ada di dalamnya. Ia bisa berjalan langsung di jendela terminal, dan semua perintahnya bisa diberikan dari keyboard.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menulis kode. Vim dijuluki editor untuk programmer, tetapi juga dipakai untuk teks biasa seperti email dan berkas konfigurasi.
+- Menyunting berkas langsung di terminal atau command prompt dengan `vim namaberkas`.
+- Mengubah banyak baris sekaligus dengan substitute, macro, atau visual block.
+- Membuka berkas di server lain lewat plugin bawaan netrw, misalnya `vim scp://user@host/path`. Ini butuh program `scp`.
+
+Kamu juga bisa bertemu Vim tanpa sengaja. Git mencari editor dari `GIT_EDITOR`, `core.editor`, `VISUAL`, lalu `EDITOR`. Kalau semuanya kosong, bawaannya biasanya `vi`, dan banyak distribusi Linux memakai Vim sebagai `vi`.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, 27,2% responden pertanyaan editor dan IDE memakai Vim. Itu peringkat keempat. Di survei 2025 angkanya 24,3%, tetapi jumlah responden 2026 kira-kira separuh dari 2025.
+- **Riwayat:** Vim berawal dari editor bernama Stevie. Versi 1.14 dirilis 2 November 1991. Sebagian besar Vim ditulis Bram Moolenaar, yang meninggal pada 3 Agustus 2023.
+- **Rilis terbaru:** seri 9.2, dirilis 14 Februari 2026. Pengembangan berlanjut lewat patch: tag terbaru per 28 Desember 2026 adalah `v9.2.1611`.
+- **Lisensi:** Vim License, yang disebut charityware dan kompatibel dengan GPL. Pemakai diajak, tetapi tidak diwajibkan, berdonasi untuk anak-anak di Uganda.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Undo bertingkat, syntax highlighting, pemeriksa ejaan, operasi blok, dan bahasa skrip sudah bawaan.
+- Berjalan di Windows, macOS, dan hampir semua jenis UNIX.
+- Perintah bisa dirangkai: operator digabung dengan gerakan dan angka, seperti `d4w` untuk menghapus empat kata. Tombol `.` mengulang perubahan terakhir.
+- Macro merekam rangkaian tombol ke register, lalu memutarnya berulang kali.
+- Swap file memungkinkan sebagian besar pekerjaan dipulihkan setelah crash dengan `vim -r namaberkas`, walau beberapa perubahan terakhir bisa hilang.
+- Bantuan lengkap tersedia di dalam editor lewat `:help`.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Kamu perlu meluangkan waktu untuk belajar memakainya. Situs Vim sendiri menyatakan editor ini tidak dibuat untuk menuntun pemakainya.
+- Di Normal mode, tombol adalah perintah. Kamu harus masuk Insert mode (`i`) sebelum bisa mengetik teks.
+- `vi` bawaan sistem bisa jadi versi minimal tanpa fitur seperti syntax highlighting. Pasang paket Vim yang lengkap.
+- Pengaturan ramah pemula dari `defaults.vim` tidak dimuat lagi begitu kamu membuat vimrc sendiri, kecuali kamu menambahkan `source $VIMRUNTIME/defaults.vim`.
+- Dukungan LSP berupa protokolnya saja. Pengiriman permintaan dan pengolahan jawabannya diurus skrip atau plugin.
+- Pada 27 Desember 2026 terbit beberapa advisory keamanan eksekusi perintah, satu di antaranya bertingkat High lewat modeline. Perbaikannya ada sampai patch 9.2.1611, jadi pakai patch terbaru.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Vim cocok kalau kamu sering menyunting berkas di terminal, termasuk berkas konfigurasi, atau sering melakukan perubahan berulang di banyak baris.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu butuh dokumen berformat. Vim bukan pengolah kata WYSIWYG.
+- Kamu hanya perlu mengubah sedikit dan belum mau belajar mode. GNU nano tidak punya mode, dan shortcut utamanya tampil di bagian bawah layar.
+- Kamu ingin LSP bawaan dan konfigurasi dengan Lua. Lihat Neovim.
+
+## Contoh minimal
+
+Pasang Vim lebih dulu: `winget install vim.vim` di Windows, `brew install vim` di macOS, atau dari paket distribusi di Linux. Lalu buka terminal:
+
+```sh
+vim halo.txt
+```
+
+Tekan `i` untuk masuk Insert mode, ketik `Halo dari Vim`, lalu tekan `Esc` untuk kembali ke Normal mode. Ketik `:wq` dan tekan Enter untuk menyimpan dan keluar. Berkas `halo.txt` sekarang berisi satu baris `Halo dari Vim`. Kalau ingin keluar tanpa menyimpan, pakai `:q!`.
+
+Vim juga bisa dijalankan tanpa tampilan, berguna untuk melihat sebuah perintah bekerja. Buat `buah.txt` berisi:
+
+```text title="buah.txt"
+apel merah
+pisang
+apel hijau
+```
+
+Lalu jalankan:
+
+```sh
+vim -N -u NONE -i NONE -es -c "%s/apel/mangga/g" -c "%print" -c "q!" buah.txt
+```
+
+```text
+mangga merah
+pisang
+mangga hijau
+```
+
+`%s/apel/mangga/g` mengganti semua `apel` di semua baris. `%` berarti semua baris, dan `g` berarti semua kemunculan di satu baris. `-es` membuat Vim hanya mencetak keluaran perintah seperti `:print`, dan `-u NONE` melewati konfigurasi serta plugin. Karena diakhiri `q!`, `buah.txt` sendiri tidak berubah.
+
+## Konsep kunci
+
+- **Normal mode:** mode awal, tempat tombol menjadi perintah.
+- **Insert mode:** ketikan masuk sebagai teks. `Esc` membawamu kembali ke Normal mode.
+- **Visual mode:** menandai area teks lalu menjalankan perintah padanya.
+- **Command-line mode:** baris di bawah layar untuk perintah `:` dan pencarian `/` atau `?`.
+- **Operator dan motion:** operator seperti `d`, `c`, dan `y` bekerja pada teks yang dilewati gerakan kursor.
+- **Text object:** satuan utuh seperti kata atau kalimat, misalnya `daw` untuk menghapus satu kata.
+- **Register:** tempat teks hasil hapus atau salin (yank) disimpan, lalu ditempel dengan `p`.
+- **Buffer:** isi berkas di memori. Berkas di disk baru berubah setelah ditulis.
+- **vimrc:** berkas perintah yang dijalankan saat Vim mulai, yaitu `~/.vimrc` di Unix dan macOS atau `$HOME/_vimrc` di Windows.
+
+## Prasyarat dan langkah berikutnya
+
+Biasakan dulu menjalankan perintah di [terminal](/foundations/terminal-and-shell/), karena dari sanalah Vim dibuka.
+
+Setelah itu jalankan `vimtutor`. Tutornya sendiri menyebut latihan praktik ini memakan sekitar 30 menit. Di Vim 9.2 kamu juga bisa membuka tutor dari dalam editor dengan `:Tutor`. Sesudahnya, baca user manual dari bab awal, lalu buat vimrc dan coba plugin.
+
+## Alternatif
+
+- **Neovim:** menyebut dirinya kelanjutan dan perluasan Vim, dengan antarmuka Lua dan LSP bawaan. Sebagian besar konfigurasi Vim bisa dibawa, tetapi Vim9 script tidak didukung.
+- **GNU nano:** editor kecil tanpa mode. Perintahnya lewat kombinasi Ctrl atau Meta.
+
+## Sumber resmi
+
+- [Tentang Vim](https://www.vim.org/about.php)
+- [Unduh Vim](https://www.vim.org/download.php)
+- [Berita Vim](https://www.vim.org/news/news.php)
+- [Rilis Vim 9.2](https://www.vim.org/vim-9.2-released.php)
+- [Repositori Vim](https://github.com/vim/vim)
+- [Tag rilis Vim](https://github.com/vim/vim/tags)
+- [Advisory keamanan Vim](https://github.com/vim/vim/security/advisories)
+- [Pengantar Vim (intro.txt)](https://raw.githubusercontent.com/vim/vim/master/runtime/doc/intro.txt)
+- [Lisensi Vim (uganda.txt)](https://raw.githubusercontent.com/vim/vim/master/runtime/doc/uganda.txt)
+- [Memasang Vim (usr_90.txt)](https://raw.githubusercontent.com/vim/vim/master/runtime/doc/usr_90.txt)
+- [Vim tutor](https://raw.githubusercontent.com/vim/vim/master/runtime/tutor/tutor1)
+- [FAQ Vim](https://vimhelp.org/vim_faq.txt.html)
+- [intro.txt](https://vimhelp.org/intro.txt.html)
+- [Tentang user manual](https://vimhelp.org/usr_01.txt.html)
+- [Langkah pertama](https://vimhelp.org/usr_02.txt.html)
+- [Membuat perubahan kecil](https://vimhelp.org/usr_04.txt.html)
+- [Mengatur Vim](https://vimhelp.org/usr_05.txt.html)
+- [Membuat perubahan besar](https://vimhelp.org/usr_10.txt.html)
+- [Pulih dari crash](https://vimhelp.org/usr_11.txt.html)
+- [Menyunting berkas](https://vimhelp.org/editing.txt.html)
+- [Window dan buffer](https://vimhelp.org/windows.txt.html)
+- [Menjalankan Vim](https://vimhelp.org/starting.txt.html)
+- [Channel dan LSP](https://vimhelp.org/channel.txt.html)
+- [Netrw](https://vimhelp.org/pi_netrw.txt.html)
+- [Plugin tutor](https://vimhelp.org/pi_tutor.txt.html)
+- [git var](https://git-scm.com/docs/git-var)
+- [Vim di Homebrew](https://formulae.brew.sh/formula/vim)
+- [Piagam Neovim](https://neovim.io/charter/)
+- [Perbedaan Neovim dan Vim](https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/vim_diff.txt)
+- [Manual GNU nano](https://www.nano-editor.org/dist/latest/nano.html)
+- [Stack Overflow Survey 2026: editor dan IDE](https://survey.stackoverflow.co/2026/technology/data/dev-ide)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
