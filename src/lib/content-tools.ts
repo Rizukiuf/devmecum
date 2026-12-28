@@ -1,5 +1,6 @@
 // Pembantu kerja konten untuk `scripts/content.mjs`: topik yang belum punya
 // Ringkasan, isi `sources`, blok kode untuk diuji, dan penandaan terbit. Murni.
+import { splitFrontmatter } from './frontmatter.ts';
 import { extractLinks } from './links.ts';
 
 export type TopicInput = { slug: string; domain: string; template: string; adoption?: string; requires: string[] };
@@ -56,19 +57,17 @@ export function pendingTopics(
     .sort((a, b) => a.domain.localeCompare(b.domain) || b.dependents - a.dependents || a.slug.localeCompare(b.slug));
 }
 
-const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
-
-function splitFrontmatter(text: string): { yaml: string; body: string } {
-  const match = FRONTMATTER_RE.exec(text);
-  if (match === null) throw new Error('Halaman tidak punya frontmatter');
-  return { yaml: match[1]!, body: text.slice(match[0].length) };
+function frontmatterOf(text: string): { yaml: string; body: string } {
+  const split = splitFrontmatter(text);
+  if (split === null) throw new Error('Halaman tidak punya frontmatter');
+  return split;
 }
 
 const joinFrontmatter = (yaml: string, body: string): string => `---\n${yaml}\n---\n${body}`;
 
 /** URL https di bagian "## Sumber resmi", urut kemunculan. */
 export function sourcesSection(text: string): string[] {
-  const { body } = splitFrontmatter(text);
+  const { body } = frontmatterOf(text);
   const start = body.search(/^## Sumber resmi\s*$/m);
   if (start === -1) throw new Error('Bagian "## Sumber resmi" tidak ditemukan');
   const rest = body.slice(start).replace(/^.*\n/, '');
@@ -78,7 +77,7 @@ export function sourcesSection(text: string): string[] {
 
 /** Mengganti daftar `sources` di frontmatter. */
 export function setSources(text: string, urls: string[]): string {
-  const { yaml, body } = splitFrontmatter(text);
+  const { yaml, body } = frontmatterOf(text);
   const block = /^sources:.*\n(?:[ \t]+.*\n?|-.*\n?)*/m;
   if (!block.test(`${yaml}\n`)) throw new Error('Frontmatter tidak punya `sources`');
   const next = `${yaml}\n`.replace(block, `sources:\n${urls.map((url) => `  - ${url}\n`).join('')}`).replace(/\n$/, '');
@@ -87,7 +86,7 @@ export function setSources(text: string, urls: string[]): string {
 
 /** Menandai halaman terbit: `status: terbit`, `lastVerified` dan `factChecked` ke `date` (YYYY-MM-DD). */
 export function markPublished(text: string, date: string): string {
-  const { yaml, body } = splitFrontmatter(text);
+  const { yaml, body } = frontmatterOf(text);
   if (!/^status: draf$/m.test(yaml)) throw new Error('Halaman tidak berstatus `draf`');
   if (!/^lastVerified: /m.test(yaml)) throw new Error('Frontmatter tidak punya `lastVerified`');
   const next = yaml
