@@ -1,0 +1,186 @@
+---
+title: Kompleksitas (Big-O)
+description: Pengenalan notasi big-O untuk mengukur bagaimana kebutuhan waktu dan memori sebuah algoritma tumbuh saat datanya membesar.
+tech: big-o-complexity
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://xlinux.nist.gov/dads/HTML/bigOnotation.html
+  - https://xlinux.nist.gov/dads/HTML/theta.html
+  - https://xlinux.nist.gov/dads/HTML/omegaCapital.html
+  - https://xlinux.nist.gov/dads/HTML/littleOnotation.html
+  - https://xlinux.nist.gov/dads/HTML/complexity.html
+  - https://xlinux.nist.gov/dads/HTML/modelOfComputation.html
+  - https://xlinux.nist.gov/dads/HTML/worstcase.html
+  - https://xlinux.nist.gov/dads/HTML/bestcase.html
+  - https://xlinux.nist.gov/dads/HTML/averagecase.html
+  - https://xlinux.nist.gov/dads/HTML/amortizdcost.html
+  - https://xlinux.nist.gov/dads/HTML/quicksort.html
+  - https://xlinux.nist.gov/dads/HTML/bubblesort.html
+  - https://docs.python.org/3/builtins/time-complexity.html
+  - https://docs.python.org/3/library/collections.html
+  - https://docs.python.org/3/library/bisect.html
+  - https://docs.python.org/3/library/timeit.html
+  - https://raw.githubusercontent.com/python/cpython/3.15/Objects/listsort.txt
+  - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html
+  - https://eel.is/c++draft/sort
+  - https://tc39.es/ecma262/multipage/keyed-collections.html
+codeTested: true
+tags: [algoritma, efisiensi, analisis]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Big-O menggambarkan seberapa cepat kebutuhan sebuah <Term id="algoritma">algoritma</Term> ikut naik saat masalahnya membesar. Yang dihitung biasanya waktu atau memori, dan ukuran masalahnya ditulis n, umumnya banyaknya item. Ukurannya teoretis, bukan hasil stopwatch. Pertanyaannya bukan "berapa detik?", melainkan "kalau datanya sepuluh kali lipat, kerjanya bertambah seberapa?"
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Kalau programmu lambat, big-O membantu menjawab satu pertanyaan penting: cukupkah kodenya dirapikan, atau algoritmanya sendiri yang tidak akan sanggup menangani data besar? Yang diukur tidak harus waktu. Bisa juga jumlah perbandingan, akses disk, pesan jaringan, atau memori, tergantung mana yang jadi batasannya.
+
+Kamu akan menemukannya di dokumentasi resmi:
+
+- **Python** punya halaman khusus yang mendaftar biaya operasi tipe bawaan CPython, seperti list, dict, dan set, dalam big-O.
+- **Java** menjelaskan biaya operasi `ArrayList` di Javadoc-nya: ada yang konstan, konstan amortized, dan linear.
+- **C++** menuliskannya sebagai syarat di standar bahasanya. `std::sort`, misalnya, wajib memakai O(N log N) perbandingan.
+- **JavaScript:** spesifikasi ECMAScript mewajibkan `Map` dan `Set` punya waktu akses rata-rata yang sublinear terhadap jumlah elemennya.
+
+## Popularitas dan status
+
+Tidak ada angka pemakaiannya. Notasinya diperkenalkan dalam buku *Analytische Zahlentheorie* tahun 1894. Menurut NIST, huruf O tampaknya berasal dari kata *Ordnung* (orde).
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Algoritma bisa dibandingkan tanpa bergantung pada mesinnya. Bayangkan 1.000.000 bilangan yang harus diurutkan. Menurut hitungan NIST, bubble sort perlu 1.000.000.000.000 langkah, kira-kira 50.000 kali lipat quicksort yang rata-rata cukup 20.000.000 langkah. Dengan data sebanyak itu, quicksort di komputer kecil bisa mengalahkan bubble sort di superkomputer.
+- Efisiensi bisa dipelajari tanpa terikat rincian perangkat keras atau cara implementasinya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Konstanta dan perilaku untuk n kecil tidak terlihat. Java, misalnya, menyebut faktor konstan `ArrayList` rendah dibanding `LinkedList`, sesuatu yang tidak tampak dari notasinya.
+- Kasus terburuk yang lebih baik tidak menjamin lebih cepat. Kasus terburuk quicksort Θ(n²), lebih buruk daripada algoritma pengurutan yang kasus terburuknya O(n log n). Namun menurut NIST, di dunia nyata quicksort yang disetel baik lebih cepat daripada kebanyakan pesaingnya.
+- Angka rata-rata bisa menyembunyikan kasus buruk. Operasi `dict` dan `set` di Python O(1) rata-rata, tapi bisa O(n) kalau semua kuncinya punya hash yang sama.
+- Hanya batas atas. Secara teknis, 3n + 4 juga O(n²). NIST mencatat big-O sering keliru dipakai dalam arti "sama dengan"; untuk itu ada Θ.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Pakai saat:
+
+- ingin tahu apakah algoritma masih layak ketika masukannya membesar;
+- memilih struktur data. Di Python, `list.pop(0)` dan `list.insert(0, v)` butuh O(n) karena memori harus digeser, sedangkan `collections.deque` sekitar O(1) di kedua ujung. Sebaliknya, akses index di tengah `deque` melambat jadi O(n).
+
+Jangan jadikan satu-satunya pegangan saat:
+
+- datanya kecil. CPython 3.15, misalnya, memakai binary insertion sort untuk array di bawah 64 elemen, karena cara yang lebih canggih punya overhead yang sulit dibalas;
+- kamu butuh angka waktu nyata. Ukur dengan `timeit`, ulangi beberapa kali, dan ambil waktu terbaik, karena proses lain di mesin ikut memengaruhi hasilnya.
+
+## Contoh minimal
+
+Dua cara memeriksa apakah sebuah daftar punya nilai kembar. Cara pertama membandingkan setiap pasangan. Cara kedua mencatat nilai yang sudah dilihat di dalam set, yang pencariannya O(1) rata-rata. Simpan sebagai `kembar.py`:
+
+```python title="kembar.py"
+def kembar_bersarang(data):
+    langkah = 0
+    for i in range(len(data)):
+        for j in range(i + 1, len(data)):
+            langkah += 1
+            if data[i] == data[j]:
+                return True, langkah
+    return False, langkah
+
+
+def kembar_set(data):
+    langkah = 0
+    terlihat = set()
+    for x in data:
+        langkah += 1
+        if x in terlihat:
+            return True, langkah
+        terlihat.add(x)
+    return False, langkah
+
+
+for n in [10, 100, 1_000]:
+    data = list(range(n))  # tidak ada yang kembar: kasus terburuk
+    _, a = kembar_bersarang(data)
+    _, b = kembar_set(data)
+    print(f"n={n:>5,}  bersarang: {a:>7,} langkah  set: {b:>5,} langkah")
+```
+
+Jalankan dengan `python kembar.py`:
+
+```text
+n=   10  bersarang:      45 langkah  set:    10 langkah
+n=  100  bersarang:   4,950 langkah  set:   100 langkah
+n=1,000  bersarang: 499,500 langkah  set: 1,000 langkah
+```
+
+Setiap kali n dikali 10, cara bersarang butuh sekitar 100 kali lebih banyak langkah. Itulah O(n²): tepatnya n(n−1)/2 pasangan. Cara set hanya ikut bertambah 10 kali lipat, O(n). Harganya, cara set butuh tempat tambahan untuk menyimpan `terlihat`.
+
+## Konsep kunci
+
+- **Definisi:** f(n) = O(g(n)) kalau ada konstanta positif c dan k sehingga 0 ≤ f(n) ≤ c·g(n) untuk semua n ≥ k. Ambil c = 2: untuk setiap n > 10, 2n² sudah melebihi n² + 3n + 4, jadi fungsi itu termasuk O(n²).
+- **Θ (theta):** dijepit dari atas dan bawah oleh kelipatan g(n). Inilah arti "sama dengan" yang sering dimaksud orang.
+- **Ω (omega):** batas bawah.
+- **Kasus terburuk dan terbaik:** masukan yang membuat algoritma paling banyak atau paling sedikit memakai sumber daya. **Kasus rata-rata** adalah rata-rata dari semua kemungkinan kasus.
+- **Amortized:** biaya dirata-ratakan atas deretan operasi. `list.append` di Python O(1) amortized, walau sesekali satu append butuh O(n) saat tempatnya diperbesar.
+- **Contoh kelas:**
+  - O(1): `l[k]` pada list Python.
+  - O(log n): pencarian dengan `bisect`.
+  - O(n): `x in l` pada list.
+  - O(n log n): `list.sort()`.
+  - O(n²): bubble sort pada data sembarang.
+
+## Prasyarat dan langkah berikutnya
+
+Bekalnya fungsi, konstanta, dan pertidaksamaan, ditambah logaritma untuk memahami O(log n). Kalau belum pernah menulis algoritma, mulai dari [logika dan algoritma](/foundations/logic-and-algorithms/).
+
+Sesudah ini, pakai cara pikirnya di [struktur data](/foundations/data-structures/): setiap struktur punya biaya operasi yang berbeda. Untuk pendalaman matematisnya, lanjut ke [matematika diskret](/foundations/discrete-mathematics/).
+
+## Alternatif
+
+Big-O punya beberapa notasi saudara, dan ada juga cara lain untuk menilai kecepatan:
+
+- **Θ:** batas atas dan bawah sekaligus.
+- **Ω:** batas bawah.
+- **o (kecil):** batas atas yang tidak ketat. Misalnya 3n + 4 adalah o(n²), tapi bukan o(n).
+- **Pengukuran langsung dengan `timeit`:** memberi waktu nyata untuk potongan kode kecil di mesinmu, bukan perkiraan pertumbuhannya.
+
+## Sumber resmi
+
+- [NIST DADS: big-O notation](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
+- [NIST DADS: Θ](https://xlinux.nist.gov/dads/HTML/theta.html)
+- [NIST DADS: Ω](https://xlinux.nist.gov/dads/HTML/omegaCapital.html)
+- [NIST DADS: little-o notation](https://xlinux.nist.gov/dads/HTML/littleOnotation.html)
+- [NIST DADS: complexity](https://xlinux.nist.gov/dads/HTML/complexity.html)
+- [NIST DADS: model of computation](https://xlinux.nist.gov/dads/HTML/modelOfComputation.html)
+- [NIST DADS: worst case](https://xlinux.nist.gov/dads/HTML/worstcase.html)
+- [NIST DADS: best case](https://xlinux.nist.gov/dads/HTML/bestcase.html)
+- [NIST DADS: average case](https://xlinux.nist.gov/dads/HTML/averagecase.html)
+- [NIST DADS: amortized cost](https://xlinux.nist.gov/dads/HTML/amortizdcost.html)
+- [NIST DADS: quicksort](https://xlinux.nist.gov/dads/HTML/quicksort.html)
+- [NIST DADS: bubble sort](https://xlinux.nist.gov/dads/HTML/bubblesort.html)
+- [Python: Time complexity](https://docs.python.org/3/builtins/time-complexity.html)
+- [Python: collections](https://docs.python.org/3/library/collections.html)
+- [Python: bisect](https://docs.python.org/3/library/bisect.html)
+- [Python: timeit](https://docs.python.org/3/library/timeit.html)
+- [CPython: listsort.txt](https://raw.githubusercontent.com/python/cpython/3.15/Objects/listsort.txt)
+- [Java: ArrayList](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html)
+- [C++ draft: sort](https://eel.is/c++draft/sort)
+- [ECMAScript: Keyed Collections](https://tc39.es/ecma262/multipage/keyed-collections.html)

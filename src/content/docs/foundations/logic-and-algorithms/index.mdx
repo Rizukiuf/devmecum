@@ -1,0 +1,202 @@
+---
+title: Logika dan algoritma
+description: Pengenalan logika dan algoritma, yaitu cara menyusun langkah yang jelas, lengkap dengan percabangan dan perulangan, untuk menyelesaikan masalah.
+tech: logic-and-algorithms
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://xlinux.nist.gov/dads/HTML/algorithm.html
+  - https://xlinux.nist.gov/dads/index.html
+  - https://xlinux.nist.gov/dads/HTML/boolean.html
+  - https://xlinux.nist.gov/dads/HTML/predicate.html
+  - https://xlinux.nist.gov/dads/HTML/binarySearch.html
+  - https://xlinux.nist.gov/dads/HTML/linearSearch.html
+  - https://xlinux.nist.gov/dads/HTML/bigOnotation.html
+  - https://xlinux.nist.gov/dads/HTML/worstcaseCost.html
+  - https://xlinux.nist.gov/dads/HTML/recursion.html
+  - https://xlinux.nist.gov/dads/HTML/iteration.html
+  - https://xlinux.nist.gov/dads/HTML/datastructur.html
+  - https://xlinux.nist.gov/dads/HTML/divideAndConquer.html
+  - https://xlinux.nist.gov/dads/HTML/haltingProblem.html
+  - https://xlinux.nist.gov/dads/HTML/intractable.html
+  - https://xlinux.nist.gov/dads/HTML/greedyalgo.html
+  - https://xlinux.nist.gov/dads/HTML/heuristic.html
+  - https://docs.python.org/3/tutorial/introduction.html
+  - https://docs.python.org/3/tutorial/controlflow.html
+  - https://docs.python.org/3/library/bisect.html
+  - https://docs.python.org/3/builtins/stdtypes.html
+  - https://docs.python.org/3/builtins/exceptions.html
+  - https://docs.python.org/3/howto/sorting.html
+  - https://git-scm.com/docs/git-bisect
+  - https://www.postgresql.org/docs/current/planner-optimizer.html
+  - https://csrc.nist.gov/pubs/fips/197/final
+  - https://csed.acm.org/knowledge-areas/
+codeTested: true
+tags: [algoritma, logika, pemecahan-masalah]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Algoritma adalah serangkaian langkah yang bisa dihitung untuk mencapai hasil yang diinginkan. Logikanya ada di keputusan di sepanjang jalan: setiap kondisi bernilai benar atau salah, dan nilai itu yang menentukan langkah mana yang diambil berikutnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Beberapa alat yang mungkin sudah kamu kenal bekerja dengan algoritma tertentu:
+
+- **Git:** `git bisect` mencari commit yang memasukkan bug dengan binary search.
+- **PostgreSQL:** perencana query memilih cara menggabungkan tabel, misalnya nested loop, merge join, atau hash join, berdasarkan perkiraan biayanya.
+- **Python:** fungsi pengurutannya memakai algoritma bernama Timsort.
+- **Keamanan:** standar enkripsi AES (FIPS 197) pada dasarnya adalah spesifikasi sebuah algoritma.
+
+Kamu sendiri ikut menyusun algoritma begitu menulis `if` dan perulangan untuk menyelesaikan soal.
+
+## Popularitas dan status
+
+CS2023 menjadikan "Algorithmic Foundations" salah satu dari 17 area pengetahuannya. NIST juga memelihara kamus algoritma dan struktur data (DADS) yang dikembangkan sejak 1998.
+
+## Keunggulan dan kelemahan
+
+Yang dinilai di sini adalah kebiasaan memikirkan algoritma sebelum menulis kode.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Pilihan algoritma bisa memangkas banyak kerja. Binary search membagi dua rentang pencarian di setiap langkah, sedangkan linear search memeriksa item satu per satu.
+- Dokumentasi `git bisect` mencontohkan 675 revisi yang tinggal butuh kira-kira 10 langkah.
+- Kebutuhan waktu dan memori dua algoritma bisa dibandingkan di atas kertas, lewat notasi big-O, sebelum kodenya ditulis.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tidak semua masalah bisa diselesaikan algoritma. Turing membuktikan tidak ada algoritma yang bisa menentukan apakah sembarang program akan berhenti.
+- Sebagian masalah tidak punya algoritma yang menyelesaikan semua kasusnya dalam waktu polinomial.
+- Greedy algorithm selalu mengambil pilihan terbaik saat itu, dan pada sebagian masalah hasil akhirnya tidak optimal.
+- Algoritma yang cepat bisa punya syarat. Binary search, misalnya, hanya bekerja pada data yang sudah terurut.
+- Di Python, rekursi yang melewati kedalaman maksimum memunculkan `RecursionError`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Menulis algoritma sendiri cocok untuk:
+
+- belajar, karena kamu jadi tahu apa yang terjadi di balik fungsi bawaan;
+- masalah yang belum punya solusi siap pakai di bahasamu.
+
+Pakai yang sudah ada kalau:
+
+- kamu cuma perlu mengurutkan. Python sudah punya `sorted()` dan `list.sort()`;
+- kamu mencari nilai yang persis sama. Dictionary lebih cepat daripada bisection, yang lebih cocok untuk mencari rentang nilai.
+
+## Contoh minimal
+
+Dua cara mencari angka 777 di antara 1 sampai 1000, sambil menghitung langkahnya. Simpan sebagai `cari.py`:
+
+```python title="cari.py"
+def cari_linear(data, target):
+    langkah = 0
+    for i, nilai in enumerate(data):
+        langkah += 1
+        if nilai == target:
+            return i, langkah
+    return -1, langkah
+
+
+def cari_biner(data, target):
+    kiri, kanan = 0, len(data) - 1
+    langkah = 0
+    while kiri <= kanan:
+        langkah += 1
+        tengah = (kiri + kanan) // 2
+        if data[tengah] == target:
+            return tengah, langkah
+        if data[tengah] < target:
+            kiri = tengah + 1
+        else:
+            kanan = tengah - 1
+    return -1, langkah
+
+
+angka = list(range(1, 1001))  # 1 sampai 1000, sudah terurut
+
+print("Linear:", cari_linear(angka, 777))
+print("Biner:", cari_biner(angka, 777))
+print("Tidak ada:", cari_biner(angka, 1234))
+```
+
+Jalankan dengan `python cari.py`:
+
+```text
+Linear: (776, 777)
+Biner: (776, 8)
+Tidak ada: (-1, 10)
+```
+
+Angka pertama adalah posisi (dihitung dari 0), angka kedua jumlah langkahnya. Keduanya menemukan posisi yang sama, tapi cara biner cukup 8 langkah, bukan 777. Kalau angkanya tidak ada, cara biner berhenti sesudah 10 langkah.
+
+## Konsep kunci
+
+- **<Term id="algoritma">Algoritma</Term>:** langkah-langkah yang bisa dihitung untuk mencapai sebuah hasil.
+- **Boolean:** nilai dengan dua keadaan, benar atau salah, yang digabung dengan *and*, *or*, dan *not*.
+- **Predicate:** fungsi yang menguji sebuah kondisi dan menjawab benar atau salah.
+- **Short-circuit:** di Python, operand kedua `and` atau `or` hanya dievaluasi kalau operand pertama belum menentukan hasilnya.
+- **Percabangan:** `if`, boleh diikuti `elif` dan `else`, untuk memilih langkah sesuai kondisi.
+- **Iterasi:** menyelesaikan masalah dengan mengulang langkah, misalnya lewat `for` atau `while`.
+- **<Term id="rekursi">Rekursi</Term>:** fungsi yang memanggil dirinya sendiri untuk sebagian tugas. Ia butuh base case supaya berhenti.
+- **Divide and conquer:** memecah masalah menjadi bagian yang lebih kecil, menyelesaikannya secara rekursif, lalu menggabungkan hasilnya.
+- **Worst case:** pemakaian waktu atau memori tertinggi, yaitu saat algoritma mendapat masukan yang paling buruk.
+
+## Prasyarat dan langkah berikutnya
+
+Topik ini tidak butuh prasyarat, jadi enak dipelajari bersamaan dengan bahasa pertamamu, misalnya [Python](/languages/python/).
+
+Sesudah ini, lanjut ke struktur data, yaitu cara menata data supaya algoritma bisa bekerja lebih efisien. Kompleksitas big-O membantumu membandingkan algoritma, dan matematika diskret cocok kalau kamu ingin mendalami logikanya.
+
+## Alternatif
+
+Yang bisa dibandingkan di sini adalah pendekatan di dalam algoritma:
+
+- **Linear search dan binary search:** yang pertama memeriksa satu per satu, yang kedua membagi dua tetapi butuh data terurut.
+- **Iterasi dan rekursi:** yang pertama mengulang langkah, yang kedua memanggil fungsi yang sama untuk bagian masalah yang lebih kecil.
+- **Algoritma yang pasti dan heuristic:** heuristic adalah algoritma yang biasanya berhasil atau mendekati jawaban yang benar, tapi tidak selalu.
+
+## Sumber resmi
+
+- [NIST DADS: algorithm](https://xlinux.nist.gov/dads/HTML/algorithm.html)
+- [NIST DADS: indeks kamus](https://xlinux.nist.gov/dads/index.html)
+- [NIST DADS: boolean](https://xlinux.nist.gov/dads/HTML/boolean.html)
+- [NIST DADS: predicate](https://xlinux.nist.gov/dads/HTML/predicate.html)
+- [NIST DADS: binary search](https://xlinux.nist.gov/dads/HTML/binarySearch.html)
+- [NIST DADS: linear search](https://xlinux.nist.gov/dads/HTML/linearSearch.html)
+- [NIST DADS: big-O notation](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
+- [NIST DADS: worst-case cost](https://xlinux.nist.gov/dads/HTML/worstcaseCost.html)
+- [NIST DADS: recursion](https://xlinux.nist.gov/dads/HTML/recursion.html)
+- [NIST DADS: iteration](https://xlinux.nist.gov/dads/HTML/iteration.html)
+- [NIST DADS: data structure](https://xlinux.nist.gov/dads/HTML/datastructur.html)
+- [NIST DADS: divide and conquer](https://xlinux.nist.gov/dads/HTML/divideAndConquer.html)
+- [NIST DADS: halting problem](https://xlinux.nist.gov/dads/HTML/haltingProblem.html)
+- [NIST DADS: intractable](https://xlinux.nist.gov/dads/HTML/intractable.html)
+- [NIST DADS: greedy algorithm](https://xlinux.nist.gov/dads/HTML/greedyalgo.html)
+- [NIST DADS: heuristic](https://xlinux.nist.gov/dads/HTML/heuristic.html)
+- [Tutorial Python: An Informal Introduction](https://docs.python.org/3/tutorial/introduction.html)
+- [Tutorial Python: More Control Flow Tools](https://docs.python.org/3/tutorial/controlflow.html)
+- [Python: bisect](https://docs.python.org/3/library/bisect.html)
+- [Python: Built-in Types](https://docs.python.org/3/builtins/stdtypes.html)
+- [Python: Built-in Exceptions](https://docs.python.org/3/builtins/exceptions.html)
+- [Python: Sorting Techniques](https://docs.python.org/3/howto/sorting.html)
+- [Git: git-bisect](https://git-scm.com/docs/git-bisect)
+- [PostgreSQL: Planner/Optimizer](https://www.postgresql.org/docs/current/planner-optimizer.html)
+- [NIST: FIPS 197 (AES)](https://csrc.nist.gov/pubs/fips/197/final)
+- [CS2023: Knowledge Areas](https://csed.acm.org/knowledge-areas/)

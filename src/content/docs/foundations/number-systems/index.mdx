@@ -1,0 +1,179 @@
+---
+title: Sistem bilangan
+description: Pengenalan sistem bilangan di komputer, yaitu biner, oktal, heksadesimal, bilangan bertanda, dan floating-point beserta jebakan pembulatannya.
+tech: number-systems
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://docs.python.org/3/tutorial/floatingpoint.html
+  - https://docs.python.org/3/builtins/functions.html
+  - https://docs.python.org/3/builtins/stdtypes.html
+  - https://docs.python.org/3/library/string.html
+  - https://docs.python.org/3/library/decimal.html
+  - https://docs.python.org/3/library/math.html
+  - https://docs.python.org/3/reference/lexical_analysis.html
+  - https://standards.ieee.org/ieee/754/6210/
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html
+  - https://doc.rust-lang.org/book/ch03-02-data-types.html
+  - https://www.postgresql.org/docs/current/datatype-numeric.html
+  - https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html
+  - https://www.rfc-editor.org/rfc/rfc4648.html
+  - https://www.rfc-editor.org/rfc/rfc4291.html
+  - https://www.w3.org/TR/css-color-4/
+  - https://www.gnu.org/software/coreutils/manual/html_node/Numeric-Modes.html
+  - https://physics.nist.gov/cuu/Units/binary.html
+codeTested: true
+tags: [biner, heksadesimal, floating-point]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bilangan yang sama bisa ditulis dalam beberapa basis. 42 dalam desimal adalah `101010` dalam biner, `52` dalam oktal, dan `2a` dalam heksadesimal. Topik ini membahas cara menulis dan membaca basis-basis itu, cara komputer menyimpan bilangan negatif, dan kenapa 0,1 + 0,1 + 0,1 tidak persis sama dengan 0,3.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Basis selain desimal muncul di banyak tempat yang akan kamu temui:
+
+- **Kode program:** Python memakai awalan `0b` untuk biner, `0o` untuk oktal, dan `0x` untuk heksadesimal. Rust memakai awalan yang sama.
+- **Warna CSS:** `#rrggbb` berisi tiga pasang digit heksadesimal, dari `00` sampai `ff`, untuk merah, hijau, dan biru.
+- **Alamat IPv6:** delapan potongan 16-bit yang ditulis dalam heksadesimal dan dipisah titik dua.
+- **Izin berkas:** dalam mode numerik, digit oktal untuk pemilik, grup, dan pengguna lain masing-masing mewakili tiga bit: baca (4), tulis (2), dan eksekusi (1).
+- **Data biner sebagai teks:** encoding Base16 mengubah setiap byte menjadi dua karakter heksadesimal.
+
+## Popularitas dan status
+
+Bilangan floating-point punya standar sendiri: IEEE 754. Edisi terbarunya, IEEE 754-2019, berstatus aktif dan menggantikan edisi 2008. Java, misalnya, mengikuti edisi 2019 sejak Java SE 15.
+
+## Keunggulan dan kelemahan
+
+Yang dinilai di sini adalah cara komputer menyimpan bilangan dalam biner dengan lebar tetap.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Heksadesimal ringkas: satu karakter mewakili 4 bit, jadi satu byte pas ditulis dua karakter.
+- Oktal pas untuk kelompok tiga bit, seperti izin berkas Unix.
+- Dengan komplemen dua, membalik tanda bilangan cukup dengan membalik semua bitnya lalu menambah 1.
+- Nilai float bisa ditulis persis dalam heksadesimal dengan `float.hex()`, berguna untuk debugging.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Lebar tetap membatasi rentang. Integer bertanda n-bit hanya menampung −2^(n−1) sampai 2^(n−1)−1.
+- Overflow bisa diam-diam. Di Java, `1000000 * 1000000` bertipe `int` menghasilkan `-727379968` tanpa peringatan. Rust membuat program panic di build debug, tapi memutar balik nilainya di build release.
+- Kebanyakan pecahan desimal tidak punya bentuk biner yang persis. 1/10 menjadi pecahan biner yang berulang tanpa akhir.
+- Setiap operasi float bisa menambah galat pembulatan baru, dan membulatkan operand dulu dengan `round()` tidak menolong.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Float biner cocok untuk:
+
+- hitungan yang boleh sedikit meleset. Bandingkan hasilnya dengan toleransi (`math.isclose`), bukan `==`;
+- tampilan biasa. Cukup batasi jumlah digit saat mencetak.
+
+Hindari float untuk:
+
+- uang. PostgreSQL menyarankan tipe `numeric` dan MySQL menyarankan `DECIMAL` untuk nilai uang;
+- akuntansi yang menuntut kesamaan persis. Di Python, pakai modul `decimal`.
+
+Harganya ada: `numeric` di PostgreSQL jauh lebih lambat daripada tipe integer dan floating-point.
+
+## Contoh minimal
+
+Simpan sebagai `bilangan.py`:
+
+```python title="bilangan.py"
+from decimal import Decimal
+
+angka = 42
+print(f"{angka} = biner {angka:b} = oktal {angka:o} = heksa {angka:x}")
+print(int("101010", 2), int("2a", 16), 0b101010 == 0x2A)
+
+# Dua byte yang sama, dua tafsiran
+data = b"\xfc\x00"
+print(int.from_bytes(data, byteorder="big", signed=True))
+print(int.from_bytes(data, byteorder="big", signed=False))
+
+print(0.1 + 0.1 + 0.1)
+print(0.1 + 0.1 + 0.1 == 0.3)
+print(Decimal("0.1") * 3 == Decimal("0.3"))
+```
+
+Jalankan dengan `python bilangan.py`:
+
+```text
+42 = biner 101010 = oktal 52 = heksa 2a
+42 42 True
+-1024
+64512
+0.30000000000000004
+False
+True
+```
+
+Baris kedua membaca balik teks biner dan heksadesimal menjadi 42. Di tengah, bit yang persis sama terbaca −1024 kalau dianggap bertanda dan 64512 kalau tidak. Tiga baris terakhir menunjukkan float yang meleset sedikit, sedangkan `Decimal` tetap persis.
+
+Hitung manual juga bisa: `101010` biner = 32 + 8 + 2 = 42.
+
+## Konsep kunci
+
+- **Bit dan byte:** satu byte berisi 8 bit.
+- **KiB dan kB:** kibi berarti 2^10 = 1024, sedangkan kilo berarti 1000.
+- **Basis (radix):** banyaknya digit yang dipakai. `int()` di Python menerima basis 2 sampai 36.
+- **Signed dan unsigned:** integer bertanda bisa negatif dan disimpan dalam komplemen dua. Yang tak bertanda mulai dari 0.
+- **Overflow:** nilai keluar dari rentang yang bisa ditampung tipenya.
+- **Floating-point:** di Java, `float` adalah binary32 dan `double` binary64 menurut IEEE 754.
+- **Nilai khusus float:** nol positif dan negatif, tak hingga, dan NaN. NaN tidak sama dengan apa pun, termasuk dirinya sendiri.
+- **Fixed-point:** jumlah digit dan digit di belakang koma sudah ditetapkan. `DECIMAL(5,2)` di MySQL menampung −999,99 sampai 999,99.
+- **Integer tanpa batas lebar:** integer Python tidak punya lebar tetap, berbeda dari float-nya.
+
+## Prasyarat dan langkah berikutnya
+
+Topik ini tidak butuh prasyarat. Cukup ingat cara kerja nilai tempat di desimal: satuan, puluhan, ratusan. Biner bekerja dengan cara yang sama, hanya kelipatannya 2.
+
+Sesudahnya, lanjut ke encoding dan Unicode untuk melihat bagaimana teks disimpan sebagai bilangan. Pelajari juga tipe data numerik di bahasa yang kamu pakai, misalnya [Python](/languages/python/).
+
+## Alternatif
+
+Yang bisa dipilih adalah cara menyimpan bilangannya:
+
+- **Float biner dan `decimal`:** `decimal` menyimpan 1,1 secara persis dan presisinya bisa diatur.
+- **Float dan `fractions`:** `fractions` menghitung pecahan rasional seperti 1/3 secara persis.
+- **`double precision` dan `numeric` di PostgreSQL:** yang pertama tidak persis, yang kedua persis tapi jauh lebih lambat.
+- **Integer berlebar tetap dan tanpa batas:** `int` di Java 32-bit, sedangkan integer Python tidak dibatasi lebarnya.
+
+## Sumber resmi
+
+- [Python: Floating-Point Arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html)
+- [Python: Built-in Functions](https://docs.python.org/3/builtins/functions.html)
+- [Python: Built-in Types](https://docs.python.org/3/builtins/stdtypes.html)
+- [Python: string (format)](https://docs.python.org/3/library/string.html)
+- [Python: decimal](https://docs.python.org/3/library/decimal.html)
+- [Python: math](https://docs.python.org/3/library/math.html)
+- [Python: Lexical analysis](https://docs.python.org/3/reference/lexical_analysis.html)
+- [IEEE 754-2019](https://standards.ieee.org/ieee/754/6210/)
+- [Java Language Specification: Types (bab 4)](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html)
+- [Java Language Specification: Expressions (bab 15)](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html)
+- [Rust Book: Data Types](https://doc.rust-lang.org/book/ch03-02-data-types.html)
+- [PostgreSQL: Numeric Types](https://www.postgresql.org/docs/current/datatype-numeric.html)
+- [MySQL: Fixed-Point Types](https://dev.mysql.com/doc/refman/8.4/en/fixed-point-types.html)
+- [RFC 4648: Base16, Base32, Base64](https://www.rfc-editor.org/rfc/rfc4648.html)
+- [RFC 4291: IPv6 Addressing](https://www.rfc-editor.org/rfc/rfc4291.html)
+- [W3C: CSS Color Level 4](https://www.w3.org/TR/css-color-4/)
+- [GNU Coreutils: Numeric Modes](https://www.gnu.org/software/coreutils/manual/html_node/Numeric-Modes.html)
+- [NIST: Prefixes for binary multiples](https://physics.nist.gov/cuu/Units/binary.html)

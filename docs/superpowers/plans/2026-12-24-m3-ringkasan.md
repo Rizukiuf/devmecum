@@ -4,18 +4,19 @@
 
 **Tujuan:** setiap topik punya halaman Ringkasan, dan pembaca tahu harus mulai dari mana.
 
-## Status terkini (28 Desember 2026)
+## Status terkini (29 Desember 2026)
 
 Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai commit terakhirnya.
 
-- **Konten:** 164 dari 440 teknologi punya Ringkasan, semuanya `terbit`. Gelombang 0–2 tuntas: tidak ada lagi topik `arus-utama` (beserta prasyaratnya) yang belum punya Ringkasan. Sisanya 111 topik konsep (gelombang 3) dan 165 topik lain (gelombang 4).
+- **Konten:** 174 dari 440 teknologi punya Ringkasan, semuanya `terbit`. Gelombang 0–2 tuntas. Gelombang 3 berjalan: kelompok 3a (sepuluh topik `foundations`) selesai; sisa 101 topik konsep, lalu 165 topik gelombang 4.
 - **Aplikasi:** Task 6–9 selesai (PR #50–#55).
-- **Situs:** build produksi 191 halaman; Lighthouse 100 di semua kategori.
+- **Situs:** build produksi 202 halaman; Lighthouse 100 di semua kategori.
 
 **Keputusan 28 Desember:**
 
 - **K2:** lanjut ke gelombang 3 (111 topik konsep, templat E), lalu gelombang 4 (165 topik). M4 sesudahnya.
-- **Halaman Ollama:** kalimat hasil uji ("model ini menjawab merah, biru, dan ungu") diubah menjadi blok keluaran uji di PR konten pertama gelombang 3.
+- **Kelompok 3a** (10 topik konsep `foundations`) di-merge lewat PR #73, bersama blok keluaran uji di halaman Ollama.
+- **`pnpm content publish`:** bug tanggal tampilan diperbaiki di PR #72; perintah ini kini menulis YYYY-MM-DD dan bisa dipakai lagi untuk menerbitkan halaman.
 
 **Menunggu pemilik:**
 
@@ -27,6 +28,7 @@ Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai comm
 - Cabang `konten/<kelompok>` dari `main`, sekitar sepuluh topik, prasyarat lebih dulu. Topik yang belum punya Ringkasan adalah teknologi di `src/data/tech/` yang belum punya `src/content/docs/<domain>/<slug>/index.mdx`.
 - Tiap topik lewat skill `tulis-ringkasan` lalu `verifikasi-halaman`. Daftar topik berikutnya: `pnpm content todo --template E` (gelombang 3) atau `pnpm content todo` (semua).
 - Sebelum PR: `pnpm check`, `pnpm test`, `pnpm test:e2e`, `pnpm validate`, `pnpm build`, dan `pnpm links` untuk halaman baru. Tautan yang pindah diperbarui ke alamat barunya. Push dan merge hanya dengan izin pemilik.
+- Python lokal 3.14. Contoh yang keluarannya bergantung versi (misalnya `dis`) diberi label versi yang dipakai menjalankannya.
 - Uji contoh kode yang berat (image Docker, venv besar, unduhan model) dijalankan di cloud: sesi Claude Code di cloud, GitHub Codespaces, atau GitHub Actions, bergantian sesuai kebutuhan. Penyimpanan komputer pemilik terbatas.
 
 **Perapian kode** (tinjauan 28 Desember) selesai di cabang `m3/perapian-kode`: `validateProject` dipecah per bagian, jenis `warning` dihapus, cek konten uji ada di `src/lib/fixtures.ts`, tanggal kalender di `parseCalendarDate`, `parseArgs` di semua skrip, satu gaya `RoadmapStop`, `extractTermIds` melewati blok kode, dan alat bantu lokal menjadi `pnpm content`. Ketiga komponen lencana sengaja tidak digabung: masing-masing belasan baris dan tipenya jelas.

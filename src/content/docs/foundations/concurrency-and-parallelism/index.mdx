@@ -1,0 +1,180 @@
+---
+title: Konkurensi dan paralelisme
+description: Pengenalan konkurensi dan paralelisme, yaitu cara program mengerjakan beberapa tugas sekaligus, beserta masalah yang menyertainya seperti race condition dan deadlock.
+tech: concurrency-and-parallelism
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/when-to-use-multitasking
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking-considerations
+  - https://learn.microsoft.com/en-us/dotnet/standard/threading/managed-threading-best-practices
+  - https://docs.python.org/3/library/concurrency.html
+  - https://docs.python.org/3/library/threading.html
+  - https://docs.python.org/3/library/concurrent.futures.html
+  - https://go.dev/doc/effective_go
+  - https://go.dev/doc/faq
+  - https://go.dev/doc/articles/race_detector
+  - https://doc.rust-lang.org/book/ch16-00-concurrency.html
+  - https://doc.rust-lang.org/book/ch17-00-async-await.html
+codeTested: true
+tags: [konkurensi, paralelisme, thread, race-condition]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Konkurensi berarti mengerjakan beberapa tugas secara bergantian, sehingga semuanya maju sebelum ada yang selesai. Paralelisme berarti membagi tugas ke beberapa pekerja yang benar-benar berjalan pada waktu yang sama. Satu core CPU sudah bisa bekerja konkuren, sedangkan beberapa core bisa sekaligus paralel.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Dokumentasi Windows menyebut beberapa kegunaannya di dalam satu aplikasi:
+
+- menjaga antarmuka tetap bisa diklik sambil menghitung sesuatu di latar belakang;
+- melayani setiap klien server dengan <Term id="thread">thread</Term> sendiri;
+- mengelola masukan dari beberapa perangkat sekaligus.
+
+Di skala yang lebih besar, kurikulum CS2023 menyebut teknik paralel dan konkuren sebagai inti komputasi kinerja tinggi (HPC) dan sistem terdistribusi. Contoh lain yang disebutnya adalah pemrosesan data di prosesor multicore, aljabar linear dan grafik di GPU, simulasi di cluster, serta aplikasi web di cloud.
+
+## Popularitas dan status
+
+Konsep ini tidak punya angka pemakaian. Di kurikulum CS2023, Parallel and Distributed Computing adalah area pengetahuan tersendiri dengan lima unit, dan konkurensi juga muncul di area sistem operasi. CS2023 mencatat bahwa area ini berkembang dari kumpulan topik lanjutan menjadi pengetahuan pokok.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kinerja bisa naik dibanding program yang berjalan berurutan, karena pekerjaannya dibagi ke banyak prosesor atau komputer.
+- Tugas yang banyak menunggu I/O diuntungkan: saat satu thread menunggu, thread lain tetap jalan.
+- Thread dalam satu proses berbagi memori, jadi mudah bertukar data, dan berpindah antar-thread lebih cepat daripada antarproses.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Muncul jenis bug baru: <Term id="race-condition">race condition</Term> dan <Term id="deadlock">deadlock</Term>.
+- Bug-nya sulit ditangkap. Program yang sama bisa memberi hasil berbeda di setiap percobaan, tergantung thread mana yang lebih cepat.
+- Setiap proses dan thread memakan memori, jadi jumlahnya ada batasnya.
+- Thread tambahan tidak selalu menolong. Menurut dokumentasi Go, program yang sibuk bersinkronisasi bisa turun kinerjanya saat dijalankan di banyak thread sistem operasi.
+- Alat bantu pun terbatas. Race detector Go hanya menemukan race di jalur kode yang benar-benar dijalankan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Cocok untuk:
+
+- tugas yang terpisah dalam satu program, misalnya antarmuka sambil komputasi di latar belakang;
+- banyak tugas serupa yang tidak saling menunggu;
+- pekerjaan yang banyak menunggu jaringan atau disk.
+
+Kurang cocok untuk:
+
+- masalah yang pada dasarnya berurutan. Menambah CPU tidak mempercepatnya;
+- tugas yang terlalu kecil. Biaya kerja setiap bagian harus lebih besar daripada biaya mengaturnya.
+
+Pilih alatnya sesuai jenis beban. Tugas CPU-bound dibatasi kecepatan prosesor, tugas I/O-bound dibatasi kecepatan masukan dan keluaran. Microsoft juga menyarankan memakai thread sesedikit mungkin.
+
+## Contoh minimal
+
+Program ini menunjukkan dua hal: tiga "unduhan" yang menunggu bersamaan, dan empat thread yang menambah satu penghitung bersama dengan aman. Simpan sebagai `bersamaan.py`:
+
+```python title="bersamaan.py"
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+def unduh(nama):
+    time.sleep(1)  # pura-puranya menunggu jawaban server
+    return nama
+
+
+mulai = time.perf_counter()
+with ThreadPoolExecutor() as pool:
+    hasil = list(pool.map(unduh, ["a.txt", "b.txt", "c.txt"]))
+print(hasil, "selesai dalam", round(time.perf_counter() - mulai), "detik")
+
+hitungan = 0
+kunci = threading.Lock()
+
+
+def tambah():
+    global hitungan
+    for _ in range(100_000):
+        with kunci:
+            hitungan += 1
+
+
+pekerja = [threading.Thread(target=tambah) for _ in range(4)]
+for t in pekerja:
+    t.start()
+for t in pekerja:
+    t.join()
+print("Hitungan:", hitungan)
+```
+
+Jalankan dengan `python bersamaan.py`:
+
+```text
+['a.txt', 'b.txt', 'c.txt'] selesai dalam 1 detik
+Hitungan: 400000
+```
+
+Tiga tugas yang masing-masing menunggu satu detik selesai dalam sekitar satu detik, bukan tiga. Penghitungnya tepat 400000 karena setiap penambahan dijaga `kunci`. Menaikkan sebuah nilai sebenarnya terdiri dari tiga langkah (muat, tambah, simpan). Tanpa lock, thread lain bisa menyela di antaranya, dan tambahannya bisa hilang tertimpa.
+
+## Konsep kunci
+
+- **<Term id="thread">Thread</Term>:** satuan kerja di dalam proses yang bisa dijadwalkan. Thread dalam satu proses berbagi memori.
+- **<Term id="context-switch">Context switch</Term>:** menyimpan keadaan thread yang dihentikan, lalu memulihkan keadaan thread berikutnya.
+- **<Term id="race-condition">Race condition</Term>:** bug saat hasil program bergantung pada urutan thread mencapai suatu bagian kode.
+- **Data race:** menurut dokumentasi Go, terjadi saat dua goroutine mengakses variabel yang sama bersamaan dan setidaknya satu di antaranya menulis.
+- **<Term id="deadlock">Deadlock</Term>:** dua thread saling menunggu sumber daya yang dikunci pihak lain, sehingga keduanya macet.
+- **Lock:** penanda terkunci atau terbuka. Thread yang ingin masuk harus menunggu sampai lock dilepas.
+- **Shared memory dan message passing:** dua cara berkomunikasi. Yang pertama lewat memori bersama, yang kedua lewat channel yang eksplisit.
+- **CPU-bound dan I/O-bound:** tugas yang dibatasi kecepatan prosesor, dan tugas yang dibatasi kecepatan masukan dan keluaran.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [sistem operasi dan proses](/foundations/operating-systems/), terutama bedanya proses dan thread.
+
+Sesudah itu, praktikkan di bahasa yang kamu pakai. Di Python, mulai dari modul `threading` dan `concurrent.futures`, lalu `asyncio`. Rust Book membahas thread di satu bab dan async/await di bab berikutnya.
+
+## Alternatif
+
+Ada beberapa cara mengerjakan banyak hal sekaligus, dan masing-masing punya tempatnya:
+
+- **Banyak proses, bukan banyak thread:** tiap proses punya ruang alamat sendiri sehingga lebih terlindung, sedangkan thread biasanya lebih efisien.
+- **I/O asinkron:** satu thread memulai beberapa operasi I/O yang berjalan konkuren. Di Python ini `asyncio`, cocok untuk banyak koneksi jaringan.
+- **Python dan GIL:** CPython bawaan hanya menjalankan kode Python di satu thread pada satu waktu. Untuk kode Python yang CPU-bound, dokumentasinya menyarankan `multiprocessing`, atau thread biasa di build free-threaded.
+- **Channel ala Go:** Go menganjurkan berbagi memori dengan cara berkomunikasi, bukan berkomunikasi dengan cara berbagi memori. Goroutine juga lebih ringan daripada thread sistem operasi.
+
+## Sumber resmi
+
+- [CS2023 Body of Knowledge (PDF)](https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf)
+- [Microsoft: About Processes and Threads](https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads)
+- [Microsoft: Multitasking](https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking)
+- [Microsoft: When to Use Multitasking](https://learn.microsoft.com/en-us/windows/win32/procthread/when-to-use-multitasking)
+- [Microsoft: Multitasking Considerations](https://learn.microsoft.com/en-us/windows/win32/procthread/multitasking-considerations)
+- [Microsoft: Managed threading best practices](https://learn.microsoft.com/en-us/dotnet/standard/threading/managed-threading-best-practices)
+- [Python: Concurrent Execution](https://docs.python.org/3/library/concurrency.html)
+- [Python: threading](https://docs.python.org/3/library/threading.html)
+- [Python: concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html)
+- [Go: Effective Go](https://go.dev/doc/effective_go)
+- [Go: FAQ](https://go.dev/doc/faq)
+- [Go: Data Race Detector](https://go.dev/doc/articles/race_detector)
+- [Rust Book: Fearless Concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html)
+- [Rust Book: Async and Await](https://doc.rust-lang.org/book/ch17-00-async-await.html)

@@ -1,0 +1,205 @@
+---
+title: Kompilator dan interpreter
+description: Pengenalan kompilator dan interpreter, dua cara mengubah kode sumber menjadi program yang berjalan, beserta bytecode, JIT, dan AOT di antaranya.
+tech: compilers-and-interpreters
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://docs.python.org/3/glossary.html
+  - https://docs.python.org/3/tutorial/appetite.html
+  - https://docs.python.org/3/library/dis.html
+  - https://docs.python.org/3/library/ast.html
+  - https://docs.python.org/3/whatsnew/3.15.html
+  - https://raw.githubusercontent.com/python/cpython/main/InternalDocs/compiler.md
+  - https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html
+  - https://docs.oracle.com/javase/specs/jls/se25/html/jls-1.html
+  - https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html
+  - https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html
+  - https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process
+  - https://learn.microsoft.com/en-us/dotnet/standard/glossary
+  - https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/
+  - https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/cross-compile
+  - https://doc.rust-lang.org/book/ch01-02-hello-world.html
+  - https://rustc-dev-guide.rust-lang.org/overview.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
+  - https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html
+  - https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl01.html
+  - https://v8.dev/docs
+  - https://v8.dev/docs/ignition
+  - https://www.typescriptlang.org/docs/handbook/2/basic-types.html
+  - https://www.graalvm.org/latest/reference-manual/native-image/
+  - https://go.dev/doc/install/source#environment
+codeTested: true
+tags: [kompilator, interpreter, bytecode, jit]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+<Term id="interpreter">Interpreter</Term> Python, misalnya, bisa langsung menjalankan perintah yang kamu ketik di prompt-nya. Interpreter HotSpot di Java menjalankan bytecode. Kompilator menerjemahkan kode sumber ke bentuk lain: bytecode, kode mesin, atau bahkan bahasa lain, seperti contoh-contoh di bawah.
+
+Batasnya bisa kabur. Glosarium Python menyebut Python bahasa interpreted, tapi juga mengakui ada kompilator bytecode di dalam CPython.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Beberapa contoh jalurnya:
+
+- **Python (CPython):** kode sumber dikompilasi menjadi <Term id="bytecode">bytecode</Term>, lalu bytecode itu dijalankan.
+- **Java:** biasanya dikompilasi ke bytecode dalam format yang ditetapkan spesifikasi JVM. Kode mesinnya bisa menyusul saat program berjalan.
+- **.NET (C#, F#, Visual Basic):** kompilator bahasa menghasilkan intermediate language, lalu <Term id="jit">JIT</Term> mengubahnya menjadi kode native ketika program jalan.
+- **JavaScript:** V8, mesin buatan Google yang dipakai di Chrome dan Node.js, punya interpreter bernama Ignition.
+- **Rust:** dikompilasi ahead-of-time oleh `rustc` menjadi berkas yang bisa langsung dijalankan.
+- **TypeScript:** kompilator `tsc` menghasilkan JavaScript, bukan kode mesin.
+
+## Popularitas dan status
+
+Konsep ini tidak punya angka pemakaian. Tekniknya sendiri masih terus dikembangkan. Python 3.15, misalnya, membawa JIT eksperimental yang ditingkatkan cukup besar dibanding versi sebelumnya.
+
+## Keunggulan dan kelemahan
+
+Setiap jalur punya untung-rugi sendiri.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- **Interpreter:** tidak ada langkah kompilasi dan linking terpisah, jadi kamu bisa langsung mencoba kode, termasuk secara interaktif.
+- **Kompilasi ke native (AOT):** hasil kompilasi Rust bisa dibagikan dan dijalankan tanpa memasang Rust. Aplikasi Native AOT di .NET pun bisa jalan di mesin tanpa runtime .NET, dengan jejak memori lebih kecil dan startup lebih cepat.
+- **Bytecode:** bytecode JVM tidak bergantung pada hardware dan sistem operasi. Begitu pula intermediate language .NET, yang bisa di-JIT di arsitektur CPU mana pun yang didukung.
+- **JIT:** ia tahu hardware tempat program sebenarnya berjalan. HotSpot di Java menggabungkan interpreter dan dua JIT supaya startup cepat sekaligus kencang setelah berjalan lama.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- **Interpreter:** menurut glosarium Python, bahasa interpreted umumnya berjalan lebih lambat daripada bahasa compiled.
+- **Berkas skrip:** `.py`, `.rb`, atau `.js` hanya bisa dijalankan kalau penerimanya memasang implementasi bahasanya.
+- **AOT:** kompilasi dan menjalankan jadi dua langkah. Hasilnya terikat ke sistem operasi dan arsitektur tertentu. Native AOT .NET juga tidak bisa memuat assembly secara dinamis atau membuat kode saat runtime.
+- **JIT:** waktu kompilasinya ikut terhitung sebagai waktu jalan. JIT juga tidak selalu menang. Di benchmark pyperformance untuk CPython 3.15 (x86-64 Linux dan AArch64 macOS, tanpa microbenchmark `unpack_sequence`), hasilnya berkisar dari sekitar 15% lebih lambat sampai lebih dari dua kali lebih cepat, tergantung program.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Beberapa panduan dari dokumentasi resmi:
+
+- **Bereksperimen, menulis skrip sekali pakai, atau menguji fungsi satu per satu:** interpreter dan mode interaktifnya enak dipakai.
+- **Membagikan program ke orang yang tidak memasang perkakas bahasanya:** kompilasi menjadi executable.
+- **Menjalankan banyak instance di cloud:** menurut Microsoft, di sinilah Native AOT paling terasa manfaatnya. Hindari kalau aplikasimu butuh memuat kode secara dinamis.
+- **Men-debug program C atau C++:** kompilasi tanpa optimasi (`-O0`, bawaan GCC) supaya perilaku di debugger lebih sesuai dengan kode sumbernya.
+
+Perhatikan juga beda sistem operasi:
+
+- Contoh Hello World di The Rust Book menghasilkan `main.exe` di Windows dan `main` di sistem lain.
+- Native AOT .NET tidak bisa cross-compile ke sistem operasi lain, sedangkan kompilator Go bisa menargetkan sistem operasi dan arsitektur lain lewat `GOOS` dan `GOARCH`.
+
+## Contoh minimal
+
+Python bisa memperlihatkan tahap-tahapnya sendiri. Simpan sebagai `tahap.py`:
+
+```python title="tahap.py"
+import ast
+import dis
+
+kode = "harga * 2 + 1"
+
+# 1. Parsing: teks menjadi pohon sintaks (AST)
+print(ast.dump(ast.parse(kode, mode="eval"), indent=2))
+
+# 2. Kompilasi: pohon menjadi bytecode
+bytecode = compile(kode, "<contoh>", "eval")
+dis.dis(bytecode)
+
+# 3. Eksekusi: mesin virtual menjalankan bytecode
+print(eval(bytecode, {"harga": 10}))
+```
+
+Jalankan dengan `python tahap.py`. Keluarannya di Python 3.14:
+
+```text
+Expression(
+  body=BinOp(
+    left=BinOp(
+      left=Name(id='harga', ctx=Load()),
+      op=Mult(),
+      right=Constant(value=2)),
+    op=Add(),
+    right=Constant(value=1)))
+  0           RESUME                   0
+
+  1           LOAD_NAME                0 (harga)
+              LOAD_SMALL_INT           2
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           1
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+21
+```
+
+Pohonnya menunjukkan bahwa `harga * 2` dikerjakan lebih dulu, baru ditambah 1. Bytecode-nya berupa instruksi kecil untuk mesin virtual: ambil `harga`, ambil 2, kalikan, ambil 1, tambahkan. Bytecode adalah detail implementasi CPython, jadi nama instruksinya bisa berbeda di versi lain.
+
+## Konsep kunci
+
+- **Token:** potongan kecil kode sumber, seperti nama, angka, atau operator.
+- **Lexer:** bagian yang memecah teks menjadi token.
+- **Parser dan AST:** parser menyusun token menjadi Abstract Syntax Tree, pohon yang mewakili struktur kode.
+- **Intermediate representation:** bentuk antara di dalam kompilator. `rustc`, misalnya, melewati HIR, MIR, lalu LLVM IR.
+- **<Term id="bytecode">Bytecode</Term>:** bentuk antara yang dijalankan mesin virtual. CPython menyimpannya di berkas `.pyc` supaya tidak perlu dikompilasi ulang.
+- **Virtual machine:** komputer yang seluruhnya didefinisikan dalam perangkat lunak. JVM hanya mengenal format `class`, sehingga bahasa selain Java juga bisa menargetkannya.
+- **Linking:** menggabungkan object file menjadi executable.
+- **<Term id="jit">JIT</Term> dan AOT:** keduanya menghasilkan kode mesin. JIT melakukannya saat program berjalan, di mesin yang menjalankannya. AOT melakukannya sebelum program dijalankan.
+
+GCC memperlihatkan alurnya dengan jelas: preprocessing, kompilasi, assembly, lalu linking. Opsi `-E`, `-S`, dan `-c` menghentikan prosesnya di tahap tertentu, jadi kamu bisa mengintip hasil setiap tahap.
+
+## Prasyarat dan langkah berikutnya
+
+Topik ini tidak butuh prasyarat. Bekal satu bahasa, misalnya [Python](/languages/python/), sudah cukup untuk mencoba contoh di atas.
+
+Kalau ingin membangun kompilator sendiri, tutorial Kaleidoscope dari LLVM mengajakmu menulis lexer, parser, AST, dan pembuatan LLVM IR, sampai JIT. Untuk itu, [struktur data](/foundations/data-structures/) dan [matematika diskret](/foundations/discrete-mathematics/) akan sangat membantu.
+
+## Alternatif
+
+Yang dibandingkan di sini adalah strategi eksekusi, bukan produk yang bersaing:
+
+- **JIT vs AOT:** sama-sama mengubah kode antara menjadi kode mesin. Bedanya kapan dan di mesin mana.
+- **Interpreter + JIT:** V8 dan HotSpot sama-sama punya interpreter dan kompilator. HotSpot, misalnya, menjalankan method lewat interpreter sambil mengompilasinya di latar belakang.
+- **AOT untuk Java:** GraalVM Native Image mengubah aplikasi Java menjadi executable native.
+- **Source-to-source:** `tsc` menerjemahkan TypeScript ke JavaScript, dan bisa menurunkan sintaksnya ke versi ECMAScript yang lebih lama.
+
+## Sumber resmi
+
+- [Python: Glossary](https://docs.python.org/3/glossary.html)
+- [Python: Whetting Your Appetite](https://docs.python.org/3/tutorial/appetite.html)
+- [Python: dis](https://docs.python.org/3/library/dis.html)
+- [Python: ast](https://docs.python.org/3/library/ast.html)
+- [Python: What's New in 3.15](https://docs.python.org/3/whatsnew/3.15.html)
+- [CPython: compiler design](https://raw.githubusercontent.com/python/cpython/main/InternalDocs/compiler.md)
+- [JVM Specification: Introduction](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html)
+- [Java Language Specification: Introduction](https://docs.oracle.com/javase/specs/jls/se25/html/jls-1.html)
+- [Java: perintah java](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html)
+- [Java HotSpot VM performance enhancements](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html)
+- [Microsoft: Managed execution process](https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process)
+- [Microsoft: .NET glossary](https://learn.microsoft.com/en-us/dotnet/standard/glossary)
+- [Microsoft: Native AOT deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)
+- [Microsoft: Native AOT cross-compilation](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/cross-compile)
+- [The Rust Book: Hello, World!](https://doc.rust-lang.org/book/ch01-02-hello-world.html)
+- [rustc dev guide: overview](https://rustc-dev-guide.rust-lang.org/overview.html)
+- [GCC: Overall Options](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html)
+- [GCC: Optimize Options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)
+- [GCC: Link Options](https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html)
+- [LLVM: Kaleidoscope tutorial](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl01.html)
+- [V8 documentation](https://v8.dev/docs)
+- [V8: Ignition](https://v8.dev/docs/ignition)
+- [TypeScript: The Basics](https://www.typescriptlang.org/docs/handbook/2/basic-types.html)
+- [GraalVM: Native Image](https://www.graalvm.org/latest/reference-manual/native-image/)
+- [Go: installing from source (GOOS dan GOARCH)](https://go.dev/doc/install/source#environment)

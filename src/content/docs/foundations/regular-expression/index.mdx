@@ -1,0 +1,218 @@
+---
+title: Regular expression
+description: Pengenalan regular expression (regex), notasi pola untuk mencari, mengambil, dan mengganti teks, beserta beda dialek dan jebakannya.
+tech: regular-expression
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap09.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/utilities/grep.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/utilities/awk.html
+  - https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
+  - https://publications.opengroup.org/c243
+  - https://www.gnu.org/software/grep/manual/grep.html
+  - https://docs.python.org/3/library/re.html
+  - https://docs.python.org/3/howto/regex.html
+  - https://tc39.es/ecma262/multipage/text-processing.html
+  - https://www.rfc-editor.org/rfc/rfc9485.html
+  - https://www.unicode.org/reports/tr18/
+  - https://html.spec.whatwg.org/multipage/input.html
+  - https://json-schema.org/draft/2020-12/json-schema-validation
+  - https://www.pcre.org/current/doc/html/pcre2pattern.html
+  - https://www.pcre.org/current/doc/html/pcre2matching.html
+  - https://raw.githubusercontent.com/google/re2/main/README.md
+  - https://raw.githubusercontent.com/google/re2/main/doc/syntax.txt
+  - https://pkg.go.dev/regexp
+  - https://docs.rs/regex/latest/regex/
+  - https://learn.microsoft.com/en-us/dotnet/standard/base-types/backtracking-in-regular-expressions
+  - https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-regex
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_regular_expressions
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr
+  - https://learn.microsoft.com/en-us/previous-versions/5w98wy9w(v=vs.85)
+  - https://www.postgresql.org/docs/current/functions-matching.html
+codeTested: true
+tags: [regex, pencocokan-pola, teks]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Regular expression, atau regex, adalah notasi untuk menuliskan pola teks. Kamu tidak perlu menyebut semua kemungkinan string satu per satu. Dengan pola `\d{4}`, misalnya, kamu tidak mencari "2026" saja, tetapi semua deretan empat angka.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Regex muncul di banyak alat, dengan dialek yang bisa berbeda:
+
+- **Terminal:** `grep` menyaring baris yang cocok dengan pola. `sed` dan `awk` juga memakai regex untuk mencari dan mengganti.
+- **Bahasa pemrograman:** Python punya modul `re`, dan JavaScript mendefinisikan objek `RegExp` di spesifikasinya. `re.sub()` di Python, misalnya, mengganti bagian yang cocok dengan teks lain.
+- **Database:** PostgreSQL bisa mencocokkan regex POSIX langsung di query lewat operator `~`.
+- **PowerShell:** `-match`, `-replace`, `-split`, dan `Select-String` memakai mesin regex .NET.
+- **Validasi data:** atribut `pattern` di input form HTML dan kata kunci `pattern` di JSON Schema sama-sama berisi regex.
+
+## Popularitas dan status
+
+Regex diatur di beberapa standar resmi:
+
+- **POSIX.1-2024**, yang terbit Juni 2024, memuat satu bab khusus regex.
+- **Unicode** punya standar teknis UTS #18 untuk regex yang menangani teks Unicode.
+- **IETF** menerbitkan RFC 9485 (I-Regexp) pada 2023, berisi subset regex yang bisa dipakai bersama oleh banyak pustaka.
+
+Menurut arsip dokumentasi Microsoft, asal-usulnya ada di riset tentang cara kerja sistem saraf manusia. Matematikawan Stephen Kleene lalu memperkenalkan regular expression untuk menggambarkan aljabar himpunan reguler. Ken Thompson kemudian membawanya ke komputer, dan penerapan praktis pertamanya ada di editor Unix `qed`.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa mencari hal yang tidak terjangkau pencarian teks biasa, misalnya kata utuh lewat `\b`. `str.replace()` akan ikut mengganti kata yang sama di dalam kata lain.
+- Grup tangkap bisa mengambil potongan data dari teks, dan grupnya bisa diberi nama.
+- Pola panjang bisa dirapikan dengan spasi dan komentar lewat mode verbose di Python.
+- Ada mesin yang menjamin waktu linear terhadap panjang input, seperti paket `regexp` di Go dan pustaka RE2. RE2 memang dirancang untuk menerima pola dari sumber yang tidak tepercaya.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Dialeknya banyak. Menurut RFC 9485, pola yang sama bisa berperilaku lain di pustaka lain. Di Python, `\d` mencakup semua digit Unicode, sedangkan di RE2 hanya angka ASCII.
+- Di mode BRE milik GNU grep, `+ ? | ( ) {` adalah karakter biasa kecuali diberi backslash. Di mode ERE (`grep -E`), artinya kebalikannya.
+- Mesin backtracking bisa melambat secara eksponensial pada pola seperti `^(a+)+$` dengan input yang hampir cocok. Celah ini bisa dipakai untuk serangan denial of service (ReDoS).
+- Pola yang rumit sulit dibaca. Dokumentasi Python mengingatkan bahwa untuk sebagian tugas, kode biasa lebih lambat tapi lebih mudah dipahami.
+- Backslash menumpuk. Untuk mencocokkan satu `\` lewat string Python biasa, kamu butuh empat backslash. Raw string `r"..."` menguranginya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Cocok untuk:
+
+- menyaring baris berpola di berkas atau log;
+- mengambil potongan teks dengan grup, atau mengganti teks berdasarkan pola;
+- memvalidasi format input form HTML.
+
+Hindari atau hati-hati saat:
+
+- mencari atau mengganti string tetap. Method string lebih sederhana dan sering lebih cepat;
+- mem-parsing HTML atau XML. Pakai parser, karena kasus khusus di dokumen nyata mudah mematahkan pola;
+- polanya berasal dari pengguna. Microsoft menyarankan jangan membuat pola dari masukan pengguna, dan meng-escape teksnya kalau terpaksa ikut masuk pola. Menurut PostgreSQL, `LIKE` lebih aman untuk pola yang tidak tepercaya, dan kalau tetap memakai regex, pasang statement timeout;
+- input tidak tepercaya diproses mesin backtracking. Pasang timeout, batasi panjang input, atau pakai mode non-backtracking seperti `RegexOptions.NonBacktracking` di .NET.
+
+Perhatikan juga beda tempat:
+
+- Atribut `pattern` di HTML harus cocok dengan seluruh nilai input. `pattern` di JSON Schema tidak, jadi `"a"` sudah cocok dengan `"cat"`.
+- Di Windows, `findstr` mendukung regex dengan metakarakter terbatas, tanpa `+`, `?`, `|`, atau grup dalam daftar resminya.
+- Regex di PowerShell tidak membedakan huruf besar dan kecil. Pakai `-cmatch` atau `-creplace` kalau perlu.
+
+## Contoh minimal
+
+Beberapa teknik dasar dalam satu berkas. Simpan sebagai `pola.py`:
+
+```python title="pola.py"
+import re
+
+log = """2026-12-29 08:15:02 ERROR db: koneksi putus
+2026-12-29 08:15:07 INFO web: 200 GET /beranda
+2026-12-29 08:16:40 ERROR web: 500 GET /bayar"""
+
+# Ambil jam dan modul dari setiap baris ERROR
+pola = re.compile(r"^\S+ (\d\d:\d\d):\d\d ERROR (\w+):", re.MULTILINE)
+print(pola.findall(log))
+
+# Grup bernama
+cocok = re.search(r"(?P<kode>\d{3}) GET (?P<alamat>\S+)", log)
+print(cocok["kode"], cocok["alamat"])
+
+# Ganti kata utuh saja, bukan bagian kata lain
+print(re.sub(r"\bweb\b", "situs", "web dan website"))
+
+# Greedy vs non-greedy
+html = "<b>tebal</b>"
+print(re.findall(r"<.*>", html), re.findall(r"<.*?>", html))
+
+# Validasi seluruh string: fullmatch, bukan search
+print(bool(re.fullmatch(r"\d{4}", "2026")), bool(re.fullmatch(r"\d{4}", "2026a")))
+```
+
+Jalankan dengan `python pola.py`:
+
+```text
+[('08:15', 'db'), ('08:16', 'web')]
+200 /beranda
+situs dan website
+['<b>tebal</b>'] ['<b>', '</b>']
+True False
+```
+
+Hasil pertama hanya berisi data dari baris ERROR karena kata itu tertulis di pola. `re.MULTILINE` membuat `^` berarti awal setiap baris, jadi pola dicoba di semua baris, bukan hanya di awal teks. `\bweb\b` tidak menyentuh "website". `<.*>` rakus dan menelan seluruh teks, sedangkan `<.*?>` berhenti secepat mungkin. `re.fullmatch` menolak "2026a" karena seluruh string harus cocok.
+
+## Konsep kunci
+
+- **Literal dan metakarakter:** sebagian karakter mewakili dirinya sendiri. Sebagian lain, seperti `. * + ? ( ) [ ] | ^ $`, punya arti khusus.
+- **Character class:** `[...]` cocok dengan satu karakter dari daftar, `[^...]` dengan karakter di luar daftar. POSIX menyediakan kelas bernama seperti `[[:digit:]]`.
+- **Quantifier:** `*` nol kali atau lebih, `+` sekali atau lebih, `?` nol atau sekali, `{m,n}` antara m dan n kali.
+- **Anchor:** `^` dan `$` menandai posisi awal dan akhir, bukan karakter. Di Python, `$` juga cocok tepat sebelum newline terakhir, jadi pakai `re.fullmatch()` untuk validasi.
+- **Grup:** `(...)` menangkap potongan yang cocok, `(?:...)` hanya mengelompokkan.
+- **Alternasi:** `|` memilih salah satu pola.
+- **Backreference:** `\1` merujuk teks yang sudah ditangkap grup pertama.
+- **Greedy vs non-greedy:** quantifier bawaannya mengambil sebanyak mungkin. Tambahkan `?` supaya mengambil sesedikit mungkin.
+- **Lookahead dan lookbehind:** memeriksa teks di depan atau di belakang posisi sekarang tanpa ikut mengambilnya.
+- **Backtracking:** mesin mundur ke titik sebelumnya untuk mencoba kemungkinan lain saat jalurnya gagal.
+
+## Prasyarat dan langkah berikutnya
+
+Topik ini tidak butuh prasyarat. Cukup bisa menjalankan skrip dalam satu bahasa, misalnya [Python](/languages/python/).
+
+Sesudah ini, baca Regular Expression HOWTO dari dokumentasi Python. Kalau polamu harus jalan di banyak alat, pelajari bab regex di POSIX. Untuk teks non-ASCII, pahami dulu [encoding dan Unicode](/foundations/encoding-and-unicode/), lalu lihat UTS #18.
+
+## Alternatif
+
+Regex bukan satu-satunya cara mencocokkan teks:
+
+- **Method string** seperti `replace` cukup untuk string tetap.
+- **`LIKE` di PostgreSQL** memakai dua wildcard, `%` dan `_`, harus cocok dengan seluruh string, dan lebih aman untuk pola yang tidak tepercaya.
+- **Parser HTML atau XML** untuk dokumen terstruktur.
+- **Glob di shell** (`*.txt`) adalah notasi tersendiri, bukan regex.
+
+Mesin regex pun berbeda-beda:
+
+- **Backtracking** (PCRE2, dan .NET secara bawaan) mendukung backreference, tapi rawan melambat.
+- **RE2 dan crate `regex` di Rust** tidak mendukung backreference dan lookaround. RE2 dan paket `regexp` Go menjamin waktu pencarian linear.
+- **Pilihan hasil:** POSIX mengambil kecocokan paling kiri lalu terpanjang. Go memakai paling kiri yang pertama ditemukan, kecuali lewat `CompilePOSIX`.
+
+## Sumber resmi
+
+- [POSIX.1-2024: Regular Expressions](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap09.html)
+- [POSIX: grep](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/grep.html)
+- [POSIX: sed](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html)
+- [POSIX: awk](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/awk.html)
+- [POSIX: Shell Command Language](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html)
+- [The Open Group: POSIX.1-2024](https://publications.opengroup.org/c243)
+- [GNU grep manual](https://www.gnu.org/software/grep/manual/grep.html)
+- [Python: re](https://docs.python.org/3/library/re.html)
+- [Python: Regular Expression HOWTO](https://docs.python.org/3/howto/regex.html)
+- [ECMAScript: RegExp](https://tc39.es/ecma262/multipage/text-processing.html)
+- [RFC 9485: I-Regexp](https://www.rfc-editor.org/rfc/rfc9485.html)
+- [UTS #18: Unicode Regular Expressions](https://www.unicode.org/reports/tr18/)
+- [HTML: input pattern](https://html.spec.whatwg.org/multipage/input.html)
+- [JSON Schema Validation](https://json-schema.org/draft/2020-12/json-schema-validation)
+- [PCRE2: pattern](https://www.pcre.org/current/doc/html/pcre2pattern.html)
+- [PCRE2: matching algorithms](https://www.pcre.org/current/doc/html/pcre2matching.html)
+- [RE2: README](https://raw.githubusercontent.com/google/re2/main/README.md)
+- [RE2: syntax](https://raw.githubusercontent.com/google/re2/main/doc/syntax.txt)
+- [Go: regexp](https://pkg.go.dev/regexp)
+- [Rust: regex crate](https://docs.rs/regex/latest/regex/)
+- [Microsoft: Backtracking in regular expressions](https://learn.microsoft.com/en-us/dotnet/standard/base-types/backtracking-in-regular-expressions)
+- [Microsoft: Best practices for regular expressions](https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-regex)
+- [Microsoft: about_Regular_Expressions (PowerShell)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_regular_expressions)
+- [Microsoft: findstr](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr)
+- [Microsoft: Introduction to Regular Expressions (arsip)](https://learn.microsoft.com/en-us/previous-versions/5w98wy9w(v=vs.85))
+- [PostgreSQL: Pattern Matching](https://www.postgresql.org/docs/current/functions-matching.html)

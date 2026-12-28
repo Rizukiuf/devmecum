@@ -1,0 +1,187 @@
+---
+title: Encoding dan Unicode
+description: Pengenalan encoding karakter dan Unicode, yaitu cara teks dari semua bahasa disimpan sebagai byte, beserta UTF-8 dan penyebab teks rusak.
+tech: encoding-and-unicode
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://www.unicode.org/standard/standard.html
+  - https://www.unicode.org/standard/WhatIsUnicode.html
+  - https://www.unicode.org/history/publicationdates.html
+  - https://blog.unicode.org/2026/09/announcing-unicode-standard-version-180.html
+  - https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-2/
+  - https://www.unicode.org/faq/utf_bom.html
+  - https://www.unicode.org/glossary/
+  - https://www.unicode.org/help/display_problems.html
+  - https://www.unicode.org/policies/stability_policy.html
+  - https://www.unicode.org/reports/tr15/
+  - https://www.unicode.org/reports/tr29/
+  - https://www.unicode.org/reports/tr39/
+  - https://www.rfc-editor.org/rfc/rfc3629.html
+  - https://www.rfc-editor.org/rfc/rfc8259.html
+  - https://www.rfc-editor.org/rfc/rfc20.html
+  - https://encoding.spec.whatwg.org/
+  - https://html.spec.whatwg.org/multipage/semantics.html
+  - https://www.w3.org/TR/i18n-glossary/
+  - https://docs.python.org/3/howto/unicode.html
+  - https://docs.python.org/3/library/codecs.html
+  - https://docs.python.org/3/library/sys.html
+  - https://docs.python.org/3/library/os.html
+  - https://docs.python.org/3/whatsnew/3.15.html
+  - https://doc.rust-lang.org/std/string/struct.String.html
+  - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Character.html
+  - https://learn.microsoft.com/en-us/windows/apps/design/globalizing/use-utf8-code-page
+  - https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html
+  - https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html
+  - https://w3techs.com/technologies/details/en-utf8
+codeTested: true
+tags: [unicode, utf-8, karakter, teks]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Komputer hanya menyimpan byte, jadi setiap huruf harus diberi nomor. Unicode adalah standar yang memberi nomor itu, disebut code point, untuk karakter dari berbagai bahasa di dunia. Encoding seperti UTF-8 kemudian menentukan bagaimana nomor-nomor itu ditulis sebagai byte.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Dulu ada ratusan sistem encoding yang saling bentrok: nomor yang sama dipakai untuk karakter berbeda, sehingga teks bisa rusak saat berpindah antarsistem. Unicode dibuat untuk mengatasinya, dan kini menjadi dasar sistem operasi, browser, ponsel, serta format web seperti HTML, CSS, dan JSON.
+
+Beberapa aturan yang akan kamu temui langsung:
+
+- **HTML:** dokumen harus memakai UTF-8, misalnya dengan `<meta charset="utf-8">`.
+- **JSON:** data yang dipertukarkan di luar sistem tertutup wajib UTF-8.
+- **Bahasa pemrograman:** `str` di Python adalah deretan code point, `String` di Rust selalu UTF-8 yang sah, sedangkan Java dan Windows bekerja dengan UTF-16.
+
+## Popularitas dan status
+
+Menurut W3Techs, 99,1% situs web yang encoding-nya diketahui memakai UTF-8 (Desember 2026). Standar Unicode dikelola Unicode Consortium dan masih rutin diperbarui: versi 18.0 terbit 16 September 2026 dengan 13.007 karakter baru, sehingga totalnya 172.808. Karakter yang sudah dikodekan tidak pernah dipindah atau dihapus.
+
+## Keunggulan dan kelemahan
+
+Yang dinilai di sini adalah Unicode dengan encoding UTF-8.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- UTF-8 cocok dengan ASCII: huruf Latin dasar tetap satu byte dengan nilai yang sama, jadi teks ASCII biasa sekaligus teks UTF-8 yang sah.
+- UTF-8 berbasis byte, jadi tidak ada urusan urutan byte (endianness) seperti di UTF-16 dan UTF-32.
+- Tidak semua deretan byte sah sebagai UTF-8, sehingga data yang salah encoding lebih mudah dikenali.
+- Satu standar menampung banyak aksara sekaligus, dari Latin sampai Hangul, juga emoji.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Panjangnya berubah-ubah, 1 sampai 4 byte per code point. Jumlah byte tidak sama dengan jumlah karakter, dan Rust bahkan melarang indeks angka pada `String`.
+- Satu "huruf" di mata pembaca bisa terdiri dari beberapa code point, misalnya huruf ditambah tanda aksen.
+- Teks yang tampak sama bisa berbeda isinya. `ê` bisa disimpan sebagai satu code point, atau sebagai `e` ditambah tanda circumflex (U+0302), dan ini memengaruhi pencarian dan perbandingan.
+- Karakter yang mirip dari aksara lain bisa dipakai untuk menipu, misalnya huruf Cyrillic `а` yang menyamar di dalam kata "paypal".
+- Font atau aplikasi yang lebih tua daripada karakternya bisa menampilkan kotak kosong.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Pakai UTF-8 untuk:
+
+- menyimpan dan bertukar data, terutama kalau kecocokan dengan ASCII penting;
+- semua protokol dan format baru. Standar Encoding dari WHATWG mewajibkannya.
+
+UTF-16 dan UTF-32 tetap punya tempat. Bab 2 standar Unicode menyebut UTF-16 cocok untuk lingkungan yang menyeimbangkan kecepatan akses dan hemat ruang, dan UTF-32 cocok saat akses karakter dengan lebar tetap dibutuhkan dan ruang penyimpanan tidak jadi masalah.
+
+Di dalam program, ikuti saran dokumentasi Python: ubah byte menjadi teks sedini mungkin, kerjakan semuanya sebagai teks, lalu ubah kembali menjadi byte selambat mungkin. Saat membuka berkas, tulis `encoding="utf-8"` secara eksplisit.
+
+## Contoh minimal
+
+Simpan sebagai `teks.py`:
+
+```python title="teks.py"
+teks = "café"
+data = teks.encode("utf-8")
+print(data)
+print(len(teks), "karakter,", len(data), "byte")
+print(data.decode("latin-1"))
+print(b"\x80abc".decode("utf-8", "replace"))
+```
+
+Jalankan dengan `python teks.py` di Python 3.15:
+
+```text
+b'caf\xc3\xa9'
+4 karakter, 5 byte
+cafÃ©
+�abc
+```
+
+Huruf `é` butuh dua byte di UTF-8, jadi empat karakter menjadi lima byte. Baris ketiga adalah teks rusak (mojibake): byte UTF-8 yang sama dibaca dengan encoding Latin-1. Baris terakhir menunjukkan byte yang tidak sah diganti karakter pengganti `�` (U+FFFD).
+
+Di Python sebelum 3.15 di Windows, keluaran yang dialihkan ke pipe atau berkas memakai code page ANSI, sehingga contoh ini bisa gagal. Sejak 3.15 mode UTF-8 aktif secara bawaan. Di versi lama, jalankan dengan `python -X utf8 teks.py`.
+
+## Konsep kunci
+
+- **Code point:** nomor sebuah karakter, ditulis U+0000 sampai U+10FFFF.
+- **Encoding:** cara memetakan karakter ke byte.
+- **UTF-8, UTF-16, UTF-32:** tiga bentuk encoding Unicode, dengan satuan 8, 16, dan 32 bit. Ketiganya mencakup seluruh Unicode.
+- **BMP:** plane 0, yaitu 65.536 code point pertama.
+- **Surrogate:** pasangan nilai yang dipakai UTF-16 untuk karakter di luar BMP.
+- **BOM:** U+FEFF di awal data. Di UTF-16 dan UTF-32 menandai urutan byte, di UTF-8 hanya penanda.
+- **Grapheme cluster:** satu "karakter" menurut pembaca, yang bisa terdiri dari beberapa code point.
+- **Normalisasi:** NFC dan NFD menyamakan bentuk teks yang setara supaya bisa dibandingkan. NFC cocok untuk teks umum.
+- **Mojibake:** teks rusak karena dibaca dengan encoding yang salah.
+
+## Prasyarat dan langkah berikutnya
+
+Topik ini tidak butuh prasyarat, tapi [sistem bilangan](/foundations/number-systems/) membantumu membaca byte dalam heksadesimal.
+
+Sesudah ini, baca Unicode HOWTO di dokumentasi Python untuk praktik sehari-hari. Kalau aplikasimu membandingkan atau memotong teks, pelajari normalisasi (UAX #15) dan pemisahan teks (UAX #29).
+
+## Alternatif
+
+Encoding lama masih kamu temui:
+
+- **ASCII:** 7 bit, 128 karakter. UTF-8 kompatibel dengannya.
+- **Latin-1 dan code page seperti cp1252:** satu byte per karakter, hanya 256 karakter. Di web, label `latin1` dan `ascii` diperlakukan sebagai windows-1252.
+- **`utf8mb3` di MySQL:** hanya menampung karakter sampai 3 byte dan sudah deprecated. Pakai `utf8mb4` untuk aplikasi baru.
+
+## Sumber resmi
+
+- [Unicode: The Unicode Standard](https://www.unicode.org/standard/standard.html)
+- [Unicode: What is Unicode?](https://www.unicode.org/standard/WhatIsUnicode.html)
+- [Unicode: Publication dates](https://www.unicode.org/history/publicationdates.html)
+- [Unicode: Announcing Unicode 18.0](https://blog.unicode.org/2026/09/announcing-unicode-standard-version-180.html)
+- [Unicode 18.0, bab 2](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-2/)
+- [Unicode: FAQ UTF dan BOM](https://www.unicode.org/faq/utf_bom.html)
+- [Unicode: Glossary](https://www.unicode.org/glossary/)
+- [Unicode: Display problems](https://www.unicode.org/help/display_problems.html)
+- [Unicode: Stability Policy](https://www.unicode.org/policies/stability_policy.html)
+- [UAX #15: Normalization Forms](https://www.unicode.org/reports/tr15/)
+- [UAX #29: Text Segmentation](https://www.unicode.org/reports/tr29/)
+- [UTS #39: Security Mechanisms](https://www.unicode.org/reports/tr39/)
+- [RFC 3629: UTF-8](https://www.rfc-editor.org/rfc/rfc3629.html)
+- [RFC 8259: JSON](https://www.rfc-editor.org/rfc/rfc8259.html)
+- [RFC 20: ASCII](https://www.rfc-editor.org/rfc/rfc20.html)
+- [WHATWG: Encoding Standard](https://encoding.spec.whatwg.org/)
+- [WHATWG: HTML, metadata](https://html.spec.whatwg.org/multipage/semantics.html)
+- [W3C: Internationalization Glossary](https://www.w3.org/TR/i18n-glossary/)
+- [Python: Unicode HOWTO](https://docs.python.org/3/howto/unicode.html)
+- [Python: codecs](https://docs.python.org/3/library/codecs.html)
+- [Python: sys](https://docs.python.org/3/library/sys.html)
+- [Python: os (UTF-8 mode)](https://docs.python.org/3/library/os.html)
+- [Python 3.15: What's New](https://docs.python.org/3/whatsnew/3.15.html)
+- [Rust: String](https://doc.rust-lang.org/std/string/struct.String.html)
+- [Java: Character](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Character.html)
+- [Microsoft: Use UTF-8 code pages](https://learn.microsoft.com/en-us/windows/apps/design/globalizing/use-utf8-code-page)
+- [MySQL: utf8mb3](https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html)
+- [MySQL: utf8mb4](https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html)
+- [W3Techs: UTF-8](https://w3techs.com/technologies/details/en-utf8)
