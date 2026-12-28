@@ -1,0 +1,232 @@
+---
+title: React Router
+description: Pengenalan React Router, pustaka routing untuk React yang juga bisa dipakai sebagai framework dengan server rendering.
+tech: react-router
+chapter: 1
+level: umum
+status: terbit
+techVersion: "8.5"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://reactrouter.com/
+  - https://reactrouter.com/home
+  - https://reactrouter.com/start/modes
+  - https://reactrouter.com/changelog
+  - https://reactrouter.com/upgrading/v7
+  - https://reactrouter.com/upgrading/component-routes
+  - https://reactrouter.com/start/declarative/installation
+  - https://reactrouter.com/start/declarative/routing
+  - https://reactrouter.com/start/declarative/navigating
+  - https://reactrouter.com/start/data/data-loading
+  - https://reactrouter.com/start/data/actions
+  - https://reactrouter.com/start/framework/rendering
+  - https://reactrouter.com/how-to/spa
+  - https://reactrouter.com/how-to/react-server-components
+  - https://reactrouter.com/explanation/type-safety
+  - https://reactrouter.com/community/api-development-strategy
+  - https://reactrouter.com/tutorials/quickstart
+  - https://reactrouter.com/tutorials/address-book
+  - https://github.com/remix-run/react-router/blob/main/GOVERNANCE.md
+  - https://github.com/remix-run/react-router/blob/main/SECURITY.md
+  - https://registry.npmjs.org/react-router
+  - https://api.github.com/repos/remix-run/react-router
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/react-router
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@tanstack/react-router
+  - https://remix.run/blog/remixing-shopify
+  - https://remix.run/blog/wake-up-remix
+  - https://react.dev/learn/creating-a-react-app
+  - https://nextjs.org/docs/app/getting-started/layouts-and-pages
+  - https://tanstack.com/router/latest/docs/framework/react/overview
+codeTested: true
+tags: [routing, react, full-stack]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Aplikasi React satu halaman tetap butuh alamat yang berbeda-beda: `/`, `/produk`, `/produk/42`. React Router mencocokkan alamat itu dengan <Term id="component">komponen</Term> yang harus tampil. Kamu bisa memakainya sekadar untuk routing, atau sebagai framework lengkap dengan pemuatan data dan server rendering.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+React Router punya tiga mode. Fiturnya bertambah dari mode ke mode:
+
+- **Declarative:** mencocokkan URL dengan komponen, berpindah halaman, dan menandai tautan yang sedang aktif.
+- **Data:** ditambah `loader` untuk memuat data tiap rute, `action` untuk mengubah data, dan status pending.
+- **Framework:** ditambah plugin Vite, code splitting, dan pilihan SPA, SSR, atau pre-rendering statis.
+
+Shopify, GitHub, dan X.com termasuk yang aplikasinya ditenagai React Router, menurut blog resmi Remix pada Mei 2025.
+
+## Popularitas dan status
+
+- **Unduhan npm:** 326,9 juta pada November 2026. Pada bulan yang sama, `@tanstack/react-router` diunduh 114,5 juta kali.
+- **Pengakuan:** dokumentasi React menyebutnya pustaka routing paling populer untuk React.
+- **Asal:** Michael Jackson dan Ryan Florence memimpin sebagian besar pengembangannya sejak proyek ini muncul pada 2014. Tim Remix, pengelolanya, bergabung dengan Shopify pada 2022. Situs resminya kini menulis "Developed by Shopify".
+- **Versi:** seri 8 terbit 17 Juni 2026. Rilis terbarunya 8.5.5, pada 16 Desember 2026. Pembaruan keamanan masih diberikan untuk 8.x dan 7.x.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Mulai dari mode Declarative, lalu naik ke Data atau Framework saat butuh.
+- Aplikasi lama dengan `<Routes>` bisa dipindah ke mode Framework satu rute demi satu rute.
+- Di mode Framework, cara render dipilih di `react-router.config.ts`: SPA, SSR, atau pre-rendering.
+- Mode Framework membuat tipe TypeScript untuk tiap rute secara otomatis, termasuk parameter URL dan data dari `loader`.
+- Kamu bisa mencoba isi versi major berikutnya lebih awal, lewat future flag untuk perubahan API yang memutus kompatibilitas.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Pengelolanya merencanakan satu rilis major kira-kira tiap tahun. Jadwalkan waktu untuk upgrade.
+- Versi 8 butuh Node.js 22.22, React 19.2.7, dan hanya tersedia sebagai ESM. Proyek lama harus memperbarui lingkungannya dulu.
+- Paket `react-router-dom` tidak ada lagi di v8. Impornya pindah ke `react-router`.
+- Tipe otomatis hanya ada di mode Framework.
+- Rilis minor atau patch pun boleh mengubah dukungan React Server Components, karena fitur ini masih eksperimental.
+- Mode SPA mengharuskan hosting mengarahkan semua alamat ke `index.html`. Tanpa itu, rute yang sah pun bisa berakhir 404.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Dokumentasinya memberi saran per mode:
+
+- **Framework:** kamu baru belajar React, sedang menimbang pilihan seperti Next.js, atau mungkin butuh server rendering.
+- **Data:** kamu ingin fitur data, tetapi bundler dan servernya kamu atur sendiri.
+- **Declarative:** routing sederhana sudah cukup, atau kamu sudah punya cara sendiri untuk mengambil data.
+
+Kalau kamu butuh React Server Components, lihat [Next.js](/web-frontend/nextjs/). Dokumentasi React menyebut App Router-nya sebagai implementasi paling lengkap untuk fitur itu.
+
+## Contoh minimal
+
+Contoh ini memakai mode Declarative dan butuh Node.js 22.22 atau lebih baru. Buat proyek React dengan Vite, lalu pasang React Router:
+
+```sh
+npm create vite@latest rute -- --template react
+cd rute
+npm install
+npm install react-router
+```
+
+Bungkus aplikasimu dengan `BrowserRouter` di `src/main.jsx`:
+
+```jsx title="src/main.jsx"
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>,
+);
+```
+
+Lalu ganti isi `src/App.jsx` dengan dua rute:
+
+```jsx title="src/App.jsx"
+import { Routes, Route, Link, useParams } from 'react-router';
+
+function Beranda() {
+  return (
+    <main>
+      <h1>Beranda</h1>
+      <Link to="/halo/Budi">Sapa Budi</Link>
+    </main>
+  );
+}
+
+function Halo() {
+  const { nama } = useParams();
+  return (
+    <main>
+      <h1>Halo, {nama}!</h1>
+      <Link to="/">Kembali</Link>
+    </main>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Beranda />} />
+      <Route path="/halo/:nama" element={<Halo />} />
+    </Routes>
+  );
+}
+```
+
+Jalankan `npm run dev` dan buka `http://localhost:5173`. Kamu melihat judul `Beranda`. Klik "Sapa Budi", dan alamatnya berganti menjadi `/halo/Budi`:
+
+```text
+Halo, Budi!
+```
+
+Coba ketik sendiri `http://localhost:5173/halo/Sari` di address bar. Judulnya menjadi `Halo, Sari!`, karena `:nama` menangkap bagian alamat itu.
+
+## Konsep kunci
+
+- **Route:** pasangan pola URL dan komponen yang tampil saat polanya cocok.
+- **Nested route:** rute di dalam rute lain. Path induknya ikut menjadi awal path anak.
+- **`<Outlet />`:** tempat di komponen induk untuk menampilkan rute anak.
+- **Index route:** anak bawaan yang tampil di alamat induknya sendiri.
+- **Dynamic segment:** bagian path berawalan `:`, seperti `:nama`. Nilainya dibaca dengan `useParams`.
+- **`Link` dan `NavLink`:** tautan untuk berpindah rute. `NavLink` tahu kapan dirinya sedang aktif.
+- **`useNavigate`:** berpindah rute dari kode. Untuk tautan biasa, `Link` tetap lebih baik.
+- **Loader:** fungsi yang menyiapkan data sebuah rute sebelum komponennya dirender.
+- **Action:** fungsi yang menangani perubahan data, misalnya dari `<Form>`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [React](/web-frontend/react/), terutama komponen dan props. React Router 8 butuh React 19.2.7 ke atas.
+
+Sesudah itu, ikuti Quick Start resminya, lalu tutorial Address Book. Kalau proyekmu berkembang, pindah ke mode Data atau Framework.
+
+## Alternatif
+
+- **[Next.js](/web-frontend/nextjs/):** framework React full-stack. Rutenya ditentukan dari susunan folder dan file. React Router mode Framework memakai berkas `routes.ts` sebagai bawaannya.
+- **TanStack Router:** router untuk React dan Solid yang menonjolkan inferensi tipe dan search params yang divalidasi.
+- **Remix:** Remix v2 sudah dilebur ke React Router v7. Remix 3 adalah proyek baru yang tidak memakai React.
+
+## Sumber resmi
+
+- [Situs React Router](https://reactrouter.com/)
+- [Beranda dokumentasi](https://reactrouter.com/home)
+- [Memilih mode](https://reactrouter.com/start/modes)
+- [Catatan perubahan](https://reactrouter.com/changelog)
+- [Upgrade dari v7](https://reactrouter.com/upgrading/v7)
+- [Upgrade dari component routes](https://reactrouter.com/upgrading/component-routes)
+- [Instalasi mode Declarative](https://reactrouter.com/start/declarative/installation)
+- [Routing mode Declarative](https://reactrouter.com/start/declarative/routing)
+- [Navigasi](https://reactrouter.com/start/declarative/navigating)
+- [Memuat data](https://reactrouter.com/start/data/data-loading)
+- [Action](https://reactrouter.com/start/data/actions)
+- [Strategi rendering](https://reactrouter.com/start/framework/rendering)
+- [Mode SPA](https://reactrouter.com/how-to/spa)
+- [React Server Components](https://reactrouter.com/how-to/react-server-components)
+- [Type safety](https://reactrouter.com/explanation/type-safety)
+- [Strategi pengembangan API](https://reactrouter.com/community/api-development-strategy)
+- [Quick Start](https://reactrouter.com/tutorials/quickstart)
+- [Tutorial Address Book](https://reactrouter.com/tutorials/address-book)
+- [Tata kelola proyek](https://github.com/remix-run/react-router/blob/main/GOVERNANCE.md)
+- [Kebijakan keamanan](https://github.com/remix-run/react-router/blob/main/SECURITY.md)
+- [Registri npm React Router](https://registry.npmjs.org/react-router)
+- [Data repositori GitHub](https://api.github.com/repos/remix-run/react-router)
+- [Unduhan npm React Router, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/react-router)
+- [Unduhan npm TanStack Router, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@tanstack/react-router)
+- [Remix bergabung dengan Shopify](https://remix.run/blog/remixing-shopify)
+- [Arah Remix ke depan](https://remix.run/blog/wake-up-remix)
+- [Membuat aplikasi React](https://react.dev/learn/creating-a-react-app)
+- [Layout dan halaman Next.js](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
+- [Ikhtisar TanStack Router](https://tanstack.com/router/latest/docs/framework/react/overview)
