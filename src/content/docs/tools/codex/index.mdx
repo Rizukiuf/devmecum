@@ -1,0 +1,195 @@
+---
+title: Codex
+description: Pengenalan Codex CLI, agen coding open source dari OpenAI yang bekerja pada repositori di komputermu lewat terminal.
+tech: codex
+chapter: 1
+level: umum
+status: terbit
+techVersion: "0.180"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://openai.com/codex/
+  - https://learn.chatgpt.com/docs/codex/cli
+  - https://github.com/openai/codex
+  - https://github.com/openai/codex/releases
+  - https://learn.chatgpt.com/docs/changelog
+  - https://learn.chatgpt.com/docs/auth.md
+  - https://learn.chatgpt.com/docs/pricing.md
+  - https://learn.chatgpt.com/docs/sandboxing.md
+  - https://learn.chatgpt.com/docs/agent-approvals-security.md
+  - https://learn.chatgpt.com/docs/non-interactive-mode.md
+  - https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
+  - https://learn.chatgpt.com/docs/config-file/config-basic.md
+  - https://learn.chatgpt.com/docs/config-file/config-advanced.md
+  - https://learn.chatgpt.com/docs/models.md
+  - https://learn.chatgpt.com/docs/code-review.md
+  - https://learn.chatgpt.com/docs/cloud.md
+  - https://learn.chatgpt.com/docs/open-source.md
+  - https://learn.chatgpt.com/docs/windows/windows-sandbox.md
+  - https://learn.chatgpt.com/docs/windows/wsl.md
+  - https://learn.chatgpt.com/guides/best-practices.md
+  - https://raw.githubusercontent.com/openai/codex/main/LICENSE
+  - https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/cli/src/login.rs
+  - https://openai.com/index/introducing-o3-and-o4-mini/
+  - https://openai.com/index/codex-now-generally-available/
+  - https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+  - https://code.claude.com/docs/en/overview
+  - https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md
+  - https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli
+codeTested: false
+tags: [ai, agen-coding, openai, terminal]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Codex CLI adalah agen coding buatan OpenAI yang berjalan di terminal komputermu. Kamu memberinya tugas, lalu ia bekerja pada repositori lokalmu: membaca kode, mengubah berkas, dan menjalankan perintah atau alat yang terpasang.
+
+Nama "Codex" juga dipakai untuk satu keluarga produk. Selain CLI ada Codex di aplikasi desktop ChatGPT, ekstensi IDE, dan Codex cloud. Halaman ini membahas CLI-nya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memeriksa kode, membuat perubahan, dan menjalankan perintah langsung dari terminal.
+- Mengotomatiskan pekerjaan berulang di script atau CI dengan `codex exec`, tanpa sesi interaktif.
+- Meninjau perubahan yang belum di-commit, sebuah commit, atau selisih terhadap branch dasar lewat `/review`. Peninjauan ini tidak mengubah working tree.
+
+OpenAI menyebut Duolingo, Vanta, Cisco, dan Rakuten sebagai pemakai Codex. Daftar itu berlaku untuk keluarga produknya, bukan khusus CLI.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, 29,5% dari 12.255 responden pertanyaan agen dan asisten coding AI memakai OpenAI Codex dalam setahun terakhir. Itu peringkat ketiga, setelah Claude Code dan GitHub Copilot. Angka ini mencakup Codex secara umum.
+- **Riwayat:** Codex CLI diumumkan pada 16 April 2025 bersama model o3 dan o4-mini, saat itu sebagai eksperimen baru.
+- **Rilis terbaru:** 0.180.0, terbit 23 Desember 2026. Versi sebelumnya, 0.179.0, terbit 17 Desember 2026.
+- **Lisensi:** kode CLI-nya open source dengan lisensi Apache-2.0. Ekstensi IDE dan Codex cloud tidak open source.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Perintah agen dibatasi sandbox milik platformnya: Seatbelt di macOS, sandbox asli di Windows, dan bubblewrap di Linux serta WSL2.
+- Di mode `workspace-write`, akses jaringan mati secara bawaan, dan folder seperti `.git` tetap hanya bisa dibaca.
+- Mudah dipakai di script. Dengan `codex exec`, stdout hanya berisi pesan akhir agen sementara progresnya dialirkan ke stderr. Ada juga opsi `--json` untuk keluaran JSON Lines.
+- Login bisa dengan akun ChatGPT atau dengan API key yang dibayar per pemakaian.
+- Bisa memakai model lokal lewat `--oss`, misalnya dengan [Ollama](/genai/ollama/) atau LM Studio.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Pemakaiannya berbayar atau berbatas. Di paket Plus, Pro, dan Business, jatahnya bisa dipakai bersama antara ChatGPT dan Codex, dan besarnya bergantung pada model dan ukuran tugas.
+- Kalau login dengan API key, sebagian fitur seperti Codex cloud terbatas atau tidak tersedia, karena fitur itu bergantung pada workspace ChatGPT atau layanan cloud.
+- Model yang tersedia berganti-ganti, dan beberapa dipensiunkan sepanjang 2026. Konfigurasi atau script yang menyebut nama model bisa perlu diperbarui.
+- Kredensial yang disimpan bisa berupa teks biasa di `~/.codex/auth.json`. Perlakukan berkas itu seperti kata sandi.
+- Menyalakan akses jaringan atau pencarian web menambah risiko <Term id="prompt-injection">prompt injection</Term>.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Codex CLI cocok untuk bekerja pada repositori lokal dari terminal, termasuk otomatisasi di CI. Untuk CI, dokumentasinya menyarankan login dengan API key.
+
+Pertimbangkan yang lain, atau berhati-hatilah, kalau:
+
+- Lingkungannya tidak tepercaya atau publik. Dokumentasinya melarang menjalankan Codex di sana.
+- Kamu tergoda memakai `--yolo` atau `danger-full-access`, yang mematikan sandbox dan persetujuan. Ini tidak disarankan.
+- Kamu masih memakai WSL1. Sejak versi 0.115 yang didukung adalah WSL2 atau Windows langsung.
+- Tugasnya harus tetap berjalan saat komputermu tidur atau laptopnya ditutup. Untuk itu pakai Codex cloud, yang butuh login ChatGPT.
+
+## Contoh minimal
+
+Pasang dengan npm:
+
+```sh
+npm install -g @openai/codex
+```
+
+Cek versinya:
+
+```sh
+codex --version
+```
+
+```text
+codex-cli 0.180.0
+```
+
+Sebelum login, cek status akunmu:
+
+```sh
+codex login status
+```
+
+```text
+Not logged in
+```
+
+Perintah ini keluar dengan kode 1 selama kamu belum login. Sekarang masuk ke folder proyek dan jalankan `codex`. Saat pertama dibuka, pilih **Sign in with ChatGPT** atau cara login lain, lalu tuliskan tugasmu. Supaya perubahannya mudah dikembalikan, buat checkpoint Git sebelum dan sesudah setiap tugas.
+
+Untuk sekali jalan tanpa sesi interaktif, pakai `codex exec`:
+
+```sh
+codex exec "jelaskan struktur repositori ini"
+```
+
+Keluarannya berupa jawaban model, jadi tidak dicantumkan di sini. Secara bawaan `codex exec` hanya boleh membaca. Supaya ia bisa mengubah berkas, tambahkan `--sandbox workspace-write`.
+
+## Konsep kunci
+
+- **Sandbox:** batas teknis untuk apa yang bisa disentuh perintah agen, dengan mode `read-only`, `workspace-write`, dan `danger-full-access`.
+- **Approval policy:** aturan kapan Codex berhenti untuk minta izin, misalnya `on-request` atau `never`.
+- **`AGENTS.md`:** berkas instruksi proyek. Codex membacanya dari folder global `~/.codex`, lalu dari root Git turun ke folder kerja, dan berkas yang paling dekat yang berlaku.
+- **`/init`:** perintah untuk membuat kerangka `AGENTS.md`.
+- **`config.toml`:** pengaturan pengguna di `~/.codex/config.toml`, dan per proyek di `.codex/config.toml` yang hanya dimuat untuk proyek tepercaya.
+- **<Term id="mcp">MCP</Term>:** cara menyambungkan Codex ke alat dan sumber informasi di luar.
+- **Slash command:** perintah di dalam sesi, misalnya `/status`, `/model`, dan `/review`.
+
+## Prasyarat dan langkah berikutnya
+
+Biasakan dulu dengan [terminal](/foundations/terminal-and-shell/) dan [Git](/devops/git/). Di Linux dan WSL2, pasang juga `bubblewrap` untuk sandbox-nya. Kalau memakai WSL2, simpan repo di home Linux, bukan di `/mnt/c`, karena lebih lambat.
+
+Sesudah tugas pertama, latih menulis prompt yang memuat tujuan, konteks, batasan, dan kriteria selesai. Untuk tugas yang rumit, pakai Plan mode (`/plan`), dan catat aturan tetap proyekmu di `AGENTS.md`.
+
+## Alternatif
+
+- **[Claude Code](/tools/claude-code/):** agen coding dari Anthropic di terminal, IDE, aplikasi desktop, dan browser. Lisensinya bukan open source.
+- **GitHub Copilot CLI:** agen di terminal untuk Linux, macOS, dan Windows, yang bisa berganti model dengan `/model`.
+
+## Sumber resmi
+
+- [Codex](https://openai.com/codex/)
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
+- [Repositori Codex](https://github.com/openai/codex)
+- [Rilis Codex](https://github.com/openai/codex/releases)
+- [Changelog](https://learn.chatgpt.com/docs/changelog)
+- [Autentikasi](https://learn.chatgpt.com/docs/auth.md)
+- [Harga](https://learn.chatgpt.com/docs/pricing.md)
+- [Sandboxing](https://learn.chatgpt.com/docs/sandboxing.md)
+- [Persetujuan dan keamanan](https://learn.chatgpt.com/docs/agent-approvals-security.md)
+- [Mode non-interaktif](https://learn.chatgpt.com/docs/non-interactive-mode.md)
+- [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md.md)
+- [Konfigurasi dasar](https://learn.chatgpt.com/docs/config-file/config-basic.md)
+- [Konfigurasi lanjutan](https://learn.chatgpt.com/docs/config-file/config-advanced.md)
+- [Model](https://learn.chatgpt.com/docs/models.md)
+- [Code review](https://learn.chatgpt.com/docs/code-review.md)
+- [Codex cloud](https://learn.chatgpt.com/docs/cloud.md)
+- [Open source](https://learn.chatgpt.com/docs/open-source.md)
+- [Sandbox Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox.md)
+- [Codex di WSL](https://learn.chatgpt.com/docs/windows/wsl.md)
+- [Best practices](https://learn.chatgpt.com/guides/best-practices.md)
+- [Lisensi Codex](https://raw.githubusercontent.com/openai/codex/main/LICENSE)
+- [Kode login.rs v0.180.0](https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/cli/src/login.rs)
+- [Pengumuman o3 dan o4-mini](https://openai.com/index/introducing-o3-and-o4-mini/)
+- [Codex tersedia umum](https://openai.com/index/codex-now-generally-available/)
+- [Stack Overflow Survey 2026: agen coding AI](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent)
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Lisensi Claude Code](https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md)
+- [Tentang Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli)
