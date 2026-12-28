@@ -1,0 +1,172 @@
+---
+title: Prinsip SOLID
+description: Pengenalan prinsip SOLID, lima pedoman desain kode berorientasi objek supaya kelas mudah diubah tanpa merusak bagian lain.
+tech: solid
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html
+  - https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html
+  - https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html
+  - https://blog.cleancoder.com/uncle-bob/2016/01/04/ALittleArchitecture.html
+  - https://sites.google.com/site/unclebobconsultingllc/getting-a-solid-start
+  - https://sites.google.com/site/unclebobconsultingllc/uncle-bob-consulting-llc/articles
+  - https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles
+  - https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-application-layer-web-api-design
+  - https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines
+  - https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494166
+  - https://docs.python.org/3/library/typing.html
+codeTested: true
+tags: [solid, desain, prinsip, berorientasi-objek]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+SOLID adalah singkatan lima prinsip desain: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, dan Dependency Inversion. Robert C. Martin, yang menulis artikel untuk masing-masing prinsip pada 1996, menyebut kelimanya heuristik untuk masalah yang sering muncul, bukan aturan atau hukum.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Pada 2020, Martin merumuskan ulang kelimanya begini:
+
+- **S, Single Responsibility:** satukan yang berubah karena alasan yang sama, pisahkan yang berubah karena alasan berbeda.
+- **O, Open/Closed:** modul bisa diperluas tanpa harus diubah.
+- **L, Liskov Substitution:** program yang memakai sebuah interface tidak boleh dibuat bingung oleh implementasinya.
+- **I, Interface Segregation:** interface dibuat kecil, supaya pemakainya tidak bergantung pada hal yang tidak ia butuhkan.
+- **D, Dependency Inversion:** kode tingkat tinggi bergantung pada abstraksi, bukan pada detail tingkat rendah.
+
+Menurut Martin, gunanya adalah memberi nama pada masalah desain. Dengan nama itu, kamu bisa menjelaskan kenapa sebuah kode terasa buruk dan ke mana memperbaikinya. Panduan arsitektur .NET dari Microsoft juga memakai SOLID sebagai pedoman, misalnya untuk microservice.
+
+## Popularitas dan status
+
+Tidak ada angka pemakaiannya. Sebagian gagasannya lebih tua daripada artikel-artikel Martin: Open/Closed, misalnya, dirumuskan Bertrand Meyer pada 1988. Relevansinya masih diperdebatkan. Pada 2020, Martin menjawab pendapat bahwa cukup menulis kode yang sederhana, dan ia berpendapat prinsipnya tetap berlaku.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Perubahan yang diminta satu pihak tidak merusak fitur yang dibutuhkan pihak lain, karena kodenya sudah dipisah menurut alasan berubahnya.
+- Fitur baru bisa ditambah lewat kode baru, tanpa mengutak-atik kode lama. Arsitektur plugin adalah contohnya.
+- Implementasi bisa ditukar di balik interface, sehingga aplikasi lebih mudah diuji dan dirawat.
+- Keputusan soal database, web server, atau framework bisa ditunda.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Bukan resep pasti. Martin menyebutnya heuristik yang belum terbukti selalu berhasil, dan menerapkannya secara hafalan sama buruknya dengan mengabaikannya.
+- Interface per kebutuhan menambah banyak interface dan kelas kecil. Martin mengakui keberatan ini, walau menganggapnya harga yang sepadan.
+- Liskov Substitution mudah disalahpahami sebagai urusan inheritance saja, padahal soal subtype secara umum. Martin mengaku pernah keliru di sini.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Cocok saat:
+
+- satu kelas menerima permintaan perubahan dari beberapa pihak yang berbeda;
+- konstruktor sebuah kelas menerima terlalu banyak dependensi, tanda kelas itu mengerjakan terlalu banyak hal;
+- logika bisnis perlu dipisah dari database atau UI supaya mudah diuji.
+
+Hati-hati saat:
+
+- kamu memakainya sebagai checklist. Terapkan hanya kalau bisa menjelaskan alasannya;
+- kamu memakai bahasa dinamis. Di sana, masalah yang dijawab Interface Segregation jauh lebih jarang terasa dibanding di Java, C#, atau Go, meski tetap mungkin muncul.
+
+## Contoh minimal
+
+Contoh Dependency Inversion: `Pengingat` hanya tahu ada sesuatu yang bisa `kirim`, tanpa peduli caranya. Simpan sebagai `pengingat.py`:
+
+```python title="pengingat.py"
+from typing import Protocol
+
+
+class Pengirim(Protocol):
+    def kirim(self, pesan: str) -> None: ...
+
+
+class Email:
+    def kirim(self, pesan: str) -> None:
+        print("Email:", pesan)
+
+
+class Catatan:
+    def __init__(self) -> None:
+        self.isi: list[str] = []
+
+    def kirim(self, pesan: str) -> None:
+        self.isi.append(pesan)
+
+
+class Pengingat:
+    def __init__(self, pengirim: Pengirim) -> None:
+        self.pengirim = pengirim  # diberikan dari luar, bukan dibuat sendiri
+
+    def ingatkan(self, tugas: str) -> None:
+        self.pengirim.kirim(f"Jangan lupa: {tugas}")
+
+
+Pengingat(Email()).ingatkan("bayar listrik")
+
+catatan = Catatan()
+Pengingat(catatan).ingatkan("rapat jam 10")
+print("Tercatat:", catatan.isi)
+```
+
+Jalankan dengan `python pengingat.py`:
+
+```text
+Email: Jangan lupa: bayar listrik
+Tercatat: ['Jangan lupa: rapat jam 10']
+```
+
+`Pengingat` tidak berubah sedikit pun saat cara kirimnya diganti. `Catatan` juga berguna untuk tes, karena pesannya bisa diperiksa tanpa benar-benar mengirim email. Di Python, kelas yang punya method sesuai `Protocol` dianggap cocok oleh pemeriksa tipe tanpa perlu mewarisinya.
+
+Untuk Single Responsibility, Martin memberi contoh kelas `Employee` dengan tiga method: menghitung gaji (urusan bagian keuangan), melaporkan jam kerja (urusan operasional), dan menyimpan ke database (urusan teknologi). Tiga pihak berarti tiga alasan berubah, jadi sebaiknya dipisah.
+
+## Konsep kunci
+
+- **Alasan untuk berubah:** berasal dari orang atau bagian bisnis yang meminta perubahan. Inilah ukuran "satu tanggung jawab".
+- **Terbuka dan tertutup:** perilaku sistem bisa diperluas tanpa mengubah kode yang sudah ada.
+- **Subtype:** setiap implementasi sebuah interface adalah subtype dari interface itu.
+- **Abstraksi:** kode bergantung pada interface, bukan detail implementasinya.
+- **Dependency injection:** kelas menerima kolaboratornya dari luar, biasanya lewat konstruktor, bukan membuatnya sendiri. Ini salah satu cara menerapkan Dependency Inversion.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [pemrograman berorientasi objek](/foundations/oop/), terutama class, interface, dan inheritance.
+
+Sesudah ini, lanjut ke dependency injection, lalu clean architecture. Martin menyarankan cara belajar yang praktis: kerjakan contoh, tinjau kodemu sendiri dan kode orang lain, lalu periksa apakah perubahannya benar-benar lebih baik. Buku *Clean Architecture* karyanya membahas kelima prinsip ini di bab 7 sampai 11.
+
+## Alternatif
+
+Panduan arsitektur Microsoft juga membahas prinsip desain lain di samping SOLID:
+
+- **Separation of concerns:** memisahkan perangkat lunak menurut jenis pekerjaannya. Microsoft menganggapnya mirip Single Responsibility.
+- **DRY:** setiap perilaku punya satu tempat yang berwenang. Kode yang hanya kebetulan mirip jangan disatukan.
+- **Explicit dependencies:** kelas menyatakan terang-terangan kolaborator yang ia butuhkan.
+
+## Sumber resmi
+
+- [Robert C. Martin: Solid Relevance (2020)](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
+- [Robert C. Martin: The Single Responsibility Principle](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
+- [Robert C. Martin: The Open Closed Principle](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html)
+- [Robert C. Martin: A Little Architecture](https://blog.cleancoder.com/uncle-bob/2016/01/04/ALittleArchitecture.html)
+- [Robert C. Martin: Getting a SOLID start](https://sites.google.com/site/unclebobconsultingllc/getting-a-solid-start)
+- [Robert C. Martin: daftar artikel](https://sites.google.com/site/unclebobconsultingllc/uncle-bob-consulting-llc/articles)
+- [Microsoft: Architectural principles](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles)
+- [Microsoft: Designing the microservice application layer and Web API](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-application-layer-web-api-design)
+- [Microsoft: Dependency injection guidelines](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines)
+- [InformIT: Clean Architecture](https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494166)
+- [Python: typing.Protocol](https://docs.python.org/3/library/typing.html)
