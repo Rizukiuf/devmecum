@@ -23,7 +23,7 @@ import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { markPublished, pendingTopics, setSources, sourcesSection, titledCodeBlocks } from '../src/lib/content-tools.ts';
 import { isFixtureTech } from '../src/lib/fixtures.ts';
-import { formatDate, today } from '../src/lib/freshness.ts';
+import { today } from '../src/lib/freshness.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const DOCS = join(root, 'src/content/docs');
@@ -117,7 +117,7 @@ async function code() {
 
 async function publish() {
   if (args.length === 0) fail('sebutkan halamannya');
-  const date = formatDate(today());
+  const date = today().toISOString().slice(0, 10);
   for (const arg of args) console.log(`terbit: ${await rewrite(arg, (text) => markPublished(text, date))}`);
 }
 
