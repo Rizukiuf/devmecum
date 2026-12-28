@@ -1,0 +1,162 @@
+---
+title: GitHub Actions
+description: Pengenalan GitHub Actions, platform CI/CD bawaan GitHub yang menjalankan build, tes, dan deploy dari workflow YAML di repositori.
+tech: github-actions
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.github.com/en/actions/get-started/understand-github-actions
+  - https://docs.github.com/en/actions/get-started/quickstart
+  - https://docs.github.com/en/actions/get-started/continuous-integration
+  - https://docs.github.com/en/actions/get-started/continuous-deployment
+  - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  - https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  - https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  - https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  - https://docs.github.com/en/actions/concepts/runners/self-hosted-runners
+  - https://docs.github.com/en/actions/reference/limits
+  - https://docs.github.com/en/actions/reference/security/secure-use
+  - https://docs.github.com/en/actions/concepts/security/secrets
+  - https://docs.github.com/en/actions/concepts/security/github_token
+  - https://docs.github.com/en/billing/concepts/product-billing/github-actions
+  - https://docs.github.com/en/billing/reference/actions-runner-pricing
+  - https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-jenkins
+  - https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-gitlab-cicd
+  - https://blog.github.com/changelog/2019-11-11-github-actions-is-generally-available/
+  - https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  - https://github.com/actions/runner
+  - https://docs.gitlab.com/ci/
+  - https://www.jenkins.io/doc/
+  - https://www.jenkins.io/doc/book/pipeline/
+codeTested: false
+tags: [ci-cd, otomasi, workflow]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Setiap kali kamu push ke GitHub, siapa yang menjalankan tes? Dengan GitHub Actions, kamu menulis langkah-langkahnya di file YAML di dalam repositori, lalu GitHub menjalankannya sendiri setiap ada push, pull request, jadwal, atau saat kamu memintanya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menjalankan build dan tes di setiap pull request, lalu menampilkan hasilnya di pull request itu.
+- Deploy otomatis saat rilis dibuat atau pull request di-merge.
+- Otomasi repositori di luar CI, misalnya memberi label pada issue baru.
+- Tugas terjadwal, misalnya pemeriksaan rutin setiap malam.
+
+GitHub Actions tersedia umum sejak 11 November 2019.
+
+## Popularitas dan status
+
+- **Skala:** menurut Octoverse 2026, ada 45,4 miliar job Actions dalam periode Oktober 2025 sampai September 2026, naik dari 14,0 miliar setahun sebelumnya.
+- **Runner:** kode aplikasi runner-nya terbuka di GitHub dengan lisensi MIT.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Menyatu dengan GitHub. Workflow dipicu oleh kejadian di repositori, dan hasil CI langsung tampil di pull request.
+- Tidak perlu menyiapkan server. GitHub menyediakan mesin virtual Linux, Windows, dan macOS, sedangkan Jenkins umumnya kamu pasang sendiri.
+- Runner standar gratis untuk repositori publik.
+- Matrix menguji banyak kombinasi sistem operasi dan versi dari satu definisi job.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Di repositori privat, job di runner milik GitHub memakai jatah bulanan akunmu. Begitu jatahnya habis, sisanya ditagih per menit, dan runner macOS jauh lebih mahal daripada Linux. Self-hosted runner tidak memotong jatah ini.
+- Satu job di runner milik GitHub maksimal berjalan 6 jam.
+- Jadwal tidak presisi. Saat beban tinggi, workflow terjadwal bisa tertunda.
+- Action pihak ketiga yang disusupi bisa mencuri secret. Dokumentasinya menyarankan mengunci action ke commit SHA lengkap, bukan tag.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kodemu sudah di GitHub, dan kamu ingin setiap commit di-build serta dites otomatis.
+- **Cocok:** deploy yang butuh persetujuan manual sebelum masuk production.
+- **Kurang cocok:** kodemu tidak disimpan di GitHub.
+- **Kurang cocok:** job yang butuh lebih dari 6 jam di runner milik GitHub.
+- **Hati-hati di repositori publik:** siapa pun bisa membuka pull request ke sana, dan kodenya bisa membahayakan mesin runner-mu. Karena itu, dokumentasi GitHub menyarankan agar self-hosted runner hampir tidak pernah dipakai di repositori publik.
+
+## Contoh minimal
+
+Simpan file ini di folder `.github/workflows` repositorimu. Workflow ini menunjukkan cara GitHub menyamarkan nilai rahasia di log:
+
+```yaml title=".github/workflows/sapa.yml"
+name: Contoh masking
+on: [push, workflow_dispatch]
+
+jobs:
+  sapa:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::add-mask::Mona The Octocat"
+      - run: echo "Mona The Octocat"
+```
+
+Setelah push, buka tab **Actions** di repositori. Di log step kedua, teks `Mona The Octocat` tampil sebagai `***`, karena step pertama sudah mendaftarkannya sebagai nilai yang harus disamarkan.
+
+`on` menentukan kapan workflow berjalan: di sini setiap push, atau manual lewat tombol karena ada `workflow_dispatch`. `runs-on` memilih mesin yang dipakai.
+
+## Konsep kunci
+
+- **Workflow:** proses otomatis berisi satu atau lebih job, ditulis di file YAML.
+- **Event:** kejadian yang memicu workflow, misalnya push atau pull request baru.
+- **Job:** kumpulan step yang berjalan di satu runner. Antarjob berjalan paralel, kecuali diberi `needs`.
+- **Step:** satu perintah (`run`) atau satu action (`uses`).
+- **Action:** langkah siap pakai yang bisa dipakai ulang, banyak tersedia di GitHub Marketplace.
+- **Runner:** mesin yang menjalankan job, milik GitHub atau milikmu sendiri.
+- **Secret:** nilai sensitif yang disimpan terenkripsi, misalnya token deploy.
+- **GITHUB_TOKEN:** token otomatis untuk tiap job, hanya berlaku di repositori workflow itu.
+- **Matrix:** satu definisi job yang digandakan untuk setiap kombinasi nilai.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [GitHub](/devops/github/) dan konsep [CI/CD](/devops/ci-cd/). Kamu juga butuh repositori GitHub tempat menambahkan file workflow.
+
+Sesudah contoh di atas, coba template workflow yang disarankan GitHub untuk bahasamu, lalu tambahkan matrix untuk menguji beberapa versi. Untuk keamanan, batasi izin `GITHUB_TOKEN` dan kunci action pihak ketiga ke commit SHA.
+
+## Alternatif
+
+- **GitLab CI/CD:** sama-sama YAML di repositori, tetapi file-nya `.gitlab-ci.yml`, dan urutan job diatur dengan `stages`.
+- **Jenkins:** server otomasi open source yang umumnya kamu pasang sendiri, dengan pipeline ditulis di `Jenkinsfile`.
+
+## Sumber resmi
+
+- [Memahami GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [Quickstart](https://docs.github.com/en/actions/get-started/quickstart)
+- [Continuous integration](https://docs.github.com/en/actions/get-started/continuous-integration)
+- [Continuous deployment](https://docs.github.com/en/actions/get-started/continuous-deployment)
+- [Sintaks workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Event pemicu workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [Workflow commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands)
+- [Matrix](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations)
+- [Runner milik GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [Self-hosted runner](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners)
+- [Batas pemakaian](https://docs.github.com/en/actions/reference/limits)
+- [Keamanan](https://docs.github.com/en/actions/reference/security/secure-use)
+- [Secret](https://docs.github.com/en/actions/concepts/security/secrets)
+- [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)
+- [Tagihan GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- [Harga runner](https://docs.github.com/en/billing/reference/actions-runner-pricing)
+- [Pindah dari Jenkins](https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-jenkins)
+- [Pindah dari GitLab CI/CD](https://docs.github.com/en/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-gitlab-cicd)
+- [GitHub Actions tersedia umum](https://blog.github.com/changelog/2019-11-11-github-actions-is-generally-available/)
+- [Octoverse 2026](https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [Runner GitHub Actions](https://github.com/actions/runner)
+- [GitLab CI/CD](https://docs.gitlab.com/ci/)
+- [Dokumentasi Jenkins](https://www.jenkins.io/doc/)
+- [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/)

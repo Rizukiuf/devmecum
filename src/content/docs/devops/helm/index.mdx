@@ -1,0 +1,191 @@
+---
+title: Helm
+description: Pengenalan Helm, package manager untuk Kubernetes yang membungkus manifest menjadi chart yang bisa dipasang, diperbarui, dan dikembalikan.
+tech: helm
+chapter: 1
+level: umum
+status: terbit
+techVersion: "4.3"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://helm.sh/docs/intro/introduction/
+  - https://helm.sh/docs/intro/quickstart/
+  - https://helm.sh/docs/intro/install/
+  - https://helm.sh/docs/intro/using_helm/
+  - https://helm.sh/docs/topics/charts/
+  - https://helm.sh/docs/topics/charts_hooks/
+  - https://helm.sh/docs/topics/registries/
+  - https://helm.sh/docs/topics/version_skew/
+  - https://helm.sh/docs/topics/kubernetes_distros/
+  - https://helm.sh/docs/v3/faq/changes_since_helm2/
+  - https://helm.sh/docs/glossary/
+  - https://helm.sh/docs/helm/helm_template/
+  - https://helm.sh/docs/helm/helm_create/
+  - https://helm.sh/docs/chart_best_practices/custom_resource_definitions/
+  - https://helm.sh/docs/chart_template_guide/getting_started/
+  - https://helm.sh/docs/chart_template_guide/yaml_techniques/
+  - https://helm.sh/community/history/
+  - https://helm.sh/blog/helm-v3-end-of-life/
+  - https://helm.sh/blog/security-release-v4.3.3-v3.22.2/
+  - https://github.com/helm/helm/releases
+  - https://www.cncf.io/projects/helm/
+  - https://kustomize.io/
+  - https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [kubernetes, paket, chart]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bagaimana kalau semua file YAML untuk satu aplikasi Kubernetes bisa dipasang sekaligus, diberi nomor versi, dan dibatalkan kalau ada masalah? Itulah tugas Helm. Ia mengemas file-file itu menjadi chart, lalu mengurus pemasangan dan pembaruannya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memasang software yang sudah tersedia sebagai chart, tanpa menulis YAML-nya sendiri.
+- Mengemas aplikasimu sendiri supaya bisa dipasang ulang dengan satu perintah.
+- Memakai satu chart untuk beberapa lingkungan, misalnya staging dan produksi, dengan pengaturan yang berbeda.
+- Kalau upgrade ternyata bermasalah, kembali ke revisi sebelumnya dengan `helm rollback`.
+- Membagikan chart lewat repository atau registry OCI.
+
+## Popularitas dan status
+
+- **Pemakaian:** 12,4% responden Stack Overflow Developer Survey 2026 memakai Helm, peringkat 24 di daftar teknologi cloud dan infrastruktur survei itu.
+- **Status:** proyek CNCF berstatus Graduated sejak 1 Mei 2020.
+- **Rilis terbaru:** 4.3.3, 6 Desember 2026. Rilis ini sekaligus menambal tujuh celah keamanan yang dipicu chart, repository, atau registry yang tidak tepercaya.
+- **Helm 3:** rilis fitur terakhirnya 9 September 2026, dan perbaikan keamanannya berhenti 10 Februari 2027. Helm 4.0.0 sendiri keluar 12 November 2025.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Chart yang sama bisa kamu pasang beberapa kali di satu <Term id="cluster">cluster</Term>, misalnya dengan nama `db-a` dan `db-b`. Helm mencatat keduanya sebagai release terpisah.
+- Pengaturan bawaan chart bisa ditimpa lewat file atau `--set` tanpa menyunting chart-nya.
+- Setiap install, upgrade, dan rollback mendapat nomor revisi, jadi release bisa dikembalikan ke revisi lama.
+- Tidak perlu komponen tambahan di cluster. Hak aksesnya mengikuti kubeconfig milikmu, dan data release disimpan sebagai Secret di cluster itu.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Templatnya menghasilkan teks YAML, jadi indentasinya harus kamu atur sendiri, misalnya dengan fungsi `nindent`.
+- CRD tidak ikut di-upgrade atau dihapus oleh Helm, berbeda dengan resource biasa di chart.
+- Resource yang dibuat lewat hook tidak ikut terhapus saat `helm uninstall`.
+- Tiap seri Helm hanya mendukung rentang versi Kubernetes tertentu. Helm 4.3 untuk Kubernetes 1.34 sampai 1.37.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** aplikasi yang ingin kamu pasang sudah punya chart. Cari dulu di Artifact Hub.
+- **Cocok:** satu aplikasi dipasang ke banyak lingkungan dengan pengaturan berbeda.
+- **Cocok:** kamu butuh riwayat revisi dan rollback.
+- **Pertimbangkan Kustomize:** kalau cukup menambal YAML biasa tanpa templat.
+- **Hati-hati:** kalau yang dikelola terutama CRD yang sering berubah, karena Helm tidak meng-upgrade CRD.
+
+## Contoh minimal
+
+Kamu tidak butuh cluster untuk mencoba Helm. Perintah `helm template` merakit chart menjadi YAML di komputermu sendiri. Buat folder `halo` berisi tiga file ini:
+
+```yaml title="halo/Chart.yaml"
+apiVersion: v2
+name: halo
+version: 0.1.0
+```
+
+```yaml title="halo/values.yaml"
+pesan: Halo dari Helm
+```
+
+```yaml title="halo/templates/configmap.yaml"
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-halo
+data:
+  pesan: {{ .Values.pesan | quote }}
+```
+
+Lalu jalankan dari folder di atas `halo`:
+
+```bash
+helm template demo ./halo
+```
+
+```text
+---
+# Source: halo/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-halo
+data:
+  pesan: "Halo dari Helm"
+```
+
+`{{ .Release.Name }}` diganti nama release (`demo`), dan `{{ .Values.pesan }}` diambil dari `values.yaml`. Coba timpa nilainya:
+
+```bash
+helm template demo ./halo --set "pesan=Halo produksi"
+```
+
+Hanya baris terakhir yang berubah, menjadi `pesan: "Halo produksi"`. Kalau sudah punya cluster, `helm install demo ./halo` memasang hasil yang sama ke sana.
+
+## Konsep kunci
+
+- **Chart:** paket Helm, berisi templat resource untuk menjalankan satu aplikasi.
+- **Release:** satu chart yang sudah terpasang di cluster. Satu chart bisa punya banyak release.
+- **Values:** nilai yang mengisi templat. Bawaannya di `values.yaml`, dan bisa kamu timpa.
+- **Template:** file di folder `templates/` yang digabung dengan values menjadi manifest Kubernetes.
+- **Revisi:** nomor yang mulai dari 1 dan naik setiap upgrade atau rollback.
+- **Repository:** tempat chart diterbitkan dan dicari.
+- **Registry OCI:** tempat menyimpan chart seperti menyimpan image container, dengan alamat `oci://`.
+- **Hook:** resource yang dijalankan Helm pada titik tertentu, misalnya sebelum install.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu dasar [Kubernetes](/devops/kubernetes/) dan `kubectl`. Helm membaca kubeconfig yang sama, jadi kalau `kubectl` sudah bisa terhubung ke cluster, Helm juga bisa. Untuk latihan, Helm sudah teruji jalan di Minikube dan KIND.
+
+Sesudah contoh di atas, buat kerangka chart dengan `helm create`, lalu ikuti Chart Template Guide untuk belajar fungsi templat seperti `quote` dan `toYaml`.
+
+## Alternatif
+
+- **Kustomize:** menyesuaikan YAML biasa tanpa templat. Sudah ada di `kubectl` (`kubectl apply -k`). Helm memakai templat dan values, serta mencatat setiap release beserta revisinya.
+- Keduanya bisa digabung: hasil chart Helm bisa ditambal lagi dengan Kustomize.
+
+## Sumber resmi
+
+- [Pengenalan Helm](https://helm.sh/docs/intro/introduction/)
+- [Quickstart](https://helm.sh/docs/intro/quickstart/)
+- [Memasang Helm](https://helm.sh/docs/intro/install/)
+- [Memakai Helm](https://helm.sh/docs/intro/using_helm/)
+- [Chart](https://helm.sh/docs/topics/charts/)
+- [Hook](https://helm.sh/docs/topics/charts_hooks/)
+- [Registry OCI](https://helm.sh/docs/topics/registries/)
+- [Dukungan versi Kubernetes](https://helm.sh/docs/topics/version_skew/)
+- [Distribusi Kubernetes yang teruji](https://helm.sh/docs/topics/kubernetes_distros/)
+- [Perubahan sejak Helm 2](https://helm.sh/docs/v3/faq/changes_since_helm2/)
+- [Glosarium Helm](https://helm.sh/docs/glossary/)
+- [Perintah helm template](https://helm.sh/docs/helm/helm_template/)
+- [Perintah helm create](https://helm.sh/docs/helm/helm_create/)
+- [Praktik terbaik CRD](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/)
+- [Chart Template Guide](https://helm.sh/docs/chart_template_guide/getting_started/)
+- [Teknik YAML di templat](https://helm.sh/docs/chart_template_guide/yaml_techniques/)
+- [Sejarah Helm](https://helm.sh/community/history/)
+- [Akhir dukungan Helm 3](https://helm.sh/blog/helm-v3-end-of-life/)
+- [Rilis keamanan 4.3.3 dan 3.22.2](https://helm.sh/blog/security-release-v4.3.3-v3.22.2/)
+- [Rilis di GitHub](https://github.com/helm/helm/releases)
+- [Helm di CNCF](https://www.cncf.io/projects/helm/)
+- [Kustomize](https://kustomize.io/)
+- [Kustomize di kubectl](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)

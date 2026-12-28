@@ -1,0 +1,161 @@
+---
+title: Service Mesh
+description: Pengenalan service mesh, lapisan infrastruktur yang mengurus enkripsi, pemantauan, dan pengaturan traffic antarlayanan tanpa mengubah kode aplikasi.
+tech: service-mesh
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://glossary.cncf.io/service-mesh/
+  - https://istio.io/latest/about/service-mesh/
+  - https://istio.io/latest/docs/overview/dataplane-modes/
+  - https://istio.io/latest/docs/concepts/traffic-management/
+  - https://istio.io/latest/docs/concepts/security/
+  - https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/
+  - https://linkerd.io/what-is-a-service-mesh/
+  - https://linkerd.io/service-mesh-glossary/
+  - https://linkerd.io/2-edge/features/automatic-mtls/
+  - https://linkerd.io/2-edge/features/retries-and-timeouts/
+  - https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  - https://gateway-api.sigs.k8s.io/docs/mesh/mesh-overview/
+  - https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/
+  - https://developer.hashicorp.com/consul/docs/use-case/service-mesh
+  - https://docs.cilium.io/en/stable/network/servicemesh/
+  - https://www.cncf.io/announcements/2025/04/01/cncf-research-reveals-how-cloud-native-technology-is-reshaping-global-business-and-innovation/
+codeTested: true
+tags: [microservices, mtls, traffic]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan aplikasimu terdiri dari puluhan service kecil yang saling memanggil lewat jaringan. Siapa yang mengenkripsi lalu lintasnya, mencatat request yang gagal, dan mencoba ulang saat ada gangguan? Service mesh adalah lapisan infrastruktur yang mengerjakan semua itu, tanpa kamu mengubah kode aplikasinya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- **Keamanan:** mengenkripsi traffic antarservice dengan mTLS dan mengatur service mana yang boleh memanggil service mana.
+- **Pengaturan traffic:** membagi traffic per persentase untuk canary release, A/B testing, dan rollout bertahap.
+- **Ketahanan:** retry, timeout, dan circuit breaker diatur di mesh, bukan di tiap aplikasi.
+- **Observability:** metrik, trace, dan log untuk traffic di dalam mesh.
+
+Konsep ini dipakai oleh banyak produk, antara lain Istio, Linkerd, Consul, dan Cilium.
+
+## Popularitas dan status
+
+- **Istilah:** tercatat di glosarium CNCF.
+- **Pemakaian:** survei CNCF mencatat 42% organisasi responden memakai service mesh pada 2024, lebih rendah daripada 50% setahun sebelumnya. Kekhawatiran soal beban operasional disebut sebagai alasannya.
+- **Standar:** Gateway API Kubernetes kini juga bisa dipakai untuk mengatur mesh, lewat inisiatif bernama GAMMA.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Enkripsi, retry, dan metrik ditambahkan di tingkat platform. Tanpa mesh, tiap aplikasi harus mengerjakannya sendiri, misalnya lewat pustaka bersama.
+- Linkerd, misalnya, otomatis mengenkripsi semua traffic TCP antarpod yang sudah masuk mesh.
+- Rollout bertahap cukup diatur lewat bobot di konfigurasi, tanpa mengubah aplikasi.
+- NetworkPolicy bawaan Kubernetes tidak mengurus TLS sama sekali. Dokumentasinya sendiri mengarahkan ke service mesh untuk kebutuhan itu.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Mode sidecar menambah satu proxy di setiap pod, sehingga butuh resource lebih banyak daripada mode tanpa sidecar.
+- Distributed tracing tidak sepenuhnya gratis. Aplikasi tetap harus meneruskan header seperti `traceparent` dari request masuk ke request keluar.
+- Retry yang berlebihan bisa memperparah gangguan, dan berbahaya untuk request yang tidak <Term id="idempotent">idempotent</Term>.
+- Pengaturan bawaannya belum tentu ketat. Istio, misalnya, memakai mode PERMISSIVE yang masih menerima traffic tanpa enkripsi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** microservices yang instance-nya sering berganti, atau infrastruktur yang tersebar di beberapa cloud.
+- **Cocok:** kamu butuh TLS untuk traffic internal antarservice.
+- **Cocok:** kamu ingin membagi traffic ke versi baru tanpa mengubah kode.
+- **Pertimbangkan NetworkPolicy dulu:** kalau yang kamu butuhkan cuma aturan berdasarkan alamat IP dan port.
+- **Bukan pengganti API gateway:** mesh mengurus traffic antarservice di dalam sistem, sedangkan traffic yang masuk dari luar biasanya ditangani API gateway.
+
+## Contoh minimal
+
+Misalnya kamu merilis `reviews-v2` dan baru ingin mengirim 10% traffic ke sana. Di mesh, kamu cukup memberi bobot 90 untuk versi lama dan 10 untuk versi baru. Bobot itu proporsional: tiap tujuan menerima bobotnya dibagi jumlah semua bobot.
+
+Simulasi kecil ini memperlihatkan hasilnya untuk 1.000 request:
+
+```python title="bagi_traffic.py"
+import random
+from collections import Counter
+
+random.seed(42)
+
+# Bobot seperti di aturan mesh: 90 untuk versi lama, 10 untuk versi baru
+bobot = {"reviews-v1": 90, "reviews-v2": 10}
+
+tujuan = random.choices(list(bobot), weights=list(bobot.values()), k=1000)
+
+for versi, jumlah in sorted(Counter(tujuan).items()):
+    print(versi, jumlah)
+```
+
+```text
+reviews-v1 892
+reviews-v2 108
+```
+
+Hasilnya mendekati 90:10, tapi tidak persis, karena tiap request dipilih secara acak. Kalau versi baru aman, kamu tinggal menggeser bobotnya, misalnya 50:50, lalu 0:100. Aplikasinya sendiri tidak perlu tahu apa-apa.
+
+## Konsep kunci
+
+- **Data plane:** kumpulan proxy yang dilewati traffic antarservice.
+- **Control plane:** bagian yang mengatur dan memberi perintah ke proxy-proxy itu.
+- **Sidecar:** proxy yang berjalan di samping aplikasi. Di Kubernetes, proxy ini satu pod dengan aplikasinya.
+- **Sidecarless:** fungsi mesh dipindahkan dari proxy per pod ke tempat lain, misalnya proxy per node.
+- **mTLS:** TLS yang memeriksa identitas kedua pihak, bukan hanya server.
+- **PERMISSIVE dan STRICT:** menerima traffic terenkripsi maupun tidak, atau hanya yang terenkripsi.
+- **Circuit breaker:** membatasi koneksi ke service yang sedang kewalahan, supaya pemanggilnya cepat gagal daripada menunggu lama.
+- **East-west dan north-south:** traffic antarservice di dalam sistem, dan traffic yang keluar-masuk dari luar.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Kubernetes](/devops/kubernetes/), terutama Pod dan Service, karena service mesh lazim dipasang di cluster Kubernetes. Dasar [jaringan komputer](/foundations/computer-networks/), seperti TCP dan TLS, juga akan sangat membantu.
+
+Sesudah itu, coba salah satu implementasinya, misalnya Istio. Mulai dari panduan getting started-nya, lalu pelajari cara pindah dari mode PERMISSIVE ke STRICT.
+
+## Alternatif
+
+- **NetworkPolicy:** aturan bawaan Kubernetes berdasarkan IP dan port, tanpa enkripsi.
+- **Pustaka di aplikasi:** retry, timeout, dan enkripsi ditulis di kode tiap service. Sebelum ada mesh, Twitter, Netflix, dan Google memakai pustaka seperti Finagle, Hystrix, dan Stubby.
+
+Untuk implementasi mesh, beberapa pilihannya:
+
+- **Istio:** berbasis proxy Envoy, dengan mode sidecar atau ambient.
+- **Linkerd:** memakai micro-proxy sendiri yang ditulis dengan Rust.
+- **Consul:** berjalan di Kubernetes, mesin virtual, dan beberapa platform lain.
+- **Cilium:** mengurus traffic jaringan dengan eBPF langsung di kernel.
+
+## Sumber resmi
+
+- [Glosarium CNCF: service mesh](https://glossary.cncf.io/service-mesh/)
+- [Istio: apa itu service mesh](https://istio.io/latest/about/service-mesh/)
+- [Istio: mode data plane](https://istio.io/latest/docs/overview/dataplane-modes/)
+- [Istio: pengaturan traffic](https://istio.io/latest/docs/concepts/traffic-management/)
+- [Istio: keamanan](https://istio.io/latest/docs/concepts/security/)
+- [Istio: distributed tracing](https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/)
+- [Linkerd: apa itu service mesh](https://linkerd.io/what-is-a-service-mesh/)
+- [Glosarium Linkerd](https://linkerd.io/service-mesh-glossary/)
+- [Linkerd: mTLS otomatis](https://linkerd.io/2-edge/features/automatic-mtls/)
+- [Linkerd: retry dan timeout](https://linkerd.io/2-edge/features/retries-and-timeouts/)
+- [Kubernetes: NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- [Gateway API untuk mesh](https://gateway-api.sigs.k8s.io/docs/mesh/mesh-overview/)
+- [Gateway API: membagi traffic](https://gateway-api.sigs.k8s.io/guides/user-guides/traffic-splitting/)
+- [Consul: service mesh](https://developer.hashicorp.com/consul/docs/use-case/service-mesh)
+- [Cilium Service Mesh](https://docs.cilium.io/en/stable/network/servicemesh/)
+- [Survei CNCF 2024](https://www.cncf.io/announcements/2025/04/01/cncf-research-reveals-how-cloud-native-technology-is-reshaping-global-business-and-innovation/)

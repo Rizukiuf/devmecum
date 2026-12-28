@@ -1,0 +1,171 @@
+---
+title: Grafana
+description: Pengenalan Grafana, alat open source untuk membuat dashboard dan alert dari metrik, log, dan trace yang tersimpan di berbagai sumber data.
+tech: grafana
+chapter: 1
+level: umum
+status: terbit
+techVersion: "13.4"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://grafana.com/docs/grafana/latest/introduction/
+  - https://grafana.com/docs/grafana/latest/introduction/grafana-enterprise/
+  - https://grafana.com/docs/grafana/latest/datasources/
+  - https://grafana.com/docs/grafana/latest/datasources/testdata/
+  - https://grafana.com/docs/grafana/latest/visualizations/dashboards/
+  - https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/
+  - https://grafana.com/docs/grafana/latest/visualizations/explore/
+  - https://grafana.com/docs/grafana/latest/alerting/fundamentals/
+  - https://grafana.com/docs/grafana/latest/administration/provisioning/
+  - https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/
+  - https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/get-started-grafana-prometheus/
+  - https://grafana.com/docs/grafana/latest/setup-grafana/installation/
+  - https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/
+  - https://grafana.com/docs/grafana/latest/setup-grafana/sign-in-to-grafana/
+  - https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/
+  - https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/
+  - https://grafana.com/docs/grafana/latest/upgrade-guide/upgrade-v13/upgrade-v13.0/
+  - https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/other/
+  - https://grafana.com/licensing/
+  - https://grafana.com/about/grafana-labs/
+  - https://github.com/grafana/grafana/releases/tag/v13.4.1
+  - https://raw.githubusercontent.com/grafana/grafana/v13.4.1/LICENSING.md
+  - https://api.github.com/repos/grafana/grafana
+  - https://prometheus.io/docs/visualization/browser/
+  - https://www.elastic.co/docs/explore-analyze
+codeTested: true
+tags: [dashboard, visualisasi, monitoring]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Metrik server ada di Prometheus, log ada di Loki, dan data penjualan ada di PostgreSQL. Bisakah ketiganya tampil di satu layar? Grafana membaca data langsung dari tempat aslinya, lalu menampilkannya sebagai dashboard dan memberi peringatan kalau ada yang tidak beres.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membuat dashboard untuk memantau infrastruktur dan aplikasi.
+- Menggabungkan data dari banyak sumber dalam satu dashboard, termasuk database SQL.
+- Mengirim alert ke email, Slack, PagerDuty, atau webhook.
+- Menjelajahi data tanpa membuat dashboard, lewat fitur Explore.
+
+Grafana dimulai oleh Torkel Ödegaard pada Desember 2013, dan kini dikembangkan oleh Grafana Labs.
+
+## Popularitas dan status
+
+- **GitHub:** sekitar 78,6 ribu bintang per 28 Desember 2026.
+- **Rilis terbaru:** 13.4.1, 22 Desember 2026.
+- **Irama rilis:** versi minor sekitar dua bulan sekali dan versi mayor setahun sekali. Versi minor didukung 9 bulan, kecuali minor terakhir di tiap versi mayor yang didukung 15 bulan.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Data tidak perlu dipindahkan. Grafana mengambilnya langsung dari sumber aslinya.
+- Banyak sumber data sudah bawaan, misalnya Prometheus, Loki, Elasticsearch, MySQL, dan PostgreSQL. Sisanya bisa ditambah lewat plugin.
+- Variable membuat satu dashboard bisa dipakai untuk banyak server, cukup dengan memilih dari dropdown.
+- Data source dan dashboard bisa ditulis di file konfigurasi, jadi bisa disimpan di version control.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Grafana tidak menyimpan metrik sendiri. Kamu tetap butuh backend seperti Prometheus untuk mengumpulkan dan menyimpannya.
+- Database bawaannya, SQLite, tidak disarankan untuk produksi. Untuk high availability, kamu butuh MySQL atau PostgreSQL.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu ingin satu tampilan untuk data dari beberapa sumber berbeda.
+- **Cocok:** kamu butuh alert berdasarkan query ke data source.
+- **Cukup pakai bawaan Prometheus:** kalau cuma ingin menjalankan query sesekali untuk debugging, Prometheus punya expression browser sendiri.
+- **Pertimbangkan Kibana:** kalau datamu terutama ada di Elasticsearch dan kamu butuh fitur platform Elastic.
+
+## Contoh minimal
+
+Kamu bisa mencoba Grafana lewat image Docker resminya:
+
+```bash
+docker run -d -p 3000:3000 --name=grafana grafana/grafana:13.4.1
+```
+
+Tunggu beberapa detik, lalu cek kesehatannya:
+
+```bash
+curl http://localhost:3000/api/health
+```
+
+```json
+{
+  "database": "ok",
+  "version": "13.4.1",
+  "commit": "25306c3ca1d6041a9bb335bc5f88594c99587a5f"
+}
+```
+
+Sekarang buka `http://localhost:3000` di browser dan masuk dengan `admin` dan kata sandi `admin`. Grafana akan memintamu mengganti kata sandi.
+
+Belum punya data? Buat dashboard baru, tambahkan visualisasi, lalu pilih data source `-- Grafana --`. Data source bawaan ini menghasilkan data acak, jadi panelmu langsung punya grafik untuk dicoba.
+
+Data dashboard di container ini hilang kalau container-nya dihapus. Untuk pemakaian sungguhan, simpan datanya di volume.
+
+## Konsep kunci
+
+- **Data source:** tempat data berada, misalnya Prometheus atau database SQL.
+- **Query:** permintaan ke data source untuk mengambil data yang dibutuhkan.
+- **Panel:** satu visualisasi, misalnya grafik atau tabel, beserta pengaturannya.
+- **Dashboard:** kumpulan panel yang disusun dalam satu halaman.
+- **Variable:** nilai pengganti di query, biasanya tampil sebagai dropdown di atas dashboard.
+- **Explore:** tempat menjalankan query langsung tanpa membuat dashboard.
+- **Alert rule:** query dan kondisi yang menentukan kapan peringatan menyala.
+- **Contact point:** tujuan pengiriman notifikasi alert.
+- **Provisioning:** mengatur data source dan dashboard lewat file konfigurasi.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu konsep [observability](/devops/observability/): apa itu metrik, log, dan trace, serta bentuk data time series.
+
+Sesudah contoh di atas, ikuti tutorial resmi yang menghubungkan Grafana dengan [Prometheus](/devops/prometheus/) dan Node Exporter. Setelah itu, pelajari variable, alerting, dan provisioning.
+
+## Alternatif
+
+- **Kibana:** antarmuka platform Elastic, berpusat pada data di Elasticsearch. Grafana tidak terikat ke satu penyimpanan, dan bisa juga membaca Elasticsearch.
+- **Expression browser Prometheus:** tampilan tabel dan grafik bawaan Prometheus untuk query cepat.
+
+## Sumber resmi
+
+- [Pengenalan Grafana](https://grafana.com/docs/grafana/latest/introduction/)
+- [Grafana Enterprise](https://grafana.com/docs/grafana/latest/introduction/grafana-enterprise/)
+- [Data source](https://grafana.com/docs/grafana/latest/datasources/)
+- [TestData](https://grafana.com/docs/grafana/latest/datasources/testdata/)
+- [Dashboard](https://grafana.com/docs/grafana/latest/visualizations/dashboards/)
+- [Variable](https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/)
+- [Explore](https://grafana.com/docs/grafana/latest/visualizations/explore/)
+- [Dasar alerting](https://grafana.com/docs/grafana/latest/alerting/fundamentals/)
+- [Provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/)
+- [Dashboard pertama](https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/)
+- [Grafana dengan Prometheus](https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/get-started-grafana-prometheus/)
+- [Instalasi](https://grafana.com/docs/grafana/latest/setup-grafana/installation/)
+- [Instalasi dengan Docker](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/)
+- [Masuk ke Grafana](https://grafana.com/docs/grafana/latest/setup-grafana/sign-in-to-grafana/)
+- [High availability](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/)
+- [Kapan upgrade](https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/)
+- [Upgrade ke 13.0](https://grafana.com/docs/grafana/latest/upgrade-guide/upgrade-v13/upgrade-v13.0/)
+- [API health](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/other/)
+- [Lisensi Grafana](https://grafana.com/licensing/)
+- [Tentang Grafana Labs](https://grafana.com/about/grafana-labs/)
+- [Rilis 13.4.1](https://github.com/grafana/grafana/releases/tag/v13.4.1)
+- [LICENSING.md](https://raw.githubusercontent.com/grafana/grafana/v13.4.1/LICENSING.md)
+- [Repositori GitHub](https://api.github.com/repos/grafana/grafana)
+- [Expression browser Prometheus](https://prometheus.io/docs/visualization/browser/)
+- [Kibana dan platform Elastic](https://www.elastic.co/docs/explore-analyze)

@@ -1,0 +1,182 @@
+---
+title: Prometheus
+description: Pengenalan Prometheus, toolkit open source yang mengumpulkan metrik dari aplikasi dan server, lalu menyimpannya sebagai time series untuk query dan alert.
+tech: prometheus
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.17"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://prometheus.io/docs/introduction/overview/
+  - https://prometheus.io/docs/introduction/faq/
+  - https://prometheus.io/docs/introduction/first_steps/
+  - https://prometheus.io/docs/introduction/comparison/
+  - https://prometheus.io/docs/introduction/release-cycle/
+  - https://prometheus.io/download/
+  - https://prometheus.io/docs/prometheus/latest/installation/
+  - https://prometheus.io/docs/prometheus/latest/storage/
+  - https://prometheus.io/docs/prometheus/latest/command-line/promtool/
+  - https://prometheus.io/docs/concepts/data_model/
+  - https://prometheus.io/docs/concepts/metric_types/
+  - https://prometheus.io/docs/concepts/jobs_instances/
+  - https://prometheus.io/docs/instrumenting/exporters/
+  - https://prometheus.io/docs/instrumenting/clientlibs/
+  - https://prometheus.io/docs/practices/naming/
+  - https://prometheus.io/docs/practices/pushing/
+  - https://prometheus.io/docs/alerting/latest/alertmanager/
+  - https://prometheus.io/docs/operating/security/
+  - https://prometheus.io/docs/guides/node-exporter/
+  - https://www.cncf.io/projects/prometheus/
+  - https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/
+  - https://prometheus.io/docs/visualization/grafana/
+  - https://opentelemetry.io/docs/what-is-opentelemetry/
+  - https://survey.stackoverflow.co/2025/technology/
+codeTested: true
+tags: [monitoring, metrik, alert]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Berapa request per detik yang masuk ke server-mu sekarang? Berapa yang gagal? Prometheus mengumpulkan angka-angka seperti itu dari aplikasi dan server secara berkala, menyimpannya bersama waktunya, lalu membiarkanmu bertanya lewat bahasa query bernama PromQL.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memantau server dan service, termasuk arsitektur microservices yang instance-nya sering berganti.
+- Membuat alert, misalnya saat sebuah target tidak bisa dihubungi.
+- Memantau Kubernetes. Komponennya, seperti apiserver dan kubelet, sudah mengeluarkan metrik dalam format Prometheus.
+- Mengumpulkan metrik dari software lain lewat exporter. Sebagian software, misalnya Grafana dan Traefik, langsung menyediakan metrik Prometheus.
+
+Proyek ini lahir di SoundCloud, dan kini menjadi proyek independen di CNCF.
+
+## Popularitas dan status
+
+- **Pemakaian:** 11,8% responden Stack Overflow Developer Survey 2025 di bagian Cloud development memilih Prometheus.
+- **Status:** proyek CNCF berstatus Graduated sejak 9 Agustus 2018.
+- **Rilis terbaru:** 3.17.0, 10 Desember 2026. Rilis minor baru dimulai tiap enam minggu.
+- **LTS:** seri 3.13 didukung sampai 31 Juli 2027.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Data diberi label, misalnya `job` dan `instance`, sehingga bisa disaring dan dijumlahkan per label. Graphite, pembandingnya, memakai nama metrik bertitik.
+- Tiap server Prometheus berdiri sendiri tanpa penyimpanan terdistribusi, jadi tetap bisa dipakai saat bagian lain infrastruktur sedang bermasalah.
+- Prometheus menarik (pull) metrik lewat HTTP, sehingga target yang mati langsung terlihat lewat metrik `up`.
+- Ada pustaka klien resmi untuk Go, Java, Node.js, Python, Ruby, dan Rust.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Penyimpanan lokalnya hanya di satu node, tanpa replikasi, jadi tidak tahan terhadap kerusakan disk atau node.
+- Data hanya disimpan 15 hari kalau retensinya tidak diatur.
+- Setiap kombinasi label adalah time series baru. Label seperti user ID atau email bisa membuat jumlah series meledak.
+- Siapa pun yang bisa mengakses endpoint HTTP-nya dianggap bisa melihat semua data, jadi jangan dibuka ke internet tanpa pengamanan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** memantau metrik angka di lingkungan yang dinamis, seperti cloud atau Kubernetes.
+- **Cocok:** kamu butuh alat diagnosis yang tetap jalan saat sistem lain terganggu.
+- **Kurang cocok:** data yang harus akurat 100%, misalnya penagihan per request.
+- **Pakai alat lain:** untuk log dan event. FAQ Prometheus menyarankan Grafana Loki atau OpenSearch.
+- **Hati-hati dengan push:** menurut dokumentasinya, Pushgateway biasanya hanya tepat untuk hasil batch job tingkat service, bukan pengganti cara pull.
+
+## Contoh minimal
+
+Untuk mencoba, buat Prometheus memantau dirinya sendiri. Simpan konfigurasi ini:
+
+```yaml title="prometheus.yml"
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+```
+
+Periksa dulu isinya dengan `promtool`:
+
+```bash
+promtool check config prometheus.yml
+```
+
+```text
+Checking prometheus.yml
+ SUCCESS: prometheus.yml is valid prometheus config file syntax
+```
+
+Lalu jalankan servernya:
+
+```bash
+./prometheus --config.file=prometheus.yml
+```
+
+Buka `http://localhost:9090/query`, tunggu sekitar 30 detik, lalu ketik query `up`. Hasilnya `1` untuk target `localhost:9090`, artinya scrape berhasil. Kalau target gagal dihubungi, nilainya `0`.
+
+Belum memasang Prometheus? Image Docker resminya `prom/prometheus` juga bisa dipakai.
+
+## Konsep kunci
+
+- **Time series:** deretan nilai bertimestamp dengan nama metrik dan label yang sama.
+- **Label:** pasangan key-value yang membedakan series, misalnya `job="prometheus"`.
+- **Target:** endpoint yang diambil metriknya, biasanya di path `/metrics`.
+- **Scrape:** proses Prometheus menarik metrik dari target.
+- **Job dan instance:** instance adalah satu endpoint, job adalah kumpulan instance dengan tujuan yang sama.
+- **Exporter:** program yang menerjemahkan metrik sistem lain ke format Prometheus.
+- **Counter dan gauge:** counter hanya naik atau kembali ke nol, gauge bisa naik dan turun.
+- **PromQL:** bahasa query Prometheus. Fungsi `rate()`, misalnya, menghitung kenaikan per detik sebuah counter.
+- **Alertmanager:** komponen terpisah yang mengelompokkan alert dan mengirim notifikasinya, misalnya lewat email.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu konsep [observability](/devops/observability/): apa bedanya metrik, log, dan <Term id="trace">trace</Term>. Contoh resmi Prometheus juga memakai terminal, file YAML, dan endpoint HTTP.
+
+Sesudah contoh di atas, tambahkan Node Exporter untuk memantau mesin Linux (di Windows ada Windows exporter), lalu pasang Alertmanager dan tulis alerting rule pertamamu. Untuk dashboard, sambungkan Prometheus ke Grafana.
+
+## Alternatif
+
+- **Graphite:** penyimpan time series yang pasif. Prometheus juga aktif menarik metrik dan mengirim alert.
+- **InfluxDB:** menurut halaman perbandingan Prometheus, lebih pas untuk pencatatan event, sedangkan Prometheus lebih kuat di query dan alert.
+- **Nagios:** alert berdasarkan hasil skrip per host, tanpa label.
+- **OpenTelemetry:** bukan pengganti. OpenTelemetry mengumpulkan telemetry, lalu bisa mengirimkannya ke Prometheus untuk disimpan.
+
+## Sumber resmi
+
+- [Pengenalan Prometheus](https://prometheus.io/docs/introduction/overview/)
+- [FAQ](https://prometheus.io/docs/introduction/faq/)
+- [Langkah pertama](https://prometheus.io/docs/introduction/first_steps/)
+- [Perbandingan dengan alternatif](https://prometheus.io/docs/introduction/comparison/)
+- [Siklus rilis](https://prometheus.io/docs/introduction/release-cycle/)
+- [Unduhan](https://prometheus.io/download/)
+- [Instalasi](https://prometheus.io/docs/prometheus/latest/installation/)
+- [Penyimpanan](https://prometheus.io/docs/prometheus/latest/storage/)
+- [promtool](https://prometheus.io/docs/prometheus/latest/command-line/promtool/)
+- [Model data](https://prometheus.io/docs/concepts/data_model/)
+- [Tipe metrik](https://prometheus.io/docs/concepts/metric_types/)
+- [Job dan instance](https://prometheus.io/docs/concepts/jobs_instances/)
+- [Exporter](https://prometheus.io/docs/instrumenting/exporters/)
+- [Pustaka klien](https://prometheus.io/docs/instrumenting/clientlibs/)
+- [Penamaan metrik dan label](https://prometheus.io/docs/practices/naming/)
+- [Kapan memakai Pushgateway](https://prometheus.io/docs/practices/pushing/)
+- [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)
+- [Keamanan](https://prometheus.io/docs/operating/security/)
+- [Node Exporter](https://prometheus.io/docs/guides/node-exporter/)
+- [Prometheus di CNCF](https://www.cncf.io/projects/prometheus/)
+- [Metrik komponen Kubernetes](https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/)
+- [Grafana untuk Prometheus](https://prometheus.io/docs/visualization/grafana/)
+- [Apa itu OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology/)

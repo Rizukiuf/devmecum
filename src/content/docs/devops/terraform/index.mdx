@@ -1,0 +1,199 @@
+---
+title: Terraform
+description: Pengenalan Terraform, alat infrastructure as code yang membuat dan mengubah sumber daya cloud dari berkas konfigurasi deklaratif.
+tech: terraform
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.17"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://developer.hashicorp.com/terraform/intro
+  - https://developer.hashicorp.com/terraform/intro/use-cases
+  - https://developer.hashicorp.com/terraform/intro/vs/cloudformation
+  - https://developer.hashicorp.com/terraform/intro/vs/chef-puppet
+  - https://developer.hashicorp.com/terraform/install
+  - https://developer.hashicorp.com/terraform/language
+  - https://developer.hashicorp.com/terraform/language/files
+  - https://developer.hashicorp.com/terraform/language/providers
+  - https://developer.hashicorp.com/terraform/language/modules
+  - https://developer.hashicorp.com/terraform/language/state
+  - https://developer.hashicorp.com/terraform/language/state/locking
+  - https://developer.hashicorp.com/terraform/language/manage-sensitive-data
+  - https://developer.hashicorp.com/terraform/language/v1-compatibility-promises
+  - https://developer.hashicorp.com/terraform/cli/commands/init
+  - https://developer.hashicorp.com/terraform/cli/commands/plan
+  - https://developer.hashicorp.com/terraform/cli/commands/apply
+  - https://developer.hashicorp.com/terraform/cli/commands/destroy
+  - https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build
+  - https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create
+  - https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  - https://www.hashicorp.com/en/blog/terraform-announcement
+  - https://www.hashicorp.com/en/blog/hashicorp-adopts-business-source-license
+  - https://www.hashicorp.com/en/blog/hashicorp-officially-joins-the-ibm-family
+  - https://github.com/hashicorp/terraform/releases
+  - https://raw.githubusercontent.com/hashicorp/terraform/main/LICENSE
+  - https://opentofu.org/faq/
+  - https://opentofu.org/docs/language/state/encryption/
+  - https://www.pulumi.com/docs/iac/comparisons/terraform/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [iac, infrastruktur, cloud]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bagaimana cara membuat server, database, dan jaringan yang sama persis di beberapa lingkungan? Dengan Terraform, kamu menulis infrastruktur yang diinginkan di berkas teks. Terraform lalu membandingkannya dengan kondisi nyata dan mengerjakan selisihnya lewat API penyedia layanan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mengelola beberapa penyedia cloud sekaligus dengan satu alur kerja.
+- Menyiapkan aplikasi bertingkat, misalnya database dulu, baru server web yang membutuhkannya.
+- Membuat lingkungan sementara seperti dev atau QA, lalu membongkarnya lagi kalau sudah tidak dipakai.
+- Memberi tim produk module siap pakai, supaya mereka bisa membuat infrastruktur sendiri sesuai standar organisasi.
+
+Terraform dibuat HashiCorp dan diumumkan 28 Juli 2014. HashiCorp kini bagian dari IBM.
+
+## Popularitas dan status
+
+- **Pemakaian:** 18,3% responden Stack Overflow Developer Survey 2026 di bagian Cloud development memakai Terraform.
+- **Rilis terbaru:** 1.17.3, 2 Desember 2026.
+- **Lisensi:** sejak versi 1.6.0 memakai Business Source License 1.1, bukan lisensi open source. Memakainya di produksi tetap boleh. Batasnya ada di satu hal: kamu tidak boleh menjadikan Terraform layanan hosted, atau menanamnya di produkmu, lalu menawarkannya ke pihak lain sebagai pesaing Terraform berbayar milik IBM.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- `terraform plan` menampilkan apa yang akan dibuat, diubah, atau dihapus sebelum ada yang benar-benar berubah.
+- Ada ribuan provider, jadi satu bahasa konfigurasi bisa dipakai untuk banyak layanan.
+- Konfigurasinya berupa berkas teks biasa yang bisa disimpan di version control.
+- Selama masih di seri 1.x, naik versi Terraform semestinya tidak memaksa kamu mengubah konfigurasi.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Nilai rahasia bisa tersimpan di berkas state sebagai teks biasa. Menandainya `sensitive` hanya menyembunyikannya dari tampilan.
+- Bawaan state adalah berkas lokal, yang menyulitkan kerja tim dan bisa hilang. Untuk tim, simpan state di remote backend.
+- Kalau `apply` gagal di tengah jalan, tidak ada rollback otomatis. Perbaiki masalahnya, lalu jalankan `apply` lagi.
+- Janji kompatibilitas 1.x tidak berlaku untuk provider. Upgrade provider bisa menuntut perubahan konfigurasi.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** infrastruktur yang melibatkan beberapa penyedia atau layanan sekaligus.
+- **Cocok:** lingkungan yang sering dibuat dan dibongkar.
+- **Pakai alat lain:** untuk memasang dan mengatur software di server yang sudah ada. Itu tugas configuration management seperti Chef atau Puppet, yang bisa dipakai berdampingan dengan Terraform.
+- **Hati-hati:** tutorial AWS resminya memakai akunmu sendiri, dan biaya yang muncul jadi tanggunganmu. Jalankan `terraform destroy` sesudah selesai.
+
+## Contoh minimal
+
+Contoh ini tidak memakai provider, akun cloud, atau biaya apa pun. Ia hanya menyimpan sebuah nilai output ke state. Buat folder baru berisi:
+
+```hcl title="main.tf"
+variable "nama" {
+  default = "Terraform"
+}
+
+output "salam" {
+  value = "Halo, ${var.nama}!"
+}
+```
+
+Siapkan folder kerjanya dulu:
+
+```bash
+terraform init
+```
+
+Kalau berhasil, keluarannya memuat baris `Terraform has been successfully initialized!`. Lalu terapkan konfigurasinya. Opsi `-auto-approve` melewati pertanyaan konfirmasi:
+
+```bash
+terraform apply -auto-approve
+```
+
+```text
+Changes to Outputs:
+  + salam = "Halo, Terraform!"
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+salam = "Halo, Terraform!"
+```
+
+Tanda `+` berarti sesuatu akan ditambahkan. Sesudahnya muncul berkas `terraform.tfstate` di folder itu. Coba jalankan lagi dengan `-var nama=Devmecum`, dan tandanya berubah menjadi `~`, artinya nilai lama diganti.
+
+Mau yang lebih nyata tanpa akun cloud? Tutorial resmi Terraform punya versi yang membuat container nginx lewat Docker.
+
+## Konsep kunci
+
+- **Provider:** plugin yang menghubungkan Terraform ke satu platform atau API, misalnya AWS atau Docker.
+- **Resource:** blok yang menggambarkan satu objek infrastruktur, misalnya sebuah server.
+- **HCL:** bahasa konfigurasi yang dipakai di berkas `.tf`.
+- **State:** catatan yang menghubungkan resource di konfigurasi dengan objek nyatanya.
+- **init:** menyiapkan folder kerja dan mengunduh provider serta module.
+- **plan:** membandingkan konfigurasi dengan kondisi nyata, lalu menampilkan usulan perubahan tanpa menjalankannya.
+- **apply:** menjalankan perubahan itu.
+- **destroy:** menghapus semua yang dikelola konfigurasi itu.
+- **Module:** kumpulan resource yang dikemas supaya bisa dipakai ulang.
+- **State locking:** penguncian supaya dua orang tidak menulis state bersamaan.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu konsep [infrastructure as code](/devops/infrastructure-as-code/) dan [dasar cloud](/cloud/cloud-concepts/), supaya jelas apa yang sedang kamu otomatiskan. Cara kerja Terraform yang <Term id="deklaratif">deklaratif</Term> juga akan terasa lebih masuk akal.
+
+Sesudah contoh di atas, coba tutorial Docker resminya. Lalu pelajari module, simpan state di remote backend yang mendukung locking, dan baca panduan menangani data rahasia.
+
+## Alternatif
+
+- **OpenTofu:** fork Terraform yang lahir sebagai tanggapan atas perpindahan ke BSL. Lisensinya MPL 2.0, dan ia bisa mengenkripsi berkas state.
+- **Pulumi:** infrastruktur ditulis dengan bahasa pemrograman umum seperti TypeScript, Python, atau Go, bukan hanya HCL.
+- **AWS CloudFormation:** layanan AWS untuk memodelkan dan menyiapkan resource AWS.
+
+## Sumber resmi
+
+- [Pengenalan Terraform](https://developer.hashicorp.com/terraform/intro)
+- [Kegunaan Terraform](https://developer.hashicorp.com/terraform/intro/use-cases)
+- [Terraform dan CloudFormation](https://developer.hashicorp.com/terraform/intro/vs/cloudformation)
+- [Terraform dan Chef/Puppet](https://developer.hashicorp.com/terraform/intro/vs/chef-puppet)
+- [Memasang Terraform](https://developer.hashicorp.com/terraform/install)
+- [Bahasa konfigurasi](https://developer.hashicorp.com/terraform/language)
+- [Berkas konfigurasi](https://developer.hashicorp.com/terraform/language/files)
+- [Provider](https://developer.hashicorp.com/terraform/language/providers)
+- [Module](https://developer.hashicorp.com/terraform/language/modules)
+- [State](https://developer.hashicorp.com/terraform/language/state)
+- [State locking](https://developer.hashicorp.com/terraform/language/state/locking)
+- [Menangani data sensitif](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
+- [Janji kompatibilitas 1.x](https://developer.hashicorp.com/terraform/language/v1-compatibility-promises)
+- [Perintah init](https://developer.hashicorp.com/terraform/cli/commands/init)
+- [Perintah plan](https://developer.hashicorp.com/terraform/cli/commands/plan)
+- [Perintah apply](https://developer.hashicorp.com/terraform/cli/commands/apply)
+- [Perintah destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy)
+- [Tutorial Docker](https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build)
+- [Tutorial AWS](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create)
+- [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
+- [Pengumuman Terraform](https://www.hashicorp.com/en/blog/terraform-announcement)
+- [HashiCorp beralih ke BSL](https://www.hashicorp.com/en/blog/hashicorp-adopts-business-source-license)
+- [HashiCorp bergabung dengan IBM](https://www.hashicorp.com/en/blog/hashicorp-officially-joins-the-ibm-family)
+- [Rilis di GitHub](https://github.com/hashicorp/terraform/releases)
+- [Lisensi Terraform](https://raw.githubusercontent.com/hashicorp/terraform/main/LICENSE)
+- [FAQ OpenTofu](https://opentofu.org/faq/)
+- [Enkripsi state OpenTofu](https://opentofu.org/docs/language/state/encryption/)
+- [Pulumi dan Terraform](https://www.pulumi.com/docs/iac/comparisons/terraform/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)

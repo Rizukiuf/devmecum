@@ -1,0 +1,173 @@
+---
+title: Podman
+description: Pengenalan Podman, container engine tanpa daemon yang perintahnya mirip Docker dan bisa dijalankan pengguna biasa tanpa hak root.
+tech: podman
+chapter: 1
+level: umum
+status: terbit
+techVersion: "6.2"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://podman.io/docs/installation
+  - https://docs.podman.io/en/latest/
+  - https://docs.podman.io/en/latest/Introduction.html
+  - https://docs.podman.io/en/latest/markdown/podman.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-run.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-build.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-machine.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-compose.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-pod-create.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-system-service.1.html
+  - https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+  - https://raw.githubusercontent.com/podman-container-tools/podman/main/README.md
+  - https://raw.githubusercontent.com/podman-container-tools/podman/main/rootless.md
+  - https://raw.githubusercontent.com/podman-container-tools/podman/main/transfer.md
+  - https://raw.githubusercontent.com/podman-container-tools/podman/main/RELEASE_PROCESS.md
+  - https://raw.githubusercontent.com/podman-container-tools/podman/main/ADOPTERS.md
+  - https://github.com/podman-container-tools/podman/releases
+  - https://github.com/podman-container-tools/podman/releases.atom
+  - https://github.com/containers/PodmanHello/blob/main/README.md
+  - https://www.cncf.io/projects/podman-container-tools/
+  - https://docs.docker.com/engine/
+  - https://docs.docker.com/engine/security/rootless/
+  - https://survey.stackoverflow.co/2026/technology/data/cloud-plat
+codeTested: true
+tags: [kontainer, rootless, daemonless]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Sudah kenal `docker run`? Podman bisa menjalankan perintah yang sama, tapi caranya berbeda. Tidak ada proses pengelola yang terus hidup di latar belakang, dan container bisa dijalankan oleh pengguna biasa tanpa hak root.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menjalankan, membangun, dan membagikan container serta image berformat OCI.
+- Membangun image dari Containerfile atau Dockerfile.
+- Mengelompokkan beberapa container dalam satu pod, lalu menjalankan YAML Kubernetes langsung dengan `podman kube play`.
+- Menjalankan container sebagai service systemd lewat Quadlet.
+
+Daftar adopter resminya mencatat antara lain Amadeus, IBM, dan KubeVirt. Paket Podman juga tersedia di Debian, Ubuntu, Fedora, dan RHEL.
+
+## Popularitas dan status
+
+- **Pemakaian:** 13,0% responden Stack Overflow Developer Survey 2026 di bagian Cloud development memakai Podman. Sebagai pembanding, Docker 59,1%.
+- **Status:** bagian dari Podman Container Tools, proyek CNCF tingkat Sandbox sejak 21 Januari 2025.
+- **Rilis terbaru:** 6.2.1, 24 November 2026. Rilis mayor atau minor dijadwalkan empat kali setahun.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tanpa <Term id="daemon">daemon</Term>. Docker Engine, sebaliknya, bergantung pada `dockerd` yang terus berjalan.
+- Bisa dipakai pengguna biasa. Root di dalam container dipetakan ke penggunamu, jadi hak container tidak melebihi hakmu. Docker juga punya rootless mode, tapi harus diaktifkan sendiri.
+- Perintahnya sebanding dengan Docker. Dokumentasinya bahkan menyarankan `alias docker=podman` untuk memulai.
+- Punya API yang kompatibel dengan Docker, jadi alat seperti docker-compose bisa diarahkan ke Podman.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Di macOS dan Windows, Podman butuh mesin virtual Linux yang dikelola lewat `podman machine`.
+- Beberapa perintah Docker tidak punya padanan, misalnya `swarm` dan `stack`.
+- Compose tidak bawaan. `podman compose` hanya memanggil `docker-compose` atau `podman-compose` yang dipasang terpisah.
+- Mode rootless tidak bisa membuka port di bawah 1024 tanpa mengubah pengaturan kernel.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kamu ingin menjalankan container tanpa daemon dan tanpa hak root.
+- **Cocok:** server Linux dengan systemd, yang container-nya ingin diurus sebagai service.
+- **Cocok:** mencoba pod dan YAML Kubernetes di satu mesin.
+- **Kurang cocok:** sistemmu bergantung pada Docker Swarm.
+- **Cek dulu:** Podman 6.0 menghapus dukungan untuk Mac Intel dan Windows 10.
+
+## Contoh minimal
+
+Image `quay.io/podman/hello` mencetak salam dari Podman. Opsi `--quiet` menyembunyikan proses unduh image:
+
+```bash
+podman run --quiet quay.io/podman/hello
+```
+
+```text
+!... Hello Podman World ...!
+
+         .--"--.
+       / -     - \
+      / (O)   (O) \
+   ~~~| -=(,Y,)=- |
+    .---. /`  \   |~~
+ ~/  o  o \~~~~.----. ~~
+  | =(X)= |~  / (O (O) \
+   ~~~~~~~  ~| =(Y_)=-  |
+  ~~~~    ~~~|   U      |~~
+
+Project:   https://github.com/containers/podman
+Website:   https://podman.io
+Desktop:   https://podman-desktop.io
+Documents: https://docs.podman.io
+YouTube:   https://youtube.com/@Podman
+X/Twitter: @Podman_io
+Mastodon:  @Podman_io@fosstodon.org
+```
+
+Di macOS atau Windows, jalankan `podman machine init` lalu `podman machine start` dulu supaya mesin virtualnya siap.
+
+## Konsep kunci
+
+- **Daemonless:** tidak ada proses pengelola yang berjalan di latar belakang.
+- **Rootless:** Podman dijalankan pengguna biasa, dan root di dalam container dipetakan ke pengguna itu.
+- **Pod:** kelompok container yang dikelola bersama dan berbagi jaringan.
+- **OCI:** standar terbuka untuk format image dan cara menjalankan container. Image Docker dan Podman sama-sama memakainya.
+- **Containerfile:** nama lain Dockerfile. `podman build` mengenali keduanya.
+- **Podman machine:** mesin virtual Linux yang dikelola Podman di macOS dan Windows.
+- **Quadlet:** file seperti `.container` yang diubah menjadi service systemd.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu dasar [Linux](/devops/linux/), karena container butuh kernel Linux. Kalau sudah pernah memakai [Docker](/devops/docker/), sebagian besar perintahnya bisa langsung kamu pakai.
+
+Sesudah contoh di atas, coba bangun image dari Containerfile, kelompokkan container dalam pod, lalu jalankan container sebagai service lewat Quadlet.
+
+## Alternatif
+
+- **Docker:** memakai daemon `dockerd` dan punya Docker Swarm. Image-nya bisa dipakai di Podman karena sama-sama berformat OCI.
+
+## Sumber resmi
+
+- [Memasang Podman](https://podman.io/docs/installation)
+- [Dokumentasi Podman](https://docs.podman.io/en/latest/)
+- [Pengenalan Podman](https://docs.podman.io/en/latest/Introduction.html)
+- [Perintah podman](https://docs.podman.io/en/latest/markdown/podman.1.html)
+- [podman run](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
+- [podman build](https://docs.podman.io/en/latest/markdown/podman-build.1.html)
+- [podman machine](https://docs.podman.io/en/latest/markdown/podman-machine.1.html)
+- [podman compose](https://docs.podman.io/en/latest/markdown/podman-compose.1.html)
+- [podman pod create](https://docs.podman.io/en/latest/markdown/podman-pod-create.1.html)
+- [podman kube play](https://docs.podman.io/en/latest/markdown/podman-kube-play.1.html)
+- [podman system service](https://docs.podman.io/en/latest/markdown/podman-system-service.1.html)
+- [Quadlet](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
+- [README Podman](https://raw.githubusercontent.com/podman-container-tools/podman/main/README.md)
+- [Batasan rootless](https://raw.githubusercontent.com/podman-container-tools/podman/main/rootless.md)
+- [Pindah dari Docker](https://raw.githubusercontent.com/podman-container-tools/podman/main/transfer.md)
+- [Proses rilis](https://raw.githubusercontent.com/podman-container-tools/podman/main/RELEASE_PROCESS.md)
+- [Adopter](https://raw.githubusercontent.com/podman-container-tools/podman/main/ADOPTERS.md)
+- [Rilis di GitHub](https://github.com/podman-container-tools/podman/releases)
+- [Feed rilis](https://github.com/podman-container-tools/podman/releases.atom)
+- [PodmanHello](https://github.com/containers/PodmanHello/blob/main/README.md)
+- [Podman Container Tools di CNCF](https://www.cncf.io/projects/podman-container-tools/)
+- [Docker Engine](https://docs.docker.com/engine/)
+- [Docker rootless mode](https://docs.docker.com/engine/security/rootless/)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/cloud-plat)

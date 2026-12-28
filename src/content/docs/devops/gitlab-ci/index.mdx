@@ -1,0 +1,160 @@
+---
+title: GitLab CI/CD
+description: Pengenalan GitLab CI/CD, fitur bawaan GitLab yang menjalankan build, tes, dan deploy dari berkas .gitlab-ci.yml di repositori.
+tech: gitlab-ci
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.gitlab.com/ci/
+  - https://docs.gitlab.com/ci/quick_start/
+  - https://docs.gitlab.com/ci/yaml/
+  - https://docs.gitlab.com/ci/yaml/needs/
+  - https://docs.gitlab.com/ci/yaml/lint/
+  - https://docs.gitlab.com/ci/pipelines/
+  - https://docs.gitlab.com/ci/pipelines/instance_runner_compute_minutes/
+  - https://docs.gitlab.com/ci/runners/
+  - https://docs.gitlab.com/ci/runners/hosted_runners/linux/
+  - https://docs.gitlab.com/ci/runners/hosted_runners/macos/
+  - https://docs.gitlab.com/ci/variables/
+  - https://docs.gitlab.com/ci/caching/
+  - https://docs.gitlab.com/ci/components/
+  - https://docs.gitlab.com/ci/environments/
+  - https://docs.gitlab.com/ci/ci_cd_for_external_repos/
+  - https://docs.gitlab.com/ci/migration/jenkins/
+  - https://docs.gitlab.com/ci/migration/github_actions/
+  - https://docs.gitlab.com/runner/executors/
+  - https://docs.gitlab.com/releases/19/gitlab-19-7-released/
+  - https://about.gitlab.com/pricing/
+  - https://about.gitlab.com/blog/getting-started-with-gitlab-and-gitlab-ci/
+codeTested: false
+tags: [ci-cd, pipeline, runner]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Kodemu disimpan di GitLab? Kalau begitu, alat CI/CD-nya sudah ikut. Tambahkan berkas `.gitlab-ci.yml` di root repositori, siapkan runner (di GitLab.com sudah tersedia), lalu GitLab menjalankan build, tes, dan deploy setiap kali ada perubahan.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menangkap bug lebih awal dengan menjalankan tes di setiap push atau merge request.
+- Menjalankan pipeline sesuai jadwal, secara manual, atau lewat API.
+- Deploy ke environment seperti staging dan production, lengkap dengan riwayatnya.
+
+GitLab CI dan GitLab menyatu sejak GitLab 8.0. Sebelum versi itu, GitLab CI masih aplikasi tersendiri.
+
+## Popularitas dan status
+
+- **Ketersediaan:** ada di semua tier, termasuk Free, dan bisa dipakai lewat GitLab.com, GitLab Self-Managed, atau GitLab Dedicated.
+- **Masih aktif:** GitLab 19.7 dirilis 17 Desember 2026 dengan sejumlah fitur CI/CD baru. Fitur CI/CD ikut nomor versi GitLab.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kode dan pipeline ada di satu tempat. Jenkins, pembandingnya, tidak punya penyimpanan kode bawaan.
+- Di GitLab.com tersedia runner yang dikelola GitLab, jadi kamu tidak perlu menyiapkan mesin sendiri.
+- Kamu juga bisa memasang runner sendiri di semua tier. Job di runner project atau group milikmu tidak memakan kuota compute minutes.
+- Konfigurasi bisa diperiksa sebelum dijalankan, misalnya lewat pipeline editor.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tier Free di GitLab.com hanya mendapat 400 compute minutes per bulan untuk tiap grup tingkat atas, khusus untuk runner milik GitLab.
+- Kalau kuota habis, runner milik GitLab berhenti mengambil job baru.
+- Runner macOS yang dikelola GitLab hanya untuk tier Premium dan Ultimate, dan masih berstatus Beta.
+- Executor Shell tidak memberi lingkungan yang bersih atau terisolasi. Job bisa mengakses seluruh sistem tempat runner berjalan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** kodemu sudah di GitLab, dan kamu ingin CI/CD tanpa alat terpisah.
+- **Cocok:** pipeline harus jalan di infrastruktur sendiri, lewat runner sendiri atau GitLab Self-Managed.
+- **Pikir dulu:** repositorimu di GitHub atau server Git lain. GitLab CI/CD tetap bisa dipakai, tapi hanya di tier Premium atau Ultimate.
+- **Pikir dulu:** kamu akan sering memakai runner GitLab.com di tier Free, karena kuotanya 400 compute minutes per bulan.
+
+## Contoh minimal
+
+Pipeline dengan dua stage. Simpan berkas ini di root repositori GitLab-mu:
+
+```yaml title=".gitlab-ci.yml"
+stages:
+  - build
+  - test
+
+susun:
+  stage: build
+  script:
+    - echo "Build oleh $GITLAB_USER_LOGIN"
+
+uji:
+  stage: test
+  script:
+    - echo "Menjalankan tes"
+```
+
+Setelah di-commit, buka **Build > Pipelines** di project-mu, pilih pipeline-nya, lalu pilih job untuk melihat log.
+
+Urutan di `stages` menentukan urutan jalannya: `susun` di stage `build` selesai dulu, baru `uji` di stage `test` berjalan. Job dalam stage yang sama berjalan paralel. `$GITLAB_USER_LOGIN` adalah variable bawaan yang diisi GitLab.
+
+Kamu butuh peran Maintainer atau Owner di project itu, dan runner yang aktif. Di GitLab.com, runner-nya sudah tersedia.
+
+## Konsep kunci
+
+- **Pipeline:** satu rangkaian job dan stage yang dijalankan bersama, misalnya saat ada commit, sesuai jadwal, atau dipicu manual.
+- **Job:** sekumpulan perintah untuk satu tugas.
+- **Stage:** kelompok job. Antarstage berjalan berurutan, job di dalamnya berjalan paralel.
+- **Runner:** agen yang menjalankan job, di mesin fisik atau virtual.
+- **Executor:** cara runner menjalankan job, misalnya lewat Docker atau Kubernetes.
+- **Variable:** nilai yang bisa dipakai di job, termasuk yang sudah disediakan GitLab.
+- **Artifact:** berkas hasil job yang disimpan GitLab dan bisa dipakai stage berikutnya.
+- **Cache:** berkas seperti dependensi yang disimpan supaya job berikutnya lebih cepat.
+- **needs:** membuat job mulai begitu dependensinya selesai, tanpa menunggu seluruh stage sebelumnya.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [Git](/devops/git/) dan konsep [CI/CD](/devops/ci-cd/). Kamu juga butuh project di GitLab.
+
+Sesudah contoh di atas, pelajari referensi sintaks `.gitlab-ci.yml`, lalu variable, cache dan artifact, dan terakhir CI/CD components untuk memakai ulang konfigurasi.
+
+## Alternatif
+
+- **GitHub Actions:** workflow ditulis di folder `.github/workflows`, dan runner dipilih dengan `runs-on`. GitLab memakai `.gitlab-ci.yml` dan `tags`.
+- **Jenkins:** pipeline ditulis di `Jenkinsfile` berbasis Groovy, dan servernya harus kamu pasang sendiri.
+
+## Sumber resmi
+
+- [GitLab CI/CD](https://docs.gitlab.com/ci/)
+- [Tutorial pipeline pertama](https://docs.gitlab.com/ci/quick_start/)
+- [Referensi .gitlab-ci.yml](https://docs.gitlab.com/ci/yaml/)
+- [needs](https://docs.gitlab.com/ci/yaml/needs/)
+- [Memeriksa konfigurasi](https://docs.gitlab.com/ci/yaml/lint/)
+- [Pipeline](https://docs.gitlab.com/ci/pipelines/)
+- [Kuota compute minutes](https://docs.gitlab.com/ci/pipelines/instance_runner_compute_minutes/)
+- [Runner](https://docs.gitlab.com/ci/runners/)
+- [Runner Linux GitLab.com](https://docs.gitlab.com/ci/runners/hosted_runners/linux/)
+- [Runner macOS GitLab.com](https://docs.gitlab.com/ci/runners/hosted_runners/macos/)
+- [Variable](https://docs.gitlab.com/ci/variables/)
+- [Cache dan artifact](https://docs.gitlab.com/ci/caching/)
+- [CI/CD components](https://docs.gitlab.com/ci/components/)
+- [Environment](https://docs.gitlab.com/ci/environments/)
+- [CI/CD untuk repositori luar](https://docs.gitlab.com/ci/ci_cd_for_external_repos/)
+- [Pindah dari Jenkins](https://docs.gitlab.com/ci/migration/jenkins/)
+- [Pindah dari GitHub Actions](https://docs.gitlab.com/ci/migration/github_actions/)
+- [Executor runner](https://docs.gitlab.com/runner/executors/)
+- [GitLab 19.7](https://docs.gitlab.com/releases/19/gitlab-19-7-released/)
+- [Harga GitLab](https://about.gitlab.com/pricing/)
+- [Sejarah GitLab CI](https://about.gitlab.com/blog/getting-started-with-gitlab-and-gitlab-ci/)

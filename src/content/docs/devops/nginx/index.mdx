@@ -1,0 +1,187 @@
+---
+title: Nginx
+description: Pengenalan Nginx, server web yang juga dipakai sebagai reverse proxy, cache, dan load balancer di depan aplikasi.
+tech: nginx
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.30"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://nginx.org/en/
+  - https://nginx.org/en/download.html
+  - https://nginx.org/en/CHANGES-1.30
+  - https://nginx.org/2026.html
+  - https://nginx.org/en/docs/beginners_guide.html
+  - https://nginx.org/en/docs/control.html
+  - https://nginx.org/en/docs/switches.html
+  - https://nginx.org/en/docs/windows.html
+  - https://nginx.org/en/docs/http/ngx_http_core_module.html
+  - https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+  - https://nginx.org/en/docs/http/ngx_http_rewrite_module.html
+  - https://nginx.org/en/docs/http/ngx_http_upstream_module.html
+  - https://nginx.org/en/docs/http/ngx_http_acme_module.html
+  - https://nginx.org/en/docs/http/load_balancing.html
+  - https://nginx.org/en/docs/http/configuring_https_servers.html
+  - https://raw.githubusercontent.com/nginx/nginx/master/README.md
+  - https://www.f5.com/company/news/press-releases/f5-completes-acquisition-of-nginx
+  - https://openconnect.netflix.com/en/appliances/
+  - https://hub.docker.com/_/nginx
+  - https://caddyserver.com/docs/
+  - https://caddyserver.com/docs/automatic-https
+  - https://httpd.apache.org/docs/2.4/howto/htaccess.html
+  - https://w3techs.com/technologies/overview/web_server
+codeTested: true
+tags: [web-server, reverse-proxy, load-balancer]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Aplikasimu sudah jalan di port 3000. Lalu siapa yang menerima request dari internet, menyajikan file gambar, dan membagi beban ke beberapa server? Di banyak sistem, tugas itu dipegang Nginx: server web yang juga bisa menjadi reverse proxy, cache, dan load balancer.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Menyajikan file statis seperti halaman HTML dan gambar langsung dari disk.
+- Menjadi reverse proxy: menerima request lalu meneruskannya ke aplikasi di belakangnya.
+- Membagi beban ke beberapa instance aplikasi.
+- Meneruskan request ke server FastCGI, misalnya untuk PHP.
+- Melayani HTTPS dengan sertifikat dan private key.
+
+Netflix memakai Nginx di server Open Connect miliknya, yang mengirim audio dan video ke pelanggan lewat HTTP.
+
+## Popularitas dan status
+
+- **Pemakaian:** W3Techs mencatat Nginx di 29,2% situs yang web server-nya diketahui (data 27 Desember 2026), peringkat dua setelah Cloudflare Server.
+- **Pemilik:** Nginx awalnya ditulis Igor Sysoev. F5 menyelesaikan akuisisi NGINX pada 9 Mei 2019.
+- **Rilis terbaru:** stable 1.30.9 dan mainline 1.31.11, keduanya 9 Desember 2026. Mainline membawa fitur terbaru, sedangkan stable hanya menerima perbaikan penting.
+- **Masih aktif:** pada 2026 ada beberapa rilis keamanan, terakhir 9 Desember.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu program untuk web server, reverse proxy, cache, load balancer, dan proxy TCP/UDP.
+- Menurut nginx.org, 10.000 koneksi keep-alive yang menganggur hanya memakai sekitar 2,5 MB memori.
+- Konfigurasi bisa dimuat ulang tanpa memutus layanan. Kalau konfigurasi baru salah, Nginx tetap memakai yang lama.
+- Mendukung HTTP/2 dan HTTP/3.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- HTTPS otomatis butuh modul tambahan `ngx_http_acme_module`. Caddy, pembandingnya, menyalakan HTTPS otomatis sejak awal.
+- Health check aktif hanya ada di langganan komersial. Versi open source hanya mendeteksi server bermasalah dari request yang gagal.
+- Versi Windows masih beta: hanya satu worker yang benar-benar bekerja, dan performa tinggi tidak bisa diharapkan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** menyajikan file statis sambil meneruskan sisanya ke aplikasi di belakang.
+- **Cocok:** membagi beban ke beberapa instance aplikasi.
+- **Pertimbangkan Caddy:** kalau ingin HTTPS otomatis tanpa modul tambahan.
+- **Pertimbangkan Apache:** kalau di hosting kamu hanya bisa mengatur server lewat `.htaccess`.
+- **Kurang cocok:** server produksi berbeban tinggi di Windows.
+
+## Contoh minimal
+
+Konfigurasi kecil ini menjawab setiap request dengan satu baris teks:
+
+```nginx title="nginx.conf"
+events {}
+
+http {
+    server {
+        listen 8080;
+
+        location / {
+            return 200 "Halo dari Nginx\n";
+        }
+    }
+}
+```
+
+Kamu bisa mencobanya lewat image Docker resmi. Jalankan dari folder tempat `nginx.conf` berada:
+
+```bash
+docker run --rm --name halo-nginx -p 8080:8080 -v "$PWD/nginx.conf:/etc/nginx/nginx.conf:ro" nginx:stable
+```
+
+Di terminal lain:
+
+```bash
+curl http://localhost:8080
+```
+
+```text
+Halo dari Nginx
+```
+
+Directive `return` langsung mengirim kode status 200 beserta teksnya, tanpa mencari file. Sebelum me-reload Nginx, biasakan memeriksa konfigurasi dengan `nginx -t`. Selagi container tadi jalan:
+
+```bash
+docker exec halo-nginx nginx -t
+```
+
+```text
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+```
+
+## Konsep kunci
+
+- **Directive:** satu perintah konfigurasi. Yang sederhana diakhiri `;`, yang berupa blok memakai `{ }`.
+- **Context:** blok yang berisi directive lain, misalnya `events`, `http`, `server`, dan `location`.
+- **Master dan worker:** master membaca konfigurasi dan mengatur worker, sedangkan worker melayani request.
+- **server:** satu virtual server, dibedakan lewat `listen` dan `server_name`.
+- **location:** aturan untuk URI tertentu di dalam sebuah server.
+- **proxy_pass:** meneruskan request ke server lain.
+- **upstream:** sekelompok server tujuan untuk load balancing.
+- **Reload:** worker baru dijalankan dengan konfigurasi baru, sementara worker lama menyelesaikan request-nya dulu.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu cara kerja [HTTP](/foundations/http/), terutama request, response, dan <Term id="header">header</Term>. Biasakan juga dengan [Linux](/devops/linux/) dan terminal, karena panduan pemula nginx.org memakai perintah dan file konfigurasi.
+
+Sesudah contoh di atas, ikuti panduan pemula nginx.org: menyajikan file statis, lalu membuat proxy sederhana. Setelah itu pelajari HTTPS dan load balancing.
+
+## Alternatif
+
+- **Caddy:** ditulis dengan Go, dikonfigurasi lewat Caddyfile, dan menyalakan HTTPS otomatis.
+- **Apache HTTP Server:** mendukung `.htaccess` per folder. Dokumentasinya sendiri menyarankan konfigurasi utama kalau kamu punya akses, karena `.htaccess` dibaca ulang di setiap request.
+
+## Sumber resmi
+
+- [nginx.org](https://nginx.org/en/)
+- [Unduhan](https://nginx.org/en/download.html)
+- [Perubahan seri 1.30](https://nginx.org/en/CHANGES-1.30)
+- [Berita 2026](https://nginx.org/2026.html)
+- [Panduan pemula](https://nginx.org/en/docs/beginners_guide.html)
+- [Mengendalikan nginx](https://nginx.org/en/docs/control.html)
+- [Opsi command line](https://nginx.org/en/docs/switches.html)
+- [nginx untuk Windows](https://nginx.org/en/docs/windows.html)
+- [Modul core HTTP](https://nginx.org/en/docs/http/ngx_http_core_module.html)
+- [Modul proxy](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+- [Modul rewrite](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html)
+- [Modul upstream](https://nginx.org/en/docs/http/ngx_http_upstream_module.html)
+- [Modul ACME](https://nginx.org/en/docs/http/ngx_http_acme_module.html)
+- [Load balancing](https://nginx.org/en/docs/http/load_balancing.html)
+- [Mengatur HTTPS](https://nginx.org/en/docs/http/configuring_https_servers.html)
+- [README nginx](https://raw.githubusercontent.com/nginx/nginx/master/README.md)
+- [F5 menyelesaikan akuisisi NGINX](https://www.f5.com/company/news/press-releases/f5-completes-acquisition-of-nginx)
+- [Netflix Open Connect](https://openconnect.netflix.com/en/appliances/)
+- [Image Docker nginx](https://hub.docker.com/_/nginx)
+- [Dokumentasi Caddy](https://caddyserver.com/docs/)
+- [Caddy: HTTPS otomatis](https://caddyserver.com/docs/automatic-https)
+- [Apache: .htaccess](https://httpd.apache.org/docs/2.4/howto/htaccess.html)
+- [W3Techs: pangsa web server](https://w3techs.com/technologies/overview/web_server)
