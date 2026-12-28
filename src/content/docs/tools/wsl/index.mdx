@@ -1,0 +1,203 @@
+---
+title: Windows Subsystem for Linux (WSL)
+description: Pengenalan WSL, fitur Windows untuk menjalankan distribusi Linux berdampingan dengan aplikasi Windows tanpa mengelola VM sendiri.
+tech: wsl
+chapter: 1
+level: umum
+status: terbit
+techVersion: "3.0"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://learn.microsoft.com/en-us/windows/wsl/about
+  - https://learn.microsoft.com/en-us/windows/wsl/install
+  - https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+  - https://learn.microsoft.com/en-us/windows/wsl/compare-versions
+  - https://learn.microsoft.com/en-us/windows/wsl/faq
+  - https://learn.microsoft.com/en-us/windows/wsl/filesystems
+  - https://learn.microsoft.com/en-us/windows/wsl/networking
+  - https://learn.microsoft.com/en-us/windows/wsl/systemd
+  - https://learn.microsoft.com/en-us/windows/wsl/wsl-config
+  - https://learn.microsoft.com/en-us/windows/wsl/setup/environment
+  - https://learn.microsoft.com/en-us/windows/wsl/troubleshooting
+  - https://learn.microsoft.com/en-us/windows/wsl/connect-usb
+  - https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps
+  - https://learn.microsoft.com/en-us/windows/wsl/tutorials/gpu-compute
+  - https://learn.microsoft.com/en-us/windows/wsl/wsl-container
+  - https://learn.microsoft.com/en-us/windows/wsl/opensource
+  - https://learn.microsoft.com/en-us/windows/wsl/release-notes
+  - https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/host-hardware-requirements
+  - https://github.com/microsoft/WSL/releases
+  - https://github.com/microsoft/WSL/releases/tag/3.0.5
+  - https://raw.githubusercontent.com/microsoft/WSL/master/LICENSE
+  - https://docs.docker.com/desktop/features/wsl/
+  - https://code.visualstudio.com/docs/remote/wsl
+  - https://cygwin.com/
+  - https://www.msys2.org/docs/what-is-msys2/
+  - https://survey.stackoverflow.co/2024/technology
+codeTested: true
+tags: [windows, linux, microsoft]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Sebagian alat pengembangan mengandaikan lingkungan yang berperilaku seperti Linux. Kalau komputermu memakai Windows, WSL menjembatani keduanya: kamu memasang distribusi Linux seperti Ubuntu atau Debian, lalu memakai Bash dan alat Linux langsung di Windows. Tidak perlu dual boot, dan tidak perlu mengelola VM sendiri.
+
+Pada WSL 2, arsitektur bawaannya, <Term id="kernel">kernel</Term> Linux asli berjalan di dalam VM ringan yang diurus otomatis oleh Windows.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+WSL terutama ditujukan untuk developer. FAQ-nya menyebut secara khusus mereka yang men-deploy ke server Linux, kontributor proyek open source, dan web developer. WSL dirancang untuk siklus coba-di-laptop sebelum kode dikirim ke cloud.
+
+- Menjalankan alat yang mengandaikan lingkungan Linux, misalnya sebagian Ruby gem atau paket npm yang punya dependensi khusus Linux.
+- Menjalankan [Docker](/devops/docker/) Desktop, yang memakai WSL 2 sebagai backend.
+- Menyunting kode dari [VS Code](/tools/vs-code/) di Windows, sementara perintah dan ekstensinya berjalan di dalam distro.
+- Membuka aplikasi GUI Linux yang tampil di desktop Windows, atau memakai GPU untuk training machine learning.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2024, 16,8% responden memakai WSL untuk bekerja dan 17,1% untuk keperluan pribadi.
+- **Riwayat:** WSL didukung mulai Windows 10 Anniversary Update (build 14393), yang terbit Agustus 2016. Kode WSL kini dibuka sebagai open source berlisensi MIT, walau beberapa komponen di dalam Windows masih tertutup.
+- **Rilis terbaru:** paket WSL 3.0.5, dirilis 3 November 2026, dengan kernel 6.18.58.1-1. Nomor paket ini berbeda dari "WSL 2", yang merupakan nama arsitektur distro.
+- **Pengembangan:** rilis stabil 3.0.1, 3.0.3, dan 3.0.5 terbit antara September dan November 2026. Microsoft juga menyatakan belum berencana menghentikan WSL 1.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Lebih hemat CPU, memori, dan penyimpanan dibanding VM penuh.
+- Alat Windows dan Linux bisa bekerja pada berkas yang sama. Drive `C:` terlihat dari Linux sebagai `/mnt/c`.
+- Perintah bisa saling dipanggil: `wsl <perintah>` dari PowerShell, `notepad.exe` dari Linux, bahkan disambung dengan pipe.
+- WSL 2 punya kompatibilitas system call penuh, jadi software seperti Docker bisa berjalan.
+- Beberapa distro bisa dipasang berdampingan, dan satu distro utuh bisa dicadangkan dengan `wsl --export`.
+- Tersedia juga di Windows 10 Home dan Windows 11 Home.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Hanya ada di Windows.
+- Alat Linux yang mengolah berkas di `/mnt/c` lebih lambat daripada saat berkasnya ada di file system Linux. Untuk akses lintas sistem seperti ini, WSL 2 bahkan lebih lambat daripada WSL 1.
+- Dengan jaringan NAT bawaan, WSL 2 tidak langsung bisa diakses dari perangkat lain di LAN. Mode mirrored yang membantu hanya ada di Windows 11 22H2 ke atas.
+- Perangkat USB butuh proyek terpisah, `usbipd-win`, dan WSL 2 tidak mendukung serial port.
+- Windows tidak memperbarui paket di dalam distro. Itu tugasmu, misalnya dengan `sudo apt update && sudo apt upgrade` di Ubuntu.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+WSL cocok kalau kamu bekerja di Windows tetapi butuh Bash, alat Linux, atau framework yang mengutamakan Linux, apalagi kalau aplikasimu nantinya di-deploy ke server Linux.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu ingin menjalankan aplikasi produksi. FAQ-nya membolehkan, tetapi menyebut WSL dirancang untuk siklus pengembangan, dan untuk aplikasi produksi berbasis runtime Linux Microsoft menyarankan WSL container API.
+- Yang ingin kamu buat adalah program native Windows. MSYS2 lebih pas untuk itu.
+- CPU komputermu tidak mendukung SLAT, fitur virtualisasi yang dibutuhkan WSL 2.
+
+## Contoh minimal
+
+Buka PowerShell sebagai administrator, lalu jalankan:
+
+```powershell
+wsl --install
+```
+
+Perintah ini menyalakan komponen yang dibutuhkan dan memasang Ubuntu. Restart komputer. Saat Ubuntu pertama kali dibuka, kamu akan diminta membuat username dan password Linux. Akun ini terpisah dari akun Windows, dan password-nya tidak tampil saat diketik.
+
+Setelah itu, dari PowerShell biasa, cek versinya:
+
+```powershell
+wsl --version
+```
+
+Dua baris pertama keluarannya di komputer penulis:
+
+```text
+WSL version: 3.0.5.0
+Kernel version: 6.18.58.1-1
+```
+
+Sekarang jalankan perintah Linux dari PowerShell:
+
+```powershell
+wsl uname -r
+```
+
+```text
+6.18.58.1-microsoft-standard-WSL2
+```
+
+Itu kernel Linux yang sedang berjalan. Hasil perintah Linux juga bisa diteruskan ke perintah Windows lewat pipe:
+
+```powershell
+wsl echo halo dari Linux | findstr Linux
+```
+
+```text
+halo dari Linux
+```
+
+`echo` berjalan di Linux, sedangkan `findstr` adalah perintah Windows. Angka versi di komputermu bisa berbeda.
+
+Kalau `wsl --install` hanya menampilkan teks bantuan, berarti WSL sudah terpasang. Lihat daftar distro dengan `wsl --list --online`, lalu pasang dengan `wsl --install -d <NamaDistro>`.
+
+## Konsep kunci
+
+- **Distribusi (distro):** paket Linux yang kamu pasang di WSL, seperti Ubuntu atau Debian. Bisa lebih dari satu.
+- **WSL 1:** arsitektur lama yang menerjemahkan <Term id="system-call">system call</Term> Linux, tanpa kernel Linux sendiri.
+- **WSL 2:** arsitektur bawaan, dengan kernel Linux asli di dalam VM yang dikelola Windows.
+- **Utility VM:** satu VM ringan tempat semua distro WSL 2 berjalan. Distro-distronya berbagi kernel, CPU, memori, dan jaringan.
+- **`/mnt/c`:** tempat drive `C:` terlihat dari dalam Linux.
+- **`\\wsl$`:** alamat untuk membuka berkas Linux dari File Explorer.
+- **`wsl.conf` dan `.wslconfig`:** `/etc/wsl.conf` mengatur satu distro, sedangkan `.wslconfig` di folder profil Windows mengatur VM WSL 2 secara keseluruhan, misalnya batas memori.
+
+## Prasyarat dan langkah berikutnya
+
+`wsl --install` butuh Windows 10 versi 2004 (build 19041) ke atas atau Windows 11. Virtualisasi juga harus aktif di BIOS atau UEFI. Biasakan dulu dengan [terminal dan shell](/foundations/terminal-and-shell/).
+
+Sesudah itu, pelajari dasar [Linux](/devops/linux/), lalu ikuti urutan panduan resmi Microsoft: Windows Terminal, letak penyimpanan berkas, VS Code, [Git](/devops/git/), container, database, dan GPU.
+
+## Alternatif
+
+- **VM Linux penuh:** memakai sumber daya lebih banyak daripada WSL. Hyper-V sendiri bisa diaktifkan di Windows edisi Pro dan Enterprise, sedangkan WSL 2 juga tersedia di edisi Home.
+- **Dual boot:** WSL memberi lingkungan Linux tanpa perlu dual boot, sehingga Windows dan Linux bisa dipakai bersamaan.
+- **Cygwin:** kumpulan alat GNU dan lapisan POSIX untuk Windows. Program Linux tidak bisa dijalankan apa adanya dan harus di-build ulang dari source.
+- **MSYS2:** berfokus membangun software native Windows. Dokumentasinya sendiri menyarankan WSL untuk alat command line Linux.
+
+## Sumber resmi
+
+- [Tentang WSL](https://learn.microsoft.com/en-us/windows/wsl/about)
+- [Memasang WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+- [Perintah dasar](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
+- [Perbandingan WSL 1 dan WSL 2](https://learn.microsoft.com/en-us/windows/wsl/compare-versions)
+- [FAQ WSL](https://learn.microsoft.com/en-us/windows/wsl/faq)
+- [Bekerja lintas file system](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
+- [Jaringan WSL](https://learn.microsoft.com/en-us/windows/wsl/networking)
+- [systemd di WSL](https://learn.microsoft.com/en-us/windows/wsl/systemd)
+- [Konfigurasi WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)
+- [Menyiapkan lingkungan pengembangan](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
+- [Pemecahan masalah](https://learn.microsoft.com/en-us/windows/wsl/troubleshooting)
+- [Menghubungkan USB](https://learn.microsoft.com/en-us/windows/wsl/connect-usb)
+- [Aplikasi GUI Linux](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps)
+- [GPU untuk machine learning](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gpu-compute)
+- [WSL container](https://learn.microsoft.com/en-us/windows/wsl/wsl-container)
+- [WSL open source](https://learn.microsoft.com/en-us/windows/wsl/opensource)
+- [Catatan rilis](https://learn.microsoft.com/en-us/windows/wsl/release-notes)
+- [Syarat hardware Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/host-hardware-requirements)
+- [Rilis WSL](https://github.com/microsoft/WSL/releases)
+- [Rilis WSL 3.0.5](https://github.com/microsoft/WSL/releases/tag/3.0.5)
+- [Lisensi WSL](https://raw.githubusercontent.com/microsoft/WSL/master/LICENSE)
+- [Docker Desktop dan WSL](https://docs.docker.com/desktop/features/wsl/)
+- [VS Code dan WSL](https://code.visualstudio.com/docs/remote/wsl)
+- [Cygwin](https://cygwin.com/)
+- [Apa itu MSYS2](https://www.msys2.org/docs/what-is-msys2/)
+- [Stack Overflow Survey 2024](https://survey.stackoverflow.co/2024/technology)
