@@ -1,0 +1,187 @@
+---
+title: GitHub Copilot
+description: Pengenalan GitHub Copilot, asisten AI dari GitHub yang memberi saran kode saat kamu mengetik, menjawab pertanyaan, dan mengerjakan tugas sampai menjadi pull request.
+tech: github-copilot
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://docs.github.com/en/copilot/get-started/what-is-github-copilot
+  - https://docs.github.com/en/copilot/get-started/plans
+  - https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot
+  - https://docs.github.com/en/copilot/get-started/best-practices
+  - https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide
+  - https://docs.github.com/en/copilot/get-started/cli-quickstart
+  - https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+  - https://docs.github.com/copilot/using-github-copilot/getting-code-suggestions-in-your-ide-with-github-copilot
+  - https://docs.github.com/copilot/using-github-copilot/asking-github-copilot-questions-in-your-ide
+  - https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension
+  - https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+  - https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli
+  - https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent
+  - https://docs.github.com/en/copilot/concepts/agents/code-review
+  - https://docs.github.com/en/copilot/concepts/context/content-exclusion
+  - https://docs.github.com/en/copilot/reference/customization-cheat-sheet
+  - https://docs.github.com/en/copilot/reference/ai-models/supported-models
+  - https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+  - https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  - https://docs.github.com/en/copilot/troubleshooting-github-copilot/troubleshooting-network-errors-for-github-copilot
+  - https://docs.github.com/en/enterprise-server@3.23/copilot/copilot-on-ghes/about-copilot-on-ghes
+  - https://blog.github.com/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/
+  - https://blog.github.com/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/
+  - https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/
+  - https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
+  - https://blog.github.com/changelog/?label=copilot
+  - https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
+  - https://code.claude.com/docs/en/overview
+  - https://github.com/openai/codex
+codeTested: false
+tags: [ai, asisten-coding, github]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Ketik nama fungsi di editor, dan sebelum kamu sempat menulis isinya, sudah ada teks abu-abu yang menawarkan kelanjutannya. Itulah inline suggestion dari GitHub Copilot, asisten AI dari GitHub untuk menulis, memahami, dan merilis software.
+
+Copilot bekerja dengan dua cara. Pada cara assistive, ia memberi saran dan penjelasan, lalu kamu sendiri yang memutuskan apakah dipakai. Pada cara agentic, ia mengerjakan tujuan yang lebih besar secara bertahap: meneliti repo, menyusun rencana, mengubah berkas, menjalankan tool, sampai meninjau pull request. Hasilnya tetap harus kamu tinjau.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Melengkapi kode saat mengetik, atau menulis kode dari permintaan berbahasa biasa.
+- Bertanya tentang berkas, repo, atau konsep yang belum kamu pahami.
+- Merapikan atau memperbaiki kode, lalu meninjau kode dan pull request.
+- Menyerahkan tugas sampai menjadi pull request.
+
+Copilot bisa dipakai di VS Code, Visual Studio, JetBrains, Eclipse, dan Xcode, juga di [Vim](/tools/vim/) dan Neovim lewat plugin `github/copilot.vim`. Selain itu ada Copilot CLI di terminal, situs GitHub, GitHub Mobile, dan aplikasi Copilot.
+
+Pemakainya mulai dari individu dengan paket gratis atau berbayar, pelajar, pengajar, dan maintainer open source, sampai anggota organisasi yang diberi seat oleh admin. Microsoft, misalnya, menyebut Siemens meluncurkan Copilot ke 30.000 developer.
+
+## Popularitas dan status
+
+- **Pemakaian:** di Stack Overflow Developer Survey 2026, 58,7% dari 12.255 responden pertanyaan agen dan asisten coding AI memakai GitHub Copilot dalam setahun terakhir. Itu peringkat kedua setelah Claude Code (65,5%).
+- **Pelanggan:** pada Januari 2026 Microsoft melaporkan lebih dari 4,7 juta pelanggan Copilot berbayar, naik 75% dari tahun sebelumnya.
+- **Riwayat:** diumumkan sebagai technical preview pada 29 Juni 2021, dengan model OpenAI Codex hasil kerja sama dengan OpenAI. Paket untuk developer individu tersedia umum sejak 21 Juni 2022. Copilot CLI menyusul dan tersedia umum pada 25 Februari 2026.
+- **Status:** masih dikembangkan aktif. Changelog GitHub mencatat beberapa pembaruan Copilot antara 15 dan 24 Desember 2026, termasuk model baru dan fitur untuk JetBrains.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Bisa dipakai di banyak editor, di terminal, di situs GitHub, dan di ponsel.
+- Menyatu dengan GitHub: bisa bekerja dengan kode, issue, pull request, dan otomasi repo.
+- Ada paket Free berisi 2.000 inline completion per bulan dan akses agen yang terbatas.
+- Di paket berbayar, code completion dan next edit suggestion tidak mengurangi AI credits.
+- Modelnya berasal dari beberapa penyedia, antara lain OpenAI, Anthropic, dan Google. Yang tersedia bergantung pada paket dan tempat pakainya.
+- Bisa disesuaikan lewat custom instructions, prompt files, custom agents, skills, hooks, dan <Term id="mcp">MCP</Term>.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Saran bisa tampak benar padahal salah secara sintaks atau makna, dan kode yang dihasilkan bisa mengandung celah keamanan. Tinjau dan tes setiap saran.
+- Mutunya tidak sama di semua bahasa. Dokumentasinya menyebut Copilot kurang andal untuk struktur kode yang rumit dan bahasa yang jarang dipakai.
+- Chat dan agen memakai AI credits yang dihitung dari token, dan 1 credit bernilai 0,01 USD. Pemakaian di atas jatah ditagih, kecuali kamu memasang budget 0 USD yang berhenti saat batasnya tercapai.
+- Paket Free dan Student tidak bisa memilih model sendiri.
+- Sejak 24 April 2026, data interaksi di paket Free, Pro, Pro+, dan Max bisa dipakai untuk melatih model, kecuali kamu mematikannya di pengaturan akun. Paket Business dan Enterprise, serta pelajar dan pengajar yang mendapat Pro gratis lewat GitHub Education, tidak terdampak.
+- Content exclusion, yang menyembunyikan berkas dari Copilot, bukan batas keamanan.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Copilot cocok untuk membuat regex, menjelaskan atau memberi komentar pada kode, mencari kesalahan sintaks, serta menulis kode berulang dan tes. Ia juga cocok untuk tim yang sudah bekerja di GitHub dan ingin pull request ditinjau otomatis.
+
+Pertimbangkan yang lain, atau jangan memakainya sendirian, kalau:
+
+- Kamu membutuhkannya sebagai satu-satunya reviewer. Copilot bisa melewatkan masalah, dan secara bawaan review-nya tidak dihitung sebagai approval yang diwajibkan.
+- Repo kamu tidak di-host di GitHub dan kamu ingin memakai cloud agent.
+- Lingkunganmu hanya memakai GitHub Enterprise Server. Fitur seperti Copilot Chat tidak ada di GHES. Pilihannya adalah lisensi cloud, atau Copilot CLI dalam mode air-gapped dengan penyedia model sendiri.
+- Jaringanmu dibatasi. Susunan jaringan tertentu bisa membuat Copilot gagal tersambung ke server GitHub, dan proxy `https://` belum didukung.
+
+## Contoh minimal
+
+Cara pertama, di editor. Kamu perlu paket Copilot (Free juga bisa), ekstensi Copilot di IDE-mu, dan login dengan akun GitHub. Buat berkas `.js`, lalu ketik:
+
+```js title="tanggal.js"
+function calculateDaysBetweenDates(begin, end) {
+```
+
+Copilot akan menawarkan isi fungsinya sebagai teks abu-abu. Tekan Tab untuk menerima, atau Esc untuk menolak. Saran yang muncul di editormu bisa berbeda.
+
+Cara kedua, di terminal dengan Copilot CLI. Pemasangan lewat npm butuh Node.js 22 atau lebih baru:
+
+```sh
+npm install -g @github/copilot
+```
+
+Jalankan `copilot`, lalu ketik `/login` untuk masuk. Setelah itu kamu bisa memberi satu prompt dan langsung keluar dengan `-p`:
+
+```sh
+copilot -p "Di Git, bagaimana cara menerapkan commit dari branch lain?"
+```
+
+Keluarannya berupa jawaban model, jadi tidak dicantumkan di sini. Kalau ingin Copilot boleh mengubah berkas atau menjalankan perintah di mode ini, kamu perlu memberi izin lewat opsi seperti `--allow-tool`. Perintah yang dijalankannya punya akses yang sama dengan akunmu, jadi pakai di folder yang kamu percaya.
+
+## Konsep kunci
+
+- **Inline suggestion:** saran berupa teks abu-abu saat kamu mengetik, yang baru masuk ke berkas kalau diterima.
+- **Next edit suggestion:** tebakan tentang lokasi dan isi perubahanmu berikutnya.
+- **Copilot Chat:** tempat bertanya di IDE, misalnya untuk menjelaskan kode, membuat unit test, atau mengusulkan perbaikan.
+- **Mode Ask, Plan, dan Agent:** Ask hanya menjawab, Plan menyusun rencana sebelum kode diubah, dan Agent membaca, mengubah berkas, serta menjalankan perintah.
+- **Cloud agent:** mengerjakan perubahan di latar belakang, lalu membuka pull request.
+- **Custom instructions:** konteks yang selalu dipakai Copilot, misalnya berkas `.github/copilot-instructions.md`.
+- **AI credits:** satuan biaya pemakaian chat dan agen, dihitung dari token.
+
+## Prasyarat dan langkah berikutnya
+
+Siapkan akun GitHub dengan paket Copilot. Pahami juga bahasa yang kamu tulis, karena dokumentasinya meminta setiap saran diperiksa dari sisi fungsi, keamanan, dan keterbacaan. Kalau ingin memakai cloud agent atau review pull request, kuasai dulu [Git](/devops/git/).
+
+Untuk awal, biasakan memecah tugas besar, menulis prompt yang spesifik dengan contoh, dan membuka hanya berkas yang relevan. Sesudah itu, coba custom instructions, lalu Copilot CLI.
+
+## Alternatif
+
+- **[Claude Code](/tools/claude-code/):** agen coding dari Anthropic yang tersedia di terminal, IDE, aplikasi desktop, dan browser.
+- **Codex CLI:** agen coding dari OpenAI yang berjalan di komputermu, open source berlisensi Apache-2.0, dan bisa login dengan akun ChatGPT atau API key.
+
+## Sumber resmi
+
+- [Apa itu GitHub Copilot](https://docs.github.com/en/copilot/get-started/what-is-github-copilot)
+- [Paket Copilot](https://docs.github.com/en/copilot/get-started/plans)
+- [Tempat memakai Copilot](https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot)
+- [Best practices](https://docs.github.com/en/copilot/get-started/best-practices)
+- [Quickstart di IDE](https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide)
+- [Quickstart Copilot CLI](https://docs.github.com/en/copilot/get-started/cli-quickstart)
+- [Inline suggestion yang bertanggung jawab](https://docs.github.com/en/copilot/responsible-use/inline-suggestions)
+- [Saran kode di IDE](https://docs.github.com/copilot/using-github-copilot/getting-code-suggestions-in-your-ide-with-github-copilot)
+- [Bertanya di IDE](https://docs.github.com/copilot/using-github-copilot/asking-github-copilot-questions-in-your-ide)
+- [Memasang ekstensi Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension)
+- [Memasang Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
+- [Tentang Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli)
+- [Tentang cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)
+- [Code review](https://docs.github.com/en/copilot/concepts/agents/code-review)
+- [Content exclusion](https://docs.github.com/en/copilot/concepts/context/content-exclusion)
+- [Ringkasan penyesuaian](https://docs.github.com/en/copilot/reference/customization-cheat-sheet)
+- [Model yang didukung](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
+- [Model dan harga](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
+- [Kebijakan akun](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies)
+- [Masalah jaringan](https://docs.github.com/en/copilot/troubleshooting-github-copilot/troubleshooting-network-errors-for-github-copilot)
+- [Copilot dan GitHub Enterprise Server](https://docs.github.com/en/enterprise-server@3.23/copilot/copilot-on-ghes/about-copilot-on-ghes)
+- [Pengumuman GitHub Copilot](https://blog.github.com/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/)
+- [Copilot tersedia umum](https://blog.github.com/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/)
+- [Copilot CLI tersedia umum](https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/)
+- [Earnings call Microsoft FY26 Q2](https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2)
+- [Changelog Copilot](https://blog.github.com/changelog/?label=copilot)
+- [Stack Overflow Survey 2026: agen coding AI](https://survey.stackoverflow.co/2026/ai/data/ai-code-agent)
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Codex CLI](https://github.com/openai/codex)
