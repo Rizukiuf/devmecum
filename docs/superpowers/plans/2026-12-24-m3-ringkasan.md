@@ -16,12 +16,12 @@ Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai comm
 
 - **K2:** lanjut ke gelombang 3 (111 topik konsep, templat E), lalu gelombang 4 (165 topik). M4 sesudahnya.
 - **Halaman Ollama:** kalimat hasil uji sudah menjadi blok keluaran uji (kelompok 3a).
+- **`pnpm content publish`:** bug tanggal tampilan diperbaiki di PR #72; perintah ini kini menulis YYYY-MM-DD dan bisa dipakai lagi untuk menerbitkan halaman.
 
 **Menunggu pemilik:**
 
 1. **Task 1:** tinjauan pemilik atas keempat halaman percobaan belum tercatat.
 2. Laporan waktu dan kuota gelombang 2 (Task 4) belum disusun.
-3. **`m3/perbaiki-publish`:** `pnpm content publish` menulis tanggal tampilan ("29 Desember 2026"), bukan YYYY-MM-DD. Perbaikannya ada di cabang itu, belum di-push. Sampai di-merge, setel `lastVerified` dan `factChecked` dengan tangan.
 
 **Cara melanjutkan satu kelompok konten:**
 
