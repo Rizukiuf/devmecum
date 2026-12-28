@@ -1,0 +1,205 @@
+---
+title: Struktur data
+description: Pengenalan struktur data, cara menata data di memori supaya algoritma bekerja efisien, beserta kapan memilih list, queue, dictionary, atau pohon.
+tech: data-structures
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-29
+factChecked: 2026-12-29
+sources:
+  - https://xlinux.nist.gov/dads/HTML/datastructur.html
+  - https://xlinux.nist.gov/dads/HTML/abstractDataType.html
+  - https://xlinux.nist.gov/dads/HTML/array.html
+  - https://xlinux.nist.gov/dads/HTML/dynamicarray.html
+  - https://xlinux.nist.gov/dads/HTML/linkedList.html
+  - https://xlinux.nist.gov/dads/HTML/stack.html
+  - https://xlinux.nist.gov/dads/HTML/queue.html
+  - https://xlinux.nist.gov/dads/HTML/dictionary.html
+  - https://xlinux.nist.gov/dads/HTML/hashtab.html
+  - https://xlinux.nist.gov/dads/HTML/tree.html
+  - https://xlinux.nist.gov/dads/HTML/binarySearchTree.html
+  - https://xlinux.nist.gov/dads/HTML/priorityque.html
+  - https://xlinux.nist.gov/dads/HTML/graph.html
+  - https://docs.python.org/3/tutorial/datastructures.html
+  - https://docs.python.org/3/library/collections.html
+  - https://docs.python.org/3/library/heapq.html
+  - https://docs.python.org/3/library/bisect.html
+  - https://docs.python.org/3/library/stdtypes.html
+  - https://docs.python.org/3/faq/design.html
+  - https://doc.rust-lang.org/std/collections/index.html
+  - https://doc.rust-lang.org/std/collections/struct.LinkedList.html
+  - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-overview.html
+  - https://www.postgresql.org/docs/current/indexes-types.html
+  - https://www.postgresql.org/docs/current/btree.html
+  - https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
+  - https://csed.acm.org/?p=1374
+codeTested: true
+tags: [struktur-data, memori, efisiensi]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Struktur data adalah cara menata informasi, biasanya di memori, supaya <Term id="algoritma">algoritma</Term> bisa bekerja lebih efisien. Bayangkan lemari: barang yang sama bisa ditumpuk, dijajarkan, atau diberi label laci. Mana yang paling pas tergantung bagaimana kamu akan mengambilnya lagi.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+Beberapa contoh pemakaiannya:
+
+- **Python:** list di CPython adalah array yang panjangnya bisa berubah, berisi referensi yang berurutan di memori, bukan linked list. Dictionary-nya berupa hash table yang bisa membesar.
+- **PostgreSQL:** `CREATE INDEX` secara bawaan membuat index B-tree, yang oleh dokumentasinya disebut pohon seimbang bercabang banyak. Tersedia juga jenis lain seperti Hash, GiST, dan GIN.
+- **Git:** isi repositori disimpan sebagai key-value store, dengan hash sebagai kuncinya. Folder dicatat sebagai tree object yang menunjuk berkas atau tree lain, sehingga membentuk pohon bersarang.
+- **Priority queue:** dipakai di algoritma Dijkstra dan best-first search.
+
+## Popularitas dan status
+
+Di kurikulum ACM CS2023, struktur data dasar (list, stack, queue, set, map) termasuk inti Software Development Fundamentals. Java, Rust, dan Python juga punya wadah siap pakai: Java lewat Collections Framework (list, queue, set, map), Rust lewat `std::collections`, dan Python lewat tipe bawaan serta modul `collections`.
+
+## Keunggulan dan kelemahan
+
+Setiap butir di bawah berlaku untuk struktur tertentu, jadi bandingkan per struktur.
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- **Array dan list:** item dijangkau langsung lewat index. Di CPython, biaya `a[i]` tidak bergantung pada ukuran list.
+- **Array terurut:** bisa dicari dengan binary search.
+- **Hash table:** pencarian bisa memakan waktu konstan bila tabelnya cukup besar atau bisa membesar.
+- **`deque`:** menambah dan mengambil di kedua ujung sekitar O(1).
+- **Heap (`heapq` di Python):** elemen terkecil selalu ada di `heap[0]`.
+- **B-tree:** melayani pencarian nilai persis maupun rentang, dan bisa mengembalikan data terurut.
+- **Struktur bawaan bahasa:** kamu tidak perlu menulisnya sendiri. Di Java, implementasinya bisa ditukar untuk menyetel performa.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- **Array:** menyisipkan item butuh O(n). Kalau belum terurut, isinya hanya bisa dicari satu per satu.
+- **Linked list:** pencariannya juga harus satu per satu. Rust sendiri lebih menganjurkan `Vec` atau `VecDeque`, salah satunya karena wadah berbasis array lebih ramah cache CPU.
+- **List Python sebagai antrean:** mengambil atau menyisip di depan lambat karena elemen lain harus digeser.
+- **`deque`:** akses index di bagian tengah melambat jadi O(n).
+- **Hash table:** dua kunci bisa jatuh ke posisi yang sama (collision), dan itu harus ditangani. Index Hash PostgreSQL pun hanya mendukung perbandingan `=`.
+- **Set Python:** tidak mencatat urutan, jadi tidak bisa di-index.
+- **Wadah yang bisa membesar:** sesekali harus memindahkan isinya ke tempat yang lebih besar, operasi O(n). Karena itu biayanya disebut amortized.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Dokumentasi Rust punya panduan memilih. Nama tipenya milik Rust, tapi gagasannya soal memilih struktur. Menurutnya, umumnya cukup `Vec` (list) atau `HashMap` (dictionary). Ringkasnya:
+
+- **List (`Vec`):** data berurutan yang ditambah di ujung, atau sebagai stack.
+- **`VecDeque` atau `deque`:** antrean, atau sisip di dua ujung.
+- **Dictionary (`HashMap`):** memetakan kunci ke nilai tanpa peduli urutan, termasuk untuk cache.
+- **Map terurut (`BTreeMap`):** perlu urutan menurut kunci, mengambil rentang, atau mencari kunci terkecil dan terbesar.
+- **Set:** cukup mengingat apa saja yang sudah pernah dilihat.
+- **Heap (`BinaryHeap`):** selalu mengerjakan yang paling penting lebih dulu.
+
+Dari dokumentasi Python:
+
+- Untuk antrean, pakai `collections.deque`, bukan list.
+- Untuk akses acak cepat lewat index, pakai list, bukan `deque`.
+- Menjaga list tetap terurut dengan `bisect.insort` tetap O(n) per sisipan, walau pencarian posisinya O(log n).
+
+## Contoh minimal
+
+Empat struktur dalam satu berkas. Simpan sebagai `wadah.py`:
+
+```python title="wadah.py"
+import heapq
+from collections import deque
+
+# Stack: yang terakhir masuk, pertama keluar
+tumpukan = ["piring 1", "piring 2"]
+tumpukan.append("piring 3")
+print("Diambil dari atas:", tumpukan.pop())
+
+# Queue: yang pertama masuk, pertama dilayani
+antrean = deque(["Ani", "Budi"])
+antrean.append("Citra")
+print("Dilayani:", antrean.popleft(), "| sisa:", list(antrean))
+
+# Dictionary: cari nilai lewat kunci
+telepon = {"ani": "0811", "budi": "0812"}
+print("Nomor Budi:", telepon["budi"], "| Dodi:", telepon.get("dodi"))
+
+# Priority queue lewat heap: prioritas terkecil selalu di depan
+tugas = [(3, "cuci piring"), (1, "bayar listrik"), (2, "belanja")]
+heapq.heapify(tugas)
+print("Paling mendesak:", heapq.heappop(tugas))
+```
+
+Jalankan dengan `python wadah.py`:
+
+```text
+Diambil dari atas: piring 3
+Dilayani: Ani | sisa: ['Budi', 'Citra']
+Nomor Budi: 0812 | Dodi: None
+Paling mendesak: (1, 'bayar listrik')
+```
+
+Perhatikan `telepon.get("dodi")`: kunci yang tidak ada menghasilkan `None`. Kalau ditulis `telepon["dodi"]`, Python memunculkan `KeyError`. Pada heap, tuple dibandingkan dari angka pertamanya, jadi prioritas 1 keluar duluan meski dimasukkan di tengah.
+
+## Konsep kunci
+
+- **Abstract data type (ADT):** sekumpulan nilai beserta operasinya, didefinisikan tanpa menyebut cara membuatnya. Dictionary, stack, dan queue adalah ADT.
+- **<Term id="array">Array</Term>:** kumpulan item yang diakses lewat index bilangan bulat. Dynamic array bisa berubah ukuran.
+- **Linked list:** setiap item menyimpan tautan ke item berikutnya, dimulai dari head.
+- **Stack:** hanya item terbaru yang bisa diambil (LIFO).
+- **Queue:** item ditambah di belakang dan diambil dari depan (FIFO).
+- **Dictionary (map):** nilai diakses lewat kunci.
+- **Hash table:** dictionary yang memetakan kunci ke posisi array dengan fungsi hash.
+- **Tree:** struktur yang ditelusuri mulai dari node root. Pada binary search tree, kunci di cabang kiri lebih kecil dan di cabang kanan lebih besar.
+- **Priority queue:** ADT untuk menemukan item berprioritas tertinggi. Heap adalah cara efisien membuatnya.
+- **<Term id="graf">Graf</Term>:** kumpulan vertex yang dihubungkan edge. Tree adalah salah satu jenis graf.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [logika dan algoritma](/foundations/logic-and-algorithms/), supaya contoh-contoh di sini lebih mudah diikuti. Bekal satu bahasa pemrograman, misalnya [Python](/languages/python/), juga membantu supaya contoh-contohnya bisa langsung dicoba.
+
+Sesudah ini, pelajari [kompleksitas big-O](/foundations/big-o-complexity/) supaya bisa menimbang biaya setiap operasi dengan lebih teliti. Coba juga tulis ulang contoh di atas dengan struktur yang "salah", misalnya antrean memakai list, lalu pikirkan apa bedanya saat isinya jutaan.
+
+## Alternatif
+
+Yang dibandingkan di sini adalah antarstruktur, karena satu ADT bisa dibuat dengan banyak cara. Dictionary, misalnya, bisa dibangun dengan linked list, hash table, atau B-tree.
+
+- **Hash table vs pohon terurut:** di Rust, `HashMap` mencari dalam O(1) perkiraan, `BTreeMap` dalam O(log n). Hanya `BTreeMap` yang bisa mengambil rentang. CPython memilih hash table untuk dict karena pencariannya umumnya lebih cepat dan implementasinya lebih sederhana.
+- **List vs tuple di Python:** list bisa diubah dan lazimnya berisi item sejenis. Tuple tidak bisa diubah dan lazimnya berisi item beragam.
+- **Array vs linked list:** di Rust, `get(i)` pada `Vec` dan `VecDeque` O(1), sedangkan pada `LinkedList` O(min(i, n-i)).
+
+## Sumber resmi
+
+- [NIST DADS: data structure](https://xlinux.nist.gov/dads/HTML/datastructur.html)
+- [NIST DADS: abstract data type](https://xlinux.nist.gov/dads/HTML/abstractDataType.html)
+- [NIST DADS: array](https://xlinux.nist.gov/dads/HTML/array.html)
+- [NIST DADS: dynamic array](https://xlinux.nist.gov/dads/HTML/dynamicarray.html)
+- [NIST DADS: linked list](https://xlinux.nist.gov/dads/HTML/linkedList.html)
+- [NIST DADS: stack](https://xlinux.nist.gov/dads/HTML/stack.html)
+- [NIST DADS: queue](https://xlinux.nist.gov/dads/HTML/queue.html)
+- [NIST DADS: dictionary](https://xlinux.nist.gov/dads/HTML/dictionary.html)
+- [NIST DADS: hash table](https://xlinux.nist.gov/dads/HTML/hashtab.html)
+- [NIST DADS: tree](https://xlinux.nist.gov/dads/HTML/tree.html)
+- [NIST DADS: binary search tree](https://xlinux.nist.gov/dads/HTML/binarySearchTree.html)
+- [NIST DADS: priority queue](https://xlinux.nist.gov/dads/HTML/priorityque.html)
+- [NIST DADS: graph](https://xlinux.nist.gov/dads/HTML/graph.html)
+- [Python: Data Structures (tutorial)](https://docs.python.org/3/tutorial/datastructures.html)
+- [Python: collections](https://docs.python.org/3/library/collections.html)
+- [Python: heapq](https://docs.python.org/3/library/heapq.html)
+- [Python: bisect](https://docs.python.org/3/library/bisect.html)
+- [Python: Built-in Types](https://docs.python.org/3/library/stdtypes.html)
+- [Python: Design and History FAQ](https://docs.python.org/3/faq/design.html)
+- [Rust: std::collections](https://doc.rust-lang.org/std/collections/index.html)
+- [Rust: LinkedList](https://doc.rust-lang.org/std/collections/struct.LinkedList.html)
+- [Java: Collections Framework Overview](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-overview.html)
+- [PostgreSQL: Index Types](https://www.postgresql.org/docs/current/indexes-types.html)
+- [PostgreSQL: B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html)
+- [Pro Git: Git Objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)
+- [ACM CS2023: Software Development Fundamentals](https://csed.acm.org/?p=1374)
