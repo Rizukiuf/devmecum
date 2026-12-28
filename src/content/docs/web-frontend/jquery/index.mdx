@@ -1,0 +1,204 @@
+---
+title: jQuery
+description: Pengenalan jQuery, pustaka JavaScript untuk memilih dan mengubah elemen halaman, menangani event, dan mengirim request Ajax.
+tech: jquery
+chapter: 1
+level: umum
+status: terbit
+techVersion: "4.1"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://jquery.com/
+  - https://jquery.com/history/
+  - https://jquery.com/download/
+  - https://jquery.com/support/
+  - https://jquery.com/upgrade-guide/4.0/
+  - https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/
+  - https://blog.jquery.com/2026/01/17/jquery-4-0-0/
+  - https://blog.jquery.com/2024/04/17/upgrading-jquery-working-towards-a-healthy-web/
+  - https://api.jquery.com/
+  - https://api.jquery.com/ready/
+  - https://api.jquery.com/on/
+  - https://api.jquery.com/text/
+  - https://api.jquery.com/append/
+  - https://api.jquery.com/jQuery.ajax/
+  - https://learn.jquery.com/about-jquery/how-jquery-works/
+  - https://learn.jquery.com/using-jquery-core/jquery-object/
+  - https://learn.jquery.com/using-jquery-core/working-with-selections/
+  - https://learn.jquery.com/plugins/basic-plugin-creation/
+  - https://w3techs.com/technologies/details/js-jquery
+  - https://survey.stackoverflow.co/2026/technology/data/web-framework
+  - https://survey.stackoverflow.co/2025/technology
+  - https://developer.wordpress.org/themes/basics/including-css-javascript/
+  - https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/script-loader.php
+  - https://dom.spec.whatwg.org/
+  - https://fetch.spec.whatwg.org/
+  - https://react.dev/learn/manipulating-the-dom-with-refs
+  - https://react.dev/learn/reacting-to-input-with-state
+  - https://vuejs.org/guide/introduction.html
+codeTested: true
+tags: [dom, javascript, ajax]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Pilih elemen dengan gaya CSS, lalu ubah: `$("#daftar").hide()`. Begitulah cara kerja jQuery. Request Ajax, animasi, penanganan <Term id="event">event</Term>, dan perubahan <Term id="dom">DOM</Term> jadi lebih ringkas ditulis dengan pustaka JavaScript ini, dan kode yang sama berjalan di banyak browser.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Memilih elemen lalu mengubah isi, atribut, atau CSS-nya.
+- Menangani klik, ketikan, dan event lain.
+- Efek dan animasi sederhana.
+- Mengirim request ke server dengan `$.ajax()`.
+
+WordPress menyertakan jQuery, dan tema bisa memintanya sebagai dependensi script. Kode sumber WordPress saat ini mendaftarkan jQuery 3.7.1, belum seri 4. Fitur jQuery juga bisa ditambah lewat plugin, yaitu method baru di `$.fn`.
+
+## Popularitas dan status
+
+- **Situs web:** menurut W3Techs per 28 Desember 2026, jQuery ada di 61,1% dari semua situs, atau 83,6% dari situs yang pustaka JavaScript-nya dikenali.
+- **Survei:** 19,7% responden Stack Overflow Developer Survey 2026 memakainya, turun dari 23,4% di survei 2025. Jumlah penjawab pertanyaan ini pada 2025 jauh lebih banyak, jadi bandingkan dengan hati-hati.
+- **Asal:** diperkenalkan John Resig pada 14 Januari 2006 di BarCamp New York. Versi 1.0 terbit 26 Agustus 2006.
+- **Versi:** 4.1.0 dan 3.8.0 terbit bersamaan pada 17 November 2026. Pengembangan aktif ada di seri 4. Seri 3 hanya akan menerima perbaikan keamanan dan bug kritis, sedangkan 1.x dan 2.x tidak didukung lagi.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Setter berlaku untuk semua elemen yang terpilih sekaligus.
+- Method bisa dirantai: `$("p").addClass("baru").show()`.
+- Objek jQuery meratakan perbedaan antar-browser.
+- Event delegation: satu handler di elemen induk juga berlaku untuk elemen anak yang baru ditambahkan nanti.
+- Seri 4 masih mendukung IE 11. Dukungan itu direncanakan hilang di versi 5.
+- Tersedia build slim tanpa modul Ajax dan efek.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Menambah sekitar 30 kB (minify dan gzip) yang harus diunduh, dibanding memakai API bawaan browser.
+- Upgrade ke 4.0 bisa memutus kode lama. Fungsi seperti `jQuery.trim` dan `jQuery.isArray` dihapus, dan `.css()` tidak lagi menambahkan `px` ke sebagian besar angka.
+- Menurut blog jQuery pada April 2024, sekitar sepertiga situs pemakai jQuery menjalankan versi usang.
+- Method yang menerima string HTML, seperti `.append()`, bisa menjalankan kode. Memberinya masukan dari pengguna membuka celah XSS.
+- Hasil seleksi tidak ikut berubah saat dokumen berubah. Jalankan ulang seleksinya.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+jQuery masuk akal kalau:
+
+- Kamu memelihara situs atau plugin yang sudah memakai jQuery, misalnya di WordPress.
+- Situsmu masih harus jalan di IE 11.
+
+Pertimbangkan yang lain kalau:
+
+- Kamu hanya butuh memilih elemen dan memasang event. Browser sudah punya `querySelectorAll` dan `addEventListener`.
+- Kamu hanya butuh mengirim request. Browser sudah punya `fetch()`.
+- Elemennya dikelola [React](/web-frontend/react/). Mengubah DOM milik React dari luar bisa membuat tampilan kacau, bahkan crash.
+
+## Contoh minimal
+
+Simpan berkas ini, lalu buka di browser:
+
+```html title="belanja.html"
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <title>Daftar belanja</title>
+  </head>
+  <body>
+    <input id="barang" placeholder="Nama barang">
+    <button id="tambah">Tambah</button>
+    <ul id="daftar"></ul>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+    <script>
+      $(function () {
+        $("#tambah").on("click", function () {
+          $("<li>").text($("#barang").val()).appendTo("#daftar");
+          $("#barang").val("");
+        });
+
+        $("#daftar").on("click", "li", function () {
+          $(this).remove();
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+Ketik "Beras" lalu klik Tambah, kemudian lakukan hal yang sama untuk "Telur" dan "Kopi". Daftarnya menjadi:
+
+```text
+• Beras
+• Telur
+• Kopi
+```
+
+Klik "Telur", dan butir itu hilang. Handler klik dipasang sekali di `#daftar`, tetapi tetap berlaku untuk butir yang baru dibuat. Itulah event delegation. Coba juga ketik `<b>Gula</b>`: karena memakai `.text()`, tag itu tampil apa adanya, tidak dijalankan sebagai HTML.
+
+## Konsep kunci
+
+- **`$`:** nama pendek untuk fungsi `jQuery`.
+- **<Term id="selector">Selector</Term>:** pola gaya CSS untuk memilih elemen, misalnya `#daftar` atau `li`.
+- **Objek jQuery:** pembungkus satu atau beberapa elemen. Kalau tidak ada yang cocok, objeknya tetap ada dengan `.length` 0.
+- **Chaining:** memanggil method berikutnya langsung pada hasil method sebelumnya.
+- **Getter dan setter:** method yang sama membaca nilai bila dipanggil tanpa argumen, dan menulis bila diberi nilai. Contohnya `.val()` dan `.val("")` tadi.
+- **DOM ready:** `$(function () { … })` menjalankan kode setelah dokumen siap diubah.
+- **Event delegation:** handler di elemen induk yang berjalan untuk anak yang cocok dengan selector.
+- **Plugin:** method tambahan yang dipasang di `$.fn`.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [JavaScript](/languages/javascript/) dan [DOM](/web-frontend/web-api-dom/). Dengan begitu kamu juga tahu kapan API bawaan browser sudah cukup.
+
+Kalau kamu memelihara kode lama, baca panduan upgrade 4.0. jQuery Migrate membantu memunculkan peringatan untuk API yang sudah dihapus.
+
+## Alternatif
+
+- **API bawaan browser:** `querySelectorAll`, `addEventListener`, dan `fetch()`. Ingat, `fetch()` tidak gagal karena status 404 atau 500; periksa `response.ok`.
+- **[React](/web-frontend/react/):** deklaratif. Kamu menggambarkan tampilan untuk tiap state, dan React yang mengubah DOM.
+- **Vue:** framework komponen yang juga bisa dipasang di halaman HTML biasa tanpa build step.
+
+## Sumber resmi
+
+- [Situs jQuery](https://jquery.com/)
+- [Sejarah jQuery](https://jquery.com/history/)
+- [Unduhan](https://jquery.com/download/)
+- [Dukungan versi](https://jquery.com/support/)
+- [Panduan upgrade 4.0](https://jquery.com/upgrade-guide/4.0/)
+- [Pengumuman 4.1.0 dan 3.8.0](https://blog.jquery.com/2026/11/17/jquery-4-1-0-and-3-8-0-released-passing-the-torch/)
+- [Pengumuman 4.0.0](https://blog.jquery.com/2026/01/17/jquery-4-0-0/)
+- [Mengajak upgrade jQuery (2024)](https://blog.jquery.com/2024/04/17/upgrading-jquery-working-towards-a-healthy-web/)
+- [Dokumentasi API](https://api.jquery.com/)
+- [`.ready()`](https://api.jquery.com/ready/)
+- [`.on()`](https://api.jquery.com/on/)
+- [`.text()`](https://api.jquery.com/text/)
+- [`.append()`](https://api.jquery.com/append/)
+- [`jQuery.ajax()`](https://api.jquery.com/jQuery.ajax/)
+- [Cara kerja jQuery](https://learn.jquery.com/about-jquery/how-jquery-works/)
+- [Objek jQuery](https://learn.jquery.com/using-jquery-core/jquery-object/)
+- [Bekerja dengan seleksi](https://learn.jquery.com/using-jquery-core/working-with-selections/)
+- [Membuat plugin](https://learn.jquery.com/plugins/basic-plugin-creation/)
+- [W3Techs: jQuery](https://w3techs.com/technologies/details/js-jquery)
+- [Stack Overflow Survey 2026](https://survey.stackoverflow.co/2026/technology/data/web-framework)
+- [Stack Overflow Survey 2025](https://survey.stackoverflow.co/2025/technology)
+- [CSS dan JavaScript di tema WordPress](https://developer.wordpress.org/themes/basics/including-css-javascript/)
+- [Daftar script bawaan WordPress](https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/script-loader.php)
+- [Standar DOM](https://dom.spec.whatwg.org/)
+- [Standar Fetch](https://fetch.spec.whatwg.org/)
+- [Memanipulasi DOM dengan ref di React](https://react.dev/learn/manipulating-the-dom-with-refs)
+- [Bereaksi pada input dengan state di React](https://react.dev/learn/reacting-to-input-with-state)
+- [Pengenalan Vue](https://vuejs.org/guide/introduction.html)
