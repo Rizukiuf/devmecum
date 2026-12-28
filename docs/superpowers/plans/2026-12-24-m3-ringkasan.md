@@ -22,6 +22,7 @@ Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai comm
 
 1. **Task 1:** tinjauan pemilik atas keempat halaman percobaan belum tercatat.
 2. Laporan waktu dan kuota gelombang 2 (Task 4) belum disusun.
+3. **Kelompok 3a:** cabang `konten/ringkasan-3a-konsep` sudah lolos semua pemeriksaan sebelum PR tetapi belum di-push. Push, PR, dan merge menunggu izin pemilik.
 
 **Cara melanjutkan satu kelompok konten:**
 
