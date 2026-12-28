@@ -1,8 +1,39 @@
 # Devmecum M3 — Ringkasan dan arah belajar
 
-> **Status:** disetujui pemilik 24 Desember 2026.
+> **Status:** disetujui pemilik 24 Desember 2026. Gelombang 0–2 dan Task 6–9 selesai 28 Desember 2026 (PR #42–#69). Berikutnya menunggu keputusan K2.
 
 **Tujuan:** setiap topik punya halaman Ringkasan, dan pembaca tahu harus mulai dari mana.
+
+## Status terkini (28 Desember 2026)
+
+Baca bagian ini sebelum melanjutkan M3. Setiap PR M3 memperbaruinya sebagai commit terakhirnya.
+
+- **Konten:** 164 dari 440 teknologi punya Ringkasan, semuanya `terbit`. Gelombang 0–2 tuntas: tidak ada lagi topik `arus-utama` (beserta prasyaratnya) yang belum punya Ringkasan. Sisanya 111 topik konsep (gelombang 3) dan 165 topik lain (gelombang 4).
+- **Aplikasi:** Task 6–9 selesai (PR #50–#55).
+- **Situs:** build produksi 191 halaman; Lighthouse 100 di semua kategori.
+
+**Menunggu pemilik:**
+
+1. **K2:** lanjut ke gelombang 3–4, atau mulai M4 (pendalaman Python) dulu. Laporan waktu dan kuota gelombang 2 (Task 4) belum disusun.
+2. **Halaman Ollama:** `genai/ollama` terbit dengan satu kalimat hasil uji penulis ("model ini menjawab merah, biru, dan ungu") yang dinilai pemeriksa `tidak bisa diperiksa`. Menurut skill `verifikasi-halaman`, itu butuh persetujuan pemilik. Pilihannya: setujui, hapus kalimatnya, atau tampilkan sebagai blok keluaran uji.
+3. **Task 1:** tinjauan pemilik atas keempat halaman percobaan belum tercatat.
+
+**Cara melanjutkan satu kelompok konten:**
+
+- Cabang `konten/<kelompok>` dari `main`, sekitar sepuluh topik, prasyarat lebih dulu. Topik yang belum punya Ringkasan adalah teknologi di `src/data/tech/` yang belum punya `src/content/docs/<domain>/<slug>/index.mdx`.
+- Tiap topik lewat skill `tulis-ringkasan` lalu `verifikasi-halaman`.
+- Sebelum PR: `pnpm check`, `pnpm test`, `pnpm test:e2e`, `pnpm validate`, `pnpm build`, dan `pnpm links` untuk halaman baru. Tautan yang pindah diperbarui ke alamat barunya. Push dan merge hanya dengan izin pemilik.
+- Uji contoh kode yang berat (image Docker, venv besar, unduhan model) dijalankan di cloud: sesi Claude Code di cloud, GitHub Codespaces, atau GitHub Actions, bergantian sesuai kebutuhan. Penyimpanan komputer pemilik terbatas.
+
+**Perapian yang tertunda** (dari tinjauan kode 28 Desember; PR aplikasi tersendiri, bukan PR konten):
+
+- `validateProject` di `src/lib/validate.ts` (sekitar 330 baris) dipecah per bagian. Rumus ID halaman yang ditulis tiga kali dipindah ke `src/lib/ids.ts`, dan pemeriksaan `adoption`/`trend` dipindah ke loop teknologi.
+- Jenis masalah `warning` tidak pernah dibuat; cabangnya di `validate.ts`, `hook-io.ts`, dan `validate-content.mjs` bisa dihapus.
+- Satu pembantu untuk cek `DEVMECUM_FIXTURES` (sekarang di `data.ts`, `locales.ts`, `schemas.ts`), satu validasi tanggal kalender (`schemas.ts`, `metrics.ts`), dan satu sumber daftar registri unduhan.
+- `check-links.mjs` dan `check-versions.mjs` memakai `parseArgs` seperti `new-tech.mjs`.
+- Gaya `RoadmapStop` ditulis dua kali (`lanjut.css`, `roadmap.css`); cukup satu kelas bersama.
+- Opsional: gabungkan `AdoptionBadge`, `TrendBadge`, dan `StageBadge`; `extractTermIds` melewati blok kode seperti `extractLinks`.
+- Alat bantu lokal di `.superpowers/sdd/2026-12-24-m3-ringkasan/alat/` (tidak di Git) dijadikan `scripts/*.mjs` yang menerima argumen, menggantikan versi bash, Python, dan PowerShell-nya.
 
 **Rancangan:** `docs/superpowers/specs/2026-11-14-buku-panduan-teknologi-design.md` §5.5, §6, §7 (baris M3), §9, §12.
 
@@ -80,15 +111,18 @@ Satu PR per kelompok, sesuai urutan prasyarat:
 
 Untuk setiap PR:
 
-- [ ] Semua halaman `terbit` dengan `HASIL: LOLOS`; yang tersangkut sesudah tiga putaran tetap `draf` dan dilaporkan.
-- [ ] `pnpm validate`, `pnpm links`, dan `pnpm build` bersih.
-- [ ] Istilah penting dikumpulkan untuk glosarium (Task 6).
+- [x] Semua halaman `terbit` dengan `HASIL: LOLOS`; yang tersangkut sesudah tiga putaran tetap `draf` dan dilaporkan.
+- [x] `pnpm validate`, `pnpm links`, dan `pnpm build` bersih.
+- [x] Istilah penting dikumpulkan untuk glosarium (Task 6).
+
+Selesai: PR #45 (Git), #46 (1a), #47 (1b), #48 (1c), #49 (1d).
 
 ### Task 4: Gelombang 2 — arus utama
 
 Sekitar sepuluh topik per PR, dikelompokkan per domain; prasyarat selalu masuk lebih dulu. Syarat tiap PR sama dengan Task 3.
 
-Sesudahnya: laporkan waktu dan kuota nyata, lalu pemilik memutuskan K2.
+- [x] Kelompok 2a–2l: PR #56, #58, #59, #60, #62–#69.
+- [ ] Laporkan waktu dan kuota nyata, lalu pemilik memutuskan K2.
 
 ### Task 5: Gelombang 3 dan 4
 

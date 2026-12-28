@@ -1,6 +1,6 @@
 # Devmecum
 
-Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. Rancangan ada di `docs/superpowers/specs/`, rencana per tahap di `docs/superpowers/plans/`. Rencana yang berstatus selesai hanyalah arsip; tidak perlu dibaca untuk pekerjaan baru.
+Buku panduan teknologi IT berbahasa Indonesia: situs statis Astro + Starlight. Rancangan ada di `docs/superpowers/specs/`, rencana per tahap di `docs/superpowers/plans/`. Rencana yang berstatus selesai hanyalah arsip; tidak perlu dibaca untuk pekerjaan baru. Sebelum melanjutkan tahap yang sedang berjalan, baca bagian "Status terkini" di rencananya: di situ tercatat posisi terakhir, keputusan yang menunggu pemilik, dan cara melanjutkan.
 
 ## Perintah
 
