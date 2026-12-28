@@ -1,0 +1,204 @@
+---
+title: Postman
+description: Pengenalan Postman, platform untuk mengirim request ke API, menyimpannya dalam collection, dan mengujinya secara otomatis.
+tech: postman
+chapter: 1
+level: umum
+status: terbit
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://learning.postman.com/docs/getting-started/overview/
+  - https://learning.postman.com/docs/getting-started/installation/install-app
+  - https://learning.postman.com/docs/getting-started/basics/using-api-client
+  - https://learning.postman.com/docs/getting-started/basics/postman-elements/
+  - https://learning.postman.com/docs/use/send-requests/requests
+  - https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts
+  - https://learning.postman.com/docs/postman-cli/postman-cli-installation
+  - https://learning.postman.com/docs/postman-cli/postman-cli-quickstart
+  - https://learning.postman.com/docs/postman-cli/postman-cli-run-collection
+  - https://learning.postman.com/docs/postman-cli/postman-cli-troubleshooting
+  - https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman
+  - https://learning.postman.com/docs/administration/free-and-solo
+  - https://learning.postman.com/docs/billing/about-plans
+  - https://learning.postman.com/docs/use/native-git/overview/
+  - https://schema.postman.com/json/collection/v2.1.0/collection.json
+  - https://www.postman.com/pricing
+  - https://www.postman.com/company/about-postman/
+  - https://www.postman.com/company/press-media/
+  - https://blog.postman.com/new-postman-is-here/
+  - https://dl.pstmn.io/changelog?channel=stable&platform=win64
+  - https://survey.stackoverflow.co/2026/technology/data/code-test
+  - https://www.usebruno.com/
+  - https://developer.konghq.com/insomnia/
+codeTested: true
+tags: [api, klien, pengujian]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Sebelum menulis kode yang memanggil sebuah API, enaknya kamu coba dulu: kirim request, lihat jawabannya, ubah parameternya. Postman adalah platform untuk pekerjaan itu. Request yang sudah jadi bisa disimpan dalam collection, diberi test, lalu dijalankan ulang kapan saja. Postman tersedia sebagai aplikasi desktop, aplikasi web, dan Postman CLI.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Mengirim request ke API dan menyimpannya dalam collection.
+- Menulis script dan test, termasuk meneruskan data dari satu request ke request berikutnya.
+- Menjalankan collection, termasuk di pipeline CI lewat Postman CLI.
+- Membuat mock server untuk meniru API yang belum jadi.
+
+Postman sendiri mengklaim dipakai lebih dari 500.000 perusahaan.
+
+## Popularitas dan status
+
+- **Survei:** 32,6% responden Stack Overflow Developer Survey 2026 memakai "Postman / Newman". Di kategori alat pengujian dan mutu kode, ia di peringkat 2, di bawah ESLint (37,1%). Bruno, di daftar yang sama, 0,6%.
+- **Asal:** didirikan Abhinav Asthana, Ankit Sobti, dan Abhijit Kane. Awalnya proyek sampingan di Bangalore. Perusahaannya diluncurkan pada 2014 dan kini berkantor pusat di San Francisco.
+- **Versi:** aplikasinya terus diperbarui. Rilis stabil untuk Windows 64-bit, 12.42.3, keluar 23 Desember 2026. Pada Maret 2026, Postman mengumumkan versi baru platformnya, dengan app berbasis Git dan collection berformat YAML.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Satu alat untuk banyak protokol: HTTP, GraphQL, gRPC, WebSocket, Socket.IO, MQTT, dan MCP.
+- Test ditulis dalam JavaScript dan dijalankan di sandbox berbasis Node.js.
+- Collection yang sama bisa dijalankan di komputermu dan di CI lewat Postman CLI. Menjalankan collection lokal dengan CLI tidak wajib login.
+- Native Git menyimpan collection dan environment di repositori lokal. Sinkronisasi ke cloud terjadi saat kamu push atau pull.
+- Tersedia untuk Windows, macOS, Linux, dan browser.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Tanpa akun, pekerjaanmu hanya tersimpan di komputer itu dan tidak disinkronkan.
+- Sejak Maret 2026, paket Free hanya untuk satu pengguna, tanpa workspace bersama. Kolaborasi butuh paket berbayar. Harga Team, bila dibayar tahunan, $19 per pengguna per bulan.
+- Aplikasi web terhalang aturan CORS browser. Postman menyarankan memasang Desktop Agent.
+- Newman, runner CLI lamanya, tidak lagi diperbarui dan tidak bisa menjalankan collection yang dibuat atau diubah di Postman v12. Pipeline lama perlu pindah ke Postman CLI.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Postman cocok untuk mencoba API, menyimpan request yang sering dipakai, dan menjalankan test API di CI.
+
+Pertimbangkan yang lain kalau:
+
+- Timmu ingin berkolaborasi tanpa membayar. Paket Free sekarang hanya untuk satu orang.
+- Kamu ingin alat tanpa akun dan tanpa cloud. Bruno menyatakan tidak punya sinkronisasi cloud, akun, maupun login.
+
+## Contoh minimal
+
+Contoh ini memakai Postman CLI, jadi bisa dijalankan dari terminal tanpa login. Kamu butuh [Node.js](/web-backend/nodejs/) dan koneksi internet. Pasang CLI-nya:
+
+```sh
+npm install -g postman-cli
+```
+
+Simpan collection ini. Isinya satu request GET ke `postman-echo.com`, beserta dua test:
+
+```json title="halo.postman_collection.json"
+{
+  "info": {
+    "name": "Halo Postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Sapa Budi",
+      "request": {
+        "method": "GET",
+        "url": "https://postman-echo.com/get?nama=Budi"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('nama terkirim', function () {",
+              "  pm.expect(pm.response.json().args.nama).to.eql('Budi');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+Jalankan:
+
+```sh
+postman collection run halo.postman_collection.json
+```
+
+Bagian awal keluarannya seperti ini. Ukuran dan waktu respons di komputermu akan berbeda.
+
+```text
+Halo Postman
+
+Root Sapa Budi
+
+  GET https://postman-echo.com/get?nama=Budi [200 OK, 1.21 KB, 5.6 s]
+  Pass  status 200
+  Pass  nama terkirim
+```
+
+Sesudahnya ada tabel ringkasan berisi jumlah request dan assertion yang gagal, di sini 0. Kalau ada test yang gagal, CLI keluar dengan kode selain 0. Coba ganti `'Budi'` di test kedua menjadi `'Sari'` untuk melihatnya.
+
+## Konsep kunci
+
+- **Request:** panggilan ke API, dengan method seperti GET atau POST, beserta parameter, <Term id="header">header</Term>, dan body.
+- **Collection:** kumpulan request, bisa dikelompokkan dalam folder. Bisa juga memuat contoh respons dan test.
+- **Workspace:** ruang untuk mengatur pekerjaan dan berkolaborasi.
+- **Environment:** sekumpulan variabel dengan nilai yang berbeda, misalnya untuk lokal, staging, dan produksi.
+- **Script:** pre-request script berjalan sebelum request dikirim; post-response script berjalan setelah jawaban datang. Test ditulis di bagian post-response.
+- **Mock server:** tiruan API yang menjawab request tanpa backend asli.
+- **Monitor:** menjalankan collection secara terjadwal dan memberi tahu saat ada yang gagal.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu dasar [HTTP](/foundations/http/): method, <Term id="kode-status">kode status</Term>, header, dan body. Dengan begitu kamu tahu apa yang sedang kamu lihat di jawaban API.
+
+Sesudah itu, coba kirim request dari aplikasinya, simpan ke collection, lalu tambahkan test. Setelah itu, jalankan collection-mu di CI dengan Postman CLI.
+
+## Alternatif
+
+- **Bruno:** klien API open source. Collection-nya berupa file teks di repositori Git, tanpa akun dan tanpa sinkronisasi cloud.
+- **Insomnia:** aplikasi desktop open source untuk merancang, men-debug, dan menguji API.
+
+## Sumber resmi
+
+- [Ikhtisar Postman](https://learning.postman.com/docs/getting-started/overview/)
+- [Memasang aplikasi](https://learning.postman.com/docs/getting-started/installation/install-app)
+- [Memakai API Client](https://learning.postman.com/docs/getting-started/basics/using-api-client)
+- [Elemen Postman](https://learning.postman.com/docs/getting-started/basics/postman-elements/)
+- [Mengirim request](https://learning.postman.com/docs/use/send-requests/requests)
+- [Menulis test](https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts)
+- [Memasang Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-installation)
+- [Quick start Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-quickstart)
+- [Menjalankan collection dengan CLI](https://learning.postman.com/docs/postman-cli/postman-cli-run-collection)
+- [Pemecahan masalah Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-troubleshooting)
+- [Newman](https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman)
+- [Paket Free dan Solo](https://learning.postman.com/docs/administration/free-and-solo)
+- [Tentang paket berlangganan](https://learning.postman.com/docs/billing/about-plans)
+- [Native Git](https://learning.postman.com/docs/use/native-git/overview/)
+- [Skema collection v2.1](https://schema.postman.com/json/collection/v2.1.0/collection.json)
+- [Harga](https://www.postman.com/pricing)
+- [Tentang Postman](https://www.postman.com/company/about-postman/)
+- [Pers dan media](https://www.postman.com/company/press-media/)
+- [Pengumuman Postman baru](https://blog.postman.com/new-postman-is-here/)
+- [Catatan perubahan aplikasi](https://dl.pstmn.io/changelog?channel=stable&platform=win64)
+- [Stack Overflow Survey 2026: alat pengujian](https://survey.stackoverflow.co/2026/technology/data/code-test)
+- [Bruno](https://www.usebruno.com/)
+- [Insomnia](https://developer.konghq.com/insomnia/)
