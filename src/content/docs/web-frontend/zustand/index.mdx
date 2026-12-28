@@ -1,0 +1,201 @@
+---
+title: Zustand
+description: Pengenalan Zustand, pustaka kecil untuk berbagi state antarkomponen React lewat hook, tanpa provider.
+tech: zustand
+chapter: 1
+level: umum
+status: terbit
+techVersion: "5.1"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://zustand.docs.pmnd.rs/learn/getting-started/introduction
+  - https://zustand.docs.pmnd.rs/learn/getting-started/comparison
+  - https://zustand.docs.pmnd.rs/reference/apis/create
+  - https://zustand.docs.pmnd.rs/reference/apis/create-store
+  - https://zustand.docs.pmnd.rs/reference/middlewares/persist
+  - https://zustand.docs.pmnd.rs/reference/middlewares/devtools
+  - https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5
+  - https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow
+  - https://zustand.docs.pmnd.rs/learn/guides/nextjs
+  - https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript
+  - https://raw.githubusercontent.com/pmndrs/zustand/main/README.md
+  - https://raw.githubusercontent.com/pmndrs/zustand/main/LICENSE
+  - https://api.github.com/repos/pmndrs/zustand
+  - https://api.github.com/repos/pmndrs/zustand/releases/tags/v5.0.0
+  - https://api.github.com/repos/pmndrs/zustand/releases?per_page=8
+  - https://registry.npmjs.org/zustand
+  - https://registry.npmjs.org/@xyflow/react/latest
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zustand
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/redux
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@reduxjs/toolkit
+  - https://2024.stateofreact.com/en-US/libraries/state-management/
+  - https://react.dev/reference/react/useContext
+  - https://react.dev/learn/sharing-state-between-components
+  - https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state
+  - https://redux.js.org/toolkit/introduction/getting-started
+  - https://pinia.vuejs.org/introduction.html
+codeTested: true
+tags: [state-management, react, hooks]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Bayangkan ikon keranjang di pojok atas dan tombol "Tambah" jauh di bawah, di komponen lain. Keduanya butuh angka yang sama. Zustand menyimpan angka itu di satu store, dan komponen mana pun bisa membacanya lewat sebuah hook. Kamu tidak perlu membungkus aplikasi dengan provider.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Berbagi <Term id="state">state</Term> antarkomponen React yang letaknya berjauhan.
+- Menjalankan aksi async. Bagi Zustand, aksi async sama saja dengan aksi biasa, jadi `set` dipanggil setelah datanya tiba.
+- Menyimpan state supaya tetap ada setelah halaman dimuat ulang, lewat middleware `persist`.
+- Membaca dan mengubah state di luar React, dengan `getState`, `setState`, dan `subscribe`.
+
+Paket React Flow (`@xyflow/react`) memakai Zustand sebagai <Term id="dependensi">dependensi</Term>.
+
+## Popularitas dan status
+
+- **Unduhan npm:** 393,5 juta pada November 2026. Pada bulan yang sama, `redux` diunduh 280,4 juta kali dan `@reduxjs/toolkit` 210,8 juta.
+- **Survei:** di State of React 2024, pemakaiannya 41%, naik dari 28% di survei 2023.
+- **Asal:** lisensinya atas nama Paul Henschel, tahun 2019. Versi pertamanya muncul di npm pada 9 April 2019. Repositorinya ada di organisasi GitHub `pmndrs`, dengan sekitar 59 ribu bintang.
+- **Versi:** seri 5 terbit 14 Oktober 2024. Rilis terbarunya 5.1.1, pada 22 Desember 2026.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Tidak ada `<Provider>`. Store-nya langsung dipakai sebagai hook.
+- Komponen memilih bagian state yang dibutuhkannya. Ia render ulang hanya saat bagian itu berubah. Bandingkan dengan context React: semua pemakainya render ulang setiap kali `value` provider berganti.
+- Middleware `persist` sudah tersedia, begitu pula sambungan ke Redux DevTools tanpa perlu memakai Redux.
+- Nilai yang sangat sering berubah bisa dipantau dengan `subscribe` tanpa memicu render ulang.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- `set` hanya menggabungkan tingkat teratas. Objek bersarang harus kamu salin sendiri, atau pakai Immer.
+- Mengubah state secara langsung (mutasi) tidak membuat komponen render ulang.
+- Selector yang mengembalikan objek atau array baru bisa membuat render berulang tanpa henti di v5. Bungkus dengan `useShallow`.
+- Di Next.js, store tingkat modul dipakai bersama di server. Jangan mengubahnya dari Server Component atau route handler, karena pengguna lain bisa melihat isinya pada request mereka.
+- `persist` tidak memvalidasi data tersimpan saat memuatnya kembali ke store.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Zustand cocok untuk state di sisi browser yang dibutuhkan banyak komponen, misalnya tema atau status sidebar terbuka.
+
+Pertimbangkan cara lain kalau:
+
+- State-nya hanya dibagi dua atau tiga komponen yang berdekatan. Angkat saja ke komponen induknya.
+- Datanya berasal dari server dan perlu cache. Zustand bisa menyimpannya, tetapi menurut dokumentasi [TanStack Query](/web-frontend/tanstack-query/), pustaka itu mengurusnya lebih efisien.
+
+## Contoh minimal
+
+Contoh ini memakai proyek React dari Vite, seperti di halaman [React](/web-frontend/react/). Di folder proyek, pasang Zustand:
+
+```sh
+npm install zustand
+```
+
+Ganti isi `src/App.jsx`:
+
+```jsx title="src/App.jsx"
+import { create } from 'zustand';
+
+const useKeranjang = create((set) => ({
+  jumlah: 0,
+  tambah: () => set((state) => ({ jumlah: state.jumlah + 1 })),
+  kosongkan: () => set({ jumlah: 0 }),
+}));
+
+function Lencana() {
+  const jumlah = useKeranjang((state) => state.jumlah);
+  return <p>Isi keranjang: {jumlah}</p>;
+}
+
+function TombolTambah() {
+  const tambah = useKeranjang((state) => state.tambah);
+  return <button onClick={tambah}>Tambah</button>;
+}
+
+export default function App() {
+  const kosongkan = useKeranjang((state) => state.kosongkan);
+  return (
+    <main>
+      <Lencana />
+      <TombolTambah />
+      <button onClick={kosongkan}>Kosongkan</button>
+    </main>
+  );
+}
+```
+
+Jalankan `npm run dev` dan buka alamat yang tampil. Mula-mula tulisannya `Isi keranjang: 0`. Klik Tambah tiga kali:
+
+```text
+Isi keranjang: 3
+```
+
+Klik Kosongkan, dan angkanya kembali ke 0. `Lencana` dan `TombolTambah` tidak saling mengoper props, tetapi keduanya memakai store yang sama.
+
+## Konsep kunci
+
+- **Store:** wadah state beserta fungsi pengubahnya. Hook hasil `create` juga punya `getState`, `setState`, dan `subscribe`.
+- **`set`:** fungsi untuk memperbarui state. Isinya digabung dengan state lama di tingkat teratas.
+- **`get`:** membaca state terkini dari dalam sebuah aksi.
+- **Selector:** fungsi seperti `(state) => state.jumlah` yang memilih bagian state untuk satu komponen.
+- **Pembaruan immutable:** membuat objek atau array baru, bukan mengubah yang lama.
+- **`useShallow`:** membandingkan isi objek atau array hasil selector, bukan identitasnya.
+- **Middleware:** pembungkus yang menambah kemampuan store, misalnya `persist` dan `devtools`.
+- **Vanilla store:** store tanpa React, dibuat dengan `createStore` dari `zustand/vanilla`.
+
+## Prasyarat dan langkah berikutnya
+
+Pahami dulu [React](/web-frontend/react/), terutama `useState` dan cara mengangkat state ke komponen induk. Zustand 5 butuh React 18 ke atas.
+
+Sesudah itu, coba simpan isi keranjang dengan `persist`. Kalau kamu menulis TypeScript, baca panduan TypeScript-nya. Bentuk `create<T>()(...)` di sana memang sengaja ditulis begitu. Pemakai Next.js sebaiknya membaca panduan Next.js-nya sebelum membuat store.
+
+## Alternatif
+
+- **[Redux Toolkit](/web-frontend/redux-toolkit/):** cara resmi menulis Redux. Butuh `<Provider>`, dan `createSlice` membolehkan gaya mutasi karena memakai Immer. Ada RTK Query untuk mengambil data.
+- **Jotai:** state disusun dari atom-atom kecil, bukan satu store.
+- **Valtio:** state berupa proxy yang boleh diubah langsung.
+- **Pinia:** store untuk Vue, bukan React.
+
+## Sumber resmi
+
+- [Pengenalan Zustand](https://zustand.docs.pmnd.rs/learn/getting-started/introduction)
+- [Perbandingan dengan pustaka lain](https://zustand.docs.pmnd.rs/learn/getting-started/comparison)
+- [Referensi `create`](https://zustand.docs.pmnd.rs/reference/apis/create)
+- [Referensi `createStore`](https://zustand.docs.pmnd.rs/reference/apis/create-store)
+- [Middleware `persist`](https://zustand.docs.pmnd.rs/reference/middlewares/persist)
+- [Middleware `devtools`](https://zustand.docs.pmnd.rs/reference/middlewares/devtools)
+- [Migrasi ke v5](https://zustand.docs.pmnd.rs/reference/migrations/migrating-to-v5)
+- [Mencegah render ulang dengan `useShallow`](https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow)
+- [Panduan Next.js](https://zustand.docs.pmnd.rs/learn/guides/nextjs)
+- [Panduan TypeScript lanjutan](https://zustand.docs.pmnd.rs/learn/guides/advanced-typescript)
+- [README Zustand](https://raw.githubusercontent.com/pmndrs/zustand/main/README.md)
+- [Lisensi](https://raw.githubusercontent.com/pmndrs/zustand/main/LICENSE)
+- [Data repositori GitHub](https://api.github.com/repos/pmndrs/zustand)
+- [Rilis v5.0.0](https://api.github.com/repos/pmndrs/zustand/releases/tags/v5.0.0)
+- [Rilis terbaru](https://api.github.com/repos/pmndrs/zustand/releases?per_page=8)
+- [Registri npm Zustand](https://registry.npmjs.org/zustand)
+- [Paket `@xyflow/react`](https://registry.npmjs.org/@xyflow/react/latest)
+- [Unduhan npm Zustand, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/zustand)
+- [Unduhan npm Redux, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/redux)
+- [Unduhan npm Redux Toolkit, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@reduxjs/toolkit)
+- [State of React 2024: state management](https://2024.stateofreact.com/en-US/libraries/state-management/)
+- [`useContext` di React](https://react.dev/reference/react/useContext)
+- [Berbagi state antarkomponen di React](https://react.dev/learn/sharing-state-between-components)
+- [TanStack Query dan state klien](https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state)
+- [Memulai Redux Toolkit](https://redux.js.org/toolkit/introduction/getting-started)
+- [Pengenalan Pinia](https://pinia.vuejs.org/introduction.html)
