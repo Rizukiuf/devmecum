@@ -1,0 +1,222 @@
+---
+title: Material UI
+description: Pengenalan Material UI dari MUI, pustaka komponen React siap pakai yang menerapkan Material Design dan bisa diberi tema sendiri.
+tech: mui
+chapter: 1
+level: umum
+status: terbit
+techVersion: "9.6"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://mui.com/material-ui/
+  - https://mui.com/material-ui/getting-started/
+  - https://mui.com/material-ui/getting-started/installation/
+  - https://mui.com/material-ui/getting-started/usage/
+  - https://mui.com/material-ui/getting-started/supported-platforms/
+  - https://mui.com/material-ui/getting-started/support/
+  - https://mui.com/material-ui/getting-started/templates/
+  - https://mui.com/material-ui/getting-started/design-resources/
+  - https://mui.com/material-ui/all-components/
+  - https://mui.com/material-ui/react-button/
+  - https://mui.com/material-ui/customization/how-to-customize/
+  - https://mui.com/material-ui/customization/theming/
+  - https://mui.com/material-ui/customization/palette/
+  - https://mui.com/material-ui/customization/dark-mode/
+  - https://mui.com/material-ui/customization/breakpoints/
+  - https://mui.com/material-ui/integrations/interoperability/
+  - https://mui.com/material-ui/guides/minimizing-bundle-size/
+  - https://mui.com/material-ui/migration/upgrade-to-v9/
+  - https://mui.com/material-ui/migration/migrating-to-pigment-css/
+  - https://mui.com/system/getting-started/the-sx-prop/
+  - https://mui.com/x/introduction/licensing/
+  - https://mui.com/about/
+  - https://mui.com/blog/material-ui-is-now-mui/
+  - https://mui.com/blog/introducing-mui-v9/
+  - https://mui.com/blog/2026-and-beyond/
+  - https://registry.npmjs.org/@mui/material/latest
+  - https://api.github.com/repos/mui/material-ui
+  - https://api.github.com/repos/mui/material-ui/releases/tags/v9.0.0
+  - https://api.github.com/repos/mui/material-ui/releases/tags/v9.6.0
+  - https://api.github.com/repos/mui/material-ui/issues/29345
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mui/material
+  - https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/bootstrap
+  - https://getbootstrap.com/docs/5.3/getting-started/introduction/
+  - https://2025.stateofreact.com/en-US/libraries/
+  - https://base-ui.com/react/overview/about
+  - https://ui.shadcn.com/docs
+codeTested: true
+tags: [komponen-ui, react, material-design]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Membuat tombol, kolom isian, dialog, dan tabel yang rapi dari nol butuh waktu lama. Material UI menyediakannya sebagai <Term id="component">komponen</Term> React siap pakai, dengan gaya Material Design dari Google. Warnanya, hurufnya, dan jaraknya bisa kamu ubah lewat satu tema.
+
+MUI adalah nama perusahaan sekaligus keluarga produknya. Material UI adalah salah satu produk itu.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Komponen untuk input (Button, TextField, Select, Autocomplete), tampilan data (Table, List), umpan balik (Alert, Dialog, Snackbar), navigasi (Drawer, Menu, Tabs), dan tata letak (Box, Grid, Stack).
+- Titik awal dari template gratis, misalnya dashboard, dashboard CRUD, checkout, halaman masuk, dan blog.
+- Design kit untuk Figma dan Sketch, supaya desainer dan developer memakai komponen yang sama.
+
+## Popularitas dan status
+
+- **Unduhan npm:** `@mui/material` diunduh 59,8 juta kali pada November 2026. Pada bulan yang sama, [Bootstrap](/web-frontend/bootstrap/) diunduh 33,5 juta kali.
+- **Survei:** 57,2% responden State of React 2025 pernah memakai MUI. shadcn/ui di belakangnya dengan 56,1%.
+- **Asal:** proyeknya dimulai pada 2014. Perusahaannya didirikan Olivier Tassinari dan Matt Brookes, dan berganti nama menjadi MUI pada 2021. Repositori GitHub-nya punya sekitar 99,6 ribu bintang.
+- **Versi:** seri 9 terbit 8 April 2026. Tidak ada Material UI 8; nomornya dilompati supaya sama dengan MUI X. Rilis terbarunya 9.6.0, pada 23 November 2026. Seri 7 hanya menerima perbaikan keamanan dan regresi.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Lebih dari 40 komponen siap pakai.
+- Penyesuaian gaya bertingkat: prop `sx` untuk satu komponen, `styled()` untuk komponen yang dipakai ulang, lalu tema untuk seluruh aplikasi.
+- Satu tema mengatur palet warna, tipografi, jarak, dan breakpoint.
+- Mode gelap bawaan, termasuk mengikuti setelan sistem.
+- Mendukung TypeScript dan server-side rendering.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Gayanya masih Material Design 2. Penerapan Material Design 3 masih berupa issue terbuka.
+- Mesin gaya bawaannya, Emotion, menghitung gaya di browser dan tidak sepenuhnya mendukung React Server Components. Pigment CSS, calon penggantinya, ditunda pengembangannya.
+- Di mode development, impor dari `@mui/material` bisa memperlambat start dan rebuild. Impor per path, misalnya `@mui/material/Button`, disarankan.
+- Gaya Material UI disisipkan sedemikian rupa sehingga bisa menang atas CSS-mu sendiri. Perlu pengaturan tambahan kalau dicampur dengan Tailwind.
+- Versi major membawa perubahan yang memutus kode lama. Versi 9, misalnya, menghapus banyak prop usang.
+- Sebagian fitur lanjutan MUI X, seperti row grouping di Data Grid, berbayar. Material UI sendiri gratis.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+Material UI cocok untuk aplikasi [React](/web-frontend/react/) yang butuh banyak komponen jadi dengan tema sendiri, misalnya dashboard atau aplikasi CRUD yang dimulai dari template.
+
+Pertimbangkan yang lain kalau:
+
+- Proyekmu tidak memakai React. `react` dan `react-dom` wajib terpasang.
+- Kamu butuh Material Design 3 sekarang juga.
+- Kamu ingin komponen tanpa gaya bawaan untuk desain yang sepenuhnya milikmu. MUI menyediakan Base UI untuk itu.
+
+## Contoh minimal
+
+Contoh ini memakai proyek React dari Vite, seperti di halaman [React](/web-frontend/react/). Pasang Material UI beserta Emotion:
+
+```sh
+npm install @mui/material @emotion/react @emotion/styled
+```
+
+Ganti isi `src/App.jsx`:
+
+```jsx title="src/App.jsx"
+import { useState } from 'react';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  palette: {
+    primary: { main: '#2e7d32' },
+  },
+});
+
+export default function App() {
+  const [nama, setNama] = useState('');
+  const [salam, setSalam] = useState('');
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Stack spacing={2} sx={{ p: 2, maxWidth: 320 }}>
+        <TextField label="Nama" value={nama} onChange={(e) => setNama(e.target.value)} />
+        <Button variant="contained" onClick={() => setSalam(`Halo, ${nama}!`)}>
+          Sapa
+        </Button>
+        <Typography>{salam}</Typography>
+      </Stack>
+    </ThemeProvider>
+  );
+}
+```
+
+Jalankan `npm run dev` dan buka alamat yang tampil. Kamu melihat kolom isian berlabel "Nama" dan tombol hijau bertuliskan `SAPA`. Warna hijaunya datang dari `palette.primary.main` di tema. Ketik "Sari" lalu klik tombolnya:
+
+```text
+Halo, Sari!
+```
+
+Material UI memakai huruf Roboto. Kalau ingin tampilannya persis, pasang juga `@fontsource/roboto`.
+
+## Konsep kunci
+
+- **Variant:** pilihan gaya sebuah komponen. Button punya `text` (bawaan), `contained`, dan `outlined`.
+- **Tema:** kumpulan aturan desain seperti warna, tipografi, dan jarak.
+- **`createTheme` dan `ThemeProvider`:** yang pertama membuat tema, yang kedua menerapkannya ke semua komponen di dalamnya.
+- **Prop `sx`:** gaya khusus untuk satu komponen yang bisa membaca nilai tema. `p: 2` berarti padding dua satuan jarak tema.
+- **Breakpoint:** batas lebar layar. Bawaannya `xs` 0, `sm` 600, `md` 900, `lg` 1200, dan `xl` 1536 piksel.
+- **`CssBaseline`:** komponen opsional yang menyeragamkan gaya dasar antarbrowser.
+- **Emotion:** pustaka CSS-in-JS yang dipakai Material UI secara bawaan.
+
+## Prasyarat dan langkah berikutnya
+
+Kuasai dulu [React](/web-frontend/react/), terutama komponen, props, dan state. Material UI mendukung React 17, 18, dan 19.
+
+Sesudah itu, pelajari cara menyesuaikan gaya, dari `sx` sampai tema. Lalu coba salah satu template gratisnya.
+
+## Alternatif
+
+- **shadcn/ui:** kode komponennya disalin ke proyekmu lewat CLI, jadi bisa langsung kamu ubah. Material UI dipasang sebagai paket npm.
+- **[Bootstrap](/web-frontend/bootstrap/):** cukup muat berkasnya dari CDN, tanpa build step, untuk mulai memakai CSS dan JavaScript-nya.
+- **Base UI:** komponen React tanpa gaya dengan fokus aksesibilitas, dari pembuat Radix, Material UI, dan Floating UI.
+
+## Sumber resmi
+
+- [Material UI](https://mui.com/material-ui/)
+- [Ikhtisar](https://mui.com/material-ui/getting-started/)
+- [Instalasi](https://mui.com/material-ui/getting-started/installation/)
+- [Pemakaian dasar](https://mui.com/material-ui/getting-started/usage/)
+- [Platform yang didukung](https://mui.com/material-ui/getting-started/supported-platforms/)
+- [Dukungan versi](https://mui.com/material-ui/getting-started/support/)
+- [Template](https://mui.com/material-ui/getting-started/templates/)
+- [Bahan desain](https://mui.com/material-ui/getting-started/design-resources/)
+- [Semua komponen](https://mui.com/material-ui/all-components/)
+- [Button](https://mui.com/material-ui/react-button/)
+- [Cara menyesuaikan gaya](https://mui.com/material-ui/customization/how-to-customize/)
+- [Tema](https://mui.com/material-ui/customization/theming/)
+- [Palet warna](https://mui.com/material-ui/customization/palette/)
+- [Mode gelap](https://mui.com/material-ui/customization/dark-mode/)
+- [Breakpoint](https://mui.com/material-ui/customization/breakpoints/)
+- [Interoperabilitas gaya](https://mui.com/material-ui/integrations/interoperability/)
+- [Ukuran bundle](https://mui.com/material-ui/guides/minimizing-bundle-size/)
+- [Upgrade ke v9](https://mui.com/material-ui/migration/upgrade-to-v9/)
+- [Pigment CSS](https://mui.com/material-ui/migration/migrating-to-pigment-css/)
+- [Prop `sx`](https://mui.com/system/getting-started/the-sx-prop/)
+- [Lisensi MUI X](https://mui.com/x/introduction/licensing/)
+- [Tentang MUI](https://mui.com/about/)
+- [Material UI kini MUI](https://mui.com/blog/material-ui-is-now-mui/)
+- [Pengumuman MUI v9](https://mui.com/blog/introducing-mui-v9/)
+- [Rencana 2026](https://mui.com/blog/2026-and-beyond/)
+- [Paket `@mui/material`](https://registry.npmjs.org/@mui/material/latest)
+- [Data repositori GitHub](https://api.github.com/repos/mui/material-ui)
+- [Rilis v9.0.0](https://api.github.com/repos/mui/material-ui/releases/tags/v9.0.0)
+- [Rilis v9.6.0](https://api.github.com/repos/mui/material-ui/releases/tags/v9.6.0)
+- [Issue Material Design 3](https://api.github.com/repos/mui/material-ui/issues/29345)
+- [Unduhan npm Material UI, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mui/material)
+- [Unduhan npm Bootstrap, November 2026](https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/bootstrap)
+- [Pengenalan Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
+- [State of React 2025: pustaka](https://2025.stateofreact.com/en-US/libraries/)
+- [Tentang Base UI](https://base-ui.com/react/overview/about)
+- [Dokumentasi shadcn/ui](https://ui.shadcn.com/docs)
