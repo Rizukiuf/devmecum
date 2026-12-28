@@ -21,6 +21,9 @@ export function pageSlug(relPath: string): string {
   return name === 'index' ? '' : name;
 }
 
+/** ID halaman dari slug teknologi dan slug halamannya; Ringkasan memakai slug teknologi saja. */
+export const pageId = (tech: string, slug: string): string => (slug === '' ? tech : `${tech}/${slug}`);
+
 /**
  * Membangun peta ID → URL. `relPath` relatif terhadap folder teknologi,
  * misalnya `04-sintaks-dasar/variabel-tipe-data.mdx`.
@@ -44,7 +47,7 @@ export function buildIdIndex(
     const slug = pageSlug(page.relPath);
     if (base === undefined || slug === '') continue;
 
-    const id = `${page.tech}/${slug}`;
+    const id = pageId(page.tech, slug);
     if (index.has(id)) {
       if (!duplicates.includes(id)) duplicates.push(id);
       continue;

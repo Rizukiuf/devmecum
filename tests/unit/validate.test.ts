@@ -78,12 +78,10 @@ async function makeProject(files: Record<string, string | null> = {}): Promise<s
 async function problems(files: Record<string, string | null> = {}): Promise<Problem[]> {
   return validateProject(await loadProject(await makeProject(files)), NOW);
 }
-const errors = async (files: Record<string, string | null> = {}) =>
-  (await problems(files)).filter((p) => p.severity === 'error');
 
 /** Tepat satu galat, di file yang diharapkan, dengan pesan yang memuat `fragment`. */
 async function expectOneError(files: Record<string, string | null>, file: string, fragment: string) {
-  const found = await errors(files);
+  const found = await problems(files);
   expect(found.map((p) => `${p.file}: ${p.message}`)).toHaveLength(1);
   expect(found[0]!.file).toBe(file);
   expect(found[0]!.message).toContain(fragment);
@@ -248,7 +246,7 @@ test('V10 halaman terbit mensyaratkan halaman draf', async () => {
 
 test('V10 halaman draf boleh mensyaratkan halaman draf', async () => {
   expect(
-    await errors({
+    await problems({
       [PY + '04-sintaks-dasar/variabel.mdx']: page({ ...bab4, status: 'draf' }),
       [PY + '05-alur-kontrol/percabangan.mdx']: page({
         ...bab4,
@@ -327,18 +325,18 @@ test('requires yang melingkar ditolak', async () => {
 });
 
 test('requires dan alternatives tidak boleh menunjuk dirinya sendiri', async () => {
-  const selfRequires = await errors({ 'src/data/tech/python.yaml': pythonYaml.replace('requires: []', 'requires: [python]') });
+  const selfRequires = await problems({ 'src/data/tech/python.yaml': pythonYaml.replace('requires: []', 'requires: [python]') });
   expect(selfRequires).toHaveLength(1);
   expect(selfRequires[0]!.message).toContain('requires');
   expect(selfRequires[0]!.message).toContain('dirinya sendiri');
-  const selfAlt = await errors({ 'src/data/tech/python.yaml': pythonYaml.replace('alternatives: []', 'alternatives: [python]') });
+  const selfAlt = await problems({ 'src/data/tech/python.yaml': pythonYaml.replace('alternatives: []', 'alternatives: [python]') });
   expect(selfAlt).toHaveLength(1);
   expect(selfAlt[0]!.message).toContain('alternatives');
   expect(selfAlt[0]!.message).toContain('dirinya sendiri');
 });
 
 test('nama teknologi kembar ditolak', async () => {
-  const found = await errors({ 'src/data/tech/ruby.yaml': techYaml('ruby', 'PYTHON') });
+  const found = await problems({ 'src/data/tech/ruby.yaml': techYaml('ruby', 'PYTHON') });
   expect(found).toHaveLength(1);
   expect(found[0]!.file).toBe('src/data/tech/ruby.yaml');
   expect(found[0]!.message).toContain('src/data/tech/python.yaml');
@@ -357,7 +355,6 @@ test('adoption atau trend kosong menjadi galat', async () => {
   const found = await problems({ 'src/data/tech/python.yaml': yaml });
   expect(found).toHaveLength(2);
   for (const problem of found) {
-    expect(problem.severity).toBe('error');
     expect(problem.file).toBe('src/data/tech/python.yaml');
     expect(problem.message).toContain('belum dinilai menurut docs/rubrik-adopsi.md');
   }
@@ -391,7 +388,7 @@ test('halaman yang dilewati tetap masuk indeks ID', async () => {
   });
   const project = await loadProject(root, { pages: (p) => `src/content/docs/${p}` === percabangan });
   expect(project.pages.filter((p) => !p.skipped).map((p) => p.file)).toEqual([percabangan]);
-  expect(validateProject(project, NOW).filter((p) => p.severity === 'error')).toEqual([]);
+  expect(validateProject(project, NOW)).toEqual([]);
 });
 
 test('halaman yang dilewati tidak diperiksa', async () => {

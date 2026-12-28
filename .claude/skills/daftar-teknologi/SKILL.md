@@ -55,7 +55,7 @@ Buka situs, dokumentasi, registri, atau repo resminya. Isi berkas dalam satu sun
 
 ## 5. Periksa dan commit
 
-1. `pnpm validate` tanpa galat dan peringatan.
+1. `pnpm validate` tanpa galat.
 2. Sisa kerangka lolos validasi, jadi cari sendiri dengan alat Grep di berkas baru: `^latestVersion: "0"|GANTI|^#`. Harus kosong.
 3. `pnpm links src/data/tech/<slug>.yaml …`: perbaiki yang `mati` dan `pindah`. Untuk `tak-pasti` (situs memblokir bot), buka tautannya sekali.
 4. Commit hanya berkas yang dibuat: `docs: daftarkan <nama>`. Jangan push kecuali diminta.
