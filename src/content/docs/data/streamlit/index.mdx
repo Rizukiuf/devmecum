@@ -1,0 +1,193 @@
+---
+title: Streamlit
+description: Pengenalan Streamlit, framework Python untuk mengubah skrip data menjadi aplikasi web interaktif seperti dasbor.
+tech: streamlit
+chapter: 1
+level: umum
+status: terbit
+techVersion: "1.69"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://raw.githubusercontent.com/streamlit/streamlit/develop/README.md
+  - https://raw.githubusercontent.com/streamlit/streamlit/develop/LICENSE
+  - https://raw.githubusercontent.com/streamlit/streamlit/1.69.0/lib/streamlit/runtime/credentials.py
+  - https://docs.streamlit.io/get-started/installation/command-line
+  - https://docs.streamlit.io/get-started/fundamentals/main-concepts
+  - https://docs.streamlit.io/get-started/tutorials/create-an-app
+  - https://docs.streamlit.io/develop/concepts/architecture/architecture
+  - https://docs.streamlit.io/develop/concepts/architecture/caching
+  - https://docs.streamlit.io/develop/concepts/architecture/session-state
+  - https://docs.streamlit.io/develop/concepts/architecture/fragments
+  - https://docs.streamlit.io/develop/concepts/architecture/forms
+  - https://docs.streamlit.io/develop/concepts/design/multithreading
+  - https://docs.streamlit.io/develop/concepts/multipage-apps/overview
+  - https://docs.streamlit.io/develop/concepts/connections/authentication
+  - https://docs.streamlit.io/develop/concepts/connections/secrets-management
+  - https://docs.streamlit.io/develop/api-reference/app-testing
+  - https://docs.streamlit.io/develop/api-reference/write-magic/st.write
+  - https://docs.streamlit.io/develop/api-reference/widgets/st.slider
+  - https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+  - https://docs.streamlit.io/deploy/streamlit-community-cloud
+  - https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app
+  - https://docs.streamlit.io/develop/quick-reference/release-notes
+  - https://docs.streamlit.io/develop/quick-reference/release-notes/2026
+  - https://discuss.streamlit.io/t/streamlit-has-launched/105
+  - https://discuss.streamlit.io/t/our-35-million-series-b/11647
+  - https://discuss.streamlit.io/t/streamlit-snowflake-better-together/22687
+  - https://lp.jetbrains.com/python-developers-survey-2024/
+  - https://pypistats.org/api/packages/streamlit/recent
+  - https://dash.plotly.com/basic-callbacks
+  - https://www.gradio.app/guides/quickstart
+  - https://shiny.posit.co/py/docs/comp-streamlit.html
+codeTested: true
+tags: [python, dasbor, aplikasi-data]
+---
+
+import TechCard from '@components/TechCard.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Analisis datamu sudah jadi di skrip Python, dan sekarang rekan kerjamu ingin mencobanya sendiri dengan angka lain. Dengan Streamlit, kamu cukup menambah beberapa baris untuk slider, tabel, dan grafik, tanpa menulis HTML atau JavaScript.
+
+Streamlit adalah framework Python open source untuk membuat aplikasi data seperti dasbor. Aplikasinya berupa skrip Python biasa. Kamu menjalankannya dengan `streamlit run`, lalu server lokal menampilkannya di browser.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Dasbor dan alat peramalan.
+- Aplikasi alur kerja, misalnya tabel yang bisa diedit lalu disimpan ke database.
+- Aplikasi chat dan agent AI.
+- Aplikasi di atas data Snowflake, lewat Streamlit in Snowflake.
+
+## Popularitas dan status
+
+- **Survei:** di Python Developers Survey 2024 dari PSF dan JetBrains, 12% responden memakai Streamlit sebagai web framework, naik dari 8% pada 2023. Untuk membuat dasbor, pekerjaan yang dilakukan 30% responden survei itu, pilihan teratasnya Streamlit dan Plotly Dash.
+- **Unduhan:** 21.460.056 unduhan dari PyPI dalam sebulan terakhir, per 28 Desember 2026. Angka ini unduhan, bukan jumlah pengguna.
+- **Asal:** didirikan Adrien Treuille, Amanda Kelly, dan Thiago Teixeira. Versi open source-nya diluncurkan 1 Oktober 2019. Pada Maret 2022, Streamlit mengumumkan akan diakuisisi Snowflake.
+- **Versi:** 1.69.0 rilis 21 Desember 2026 dan mendukung Python 3.11 sampai 3.15.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Antarmukanya ditulis dengan Python saja. Nilai widget bisa langsung dipakai seperti variabel.
+- `st.write` memilih sendiri cara menampilkan teks, DataFrame, dict, atau grafik.
+- Ada cache bawaan: `st.cache_data` untuk data, `st.cache_resource` untuk model ML atau koneksi database.
+- Aplikasinya bisa diuji tanpa browser lewat `AppTest`.
+- Mendukung aplikasi multihalaman dan login OIDC bawaan lewat `st.login`.
+- Streamlit Community Cloud menyediakan hosting gratis dari repositori GitHub.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Secara bawaan, seluruh skrip dijalankan ulang dari atas setiap kali pengguna mengubah widget. Untuk membatasinya, ada fragment, form, atau `on_change="ignore"` di sebagian besar widget input.
+- Session State hilang saat tab ditutup atau dimuat ulang, atau saat server mati.
+- Multithreading di kode aplikasi tidak didukung resmi.
+- Kodenya berjalan di server, jadi aplikasi tidak bisa membaca file di komputer pengguna selain yang diunggah.
+- Aplikasi di Community Cloud tidur setelah 12 jam tanpa pengunjung.
+- Statistik pemakaian dikirim secara bawaan. Matikan dengan opsi `browser.gatherUsageStats`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** mengubah skrip analisis data menjadi aplikasi dengan widget, tabel, dan grafik.
+- **Cocok:** dasbor tempat pengguna mengubah angka dan langsung melihat hasilnya.
+- **Siapkan tambahan:** untuk pekerjaan panjang yang harus bertahan setelah server restart, dokumentasinya menyarankan antrean worker terpisah.
+- **Pertimbangkan yang lain:** kalau butuh login selain OIDC, karena `st.login` hanya mendukung OIDC.
+
+## Contoh minimal
+
+Pasang dulu dengan `pip install streamlit`, sebaiknya di dalam virtual environment.
+
+Buat aplikasi kecil yang menghitung kuadrat dari angka pilihanmu:
+
+```python title="app.py"
+import streamlit as st
+
+st.title("Kalkulator kuadrat")
+x = st.slider("Pilih angka", 0, 10, 3)
+st.write(x, "kuadrat =", x * x)
+```
+
+Jalankan dengan:
+
+```sh
+streamlit run app.py
+```
+
+Pada run pertama, Streamlit menanyakan email. Kosongkan saja lalu tekan Enter. Sesudah itu, terminal menampilkan antara lain:
+
+```text
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+```
+
+Di bawahnya ada juga alamat jaringan komputermu. Buka `http://localhost:8501` di browser. Kamu akan melihat judul "Kalkulator kuadrat", slider di angka 3, dan teks `3 kuadrat = 9`. Geser slider ke 4, dan teksnya berubah menjadi `4 kuadrat = 16`.
+
+Setiap kali slider digeser, Streamlit menjalankan ulang `app.py` dari atas dengan nilai `x` yang baru. Hentikan server dengan `Ctrl+C`.
+
+## Konsep kunci
+
+- **Rerun:** skrip dijalankan ulang dari atas ke bawah saat kodenya berubah atau pengguna berinteraksi.
+- **Widget:** elemen input seperti slider, tombol, dan selectbox. Nilainya dipakai seperti variabel biasa.
+- **Session:** satu tab browser yang membuka aplikasi.
+- **Session State:** tempat menyimpan nilai per session supaya tidak hilang saat rerun.
+- **`st.cache_data` dan `st.cache_resource`:** cache untuk hasil fungsi. Yang pertama memberi salinan data di tiap panggilan. Yang kedua, secara bawaan, memberi satu objek yang dipakai bersama semua session.
+- **Fragment:** fungsi bertanda `@st.fragment` yang bisa dijalankan ulang sendiri tanpa seluruh skrip.
+- **Form:** kumpulan input yang baru memicu rerun saat dikirim.
+- **Secrets:** kredensial disimpan di `secrets.toml`, yang tidak di-commit, lalu dibaca lewat `st.secrets`.
+
+## Prasyarat dan langkah berikutnya
+
+Pelajari dulu [Python](/languages/python/). Tutorial resminya juga memakai [pandas](/data/pandas/) dan [NumPy](/data/numpy/).
+
+Sesudah itu, ikuti urutan di dokumentasinya: konsep dasar, konsep lanjutan seperti caching, lalu tutorial membuat aplikasi pertama. Untuk grafik yang interaktif, coba [Plotly](/data/plotly/).
+
+## Alternatif
+
+- **Dash:** interaktivitasnya lewat callback yang menghubungkan input dan output tiap komponen, bukan dengan menjalankan ulang skrip.
+- **Gradio:** fokus pada demo dan aplikasi web untuk model machine learning atau fungsi Python.
+- **Shiny for Python:** menurut dokumentasinya sendiri, hanya merender ulang bagian yang terpengaruh perubahan.
+
+## Sumber resmi
+
+- [README Streamlit](https://raw.githubusercontent.com/streamlit/streamlit/develop/README.md)
+- [Lisensi](https://raw.githubusercontent.com/streamlit/streamlit/develop/LICENSE)
+- [Kode prompt email pada run pertama](https://raw.githubusercontent.com/streamlit/streamlit/1.69.0/lib/streamlit/runtime/credentials.py)
+- [Cara memasang](https://docs.streamlit.io/get-started/installation/command-line)
+- [Konsep dasar](https://docs.streamlit.io/get-started/fundamentals/main-concepts)
+- [Tutorial aplikasi pertama](https://docs.streamlit.io/get-started/tutorials/create-an-app)
+- [Arsitektur](https://docs.streamlit.io/develop/concepts/architecture/architecture)
+- [Caching](https://docs.streamlit.io/develop/concepts/architecture/caching)
+- [Session State](https://docs.streamlit.io/develop/concepts/architecture/session-state)
+- [Fragment](https://docs.streamlit.io/develop/concepts/architecture/fragments)
+- [Form](https://docs.streamlit.io/develop/concepts/architecture/forms)
+- [Multithreading](https://docs.streamlit.io/develop/concepts/design/multithreading)
+- [Aplikasi multihalaman](https://docs.streamlit.io/develop/concepts/multipage-apps/overview)
+- [Login](https://docs.streamlit.io/develop/concepts/connections/authentication)
+- [Secrets](https://docs.streamlit.io/develop/concepts/connections/secrets-management)
+- [Menguji aplikasi](https://docs.streamlit.io/develop/api-reference/app-testing)
+- [st.write](https://docs.streamlit.io/develop/api-reference/write-magic/st.write)
+- [st.slider](https://docs.streamlit.io/develop/api-reference/widgets/st.slider)
+- [config.toml](https://docs.streamlit.io/develop/api-reference/configuration/config.toml)
+- [Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud)
+- [Mengelola aplikasi di Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+- [Catatan rilis](https://docs.streamlit.io/develop/quick-reference/release-notes)
+- [Catatan rilis 2026](https://docs.streamlit.io/develop/quick-reference/release-notes/2026)
+- [Pengumuman peluncuran](https://discuss.streamlit.io/t/streamlit-has-launched/105)
+- [Pengumuman pendanaan Series B](https://discuss.streamlit.io/t/our-35-million-series-b/11647)
+- [Pengumuman akuisisi Snowflake](https://discuss.streamlit.io/t/streamlit-snowflake-better-together/22687)
+- [Python Developers Survey 2024](https://lp.jetbrains.com/python-developers-survey-2024/)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/streamlit/recent)
+- [Dash: callback](https://dash.plotly.com/basic-callbacks)
+- [Gradio quickstart](https://www.gradio.app/guides/quickstart)
+- [Shiny for Python dan Streamlit](https://shiny.posit.co/py/docs/comp-streamlit.html)
