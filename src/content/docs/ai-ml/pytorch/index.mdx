@@ -1,0 +1,200 @@
+---
+title: PyTorch
+description: Pengenalan PyTorch, framework deep learning open source untuk Python yang menghitung tensor di GPU dan melatih neural network.
+tech: pytorch
+chapter: 1
+level: umum
+status: terbit
+techVersion: "2.16"
+lastVerified: 2026-12-28
+factChecked: 2026-12-28
+sources:
+  - https://pytorch.org/
+  - https://pytorch.org/projects/pytorch/
+  - https://github.com/pytorch/pytorch
+  - https://github.com/pytorch/pytorch/releases/tag/v2.16.0
+  - https://pytorch.org/blog/pytorch-2-16-release-blog/
+  - https://raw.githubusercontent.com/pytorch/pytorch/main/RELEASE.md
+  - https://raw.githubusercontent.com/pytorch/pytorch/main/LICENSE
+  - https://raw.githubusercontent.com/pytorch/pytorch/main/SECURITY.md
+  - https://pypi.org/pypi/torch/2.16.0/json
+  - https://ai.meta.com/blog/pytorch-foundation/
+  - https://engineering.fb.com/2018/12/07/ai-research/pytorch-developer-ecosystem-expands-1-0-stable-release/
+  - https://pytorch.org/get-started/previous-versions/
+  - https://pytorch.org/get-started/pytorch-2-x/
+  - https://docs.pytorch.org/tutorials/beginner/basics/intro.html
+  - https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html
+  - https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html
+  - https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html
+  - https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
+  - https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html
+  - https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html
+  - https://docs.pytorch.org/docs/2.16/tensors.html
+  - https://docs.pytorch.org/docs/2.16/notes/autograd.html
+  - https://docs.pytorch.org/docs/2.16/notes/randomness.html
+  - https://docs.pytorch.org/docs/2.16/notes/mps.html
+  - https://docs.pytorch.org/docs/2.16/generated/torch.load.html
+  - https://docs.pytorch.org/executorch/stable/index.html
+  - https://survey.stackoverflow.co/2024/technology
+  - https://pypistats.org/api/packages/torch/recent
+  - https://scikit-learn.org/stable/faq.html
+  - https://www.tensorflow.org/install/pip
+  - https://docs.jax.dev/en/latest/
+  - https://keras.io/getting_started/
+codeTested: true
+tags: [python, deep-learning, gpu]
+---
+
+import TechCard from '@components/TechCard.astro';
+import Term from '@components/Term.astro';
+import ProsCons from '@components/ProsCons.astro';
+
+## Sekilas
+
+Melatih neural network berarti mengerjakan banyak sekali perkalian, lalu mencari ke arah mana setiap bobot harus digeser. PyTorch mengurus keduanya: hitungannya bisa dipindah ke GPU, dan gradiennya dihitung otomatis.
+
+PyTorch adalah framework deep learning open source untuk Python. README-nya menyebut dua fitur inti: komputasi <Term id="tensor">tensor</Term> mirip NumPy yang dipercepat GPU, dan neural network yang dibangun di atas autograd, sistem diferensiasi otomatisnya.
+
+## Kartu data
+
+<TechCard />
+
+## Untuk apa dan siapa pemakainya
+
+- Membangun dan melatih neural network, termasuk di banyak GPU atau banyak mesin lewat `torch.distributed`.
+- Riset dan aplikasi di bidang pemrosesan bahasa, computer vision, reinforcement learning, dan generative AI.
+- Menjalankan model di ponsel dan perangkat edge lewat ExecuTorch.
+
+Halaman depan PyTorch mencantumkan Amazon Advertising, Salesforce, dan Stanford University di antara pemakainya.
+
+## Popularitas dan status
+
+- **Survei:** 10,6% responden Stack Overflow Developer Survey 2024 memakai Torch/PyTorch, sama dengan scikit-learn, dan sedikit di atas TensorFlow (10,1%).
+- **Unduhan:** 56.113.299 unduhan paket `torch` dari PyPI dalam sebulan terakhir, per 28 Desember 2026.
+- **Asal:** dimulai pada 2016 oleh peneliti di Meta AI, lalu dirilis ke publik awal 2017. Sejak September 2022, PyTorch dikelola PyTorch Foundation di bawah Linux Foundation.
+- **Versi:** 2.16.0 rilis 17 Desember 2026 dan butuh Python 3.11 atau lebih baru. Versi ini menghapus API TorchScript seperti `torch.jit.script`, jadi tutorial lama yang memakainya tidak jalan lagi.
+
+## Keunggulan dan kelemahan
+
+<ProsCons>
+<Fragment slot="keunggulan">
+
+- Kodenya dijalankan baris demi baris, jadi debugging dan stack trace-nya mudah diikuti.
+- Graph komputasi dibangun ulang di setiap iterasi. `if` dan loop Python biasa boleh mengubah alur model.
+- Tensor di CPU bisa berbagi memori dengan array NumPy.
+- Mendukung GPU NVIDIA (CUDA), AMD (ROCm), Intel (XPU), dan Apple (MPS).
+- `torch.compile` bisa mempercepat model tanpa memutus kompatibilitas dengan kode biasa.
+- Bisa dipakai sebagai backend Keras 3.
+
+</Fragment>
+<Fragment slot="kelemahan">
+
+- Instalasinya besar. Wheel 2.16.0 untuk Linux x86_64 sekitar 547 MB, belum termasuk dependensi NVIDIA.
+- Seed yang sama belum tentu memberi angka yang sama persis bila rilis PyTorch, platform, atau perangkatnya (CPU atau GPU) berbeda.
+- `torch.compile` butuh waktu tambahan pada beberapa eksekusi pertama.
+- Kebijakan keamanannya menyamakan risiko menjalankan model yang tidak tepercaya dengan menjalankan kode yang tidak tepercaya.
+- `torch.distributed` hanya untuk jaringan internal tepercaya, karena tidak punya otorisasi.
+- GPU Apple (MPS) tidak mendukung `float64`.
+
+</Fragment>
+</ProsCons>
+
+## Kapan dipakai, kapan tidak
+
+- **Cocok:** membangun dan melatih neural network, apalagi kalau modelnya butuh alur kontrol yang berubah-ubah.
+- **Cocok:** pelatihan di banyak GPU atau mesin.
+- **Pertimbangkan [scikit-learn](/ai-ml/scikit-learn/):** kalau modelmu tidak butuh deep learning. scikit-learn sendiri menaruh deep learning di luar cakupannya dan mengarahkan ke PyTorch.
+- **Pakai ExecuTorch:** untuk menjalankan model di ponsel atau perangkat embedded, bukan paket `torch` biasa.
+
+## Contoh minimal
+
+Untuk mencoba, versi CPU sudah cukup:
+
+```sh
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+Untuk GPU, pilih perintah yang sesuai di halaman instalasi resminya.
+
+Contoh ini menghitung y = x₁² + x₂² + x₃², lalu meminta PyTorch mencari gradiennya:
+
+```python title="gradien.py"
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+y = (x ** 2).sum()
+y.backward()
+
+print(y)
+print(x.grad)
+```
+
+Jalankan dengan `python gradien.py`:
+
+```text
+tensor(14., grad_fn=<SumBackward0>)
+tensor([2., 4., 6.])
+```
+
+`requires_grad=True` meminta PyTorch mencatat setiap operasi pada `x`. Baris pertama keluaran adalah 1 + 4 + 9 = 14. `grad_fn` merujuk ke fungsi yang membuat `y`, di sini penjumlahan. `y.backward()` lalu menelusuri catatan itu ke belakang dan menyimpan gradiennya di `x.grad`. Turunan x² adalah 2x, jadi hasilnya 2, 4, dan 6.
+
+Saat melatih neural network, `backward()` yang sama menghitung gradien setiap bobot model. Inilah <Term id="backpropagation">backpropagation</Term>.
+
+## Konsep kunci
+
+- **Tensor:** array multidimensi berisi satu tipe data.
+- **Device:** tempat tensor disimpan dan dihitung, misalnya CPU atau GPU. Tensor dipindahkan dengan `.to(...)`.
+- **Autograd:** sistem diferensiasi otomatis yang mencatat operasi sebagai graph, lalu menghitung gradien dari belakang.
+- **`requires_grad`, `backward()`, `.grad`:** penanda tensor yang dilacak, perintah menghitung gradien, dan tempat hasilnya disimpan. Gradien menumpuk sampai dinolkan.
+- **`nn.Module`:** kelas dasar model. Layer didefinisikan di `__init__`, alur datanya di `forward`.
+- **`DataLoader`:** membungkus dataset supaya bisa diambil per batch.
+- **<Term id="loss">Loss</Term> function dan optimizer:** loss mengukur selisih hasil model dengan target, optimizer menggeser parameter supaya loss turun.
+- **<Term id="epoch">Epoch</Term>:** satu putaran penuh optimization loop.
+- **`state_dict`:** kamus berisi parameter hasil pelatihan. Cara yang dianjurkan untuk menyimpan model.
+
+## Prasyarat dan langkah berikutnya
+
+Tutorial resminya mengandaikan kamu sudah mengenal [Python](/languages/python/) dan dasar [deep learning](/ai-ml/deep-learning-fundamentals/). Pengalaman dengan [NumPy](/data/numpy/) juga membantu, karena cara kerja tensor mirip array NumPy.
+
+Sesudah itu, ikuti seri "Learn the Basics" di dokumentasinya: tensor, dataset, membangun model, autograd, optimization loop, lalu menyimpan model. Tiap bagian bisa dibuka di Google Colab tanpa instalasi.
+
+## Alternatif
+
+- **[TensorFlow](/ai-ml/tensorflow/):** framework machine learning lain. Di Windows, dukungan GPU native-nya berhenti di versi 2.10, dan sesudahnya lewat WSL2.
+- **JAX:** pustaka array bergaya NumPy yang berpusat pada transformasi fungsi, seperti kompilasi, diferensiasi otomatis, dan paralelisasi.
+- **Keras 3:** API yang backend-nya bisa dipilih, termasuk PyTorch. Jadi Keras bisa dipakai di atas PyTorch, bukan hanya sebagai penggantinya.
+
+## Sumber resmi
+
+- [Situs resmi PyTorch](https://pytorch.org/)
+- [Tentang proyek PyTorch](https://pytorch.org/projects/pytorch/)
+- [Repositori GitHub](https://github.com/pytorch/pytorch)
+- [Catatan rilis 2.16.0](https://github.com/pytorch/pytorch/releases/tag/v2.16.0)
+- [Blog rilis 2.16](https://pytorch.org/blog/pytorch-2-16-release-blog/)
+- [Jadwal dan dukungan rilis](https://raw.githubusercontent.com/pytorch/pytorch/main/RELEASE.md)
+- [Lisensi](https://raw.githubusercontent.com/pytorch/pytorch/main/LICENSE)
+- [Kebijakan keamanan](https://raw.githubusercontent.com/pytorch/pytorch/main/SECURITY.md)
+- [torch 2.16.0 di PyPI](https://pypi.org/pypi/torch/2.16.0/json)
+- [Pengumuman PyTorch Foundation](https://ai.meta.com/blog/pytorch-foundation/)
+- [PyTorch 1.0 dan sejarahnya](https://engineering.fb.com/2018/12/07/ai-research/pytorch-developer-ecosystem-expands-1-0-stable-release/)
+- [Perintah instalasi versi sebelumnya](https://pytorch.org/get-started/previous-versions/)
+- [PyTorch 2.x dan torch.compile](https://pytorch.org/get-started/pytorch-2-x/)
+- [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)
+- [Tutorial tensor](https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html)
+- [Tutorial autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
+- [Membangun model](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html)
+- [Optimization loop](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+- [Menyimpan dan memuat model](https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html)
+- [Tutorial torch.compile](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html)
+- [torch.Tensor](https://docs.pytorch.org/docs/2.16/tensors.html)
+- [Cara kerja autograd](https://docs.pytorch.org/docs/2.16/notes/autograd.html)
+- [Reprodusibilitas](https://docs.pytorch.org/docs/2.16/notes/randomness.html)
+- [Backend MPS](https://docs.pytorch.org/docs/2.16/notes/mps.html)
+- [torch.load](https://docs.pytorch.org/docs/2.16/generated/torch.load.html)
+- [ExecuTorch](https://docs.pytorch.org/executorch/stable/index.html)
+- [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/technology)
+- [Statistik unduhan PyPI](https://pypistats.org/api/packages/torch/recent)
+- [FAQ scikit-learn](https://scikit-learn.org/stable/faq.html)
+- [Memasang TensorFlow](https://www.tensorflow.org/install/pip)
+- [JAX](https://docs.jax.dev/en/latest/)
+- [Keras 3](https://keras.io/getting_started/)
