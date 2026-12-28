@@ -85,7 +85,7 @@
 - id: bytecode
   term: Bytecode
   description: Hasil kompilasi yang dijalankan oleh mesin virtual, bukan langsung oleh CPU. Contohnya berkas .class milik Java.
-  tech: [java, python]
+  tech: [compilers-and-interpreters, java, python]
   translations:
     en:
       description: Compiled output that a virtual machine runs instead of the CPU itself. Java's .class files are one example.
@@ -493,7 +493,7 @@
 - id: interpreter
   term: Interpreter
   description: Program yang membaca lalu menjalankan kode.
-  tech: [python]
+  tech: [compilers-and-interpreters, python]
   translations:
     en:
       description: A program that reads code and runs it.
@@ -501,7 +501,7 @@
 - id: jit
   term: JIT
   description: Mengubah kode menjadi kode mesin saat program sedang berjalan.
-  tech: [csharp, dotnet]
+  tech: [compilers-and-interpreters, csharp, dotnet]
   translations:
     en:
       description: Turning code into machine code while the program is running.
